@@ -1,0 +1,9 @@
+CUADROFAN | VERSION 3D, FUTBOL Y SEO
+
+Sube el contenido de esta carpeta a la raiz del hosting estatico, no solo index.html. Prueba con un servidor HTTP local, por ejemplo python -m http.server 8000 desde esta carpeta.
+
+La version incluye 4 paginas de coleccion indexables, enlaces internos, contenido inicial HTML, metadatos, esquema de producto y activos separados. Los 23 disenos y el pedido original por WhatsApp se conservan.
+
+ANTES DE PUBLICAR: fija el dominio HTTPS definitivo y anade canonical absoluto, og:url, og:image absoluto, sitemap.xml con las cinco URLs y su referencia en robots.txt. No se han inventado URLs de produccion. Verifica Search Console, datos estructurados y Core Web Vitals reales; no se garantiza indexacion o ranking. Confirma precio, envio, disponibilidad y derechos de uso de las ilustraciones de clubes. No se ha conectado un checkout ni un backend nuevos.
+
+VALIDACION LOCAL: Chrome escritorio 1440px y movil 390px (HTML autocontenido); filtros, 7 imagenes futboleras, menu movil y mensaje de WhatsApp con Real Madrid verificados. El paquete se comprobó con los mismos bytes de sus activos en un DOM local y se verificaron todas las rutas estaticas; la navegacion HTTP directa esta restringida en el entorno de prueba. Probar tras publicar.

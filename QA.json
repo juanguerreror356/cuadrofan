@@ -1,0 +1,16 @@
+{
+  "static_checks": "passed",
+  "refs": 58,
+  "categories": {
+    "mascotas": 10,
+    "parejas": 11,
+    "futbol": 31,
+    "familia": 6
+  },
+  "all_assets_decoded": true,
+  "sha256_checked": true,
+  "javascript_node_check": "passed",
+  "static_category_pages": "passed",
+  "browser_interactive": "blocked by environment administrator on local file and localhost; not verified",
+  "public_deployment": false
+}
