@@ -57,3 +57,12 @@ Recomendación: **A primero.** Es gratis y autentica la marca. Para escalar, **B
 - Cartoon Animator: https://www.reallusion.com/cartoon-animator · precio de terceros: https://us.fitgap.com/products/009147/cartoon-animator
 - ElevenLabs precios: https://elevenlabs.io/es/pricing
 - Chatterbox: https://huggingface.co/ResembleAI/chatterbox · https://www.resemble.ai/learn/models/chatterbox-multilingual
+
+## 6. Voz gratis que sí funciona: Chatterbox es-mx-latam (21 dic 2026)
+- **Modelo:** `ResembleAI/Chatterbox-Multilingual-es-mx-latam`, licencia MIT, español de Latinoamérica y México. Corre en CPU a unos 15 s por frase.
+- **Control automático:** `tools/voz_chatterbox.py` genera 3 tomas por frase, Whisper las transcribe y se elige la más fiel con velocidad natural.
+  - En la prueba descartó una toma que inventó una frase completa.
+  - Las 10 frases elegidas quedaron con un error de transcripción entre 0 % y 3 %.
+- **Video:** `videos/salida/titere_lucas_chatterbox_m/` (12,9 s, -14,6 LUFS, sin silencios muertos).
+- **Ojo con la voz de referencia:** el timbre se copia del audio de referencia. Los de esta prueba son los de ejemplo del demo oficial de Resemble (Google Storage), y su permiso comercial no está verificado: **solo sirven para prueba**.
+  - Para publicar: 15–20 s de la voz de Sebastián, o de una persona con permiso escrito, grabados en un lugar callado. Con eso cualquier guion sale con esa voz, gratis.
