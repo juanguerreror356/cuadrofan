@@ -312,12 +312,12 @@ def srcset_home(h):
 def patch_home(links_equipos, links_ocasiones):
     """Ajustes idempotentes a la portada (bundle): metadatos absolutos, robots y enlaces internos visibles."""
     import re
-    f = WEB / 'index.html'
+    f = WEB / 'clasico' / 'index.html'  # portada anterior (bundle); la portada 3D la arma build_home.py
     h = f.read_text(encoding='utf-8')
     h = re.sub(r'<!--cf-meta-->.*?<!--/cf-meta-->\n?', '', h, flags=re.S)
     h = re.sub(r'<!--cf-explora-->.*?<!--/cf-explora-->\n?', '', h, flags=re.S)
     h = h.replace('<meta name="robots" content="noindex,nofollow">\n', '')
-    meta = (('' if PROD else '<meta name="robots" content="noindex,nofollow">\n') +
+    meta = ('<meta name="robots" content="noindex,nofollow">\n' +
             f'<link rel="canonical" href="{S["url"]}/">\n<meta property="og:url" content="{S["url"]}/">\n'
             f'<meta property="og:image" content="{S["url"]}{S["logo"]}">\n')
     h = h.replace('<meta name="theme-color"', '<!--cf-meta-->' + meta + '<!--/cf-meta-->\n<meta name="theme-color"', 1)

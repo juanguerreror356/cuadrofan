@@ -110,6 +110,7 @@ export async function createWorld(canvas, host) {
   const target={x:0,y:0,rx:.055,ry:-.23,rz:-.10,scale:1};
   const current={...target,y:reduce?0:-.18,scale:reduce?1:.87};
   let kitProgress=0,scroll=0;
+  const pose={x:0,y:0,rx:0,ry:0,scale:1,satellites:true}; // ajustes por capítulo (recorrido al bajar)
   function wake(){if(disposed||raf||!visible||document.hidden)return;raf=requestAnimationFrame(tick);}
   function targetForView(){
     target.x=mode==='kit'?-.36:0;target.y=mode==='kit'?.04:0;
@@ -117,6 +118,7 @@ export async function createWorld(canvas, host) {
     target.ry=(mode==='back'?Math.PI:-.23)+userYaw;
     target.rz=mode==='back'?.045:-.10;
     target.scale=mode==='kit'?.84:1;
+    target.x+=pose.x;target.y+=pose.y;target.rx+=pose.rx;target.ry+=pose.ry;target.scale*=pose.scale;
   }
   function tick(time){
     raf=0;if(disposed||!visible||document.hidden)return;
@@ -131,7 +133,7 @@ export async function createWorld(canvas, host) {
     kitProgress+=((mode==='kit'?1:0)-kitProgress)*blend;
     if(Math.abs((mode==='kit'?1:0)-kitProgress)>.001)moving=true;
     kitPlanes.forEach((plane,index)=>{plane.visible=kitProgress>.012;plane.position.set((index===0?1.17:1.10)*kitProgress,(index===0?.55:-.79)*kitProgress,-.30);plane.rotation.set(-.04,.03,index===0?-.17:.13);plane.scale.setScalar(.72+.28*kitProgress);});
-    satellites.visible=mode!=='kit';satellites.rotation.z=reduce?0:Math.sin(time*.0002)*.015;
+    satellites.visible=mode!=='kit'&&pose.satellites;satellites.rotation.z=reduce?0:Math.sin(time*.0002)*.015;
     ring.rotation.z=-.52+(reduce?0:time*.000014);dust.rotation.z=reduce?0:time*.000009;
     renderer.render(scene,camera);
     if(!reduce||moving)wake();
@@ -151,6 +153,7 @@ export async function createWorld(canvas, host) {
   resize();await applyArt(selected.url,selected.framed);wake();
   return {
     setArt(url,framed=false){selected={url,framed};applyArt(mode==='kit'?'images/cuadros/art/globo-golden.webp':url,mode==='kit'?false:framed);},
+    setPose(p={}){Object.assign(pose,{x:0,y:0,rx:0,ry:0,scale:1,satellites:true},p);targetForView();wake();},
     setView(view){mode=view;userYaw=0;targetForView();applyArt(mode==='kit'?'images/cuadros/art/globo-golden.webp':selected.url,mode==='kit'?false:selected.framed);wake();},
     dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('scroll',onScroll);canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerUp);canvas.removeEventListener('pointercancel',pointerUp);canvas.removeEventListener('pointerleave',pointerLeave);const geometries=new Set(),materials=new Set();scene.traverse(object=>{if(object.geometry)geometries.add(object.geometry);if(object.material)(Array.isArray(object.material)?object.material:[object.material]).forEach(material=>materials.add(material));});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());cache.forEach(promise=>promise.then(t=>t.dispose()));currentArtTexture?.dispose();kraftTexture.dispose();envTarget.dispose();renderer.dispose();}
   };

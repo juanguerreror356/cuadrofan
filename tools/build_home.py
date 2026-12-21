@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Arma la portada 3D (mezcla 17-nov + recorrido del 16-nov) desde fuente_home/ hacia web_preview/.
+
+- Reescribe rutas de imágenes del prototipo a los activos que ya existen en /assets/.
+- Conecta el catálogo maestro (data/catalogo.json) al catálogo y al personalizador del prototipo.
+- Agrega SEO (título, descripción, canonical, JSON-LD), noindex en vista previa y enlaces internos.
+Uso: python3 tools/build_home.py [--produccion]
+"""
+import json, re, shutil, sys, html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'fuente_home'
+WEB = ROOT / 'web_preview'
+PROD = '--produccion' in sys.argv
+CAT = json.loads((ROOT / 'data/catalogo.json').read_text(encoding='utf-8'))
+CFG = json.loads((ROOT / 'data/paginas.json').read_text(encoding='utf-8'))
+S = CFG['sitio']
+ITEMS = [i for i in CAT['items'] if i['disponible_publicar']]
+e = lambda t: html.escape(str(t), quote=True)
+
+ENLACES = {'index.html': '/', 'mascotas.html': '/cuadros-personalizados-mascotas/', 'parejas.html': '/cuadros-personalizados-parejas/',
+           'familia.html': '/cuadros-personalizados-familia/', 'futbol.html': '/cuadros-personalizados-futbol/',
+           'privacidad.html': '/envios-y-condiciones/', 'cuadro-personalizado-20x25.html': '/como-funciona/'}
+faltantes = set()
+
+
+def ruta_img(m):
+    p = m.group(1)
+    if p.startswith('futbol/'):
+        dst = '/assets/recuperado-' + p.split('/', 1)[1]
+    elif p.startswith('seo/'):
+        dst = '/assets/images-kit-full.webp'
+    else:
+        dst = '/assets/images-' + p.replace('/', '-').replace('.cfasset', '')
+    if not (WEB / dst.lstrip('/')).exists():
+        faltantes.add(p)
+    return dst
+
+
+def reescribir(t):
+    t = re.sub(r'(?<![\w/.-])images/([A-Za-z0-9_./-]+\.(?:webp|png|jpe?g))', ruta_img, t)
+    for a, b in ENLACES.items():
+        t = t.replace(f'href="{a}"', f'href="{b}"')
+    return t
+
+
+def slug(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def catalogo_prototipo():
+    out = []
+    for i in ITEMS:
+        if i.get('imagen'):
+            art, framed = i['imagen'], False
+        else:
+            art, framed = i['mockup'], True
+        out.append({'id': i['id'], 'title': i['titulo'], 'category': i['categoria'],
+                    'club': slug(i['equipo']) if i['equipo'] else None, 'clubName': i['equipo'],
+                    'art': art, 'image': art, 'framed': framed})
+    # las historias ilustradas con fondo completo primero: lucen mejor en tarjetas 4:5
+    out.sort(key=lambda d: (d['framed'], not d['id'].startswith('H-')))
+    return out
+
+
+def main():
+    for sub in ('css', 'js', 'fonts'):
+        shutil.rmtree(WEB / sub, ignore_errors=True)
+        shutil.copytree(SRC / sub, WEB / sub)
+    for f in list((WEB / 'css').glob('*.css')) + list((WEB / 'js').glob('*.js')):
+        f.write_text(reescribir(f.read_text(encoding='utf-8')), encoding='utf-8')
+
+    # personalizador: ids y búsqueda alineados con el catálogo maestro
+    st = WEB / 'js' / 'cuadrofan-studio.js'
+    t = st.read_text(encoding='utf-8')
+    for a in ('globo-golden', 'pareja-brindis', 'papa-hijo-cumple', 'hincha-millos'):
+        t = t.replace(f"'{a}'", f"'H-{a}'")
+    t = t.replace("design.id.startsWith('gato')", "design.id.includes('gato')")
+    st.write_text(t, encoding='utf-8')
+
+    cat = catalogo_prototipo()
+    (WEB / 'data').mkdir(exist_ok=True)
+    (WEB / 'data' / 'catalogo.json').write_text(json.dumps(cat, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    shutil.copy(SRC / 'data' / 'publicaciones.json', WEB / 'data' / 'publicaciones.json')
+
+    h = reescribir((SRC / 'index.html').read_text(encoding='utf-8'))
+    # conteos reales en las pestañas
+    n = {c: sum(1 for d in cat if d['category'] == c) for c in ('mascotas', 'parejas', 'familia', 'futbol')}
+    h = re.sub(r'(data-category="todos"[^>]*>Todas <span>)\d+', rf'\g<1>{len(cat)}', h)
+    for c, k in n.items():
+        h = re.sub(rf'(data-category="{c}"[^>]*>[^<]+<span>)\d+', rf'\g<1>{k}', h)
+    # filtro de clubes desde el catálogo
+    clubes = {}
+    for d in cat:
+        if d['club']:
+            clubes[d['club']] = (d['clubName'], clubes.get(d['club'], (None, 0))[1] + 1)
+    opts = ''.join(f'<option value="{s_}">{e(nm)}</option>' for s_, (nm, k) in sorted(clubes.items(), key=lambda x: -x[1][1]))
+    h = re.sub(r'(<select id="club-filter"><option value="todos">Todos los equipos</option>).*?(</select>)', rf'\g<1>{opts}\g<2>', h, flags=re.S)
+    # recorrido: historias que rotan en el capítulo 3
+    hist_ids = ['H-hincha-millos', 'H-pareja-brindis', 'H-gato-velero', 'H-papa-grado', 'H-hincha-nacional', 'H-boda-playa', 'H-yorkie-bici', 'H-mama-hijo-cumple']
+    por_id = {d['id']: d for d in cat}
+    hist = [{'art': por_id[i]['art'], 'framed': por_id[i]['framed'], 'title': por_id[i]['title']} for i in hist_ids if i in por_id]
+    h = h.replace('data-historias="__HISTORIAS__"', f'data-historias="{e(json.dumps(hist, ensure_ascii=False))}"')
+
+    # SEO
+    titulo = 'Cuadros personalizados con tus fotos en Colombia | CuadroFan'
+    desc = ('Cuadros personalizados 20 × 25 cm con marco blanco, hoja para colorear y stickers: mascotas, parejas, familia y fútbol. '
+            'Desde $79.000 COP. Pide por WhatsApp.')
+    h = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', h, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', h)
+    h = re.sub(r'<meta name="robots"[^>]*>\s*', '', h)
+    h = re.sub(r'<link rel="canonical"[^>]*>\s*', '', h)
+    h = h.replace('https://cuadrofan.pages.dev/', S['url'] + '/')
+    org = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': S['url'] + '/#org', 'name': 'CuadroFan', 'url': S['url'] + '/', 'logo': S['url'] + S['logo'],
+         'slogan': S['eslogan'], 'sameAs': S['redes'], 'areaServed': 'CO',
+         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+' + S['whatsapp'], 'availableLanguage': 'es'}},
+        {'@type': 'WebSite', 'name': 'CuadroFan', 'url': S['url'] + '/', 'inLanguage': 'es-CO', 'publisher': {'@id': S['url'] + '/#org'}}]}
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>', h, count=1, flags=re.S)
+    cabeza = ('' if PROD else '<meta name="robots" content="noindex,nofollow">\n  ') + f'<link rel="canonical" href="{S["url"]}/">\n  '
+    h = h.replace('<meta name="description"', cabeza + '<meta name="description"', 1)
+
+    # navegación: catálogo, regalos y buscador
+    h = h.replace('<nav class="desktop-nav" aria-label="Principal"><a href="#disenos">Los universos</a>',
+                  '<nav class="desktop-nav" aria-label="Principal"><a href="/catalogo/">Catálogo</a><a href="/regalos/">Regalos</a><a href="#disenos">Los universos</a>', 1)
+    h = h.replace('<a href="#preguntas">Preguntas frecuentes</a>',
+                  '<a href="/catalogo/">Catálogo completo</a><a href="/regalos/buscador/">Buscador de regalos</a><a href="/regalos/">Regalos por ocasión</a><a href="#preguntas">Preguntas frecuentes</a>', 1)
+
+    # bloque "Explora" (enlaces internos para Google) antes del pie
+    equipos = [t for t in CFG['equipos'] if sum(1 for i in ITEMS if i['equipo'] == t['equipo']) >= 3]
+    grupos = [('Colecciones', [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol'), ('/cuadros-personalizados-mascotas/', 'Mascotas'),
+                               ('/cuadros-personalizados-parejas/', 'Parejas'), ('/cuadros-personalizados-familia/', 'Familia')]),
+              ('Por equipo', [(f"/cuadros-personalizados-futbol/{t['slug']}/", t['equipo']) for t in equipos]),
+              ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]),
+              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'),
+                         ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
+    explora = ('<nav class="cf-explora" aria-label="Explora CuadroFan"><div class="in">' + ''.join(
+        f'<div><h2>{t}</h2>' + ''.join(f'<a href="{a}">{e(b)}</a>' for a, b in ls) + '</div>' for t, ls in grupos) + '</div></nav>\n  ')
+    h = h.replace('<footer class="site-footer">', explora + '<footer class="site-footer">', 1)
+    h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
+                  '<script src="/assets/eventos.js"></script>\n  <script type="module" src="js/cuadrofan-studio.js"></script>', 1)
+    (WEB / 'index.html').write_text(h, encoding='utf-8')
+
+    css = WEB / 'css' / 'cuadrofan-studio.css'
+    css.write_text(css.read_text(encoding='utf-8') + '''
+.cf-explora{background:var(--ink);border-top:1px solid var(--line);padding:46px var(--page) 30px}
+.cf-explora .in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cf-explora h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8bd7b;margin:0 0 12px}
+.cf-explora a{display:block;padding:4px 0;font-size:13px;color:var(--muted)}.cf-explora a:hover{color:var(--paper)}
+@media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}
+''', encoding='utf-8')
+    if faltantes:
+        print('AVISO imágenes sin equivalente:', sorted(faltantes))
+    print(f"Portada 3D {'PRODUCCION' if PROD else 'VISTA PREVIA'}: {len(cat)} diseños, {len(clubes)} clubes, {len(hist)} historias en el recorrido")
+
+
+if __name__ == '__main__':
+    main()
