@@ -15,16 +15,16 @@ Fuente de datos: `operacion/DECISIONES.md`. No contienen cifras sin respaldo.
 
 ### Tu diseño antes de imprimir
 - Te mostramos la ilustración por WhatsApp antes de producir. Solo imprimimos cuando la apruebas.
-- [PENDIENTE SEBASTIÁN] Número de ajustes incluidos en la propuesta.
+- Puedes pedir **hasta 2 ajustes sin costo** antes de imprimir.
 
 ### Cambios y garantía
-- [PENDIENTE SEBASTIÁN] Qué pasa si el cuadro llega roto o con un defecto (reposición, plazo para avisar, con foto del empaque).
+- Si tu cuadro llega dañado, avísanos en las **primeras 48 horas** con fotos del cuadro y del empaque y **te enviamos uno nuevo sin costo**.
 - Al ser un producto personalizado, no se aceptan devoluciones por cambio de opinión después de aprobar la propuesta. [CONFIRMAR con Sebastián y con la normativa de retracto aplicable]
 
 ### Tus fotos y datos
 - Usamos tus fotos solo para crear tu cuadro.
 - No publicamos tu cuadro ni tus fotos sin tu autorización expresa.
-- [PENDIENTE] Tiempo durante el que conservamos las fotos y cómo pedir que las borremos.
+- **Borramos tus fotos 30 días después** de entregado el pedido. Puedes pedir que las borremos antes escribiéndonos por WhatsApp.
 
 ### Imágenes de la web
 Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo, no fotos de clientes reales.
@@ -40,6 +40,7 @@ Reglas: no usar "oficial", "licenciado" ni "autorizado" en títulos, metadatos n
 - **¿Cuánto se demora?** Lo producimos y despachamos en menos de 24 h con tus datos completos; la entrega depende de la ciudad.
 - **¿Cómo pago?** Por WhatsApp con Nequi, Daviplata o transferencia bancaria, cuando apruebes tu propuesta.
 - **¿Desde dónde envían?** Desde Bogotá a todo Colombia.
-- **¿Puedo ver el diseño antes?** Sí, te lo enviamos antes de imprimir.
+- **¿Puedo ver el diseño antes?** Sí, te lo enviamos antes de imprimir y puedes pedir hasta 2 ajustes sin costo.
+- **¿Y si llega roto?** Avísanos en las primeras 48 horas con fotos y te enviamos uno nuevo sin costo.
 - **¿Qué fotos necesitan?** Fotos claras y bien iluminadas de cada persona o mascota, con la cara visible. [Ampliar con la guía de fotos]
 - **¿Hacen cualquier equipo?** Sí, personalizamos con el equipo de tu preferencia. Es una ilustración de hincha no oficial.

@@ -15,6 +15,7 @@
 | 2026-12-21 | Medios de pago publicados: **Nequi, Daviplata y transferencia bancaria**. No se menciona tarjeta. | Sebastián |
 | 2026-12-21 | Ubicación: despacho desde **Bogotá** (zona Castilla). Negocio desde casa: en Google Business Profile se configura como **zona de servicio sin mostrar dirección**. No se publica la dirección. | Sebastián |
 | 2026-12-21 | Redes: Instagram https://www.instagram.com/cuadrofan_oficial/ · TikTok https://www.tiktok.com/@cuadrofan_oficial | Sebastián |
+| 2026-12-21 | Políticas: hasta **2 ajustes sin costo** antes de imprimir; **reposición sin costo** si llega dañado y se avisa en **48 h** con fotos; las **fotos del cliente se borran 30 días** después de la entrega. | Sebastián |
 
 ## Pendientes
-- Política de cambios y devoluciones.
+- Validar con la normativa de retracto (Ley 1480) la frase sobre productos personalizados.
