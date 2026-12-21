@@ -27,3 +27,4 @@
 - **Buscador de regalos v1** en `/regalos/buscador/`: reglas sobre etiquetas, sin datos personales; mensaje de WhatsApp con las respuestas.
 - **Portada**: variantes de 480 px para la galería (-49 % de peso en imágenes en la primera vista móvil).
 - **Medición**: `eventos.js` emite whatsapp_click, buscador_resultado, filtro, personalizador_click a dataLayer/Zaraz. Cloudflare Web Analytics (beacon) no admite eventos propios; para eventos se usa Zaraz (gratis) al desplegar.
+- 2026-12-21: con autorización del fundador se subió **vista previa** al proyecto Cloudflare Pages `cuadrofan` (entorno preview, rama `vista-previa`): https://vista-previa.cuadrofan.pages.dev. Producción (`cuadrofan.pages.dev`, despliegue del 17-nov) no se tocó. Protección: robots Disallow + noindex en cada página + encabezado X-Robots-Tag. No se subieron `banco/disenos` ni `banco/mockups` (no se usan en la web).
