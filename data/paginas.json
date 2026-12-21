@@ -1,0 +1,182 @@
+{
+  "sitio": {
+    "url": "https://cuadrofan.com",
+    "nombre": "CuadroFan",
+    "eslogan": "Historias que sí puedes enmarcar.",
+    "whatsapp": "573023571724",
+    "ciudad": "Bogotá",
+    "redes": [
+      "https://www.instagram.com/cuadrofan_oficial/",
+      "https://www.tiktok.com/@cuadrofan_oficial"
+    ],
+    "logo": "/assets/images-cuadrofan-logo-disc.webp"
+  },
+  "categorias": [
+    {
+      "slug": "cuadros-personalizados-futbol",
+      "categoria": "futbol",
+      "nav": "Fútbol",
+      "title": "Cuadros personalizados de fútbol para hinchas | CuadroFan",
+      "description": "Ilustraciones de hincha con tus fotos: Nacional, Millonarios, Santa Fe, Junior, América, la Selección y más. Cuadro 20 × 25 + colorear + stickers. $79.000.",
+      "h1": "Cuadros personalizados de fútbol",
+      "intro": "Convierte al hincha de tu vida en el protagonista de su estadio. Lo ilustramos con su camiseta, su gente y hasta su mascota, a partir de tus fotos.",
+      "filtros": [
+        "equipo",
+        "destinatario"
+      ]
+    },
+    {
+      "slug": "cuadros-personalizados-mascotas",
+      "categoria": "mascotas",
+      "nav": "Mascotas",
+      "title": "Cuadros personalizados de mascotas en Colombia | CuadroFan",
+      "description": "Tu perro o gato en una aventura de película, ilustrado desde tus fotos. Cuadro 20 × 25 con marco blanco + hoja para colorear + stickers. $79.000.",
+      "h1": "Cuadros personalizados de mascotas",
+      "intro": "Perros, gatos y sus humanos viviendo aventuras de película. Una ilustración hecha desde tus fotos para celebrar su compañía, su adopción o su cumpleaños.",
+      "filtros": [
+        "mascota",
+        "situacion"
+      ]
+    },
+    {
+      "slug": "cuadros-personalizados-parejas",
+      "categoria": "parejas",
+      "nav": "Parejas",
+      "title": "Cuadros personalizados para parejas y aniversarios | CuadroFan",
+      "description": "Su historia de amor ilustrada desde sus fotos: aniversarios, primera cita, su hogar, sus peludos. Cuadro 20 × 25 + colorear + stickers. $79.000.",
+      "h1": "Cuadros personalizados para parejas",
+      "intro": "La primera cita, el primer hogar, la canción de los dos. Ilustramos su historia desde sus fotos para que la tengan siempre a la vista.",
+      "filtros": [
+        "ocasion",
+        "situacion"
+      ]
+    },
+    {
+      "slug": "cuadros-personalizados-familia",
+      "categoria": "familia",
+      "nav": "Familia",
+      "title": "Cuadros personalizados de familia, mamá y papá | CuadroFan",
+      "description": "Grados, cumpleaños y momentos en familia ilustrados desde tus fotos. Regalo para mamá, papá, abuelos y hermanos. Cuadro + colorear + stickers. $79.000.",
+      "h1": "Cuadros personalizados de familia",
+      "intro": "Para la mamá que lo dio todo, el papá orgulloso del grado o los abuelos que son el tesoro de la casa. Un recuerdo familiar convertido en ilustración.",
+      "filtros": [
+        "destinatario",
+        "ocasion"
+      ]
+    }
+  ],
+  "equipos": [
+    {
+      "equipo": "Atlético Nacional",
+      "slug": "atletico-nacional",
+      "apodo": "verdolaga",
+      "texto": "Para el hincha verdolaga que vive cada partido con el corazón verde y blanco: solo, en pareja, con sus hijos o con su mascota."
+    },
+    {
+      "equipo": "Millonarios",
+      "slug": "millonarios",
+      "apodo": "embajador",
+      "texto": "Para el embajador de corazón azul. Lo ilustramos alentando en la tribuna, en casa con su pareja o con sus peludos con la camiseta puesta."
+    },
+    {
+      "equipo": "Independiente Santa Fe",
+      "slug": "santa-fe",
+      "apodo": "cardenal",
+      "texto": "Para el hincha cardenal que hereda la pasión de generación en generación. Escenas en el estadio, en pareja, en familia y con mascotas."
+    },
+    {
+      "equipo": "FC Barcelona",
+      "slug": "barcelona",
+      "apodo": "culé",
+      "texto": "Para el culé de Colombia. Desde el pequeño hincha blaugrana hasta la pareja que comparte la pasión por el Barça."
+    },
+    {
+      "equipo": "Real Madrid",
+      "slug": "real-madrid",
+      "apodo": "madridista",
+      "texto": "Para el madridista de corazón: el pequeño hincha, la pareja y los peludos con la camiseta blanca."
+    },
+    {
+      "equipo": "Junior de Barranquilla",
+      "slug": "junior",
+      "apodo": "tiburón",
+      "texto": "Para el hincha tiburón y su familia: abuelos, padres y nietos unidos por la pasión rojiblanca."
+    },
+    {
+      "equipo": "Selección Colombia",
+      "slug": "seleccion-colombia",
+      "apodo": "tricolor",
+      "texto": "Para la familia tricolor que se pone la amarilla en cada partido de la Selección."
+    },
+    {
+      "equipo": "América de Cali",
+      "slug": "america-de-cali",
+      "apodo": "escarlata",
+      "texto": "Para el hincha escarlata que lleva la pasión del América en la sangre, en pareja o en la tribuna."
+    },
+    {
+      "equipo": "Bayern Múnich",
+      "slug": "bayern-munich",
+      "apodo": "bávaro",
+      "texto": "Para el hincha del Bayern, incluido el que lo sigue por Luis Díaz."
+    }
+  ],
+  "ocasiones": [
+    {
+      "slug": "amor-y-amistad",
+      "tag": "amor-y-amistad",
+      "nav": "Amor y Amistad",
+      "title": "Regalos de Amor y Amistad personalizados | CuadroFan",
+      "description": "Ideas de regalo para Amor y Amistad: su historia ilustrada en un cuadro 20 × 25 con hoja para colorear y stickers. Parejas, amigos y peludos. $79.000.",
+      "h1": "Regalos personalizados para Amor y Amistad",
+      "intro": "En septiembre, regala algo que no se encuentra en ninguna tienda: su historia convertida en ilustración. Para la pareja, el mejor amigo o la familia."
+    },
+    {
+      "slug": "aniversario",
+      "tag": "aniversario",
+      "nav": "Aniversario",
+      "title": "Regalo de aniversario personalizado y original | CuadroFan",
+      "description": "Regalo de aniversario original: su historia de amor ilustrada desde sus fotos. Cuadro 20 × 25 con marco blanco + colorear + stickers. $79.000.",
+      "h1": "Regalos de aniversario personalizados",
+      "intro": "Cuando ya tienen de todo, regálale su historia. Ilustramos el momento que los define: la primera cita, un viaje, su hogar o la tribuna de su equipo."
+    },
+    {
+      "slug": "dia-del-padre",
+      "tag": "dia-del-padre",
+      "extra_dest": "papa",
+      "nav": "Día del Padre",
+      "title": "Regalo personalizado para el Día del Padre | CuadroFan",
+      "description": "Regalo para el Día del Padre: papá ilustrado con sus hijos, en su grado o alentando a su equipo. Cuadro 20 × 25 + colorear + stickers. $79.000.",
+      "h1": "Regalos personalizados para el Día del Padre",
+      "intro": "Para el papá hincha, el papá orgulloso o el que enseñó a amar un equipo. Una ilustración de los dos (o de toda la familia) hecha desde tus fotos."
+    },
+    {
+      "slug": "dia-de-la-madre",
+      "tag": "dia-de-la-madre",
+      "extra_dest": "mama",
+      "nav": "Día de la Madre",
+      "title": "Regalo personalizado para el Día de la Madre | CuadroFan",
+      "description": "Regalo para mamá: ilustración personalizada desde tus fotos en un cuadro 20 × 25 con hoja para colorear y stickers. $79.000. Envíos a toda Colombia.",
+      "h1": "Regalos personalizados para el Día de la Madre",
+      "intro": "Mamá es el lugar seguro de la casa. Regálale un recuerdo con sus hijos, sus nietos o sus mascotas, ilustrado desde tus fotos."
+    },
+    {
+      "slug": "cumpleanos",
+      "tag": "cumpleanos",
+      "nav": "Cumpleaños",
+      "title": "Regalo de cumpleaños personalizado | CuadroFan",
+      "description": "Regalo de cumpleaños original: una ilustración personalizada con pastel, globos y su gente. Cuadro 20 × 25 + colorear + stickers. $79.000.",
+      "h1": "Regalos de cumpleaños personalizados",
+      "intro": "Pastel, globos y las personas (o mascotas) que más quiere, en una ilustración hecha para ese día."
+    },
+    {
+      "slug": "grados",
+      "tag": "grado",
+      "nav": "Grados",
+      "title": "Regalo de grado personalizado | CuadroFan",
+      "description": "Regalo de grado: el graduado y su familia ilustrados desde tus fotos. Cuadro 20 × 25 con marco blanco + colorear + stickers. $79.000.",
+      "h1": "Regalos de grado personalizados",
+      "intro": "El orgullo de un grado merece quedarse en la pared. Ilustramos al graduado con su familia desde tus fotos."
+    }
+  ]
+}
