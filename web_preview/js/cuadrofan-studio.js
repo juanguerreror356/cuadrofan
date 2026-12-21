@@ -247,7 +247,7 @@ async function start() {
     saveFavorites(); syncFields(); syncStudioOptions(); updatePreview(); updateWorld(); renderCatalog(); bindEvents();
     if(location.hash === '#crear' || params.has('diseno') || params.has('categoria')) openStudio(params.has('diseno') ? 1 : 0);
     event('page_enter', {page:location.pathname});
-    try {const module = await import('./cuadrofan-world.js'); scene = await module.createWorld($('#world-canvas'), $('#world')); updateWorld(); scene.setView(worldView); $('#world').classList.add('ready'); $('#world').dataset.renderer = 'webgl';}
+    try {const module = await import('./cuadrofan-world.js'); scene = await module.createWorld($('#world-canvas'), $('#world')); updateWorld(); scene.setView(worldView); window.cfWorld = scene; dispatchEvent(new CustomEvent('cf:world')); $('#world').classList.add('ready'); $('#world').dataset.renderer = 'webgl';}
     catch(error) {$('#world').dataset.renderer = 'fallback'; $('#world-hint span').textContent = 'Explora el cuadro, el reverso y el kit'; console.warn('CuadroFan: se usa la vista alternativa del producto.',error.message);}
   } catch(error) {$('#design-grid').setAttribute('aria-busy','false'); $('#catalog-count').textContent = 'Explora las colecciones completas en los enlaces de abajo.'; console.error(error);}
 }

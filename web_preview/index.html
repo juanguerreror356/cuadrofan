@@ -32,18 +32,52 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-aura" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-copy"><p class="eyebrow"><span></span>TU MASCOTA · TU PAREJA · TU FAMILIA · TU EQUIPO</p><h1 id="hero-title">Historias que sí puedes <em>enmarcar.</em></h1><p class="hero-description">Tu peludo. Tu persona. Tu equipo.<br>Los convertimos en una historia ilustrada<br class="desktop-only"> que puedes tener entre las manos.</p><div class="hero-actions"><button class="button" type="button" data-open-studio>Hagamos la tuya <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button><a class="text-link" href="#disenos">Explorar historias <span aria-hidden="true">↓</span></a></div><div class="cf-stickers" role="group" aria-label="Elige una colección"><button type="button" class="cf-sticker" data-cf-filtro="mascotas" style="--cc:#ff8a1f"><img class="" src="/assets/images-cuadros-art-globo-golden.webp" alt="Selfie entre las nubes" width="96" height="120" decoding="async"><span><b>Mascotas</b><small>17 diseños</small></span></button><button type="button" class="cf-sticker" data-cf-filtro="parejas" style="--cc:#ff4d7d"><img class="" src="/assets/images-cuadros-art-pareja-brindis.webp" alt="Brindis de aniversario" width="96" height="120" decoding="async"><span><b>Parejas</b><small>19 diseños</small></span></button><button type="button" class="cf-sticker" data-cf-filtro="familia" style="--cc:#2fd3c8"><img class="" src="/assets/images-cuadros-art-papa-hijo-cumple.webp" alt="¡Feliz cumpleaños, hijo!" width="96" height="120" decoding="async"><span><b>Familia</b><small>10 diseños</small></span></button><button type="button" class="cf-sticker" data-cf-filtro="futbol" style="--cc:#2bd46b"><img class="" src="/assets/images-cuadros-art-hincha-millos.webp" alt="Tu pasión hace grande al equipo" width="96" height="120" decoding="async"><span><b>Fútbol</b><small>66 diseños</small></span></button></div><p class="hero-price"><strong>Desde $79.000 <small>COP</small></strong><span>Cuadro 20 × 25 cm + hoja para colorear + stickers.<br>Envío cotizado aparte.</span></p></div>
-      <div class="hero-world" id="world" aria-label="Vista del cuadro blanco y su kit">
-        <div class="world-halo" aria-hidden="true"></div>
-        <div class="world-fallback" id="world-fallback"><div class="fallback-frame"><img src="/assets/images-cuadros-art-globo-golden.webp" alt="Ejemplo de ilustración de una persona con su perro en un globo aerostático" width="750" height="960" fetchpriority="high"></div></div>
-        <canvas id="world-canvas" aria-hidden="true"></canvas>
-        <div class="world-label"><span class="world-status-dot"></span><span id="world-label">SELFIE ENTRE LAS NUBES</span></div>
-        <div class="world-hint" id="world-hint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg><span>Arrastra para girar el cuadro</span></div>
+    <section class="cf-intro" id="inicio" aria-labelledby="hero-title" data-hist="mascotas~Mascotas~Su amor merece una aventura inolvidable.~/assets/images-cuadros-art-globo-golden.webp~/assets/images-kit-art-globo-golden-colorear.webp~/assets/images-kit-art-globo-golden-stickers.webp|parejas~Parejas~Para ese lugar que es solo de los dos.~/assets/images-cuadros-art-picnic-monserrate.webp~/assets/images-kit-art-picnic-monserrate-colorear.webp~/assets/images-kit-art-picnic-monserrate-stickers.webp|futbol~Fútbol~Hay pasiones que se llevan en el corazón… y ahora también en la pared.~/assets/images-cuadros-art-hincha-millos.webp~/assets/images-kit-art-hincha-millos-colorear.webp~/assets/images-kit-art-hincha-millos-stickers.webp|familia~Familia~Los momentos que más importan merecen un lugar especial.~/assets/images-cuadros-art-papa-hijo-cumple.webp~/assets/images-kit-art-papa-hijo-cumple-colorear.webp~/assets/images-kit-art-papa-hijo-cumple-stickers.webp">
+      <div class="cf-pin">
+        <div class="hero-world" id="world" aria-label="Vista del cuadro blanco y su kit">
+          <div class="world-fallback" id="world-fallback"><div class="fallback-frame"><img src="/assets/images-cuadros-art-globo-golden.webp" alt="Ejemplo de ilustración de una persona con su perro en un globo aerostático" width="750" height="960" fetchpriority="high"></div></div>
+          <canvas id="world-canvas" aria-hidden="true"></canvas>
+          <div class="world-label" hidden><span id="world-label"></span></div>
+          <div class="world-hint" id="world-hint" hidden><span></span></div>
+        </div>
+        <div class="cf-caps">
+          <article class="cf-cap is-on" data-cap="0">
+            <p class="cf-kicker">Cuadros personalizados · Colombia</p>
+            <h1 id="hero-title">Historias que sí puedes <em>enmarcar.</em></h1>
+            <p class="cf-lead">Convertimos tus fotos en una ilustración de película y te la entregamos enmarcada, con hoja para colorear y stickers de la misma escena.</p>
+            <p class="cf-meta"><b>Cuadro 20 × 25 cm · Desde $79.000 COP</b> · Envío aparte</p>
+            <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro <span aria-hidden="true">→</span></button><a class="cf-b cf-b-o" href="#disenos">Ver diseños</a></div>
+            <p class="cf-down"><span aria-hidden="true">↓</span> Desliza para conocer el cuadro</p>
+          </article>
+          <article class="cf-cap" data-cap="1">
+            <p class="cf-kicker">Conoce el cuadro</p>
+            <h2>Pequeño, para tenerlo cerca.</h2>
+            <dl class="cf-specs"><div><dt>Formato</dt><dd>20 × 25 cm, vertical</dd></div><div><dt>Marco</dt><dd>Blanco, con vidrio</dd></div><div><dt>Incluye</dt><dd>Hoja para colorear y stickers</dd></div></dl>
+          </article>
+          <article class="cf-cap" data-cap="2">
+            <p class="cf-kicker">Explora historias</p>
+            <h2 class="cf-hist-name" aria-live="polite">Mascotas</h2>
+            <p class="cf-lead cf-hist-frase">Su amor merece una aventura inolvidable.</p>
+            <div class="cf-hist-tabs" role="group" aria-label="Categorías"><button type="button" data-cf-hist="0" aria-pressed="true">Mascotas</button><button type="button" data-cf-hist="1" aria-pressed="false">Parejas</button><button type="button" data-cf-hist="2" aria-pressed="false">Fútbol</button><button type="button" data-cf-hist="3" aria-pressed="false">Familia</button></div>
+            <details class="cf-recibes"><summary><small>Lo que recibes</small><span>Tu historia, en un cuadro. <em>Y dos extras</em> para disfrutarla.</span><i aria-hidden="true">+</i></summary>
+              <ul><li>Cuadro 20 × 25 cm, marco blanco con vidrio</li><li>Hoja para colorear con la misma escena</li><li>Stickers de tu historia</li></ul></details>
+            <button type="button" class="cf-b cf-b-y cf-hist-cta" data-cf-filtro="mascotas">Quiero uno de mascotas <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="cf-cap" data-cap="3">
+            <p class="cf-kicker">Reverso y acabados</p>
+            <h2>Por detrás, <em class="cf-c">también.</em></h2>
+            <ul class="cf-back"><li><b>Respaldo kraft</b> con 4 seguros metálicos que sostienen la lámina.</li><li><b>Atril plegable</b> para ponerlo de pie en un escritorio o mesa de noche.</li></ul>
+          </article>
+          <article class="cf-cap" data-cap="4">
+            <p class="cf-kicker">Tu turno</p>
+            <h2>Ahora, <em>la tuya.</em></h2>
+            <p class="cf-lead">Cuadro + hoja para colorear + stickers desde <b>$79.000 COP</b>. Envío cotizado aparte.</p>
+            <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro <span aria-hidden="true">→</span></button><a class="cf-b cf-b-o" href="https://wa.me/573023571724?text=Hola%20CuadroFan%2C%20quiero%20mi%20cuadro%20personalizado.%20Te%20cuento%20mi%20idea%3A%20" data-evento="whatsapp_click" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+          </article>
+        </div>
+        <nav class="cf-capnav" aria-label="Capítulos"><button type="button" data-cf-cap="0" aria-current="step">Descubre</button><button type="button" data-cf-cap="1">El cuadro</button><button type="button" data-cf-cap="2">Historias</button><button type="button" data-cf-cap="3">Reverso</button><button type="button" data-cf-cap="4">La tuya</button><a class="cf-skip" href="#disenos">Saltar<span class="cf-skip-t"> historia</span> <span aria-hidden="true">›</span></a></nav>
+        <div hidden><p id="world-caption"></p><button type="button" id="play-presentation"><span></span></button></div>
       </div>
-      <div class="hero-bottom"><div class="world-views" role="group" aria-label="Vista del cuadro"><button type="button" data-world-view="front" aria-pressed="true">El cuadro</button><button type="button" data-world-view="back" aria-pressed="false">Reverso</button><button type="button" data-world-view="kit" aria-pressed="false">El kit completo</button></div><p id="world-caption" class="world-caption" aria-live="polite">Vista ilustrativa del producto · Marco blanco</p><button class="presentation-button" type="button" id="play-presentation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></svg><span>Ver presentación</span></button></div>
-      <div class="hero-index" aria-hidden="true">01 / IMAGINA</div>
     </section>
 
     <section class="collection section-pad" id="disenos" aria-labelledby="collection-title">
@@ -68,6 +102,7 @@
   </main>
 
   <nav class="cf-explora" aria-label="Explora CuadroFan"><div class="in"><div><h2>Colecciones</h2><a href="/catalogo/">Catálogo</a><a href="/cuadros-personalizados-futbol/">Fútbol</a><a href="/cuadros-personalizados-mascotas/">Mascotas</a><a href="/cuadros-personalizados-parejas/">Parejas</a><a href="/cuadros-personalizados-familia/">Familia</a></div><div><h2>Por equipo</h2><a href="/cuadros-personalizados-futbol/atletico-nacional/">Atlético Nacional</a><a href="/cuadros-personalizados-futbol/millonarios/">Millonarios</a><a href="/cuadros-personalizados-futbol/santa-fe/">Independiente Santa Fe</a><a href="/cuadros-personalizados-futbol/barcelona/">FC Barcelona</a><a href="/cuadros-personalizados-futbol/real-madrid/">Real Madrid</a><a href="/cuadros-personalizados-futbol/junior/">Junior de Barranquilla</a><a href="/cuadros-personalizados-futbol/seleccion-colombia/">Selección Colombia</a><a href="/cuadros-personalizados-futbol/america-de-cali/">América de Cali</a><a href="/cuadros-personalizados-futbol/bayern-munich/">Bayern Múnich</a></div><div><h2>Por ocasión</h2><a href="/regalos/amor-y-amistad/">Amor y Amistad</a><a href="/regalos/aniversario/">Aniversario</a><a href="/regalos/dia-del-padre/">Día del Padre</a><a href="/regalos/dia-de-la-madre/">Día de la Madre</a><a href="/regalos/cumpleanos/">Cumpleaños</a><a href="/regalos/grados/">Grados</a></div><div><h2>Ayuda</h2><a href="/regalos/buscador/">Buscador de regalos</a><a href="/como-funciona/">Cómo funciona</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/envios-y-condiciones/">Envíos y condiciones</a></div><div><h2>Compra y síguenos</h2><a href="https://articulo.mercadolibre.com.co/MCO-4643384998-cuadro-personalizado-de-mama-e-hija-hecho-con-ia-blanco-_JM" target="_blank" rel="noopener">Mercado Libre · Familia ↗</a><a href="https://articulo.mercadolibre.com.co/MCO-2209154071-cuadro-personalizado-futbol-con-tu-idolo-con-ia-20x25cm-blanco-_JM" target="_blank" rel="noopener">Mercado Libre · Fútbol ↗</a><a href="https://articulo.mercadolibre.com.co/MCO-2247957595-cuadro-personalizado-de-mascota-con-ia-20x25cm-marco-blanco-_JM" target="_blank" rel="noopener">Mercado Libre · Mascotas ↗</a><a href="https://articulo.mercadolibre.com.co/MCO-2247980823-cuadro-personalizado-de-pareja-20x25cm-hecho-con-ia-blanco-_JM" target="_blank" rel="noopener">Mercado Libre · Parejas ↗</a><a href="https://www.instagram.com/cuadrofan_oficial/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@cuadrofan_oficial" target="_blank" rel="noopener">TikTok ↗</a></div></div></nav>
+  <a class="cf-wa-flot" href="https://wa.me/573023571724?text=Hola%20CuadroFan%2C%20quiero%20mi%20cuadro%20personalizado." data-evento="whatsapp_click" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg></a>
   <footer class="site-footer"><a class="brand" href="#inicio"><img src="/assets/images-cuadrofan-logo-disc.webp" width="36" height="36" alt=""><span>CUADRO<b>FAN</b><small>HISTORIAS ENMARCADAS</small></span></a><p>Ilustraciones de referencia, no pedidos entregados.<br>CuadroFan · Colombia · <a href="https://wa.me/573023571724" target="_blank" rel="noopener noreferrer">WhatsApp +57 302 357 1724 ↗</a></p><nav aria-label="Información"><a href="/envios-y-condiciones/">Fotos y privacidad</a><a href="/cuadros-personalizados-futbol/">Colecciones de clubes</a><a href="/como-funciona/">El producto</a></nav></footer>
   <div class="mobile-order-bar" hidden><span>Tu historia enmarcada<strong>Desde $79.000 COP</strong></span><button type="button" class="button button-small" data-open-studio>Crear el mío ↗</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -85,5 +120,6 @@
   <script src="/assets/eventos.js"></script>
   <script type="module" src="js/cuadrofan-studio.js"></script>
   <script type="module" src="js/cuadrofan-portada.js"></script>
+  <script type="module" src="js/cuadrofan-intro.js"></script>
 </body>
 </html>

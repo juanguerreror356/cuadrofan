@@ -35,3 +35,9 @@
 - 2026-12-21 · Lote 01 entrega parcial: CF-018 regenerado APROBADO_AJUSTE (recorte 4:5 central, 130 ppp vs 87 del actual, escalar x2 para imprimir). 5 alternativas recortadas pasan el filtro pero son ampliaciones, no regeneraciones: quedan en revision_privada/lote01_parcial sin reemplazar nada. Pendientes 25 del lote 01 y 19 del lote 02.
 
 - 2026-12-21 · Portada v2 (el fundador: "no es llamativo, escrolear es horrible"): se quita el recorrido de 5 capítulos y las secciones sueltas; colecciones + fútbol + galería quedan en un solo bloque (stickers en el hero, pestañas de color, chips de equipo solo en Fútbol, 8 por tanda, carrusel horizontal en celular). Paleta del logo (morado, naranja, turquesa, amarillo) y títulos en Unbounded. Antes/después del fundador como ejemplo principal (marcado como demostración). Largo: escritorio 12.828→5.118 px; celular 15.381→6.301 px. Corregido: 59 diseños del banco salían rotos en la vista previa (usaban archivos no subidos); ahora usan miniaturas 4:5 publicadas. Deployment 261288e4.
+
+## 2026-12-21 · Portada v3: intro por capítulos (modelo 16-nov)
+- Hecho: el hero estático se reemplaza por un recorrido fijo de 5 capítulos (Descubre, El cuadro, Historias, Reverso, La tuya) sobre el mismo cuadro 3D del personalizador, con etiquetas clicables y "Saltar historia". Fuente: `tools/home_intro.py`.
+- Capítulo Historias: 4 categorías con su kit real (hoja para colorear + stickers): globo-golden, picnic-monserrate, hincha-millos, papa-hijo-cumple.
+- `cuadrofan-world.js`: `setKit()`, hojas en papel vertical a los lados, opción `deco:false` para quitar anillos y partículas.
+- Botón flotante de WhatsApp. QA local: 0 errores, 0 imágenes rotas, sin desbordes, filtros y personalizador funcionando.

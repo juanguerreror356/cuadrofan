@@ -90,6 +90,8 @@ def main():
                ("$('#catalog-page').textContent = `${pageNumber + 1} / ${pages}`;",
                 "$('#catalog-page').textContent = `Viendo ${visible.length} de ${filtered.length}`; $('#catalog-next').textContent = `Ver ${Math.min(pageSize, filtered.length - visible.length)} diseños más`;"),
                (" renderCatalog(); $('#design-grid').scrollIntoView({behavior:reducedMotion ? 'instant' : 'smooth',block:'start'});});", " renderCatalog();});")]
+    cambios.append(("scene = await module.createWorld($('#world-canvas'), $('#world')); updateWorld(); scene.setView(worldView);",
+                    "scene = await module.createWorld($('#world-canvas'), $('#world')); updateWorld(); scene.setView(worldView); window.cfWorld = scene; dispatchEvent(new CustomEvent('cf:world'));"))
     cambios.append(("const compareExamples = {", "const compareExamples = {\n  'pareja-perro':{before:'/assets/transformacion-pareja-perro-antes.webp',after:'/assets/transformacion-pareja-perro-despues.webp',label:'pareja con su perro'},"))
     for a, b in cambios:
         assert a in t, a
@@ -184,6 +186,13 @@ def main():
     h, k = re.subn(r'<section class="finish section-pad" id="crear">.*?</section>\s*', HS.pasos(S['whatsapp']), h, count=1, flags=re.S); assert k == 1
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
                   '<script type="module" src="js/cuadrofan-studio.js"></script>\n  <script type="module" src="js/cuadrofan-portada.js"></script>', 1)
+    # intro por capítulos (modelo 16-nov) en lugar del hero estático
+    import home_intro as HI
+    h, k = re.subn(r'<section class="hero" id="inicio".*?</section>\s*', HI.intro(S['whatsapp']) + '\n    ', h, count=1, flags=re.S); assert k == 1
+    h = h.replace('<footer class="site-footer">', HI.wa_flotante(S['whatsapp']) + '<footer class="site-footer">', 1)
+    h = h.replace('<script type="module" src="js/cuadrofan-portada.js"></script>',
+                  '<script type="module" src="js/cuadrofan-portada.js"></script>\n  <script type="module" src="js/cuadrofan-intro.js"></script>', 1)
+    (WEB / 'js' / 'cuadrofan-intro.js').write_text(HI.JS, encoding='utf-8')
     (WEB / 'js' / 'cuadrofan-portada.js').write_text(HS.JS2, encoding='utf-8')
     (WEB / 'index.html').write_text(h, encoding='utf-8')
 
@@ -196,7 +205,7 @@ def main():
 @media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}
 #catalog-next:disabled{display:none}.catalog-pagination.cf-mas{gap:16px;align-items:center}#catalog-page{color:#6b6b70;font-size:13px}
 .cf-ver-todo{font-size:13px;font-weight:700;color:#141414;text-decoration:underline}
-''' + HS.THEME, encoding='utf-8')
+''' + HS.THEME + HI.CSS, encoding='utf-8')
     if faltantes:
         print('AVISO imágenes sin equivalente:', sorted(faltantes))
     print(f"Portada 3D {'PRODUCCION' if PROD else 'VISTA PREVIA'}: {len(cat)} diseños, {len(clubes)} clubes, {len(hist)} historias en el recorrido")

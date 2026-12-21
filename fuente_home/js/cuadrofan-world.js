@@ -73,7 +73,7 @@ export async function createWorld(canvas, host) {
 
   const loader=new THREE.TextureLoader(),cache=new Map();
   function texture(url){if(!cache.has(url))cache.set(url,loader.loadAsync(url).then(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t;}));return cache.get(url);}
-  let selected={url:'images/cuadros/art/globo-golden.webp',framed:false},mode='front',loadId=0,currentArtTexture;
+  let selected={url:'images/cuadros/art/globo-golden.webp',framed:false},mode='front',loadId=0,currentArtTexture,kitArt='images/cuadros/art/globo-golden.webp';
   async function applyArt(url,framed){
     const id=++loadId;
     try{
@@ -89,9 +89,13 @@ export async function createWorld(canvas, host) {
 
   const kit=new THREE.Group();scene.add(kit);
   const kitPlanes=[];
-  for(const [url,size] of [['images/kit-art/globo-golden-colorear.cfasset.webp',1.38],['images/kit-art/globo-golden-stickers.cfasset.webp',1.12]]){
-    const map=await texture(url);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map,toneMapped:false,side:THREE.DoubleSide}));
-    mesh.visible=false;kit.add(mesh);kitPlanes.push(mesh);
+  const kitImgs=[];
+  for(const [url,size] of [['images/kit-art/globo-golden-colorear.cfasset.webp',1.08],['images/kit-art/globo-golden-stickers.cfasset.webp',.98]]){
+    // hoja en papel blanco vertical (como la entregamos), con la ilustración encima
+    const map=await texture(url);const sheet=new THREE.Group();
+    const paper=new THREE.Mesh(new THREE.PlaneGeometry(size*1.12,size*1.42),new THREE.MeshStandardMaterial({color:0xfbfaf4,roughness:.9,side:THREE.DoubleSide}));paper.castShadow=true;sheet.add(paper);
+    const img=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map,toneMapped:false}));img.position.set(0,size*.06,.004);sheet.add(img);
+    sheet.visible=false;kit.add(sheet);kitPlanes.push(sheet);kitImgs.push(img);
   }
   const ringMaterial=new THREE.MeshStandardMaterial({color:0xc9a54e,emissive:0x4f3611,emissiveIntensity:.32,metalness:.7,roughness:.45,transparent:true,opacity:.45});
   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.84,.006,6,128),ringMaterial);ring.rotation.set(.82,.15,-.52);ring.scale.set(1.16,.87,1);ring.position.set(0,-.04,-.65);scene.add(ring);
@@ -113,11 +117,11 @@ export async function createWorld(canvas, host) {
   const pose={x:0,y:0,rx:0,ry:0,scale:1,satellites:true}; // ajustes por capítulo (recorrido al bajar)
   function wake(){if(disposed||raf||!visible||document.hidden)return;raf=requestAnimationFrame(tick);}
   function targetForView(){
-    target.x=mode==='kit'?-.36:0;target.y=mode==='kit'?.04:0;
+    target.x=0;target.y=mode==='kit'?.04:0;
     target.rx=mode==='back'?-.025:.055;
     target.ry=(mode==='back'?Math.PI:-.23)+userYaw;
     target.rz=mode==='back'?.045:-.10;
-    target.scale=mode==='kit'?.84:1;
+    target.scale=mode==='kit'?.9:1;
     target.x+=pose.x;target.y+=pose.y;target.rx+=pose.rx;target.ry+=pose.ry;target.scale*=pose.scale;
   }
   function tick(time){
@@ -130,10 +134,10 @@ export async function createWorld(canvas, host) {
     frame.position.set(current.x,current.y+drift-scroll*.06,0);
     frame.rotation.set(current.rx+(reduce?0:hover.y*.045),current.ry+(reduce?0:hover.x*.065),current.rz-scroll*.035);
     frame.scale.setScalar(current.scale);
-    kitProgress+=((mode==='kit'?1:0)-kitProgress)*blend;
+    kitProgress+=((mode==='kit'?1:0)-kitProgress)*blend;kit.scale.setScalar(Math.min(1,current.scale/.9));
     if(Math.abs((mode==='kit'?1:0)-kitProgress)>.001)moving=true;
-    kitPlanes.forEach((plane,index)=>{plane.visible=kitProgress>.012;plane.position.set((index===0?1.17:1.10)*kitProgress,(index===0?.55:-.79)*kitProgress,-.30);plane.rotation.set(-.04,.03,index===0?-.17:.13);plane.scale.setScalar(.72+.28*kitProgress);});
-    satellites.visible=mode!=='kit'&&pose.satellites;satellites.rotation.z=reduce?0:Math.sin(time*.0002)*.015;
+    kitPlanes.forEach((plane,index)=>{plane.visible=kitProgress>.012;plane.position.set((index===0?-1.42:1.40)*kitProgress,(index===0?-.06:-.12)*kitProgress,-.42);plane.rotation.set(-.02,(index===0?.32:-.32)*kitProgress,index===0?-.035:.035);plane.scale.setScalar(.72+.28*kitProgress);});
+    satellites.visible=mode!=='kit'&&pose.satellites;ring.visible=ring2.visible=dust.visible=pose.deco!==false;satellites.rotation.z=reduce?0:Math.sin(time*.0002)*.015;
     ring.rotation.z=-.52+(reduce?0:time*.000014);dust.rotation.z=reduce?0:time*.000009;
     renderer.render(scene,camera);
     if(!reduce||moving)wake();
@@ -152,9 +156,10 @@ export async function createWorld(canvas, host) {
   window.addEventListener('scroll',onScroll,{passive:true});
   resize();await applyArt(selected.url,selected.framed);wake();
   return {
-    setArt(url,framed=false){selected={url,framed};applyArt(mode==='kit'?'images/cuadros/art/globo-golden.webp':url,mode==='kit'?false:framed);},
-    setPose(p={}){Object.assign(pose,{x:0,y:0,rx:0,ry:0,scale:1,satellites:true},p);targetForView();wake();},
-    setView(view){mode=view;userYaw=0;targetForView();applyArt(mode==='kit'?'images/cuadros/art/globo-golden.webp':selected.url,mode==='kit'?false:selected.framed);wake();},
+    setArt(url,framed=false){selected={url,framed};applyArt(mode==='kit'?kitArt:url,mode==='kit'?false:framed);},
+    async setKit(artUrl,colorUrl,stickerUrl){kitArt=artUrl;try{const [a,b]=await Promise.all([texture(colorUrl),texture(stickerUrl)]);kitImgs[0].material.map=a;kitImgs[1].material.map=b;kitImgs.forEach(m=>m.material.needsUpdate=true);}catch(error){console.warn('CuadroFan: kit no disponible.',artUrl);}if(mode==='kit')applyArt(kitArt,false);wake();},
+    setPose(p={}){Object.assign(pose,{x:0,y:0,rx:0,ry:0,scale:1,satellites:true,deco:true},p);targetForView();wake();},
+    setView(view){mode=view;userYaw=0;targetForView();applyArt(mode==='kit'?kitArt:selected.url,mode==='kit'?false:selected.framed);wake();},
     dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('scroll',onScroll);canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerUp);canvas.removeEventListener('pointercancel',pointerUp);canvas.removeEventListener('pointerleave',pointerLeave);const geometries=new Set(),materials=new Set();scene.traverse(object=>{if(object.geometry)geometries.add(object.geometry);if(object.material)(Array.isArray(object.material)?object.material:[object.material]).forEach(material=>materials.add(material));});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());cache.forEach(promise=>promise.then(t=>t.dispose()));currentArtTexture?.dispose();kraftTexture.dispose();envTarget.dispose();renderer.dispose();}
   };
 }
