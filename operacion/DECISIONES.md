@@ -19,3 +19,11 @@
 
 ## Pendientes
 - Validar con la normativa de retracto (Ley 1480) la frase sobre productos personalizados.
+
+## 2026-12-21 · Semana 3 (filtro, marca, buscador)
+- **Filtro de admisión de diseños** (`tools/filtro_disenos.py`): solo entran diseños 4:5 (o 2:3 con franjas lisas, recorte automático ≤ 18 %), ≥ 1024 px útiles (≈130 ppp en 20×25, imprimir escalando x2), sin collage, nítidos, no duplicados y con metadatos válidos. Calibrado con el banco actual: 111/128 rechazados por resolución (recortes de lámina), 17 a revisión por falta de metadatos.
+- **Sistema de marca v1** (`marca/`): paleta sale del logo, contraste WCAG medido; Unbounded + Inter. Corregido: páginas nuevas no cargaban la fuente de marca; cian unificado a #45c8f0.
+- **PENDIENTE DE APROBACIÓN DEL FUNDADOR**: adoptar logo plano vectorial (marco blanco) para web/favicon/empaque; el 3D actual queda para redes. No se ha cambiado el logo en la web.
+- **Buscador de regalos v1** en `/regalos/buscador/`: reglas sobre etiquetas, sin datos personales; mensaje de WhatsApp con las respuestas.
+- **Portada**: variantes de 480 px para la galería (-49 % de peso en imágenes en la primera vista móvil).
+- **Medición**: `eventos.js` emite whatsapp_click, buscador_resultado, filtro, personalizador_click a dataLayer/Zaraz. Cloudflare Web Analytics (beacon) no admite eventos propios; para eventos se usa Zaraz (gratis) al desplegar.

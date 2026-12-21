@@ -81,6 +81,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{S['logo']}">
+<link rel="preload" href="/assets/fuentes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/paginas.css">
 {jsonld({'@context': 'https://schema.org', '@graph': [ORG, bc_ld]})}
 </head>
@@ -100,10 +101,11 @@ def layout(path, title, desc, migas, cuerpo, og_img=None):
 <p><a href="{WA_GENERAL}">WhatsApp</a> · <a href="{S['redes'][0]}" rel="me">Instagram</a> · <a href="{S['redes'][1]}" rel="me">TikTok</a></p>
 <p style="font-size:12px">Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
 <div><h3>Colecciones</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:6])}</ul></div>
-<div><h3>Ayuda</h3><ul><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
+<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 </div></footer>
 <div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{WA_GENERAL}">Pedir por WhatsApp</a></div>
 <script src="/assets/filtros.js" defer></script>
+<script src="/assets/eventos.js" defer></script>
 </body>
 </html>
 '''
@@ -213,6 +215,8 @@ def main():
     cuerpo = hero('Ideas de regalo', 'Regalos personalizados por ocasión',
                   'Encuentra el regalo según la fecha: aniversarios, Amor y Amistad, Día de la Madre, Día del Padre, cumpleaños y grados.',
                   'Hola CuadroFan, busco una idea de regalo.')
+    cuerpo += ('<section class="blk cta-busc"><h2>¿No sabes qué regalar?</h2><p>Responde 3 preguntas y te mostramos los diseños que mejor encajan.</p>'
+               '<a class="btn btn-p" href="/regalos/buscador/">Usar el buscador de regalos</a></section>')
     cuerpo += enlaces('Elige la ocasión', links_ocasiones) + enlaces('O por colección', [(h, t) for h, t in NAV[1:5]])
     escribir('/regalos/', layout('/regalos/', 'Regalos personalizados por ocasión | CuadroFan',
                                  f'Ideas de regalo personalizadas para cada ocasión: aniversario, Amor y Amistad, Día de la Madre, Día del Padre, cumpleaños y grados. {PRECIO}.',
@@ -225,6 +229,36 @@ def main():
     escribir('/catalogo/', layout('/catalogo/', 'Catálogo de cuadros personalizados | CuadroFan',
                                   f'Más de {len(ITEMS) // 10 * 10} diseños de cuadros personalizados: fútbol, mascotas, parejas y familia. Cuadro 20 × 25 + colorear + stickers. {PRECIO}.',
                                   [('Inicio', '/'), ('Catálogo', None)], cuerpo), paginas)
+
+    # Buscador de regalos v1: reglas sobre etiquetas del catálogo (sin IA, sin datos personales)
+    equipos = sorted({i['equipo'] for i in ITEMS if i['equipo']}, key=lambda t: -sum(1 for i in ITEMS if i['equipo'] == t))
+    def pregunta(n, nombre, titulo, opciones):
+        return (f'<fieldset class="q" data-q="{nombre}"><legend><span>{n}</span>{e(titulo)}</legend><div class="opts">' +
+                ''.join(f'<label class="opt"><input type="radio" name="{nombre}" value="{v}"><span>{e(t)}</span></label>' for v, t in opciones) +
+                '</div></fieldset>')
+    cuerpo = ('<section class="hero"><p class="kick">Buscador de regalos</p><h1>Encuentra el regalo ideal en 3 preguntas</h1>'
+              '<p class="lead">Responde y te mostramos los diseños que mejor encajan. Luego lo personalizamos con tus fotos.</p></section>'
+              '<form class="quiz" id="quiz" onsubmit="return false">' +
+              pregunta(1, 'quien', '¿Para quién es?', [('pareja', 'Mi pareja'), ('papa', 'Papá'), ('mama', 'Mamá'), ('hijos', 'Mis hijos'),
+                                                       ('familia', 'La familia / abuelos'), ('hincha', 'Un amigo hincha'), ('yo-mismo', 'Para mí')]) +
+              pregunta(2, 'gusto', '¿Qué le apasiona?', [('futbol', 'El fútbol'), ('perro', 'Su perro'), ('gato', 'Su gato'),
+                                                         ('aventura', 'Viajar y la aventura'), ('hogar', 'Su hogar'), ('celebracion', 'Celebrar')]) +
+              '<div class="q eq" hidden><label for="equipo"><b>¿De qué equipo?</b></label><select id="equipo" name="equipo"><option value="">Cualquiera</option>' +
+              ''.join(f'<option>{e(t)}</option>' for t in equipos) + '</select></div>' +
+              pregunta(3, 'ocasion', '¿Para qué ocasión?', [('amor-y-amistad', 'Amor y Amistad'), ('aniversario', 'Aniversario'),
+                                                             ('cumpleanos', 'Cumpleaños'), ('dia-del-padre', 'Día del Padre'),
+                                                             ('dia-de-la-madre', 'Día de la Madre'), ('grado', 'Grado'), ('boda', 'Boda'), ('', 'Sin fecha')]) +
+              '</form>'
+              '<section class="res" id="res" aria-live="polite"><h2 id="res-t">Tus ideas aparecen aquí</h2><p class="count" id="res-p">Responde al menos una pregunta.</p>'
+              '<ul class="grid" id="res-g">' + ''.join(tarjeta(i) for i in ITEMS) + '</ul>'
+              '<div class="vacio" id="res-x" hidden><p>No tenemos un diseño exacto para esa combinación, pero lo creamos a la medida.</p></div>'
+              f'<p class="acts"><a class="btn btn-wa" id="res-wa" href="{WA_GENERAL}">Pedir asesoría por WhatsApp</a>'
+              '<button class="btn btn-g" type="button" id="res-r">Empezar de nuevo</button></p></section>'
+              + PASOS + enlaces('O mira por ocasión', links_ocasiones) +
+              f'<script>window.CF_WA="{S["whatsapp"]}"</script><script src="/assets/buscador.js" defer></script>')
+    escribir('/regalos/buscador/', layout('/regalos/buscador/', 'Buscador de regalos personalizados | CuadroFan',
+                                          f'¿No sabes qué regalar? Responde 3 preguntas y encuentra el cuadro personalizado ideal: pareja, papá, mamá, hinchas y mascotas. {PRECIO}.',
+                                          [('Inicio', '/'), ('Regalos', '/regalos/'), ('Buscador', None)], cuerpo), paginas)
 
     for path, title, desc, nombre, html_ in INFO:
         escribir(path, layout(path, title, desc, [('Inicio', '/'), (nombre, None)], html_), paginas)
@@ -241,6 +275,40 @@ def main():
         print(' ', p)
 
 
+def srcset_home(h):
+    """Galería de la portada: las imágenes se ven a 130–310 px pero pesan 900 px.
+    Genera variantes de 480 px en /assets/sm/ y un script que agrega srcset en el navegador
+    (React vuelve a pintar la galería y borra los atributos puestos en el HTML)."""
+    import re
+    from PIL import Image
+    sm = WEB / 'assets' / 'sm'
+    sm.mkdir(exist_ok=True)
+    h = re.sub(r' srcset="/assets/sm/[^"]+" sizes="[^"]+" data-cf-sm', '', h)
+    nombres = {}
+    for orig in sorted((WEB / 'assets').glob('*.webp')):
+        if 'logo' in orig.name:
+            continue
+        ancho = Image.open(orig).width
+        if ancho <= 560:
+            continue
+        dst = sm / orig.name
+        if not dst.exists() or dst.stat().st_mtime < orig.stat().st_mtime:
+            im = Image.open(orig)
+            im.thumbnail((480, 10_000), Image.Resampling.LANCZOS)
+            im.save(dst, 'WEBP', quality=74, method=6)
+        nombres[orig.name] = ancho
+    js = ('(()=>{const M=' + json.dumps(nombres, separators=(',', ':')) + ';'
+          'const f=i=>{if(i.srcset||!i.src)return;const n=i.src.split("/assets/")[1];if(!n||!M[n])return;'
+          'i.sizes="auto, 100vw";i.srcset="/assets/sm/"+n+" 480w, /assets/"+n+" "+M[n]+"w"};'
+          'const r=e=>{if(e.tagName==="IMG")f(e);else if(e.querySelectorAll)e.querySelectorAll("img").forEach(f)};'
+          'new MutationObserver(l=>l.forEach(m=>{if(m.type==="attributes")f(m.target);else m.addedNodes.forEach(r)}))'
+          '.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});r(document)})();\n')
+    (WEB / 'assets' / 'img-sm.js').write_text(js, encoding='utf-8')
+    h = h.replace('<script src="/assets/img-sm.js"></script>\n', '').replace('<script src="/assets/eventos.js" defer></script>\n', '')
+    return h.replace('<script defer src="/assets/catalog-assets.js">',
+                     '<script src="/assets/img-sm.js"></script>\n<script src="/assets/eventos.js" defer></script>\n<script defer src="/assets/catalog-assets.js">', 1)
+
+
 def patch_home(links_equipos, links_ocasiones):
     """Ajustes idempotentes a la portada (bundle): metadatos absolutos, robots y enlaces internos visibles."""
     import re
@@ -254,7 +322,7 @@ def patch_home(links_equipos, links_ocasiones):
             f'<meta property="og:image" content="{S["url"]}{S["logo"]}">\n')
     h = h.replace('<meta name="theme-color"', '<!--cf-meta-->' + meta + '<!--/cf-meta-->\n<meta name="theme-color"', 1)
     grupos = [('Colecciones', [(a, b) for a, b in NAV[:5]]), ('Por equipo', links_equipos), ('Por ocasión', links_ocasiones),
-              ('Ayuda', [('/como-funciona/', 'Cómo funciona'), ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
+              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'), ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
     css = ('<style>.cf-explora{background:#0b1020;color:#aeb9d0;padding:28px 0 110px;font:14px/1.6 Inter,system-ui,sans-serif;border-top:1px solid #2a3657}'
            '.cf-explora .in{width:min(1180px,100% - 32px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}'
            '.cf-explora h2{color:#fff;font-size:14px;margin:0 0 6px}.cf-explora a{color:#dce6f5;text-decoration:none;display:block;padding:3px 0}'
@@ -263,6 +331,7 @@ def patch_home(links_equipos, links_ocasiones):
         f'<div><h2>{t}</h2>' + ''.join(f'<a href="{a}">{e(b)}</a>' for a, b in ls) + '</div>' for t, ls in grupos) +
         '</div></nav><!--/cf-explora-->\n')
     h = h.replace('<script defer src="/assets/catalog-assets.js">', bloque + '<script defer src="/assets/catalog-assets.js">', 1)
+    h = srcset_home(h)
     h = h.replace('Las condiciones de ajustes se confirman al cotizar.', 'Puedes pedir hasta 2 ajustes sin costo antes de imprimir.')
     f.write_text(h, encoding='utf-8')
 

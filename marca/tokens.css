@@ -1,0 +1,20 @@
+/* CuadroFan · tokens de marca v1 (2026-12-21). Fuente única para web, piezas y plantillas. */
+:root{
+  /* Núcleo (salen del logo) */
+  --cf-noche:#0b1020;      /* fondo principal, texto sobre claros */
+  --cf-tinta:#11182c;      /* superficies oscuras secundarias */
+  --cf-crema:#fff7ea;      /* letras CUADRO, fondos claros, passe-partout */
+  --cf-cian:#45c8f0;       /* FAN: acentos sobre oscuro */
+  --cf-cian-oscuro:#08729a;/* FAN sobre claro (4.8:1 sobre crema) */
+  --cf-dorado:#ffc43b;     /* estrella: botón principal, precio */
+  --cf-rojo:#f0442f;       /* corazón: emoción, ofertas puntuales; nunca texto pequeño */
+  /* Apoyo */
+  --cf-niebla:#aeb9d0;     /* texto secundario sobre oscuro */
+  --cf-pizarra:#546177;    /* texto secundario sobre claro */
+  --cf-linea:#2a3657;
+  --cf-whatsapp:#25d366;   /* solo botones de WhatsApp, siempre con texto oscuro */
+  /* Tipografía */
+  --cf-display:Unbounded,Inter,system-ui,sans-serif;  /* titulares 700–900 */
+  --cf-texto:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cf-radio:18px;
+}
