@@ -1,0 +1,16 @@
+{
+ "salida": "titere_lucas_prueba",
+ "cabecera": "Lucas · Capítulo 1",
+ "arte": "images-cuadros-art-globo-golden.webp",
+ "aviso": "Historia de ficción · voz sintética de prueba",
+ "cola": 1.4,
+ "velocidad": 0.92,
+ "pie": ["Cuadro 20 × 25 + hoja para colorear + stickers", "Desde $79.000 COP · envío aparte"],
+ "lineas": [
+  {"texto": "Tengo como | *tres mil* fotos | de *Lucas*…"},
+  {"texto": "y ni una sola | en la *pared*."},
+  {"texto": "Hasta que | llegó *esto*."},
+  {"texto": "Los dos, | en *ilustración*, | *enmarcados*.", "antes": 0.35},
+  {"texto": "¿Y la *tuya*? | Escríbenos por | *WhatsApp*.", "antes": 0.2}
+ ]
+}
