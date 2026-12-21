@@ -21,7 +21,7 @@ Con eso te preparo la propuesta.
 Para el envío necesito: nombre completo de quien recibe, celular, ciudad, dirección completa (barrio, torre, apto) y algún punto de referencia.
 
 **(/pago) Datos de pago**
-El total es *$79.000 + envío $____* = *$____*. Puedes pagar por: [COMPLETAR: Nequi / Daviplata / transferencia y número]. Cuando tengas el comprobante, envíamelo por aquí ✅
+El total es *$79.000 + envío $____* = *$____*. Puedes pagar por: Nequi, Daviplata o transferencia bancaria [COMPLETAR números/cuenta]. Cuando tengas el comprobante, envíamelo por aquí ✅
 
 **(/despachado) Despacho**
 ¡Tu CuadroFan ya va en camino! 🚚 Transportadora: ____ · Guía: ____. Cualquier novedad me escribes. ¡Gracias por enmarcar tu historia con nosotros! 💜

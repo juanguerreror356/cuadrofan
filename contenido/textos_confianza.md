@@ -5,7 +5,7 @@ Fuente de datos: `operacion/DECISIONES.md`. No contienen cifras sin respaldo.
 **1 cuadro, 3 regalos.** Cuadro de 20 × 25 cm con marco blanco y vidrio + hoja para colorear + hoja de stickers del mismo diseño.
 **$79.000 COP.** Envío a todo Colombia; el costo depende de tu ciudad y te lo confirmamos por WhatsApp antes de pagar.
 **Lo producimos y despachamos en menos de 24 horas** cuando tenemos tus fotos y datos completos. El tiempo de entrega depende de la transportadora y de la ciudad de destino.
-**Pagas por WhatsApp.** Te enviamos la propuesta, la apruebas y coordinamos el pago y el envío por el chat.
+**Pagas por WhatsApp con Nequi, Daviplata o transferencia bancaria.** Te enviamos la propuesta, la apruebas y coordinamos el pago y el envío por el chat. Despachamos desde Bogotá.
 
 ## Página /envios-y-condiciones/
 ### Envíos
@@ -38,7 +38,8 @@ Reglas: no usar "oficial", "licenciado" ni "autorizado" en títulos, metadatos n
 - **¿Qué incluye?** Cuadro 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño.
 - **¿Cuánto cuesta?** $79.000 COP más el envío según tu ciudad.
 - **¿Cuánto se demora?** Lo producimos y despachamos en menos de 24 h con tus datos completos; la entrega depende de la ciudad.
-- **¿Cómo pago?** Por WhatsApp, cuando apruebes tu propuesta.
+- **¿Cómo pago?** Por WhatsApp con Nequi, Daviplata o transferencia bancaria, cuando apruebes tu propuesta.
+- **¿Desde dónde envían?** Desde Bogotá a todo Colombia.
 - **¿Puedo ver el diseño antes?** Sí, te lo enviamos antes de imprimir.
 - **¿Qué fotos necesitan?** Fotos claras y bien iluminadas de cada persona o mascota, con la cara visible. [Ampliar con la guía de fotos]
 - **¿Hacen cualquier equipo?** Sí, personalizamos con el equipo de tu preferencia. Es una ilustración de hincha no oficial.
