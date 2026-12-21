@@ -11,6 +11,7 @@
 | 2026-12-21 | Tiempo: objetivo de **producción y despacho en menos de 24 h** con datos completos. La entrega depende de la ciudad y la transportadora; no se promete entrega nacional en 24 h. | Sebastián / Claude |
 | 2026-12-21 | Fútbol: **se publican escudos y jugadores**, por decisión del dueño en contra de la recomendación (riesgo de marca y de derechos de imagen asumido por Sebastián). Mitigaciones obligatorias: aviso "producto no oficial, sin afiliación"; nunca decir "oficial" ni "licenciado"; no pautar con nombres de clubes o jugadores; proceso de retiro inmediato si llega una reclamación. | Sebastián |
 | 2026-12-21 | Pagos: **solo WhatsApp** por ahora. Se descarta la pasarela (Wompi) en esta fase. Consecuencia: Google Shopping/Merchant Center queda en pausa; el SEO orgánico, Business Profile y Bing siguen. | Sebastián |
+| 2026-12-21 | Reparto de trabajo: **Claude** = UX/UI, arquitectura, construcción, diseño del sistema, integración y control de calidad. **ChatGPT y otras IAs de imagen y video (cuenta personal, no corporativa)** = trabajo repetitivo en lote (imágenes, variantes, descripciones, copys) a partir de los briefs y plantillas que entrega Claude. Claude integra y verifica todo. | Sebastián |
 
 ## Pendientes
 - Política de cambios y devoluciones.
