@@ -1,0 +1,4145 @@
+{
+ "schema": 1,
+ "generado_por": "tools/build_catalogo.py",
+ "precio_cop": 79000,
+ "envio": "Envío a todo Colombia, costo según ciudad (se cotiza por WhatsApp).",
+ "tiempo": "Producción y despacho en menos de 24 h con los datos completos.",
+ "pago": "Por WhatsApp.",
+ "total": 117,
+ "items": [
+  {
+   "id": "H-globo-golden",
+   "origen": "historico",
+   "slug": "selfie-entre-las-nubes",
+   "titulo": "Selfie entre las nubes",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-globo-golden.webp",
+   "mockup": "/assets/banco/mockups/H-globo-golden.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-picnic-monserrate",
+   "origen": "historico",
+   "slug": "picnic-con-vista-a-monserrate",
+   "titulo": "Picnic con vista a Monserrate",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-picnic-monserrate.webp",
+   "mockup": "/assets/banco/mockups/H-picnic-monserrate.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-hincha-millos-ella",
+   "origen": "historico",
+   "slug": "la-pasion-nunca-termina",
+   "titulo": "La pasión nunca termina",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-hincha-millos-ella.webp",
+   "mockup": "/assets/banco/mockups/H-hincha-millos-ella.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-papa-hijo-cumple",
+   "origen": "historico",
+   "slug": "feliz-cumpleanos-hijo",
+   "titulo": "¡Feliz cumpleaños, hijo!",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-papa-hijo-cumple.webp",
+   "mockup": "/assets/banco/mockups/H-papa-hijo-cumple.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "papa"
+    ],
+    "ocasion": [
+     "cumpleanos",
+     "dia-del-padre"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-gato-submarino",
+   "origen": "historico",
+   "slug": "expedicion-submarina",
+   "titulo": "Expedición submarina",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-gato-submarino.webp",
+   "mockup": "/assets/banco/mockups/H-gato-submarino.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-boda-playa",
+   "origen": "historico",
+   "slug": "boda-al-atardecer",
+   "titulo": "Boda al atardecer",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-boda-playa.webp",
+   "mockup": "/assets/banco/mockups/H-boda-playa.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "boda"
+    ],
+    "mascota": [],
+    "situacion": [
+     "aventura",
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pareja-america",
+   "origen": "historico",
+   "slug": "rojo-de-corazon",
+   "titulo": "Rojo de corazón",
+   "categoria": "futbol",
+   "equipo": "América de Cali",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-pareja-america.webp",
+   "mockup": "/assets/banco/mockups/H-pareja-america.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-mama-grado",
+   "origen": "historico",
+   "slug": "eres-nuestro-orgullo",
+   "titulo": "Eres nuestro orgullo",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-mama-grado.webp",
+   "mockup": "/assets/banco/mockups/H-mama-grado.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "mama"
+    ],
+    "ocasion": [
+     "dia-de-la-madre",
+     "grado"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-golden-aurora",
+   "origen": "historico",
+   "slug": "bajo-la-aurora-boreal",
+   "titulo": "Bajo la aurora boreal",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-golden-aurora.webp",
+   "mockup": "/assets/banco/mockups/H-golden-aurora.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-hincha-nacional",
+   "origen": "historico",
+   "slug": "el-mejor-hincha",
+   "titulo": "El mejor hincha",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-hincha-nacional.webp",
+   "mockup": "/assets/banco/mockups/H-hincha-nacional.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-boda-anillos",
+   "origen": "historico",
+   "slug": "nos-casamos",
+   "titulo": "¡Nos casamos!",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-boda-anillos.webp",
+   "mockup": "/assets/banco/mockups/H-boda-anillos.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "boda"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion",
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-mama-hijo-cumple",
+   "origen": "historico",
+   "slug": "te-queremos-mucho",
+   "titulo": "Te queremos mucho",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-mama-hijo-cumple.webp",
+   "mockup": "/assets/banco/mockups/H-mama-hijo-cumple.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "mama"
+    ],
+    "ocasion": [
+     "cumpleanos",
+     "dia-de-la-madre"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-gato-velero",
+   "origen": "historico",
+   "slug": "navegando-bajo-las-estrellas",
+   "titulo": "Navegando bajo las estrellas",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-gato-velero.webp",
+   "mockup": "/assets/banco/mockups/H-gato-velero.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-hincha-millos",
+   "origen": "historico",
+   "slug": "tu-pasion-hace-grande-al-equipo",
+   "titulo": "Tu pasión hace grande al equipo",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-hincha-millos.webp",
+   "mockup": "/assets/banco/mockups/H-hincha-millos.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pareja-brindis",
+   "origen": "historico",
+   "slug": "brindis-de-aniversario",
+   "titulo": "Brindis de aniversario",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-pareja-brindis.webp",
+   "mockup": "/assets/banco/mockups/H-pareja-brindis.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-grado-familia",
+   "origen": "historico",
+   "slug": "sigue-cumpliendo-tus-suenos",
+   "titulo": "Sigue cumpliendo tus sueños",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-grado-familia.webp",
+   "mockup": "/assets/banco/mockups/H-grado-familia.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "familia"
+    ],
+    "ocasion": [
+     "grado"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-yorkie-bici",
+   "origen": "historico",
+   "slug": "paseo-al-atardecer",
+   "titulo": "Paseo al atardecer",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-yorkie-bici.webp",
+   "mockup": "/assets/banco/mockups/H-yorkie-bici.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pareja-santafe",
+   "origen": "historico",
+   "slug": "juntos-alentamos",
+   "titulo": "Juntos alentamos",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-pareja-santafe.webp",
+   "mockup": "/assets/banco/mockups/H-pareja-santafe.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pareja-confeti",
+   "origen": "historico",
+   "slug": "pide-un-deseo",
+   "titulo": "Pide un deseo",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-pareja-confeti.webp",
+   "mockup": "/assets/banco/mockups/H-pareja-confeti.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "cumpleanos"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-papa-grado",
+   "origen": "historico",
+   "slug": "para-ti-que-eres-la-mejor",
+   "titulo": "Para ti, que eres la mejor",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-papa-grado.webp",
+   "mockup": "/assets/banco/mockups/H-papa-grado.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "papa"
+    ],
+    "ocasion": [
+     "dia-del-padre",
+     "grado"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pastor-parque",
+   "origen": "historico",
+   "slug": "paseo-por-el-parque",
+   "titulo": "Paseo por el parque",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/images-cuadros-art-pastor-parque.webp",
+   "mockup": "/assets/banco/mockups/H-pastor-parque.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-hincha-junior",
+   "origen": "historico",
+   "slug": "la-hincha-mas-alegre",
+   "titulo": "La hincha más alegre",
+   "categoria": "futbol",
+   "equipo": "Junior de Barranquilla",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-hincha-junior.webp",
+   "mockup": "/assets/banco/mockups/H-hincha-junior.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-papa-hija-santafe",
+   "origen": "historico",
+   "slug": "la-pasion-se-hereda",
+   "titulo": "La pasión se hereda",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/images-cuadros-art-papa-hija-santafe.webp",
+   "mockup": "/assets/banco/mockups/H-papa-hija-santafe.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "hincha",
+     "papa"
+    ],
+    "ocasion": [
+     "dia-del-padre"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-aventura-andina-familia",
+   "origen": "historico",
+   "slug": "aventura-andina-en-familia",
+   "titulo": "Aventura Andina en Familia",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-aventura-andina-familia.webp",
+   "variantes": [],
+   "marco_blanco": false,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "familia"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": false
+  },
+  {
+   "id": "H-aventura-amanecer-mar",
+   "origen": "historico",
+   "slug": "aventura-al-amanecer-junto-al-mar",
+   "titulo": "Aventura al amanecer junto al mar",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-aventura-amanecer-mar.webp",
+   "variantes": [],
+   "marco_blanco": false,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": false
+  },
+  {
+   "id": "H-aurora-boreal-en-familia",
+   "origen": "historico",
+   "slug": "aventura-bajo-la-aurora-boreal",
+   "titulo": "Aventura bajo la aurora boreal",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-aurora-boreal-en-familia.webp",
+   "variantes": [],
+   "marco_blanco": false,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "familia"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": false
+  },
+  {
+   "id": "H-globo-al-atardecer",
+   "origen": "historico",
+   "slug": "aventura-en-globo-al-atardecer",
+   "titulo": "Aventura en globo al atardecer",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-globo-al-atardecer.webp",
+   "variantes": [],
+   "marco_blanco": false,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": false
+  },
+  {
+   "id": "H-bosque-magico-mascota",
+   "origen": "historico",
+   "slug": "aventura-luminosa-en-el-bosque-magico",
+   "titulo": "Aventura luminosa en el bosque mágico",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-bosque-magico-mascota.webp",
+   "variantes": [],
+   "marco_blanco": false,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": false
+  },
+  {
+   "id": "H-pareja-globos-regalos",
+   "origen": "historico",
+   "slug": "celebracion-amorosa-con-globos-y-regalos",
+   "titulo": "Celebración amorosa con globos y regalos",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-pareja-globos-regalos.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "aventura",
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-aniversario-romantico",
+   "origen": "historico",
+   "slug": "celebracion-de-aniversario-romantica",
+   "titulo": "Celebración de aniversario romántica",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-aniversario-romantico.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pareja-cumpleanos-pastel",
+   "origen": "historico",
+   "slug": "celebracion-de-cumpleanos-con-pastel-y-globos",
+   "titulo": "Celebración de cumpleaños con pastel y globos",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-pareja-cumpleanos-pastel.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "cumpleanos"
+    ],
+    "mascota": [],
+    "situacion": [
+     "aventura",
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-santafe-celebracion",
+   "origen": "historico",
+   "slug": "celebracion-futbolera-de-santa-fe",
+   "titulo": "Celebración futbolera de Santa Fe",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-santafe-celebracion.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "celebracion",
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-bucaramanga-hincha",
+   "origen": "historico",
+   "slug": "celebracion-futbolera-del-atletico-bucaramanga",
+   "titulo": "Celebración futbolera del Atlético Bucaramanga",
+   "categoria": "futbol",
+   "equipo": "Atlético Bucaramanga",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-bucaramanga-hincha.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "celebracion",
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-pareja-cocinando",
+   "origen": "historico",
+   "slug": "cocinando-juntos-con-amor",
+   "titulo": "Cocinando juntos con amor",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-pareja-cocinando.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-santafe-mejor-hincha",
+   "origen": "historico",
+   "slug": "el-mejor-hincha-de-santa-fe",
+   "titulo": "El mejor hincha de Santa Fe",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-santafe-mejor-hincha.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-santafe-hincha-celebracion",
+   "origen": "historico",
+   "slug": "hincha-santa-fe-en-celebracion",
+   "titulo": "Hincha Santa Fe en celebración",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-santafe-hincha-celebracion.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "celebracion",
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-hincha-euforica-estadio",
+   "origen": "historico",
+   "slug": "hincha-euforica-en-el-estadio",
+   "titulo": "Hincha eufórica en el estadio",
+   "categoria": "futbol",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-hincha-euforica-estadio.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-nacional-hincha-celebrando",
+   "origen": "historico",
+   "slug": "hincha-verdolaga-celebrando-en-el-estadio",
+   "titulo": "Hincha verdolaga celebrando en el estadio",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-nacional-hincha-celebrando.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "celebracion",
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-nacional-pasion-verdiblanca",
+   "origen": "historico",
+   "slug": "pasion-verdiblanca-en-el-estadio",
+   "titulo": "Pasión verdiblanca en el estadio",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-nacional-pasion-verdiblanca.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-boda-ramo-rosas",
+   "origen": "historico",
+   "slug": "retrato-nupcial-con-ramo-de-rosas",
+   "titulo": "Retrato nupcial con ramo de rosas",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": null,
+   "mockup": "/assets/recuperado-boda-ramo-rosas.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "boda"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-millonarios-selfie",
+   "origen": "historico",
+   "slug": "selfi-azul-en-el-estadio",
+   "titulo": "Selfi azul en el estadio",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": null,
+   "mockup": "/assets/recuperado-millonarios-selfie.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-noche-gamer-pareja",
+   "origen": "historico",
+   "slug": "nuestra-noche-gamer",
+   "titulo": "Nuestra noche gamer",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/recuperado-noche-gamer-pareja.webp",
+   "mockup": "/assets/banco/mockups/H-noche-gamer-pareja.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-arsenal-henry-saka-hincha",
+   "origen": "historico",
+   "slug": "arsenal-henry-y-saka-con-el-hincha",
+   "titulo": "Arsenal · Henry y Saka con el hincha",
+   "categoria": "futbol",
+   "equipo": "Arsenal",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-arsenal-henry-saka-hincha.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-barcelona-lamine-pedri-celebracion",
+   "origen": "historico",
+   "slug": "fc-barcelona-lamine-y-pedri-celebrando",
+   "titulo": "FC Barcelona · Lamine y Pedri celebrando",
+   "categoria": "futbol",
+   "equipo": "FC Barcelona",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-barcelona-lamine-pedri-celebracion.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "celebracion",
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-barcelona-messi-ronaldinho-regalo",
+   "origen": "historico",
+   "slug": "fc-barcelona-messi-y-ronaldinho-el-regalo",
+   "titulo": "FC Barcelona · Messi y Ronaldinho, el regalo",
+   "categoria": "futbol",
+   "equipo": "FC Barcelona",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-barcelona-messi-ronaldinho-regalo.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-barcelona-raphinha-gavi-tunel",
+   "origen": "historico",
+   "slug": "fc-barcelona-raphinha-y-gavi-en-el-tunel",
+   "titulo": "FC Barcelona · Raphinha y Gavi en el túnel",
+   "categoria": "futbol",
+   "equipo": "FC Barcelona",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-barcelona-raphinha-gavi-tunel.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-bayern-munich-kane-muller-copa",
+   "origen": "historico",
+   "slug": "bayern-munich-kane-y-muller-con-la-copa",
+   "titulo": "Bayern Múnich · Kane y Müller con la copa",
+   "categoria": "futbol",
+   "equipo": "Bayern Múnich",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-bayern-munich-kane-muller-copa.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-bayern-munich-kane-olise-hincha",
+   "origen": "historico",
+   "slug": "bayern-munich-kane-y-olise-con-el-hincha",
+   "titulo": "Bayern Múnich · Kane y Olise con el hincha",
+   "categoria": "futbol",
+   "equipo": "Bayern Múnich",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-bayern-munich-kane-olise-hincha.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-bayern-munich-luis-diaz-jugada",
+   "origen": "historico",
+   "slug": "bayern-munich-la-jugada-de-luis-diaz",
+   "titulo": "Bayern Múnich · La jugada de Luis Díaz",
+   "categoria": "futbol",
+   "equipo": "Bayern Múnich",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-bayern-munich-luis-diaz-jugada.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-chelsea-palmer-estevao-blue",
+   "origen": "historico",
+   "slug": "chelsea-palmer-y-estevao-de-azul",
+   "titulo": "Chelsea · Palmer y Estêvão de azul",
+   "categoria": "futbol",
+   "equipo": "Chelsea",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-chelsea-palmer-estevao-blue.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-inter-milan-lautaro-thuram",
+   "origen": "historico",
+   "slug": "inter-de-milan-lautaro-y-thuram",
+   "titulo": "Inter de Milán · Lautaro y Thuram",
+   "categoria": "futbol",
+   "equipo": "Inter de Milán",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-inter-milan-lautaro-thuram.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-liverpool-anfield-hincha-bufanda",
+   "origen": "historico",
+   "slug": "liverpool-hincha-con-bufanda-en-anfield",
+   "titulo": "Liverpool · Hincha con bufanda en Anfield",
+   "categoria": "futbol",
+   "equipo": "Liverpool",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-liverpool-anfield-hincha-bufanda.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-manchester-city-haaland-chilena",
+   "origen": "historico",
+   "slug": "manchester-city-la-chilena-de-haaland",
+   "titulo": "Manchester City · La chilena de Haaland",
+   "categoria": "futbol",
+   "equipo": "Manchester City",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-manchester-city-haaland-chilena.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-manchester-united-bruno-gol",
+   "origen": "historico",
+   "slug": "manchester-united-el-gol-de-bruno",
+   "titulo": "Manchester United · El gol de Bruno",
+   "categoria": "futbol",
+   "equipo": "Manchester United",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-manchester-united-bruno-gol.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-manchester-united-rooney-bruno-retrato",
+   "origen": "historico",
+   "slug": "manchester-united-retrato-con-rooney-y-bruno",
+   "titulo": "Manchester United · Retrato con Rooney y Bruno",
+   "categoria": "futbol",
+   "equipo": "Manchester United",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-manchester-united-rooney-bruno-retrato.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-psg-dembele-doue-paris",
+   "origen": "historico",
+   "slug": "psg-dembele-y-doue-en-paris",
+   "titulo": "PSG · Dembélé y Doué en París",
+   "categoria": "futbol",
+   "equipo": "PSG",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-psg-dembele-doue-paris.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-real-madrid-bellingham-valverde-selfie",
+   "origen": "historico",
+   "slug": "real-madrid-selfie-con-bellingham-y-valverde",
+   "titulo": "Real Madrid · Selfie con Bellingham y Valverde",
+   "categoria": "futbol",
+   "equipo": "Real Madrid",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-real-madrid-bellingham-valverde-selfie.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "H-real-madrid-cristiano-vinicius-champions",
+   "origen": "historico",
+   "slug": "real-madrid-cristiano-y-vinicius-en-la-champions",
+   "titulo": "Real Madrid · Cristiano y Vinícius en la Champions",
+   "categoria": "futbol",
+   "equipo": "Real Madrid",
+   "ambito_futbol": "internacional",
+   "imagen": null,
+   "mockup": "/assets/recuperado-real-madrid-cristiano-vinicius-champions.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": null,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-068",
+   "origen": "banco_2026-12-21",
+   "slug": "tu-tambien-me-rescataste",
+   "titulo": "Tu también me rescataste",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-068_tu-tambien-me-rescataste.webp",
+   "mockup": "/assets/banco/mockups/CF-068.webp",
+   "variantes": [
+    {
+     "id": "CF-001",
+     "imagen": "/assets/banco/disenos/CF-001_tu-tambien-me-rescataste.webp",
+     "mockup": "/assets/banco/mockups/CF-001.webp"
+    },
+    {
+     "id": "CF-056",
+     "imagen": "/assets/banco/disenos/CF-056_tu-tambien-me-rescataste.webp",
+     "mockup": "/assets/banco/mockups/CF-056.webp"
+    },
+    {
+     "id": "CF-062",
+     "imagen": "/assets/banco/disenos/CF-062_tu-tambien-me-rescataste.webp",
+     "mockup": "/assets/banco/mockups/CF-062.webp"
+    },
+    {
+     "id": "CF-079",
+     "imagen": "/assets/banco/disenos/CF-079_tu-tambien-me-rescataste.webp",
+     "mockup": "/assets/banco/mockups/CF-079.webp"
+    },
+    {
+     "id": "CF-123",
+     "imagen": "/assets/banco/disenos/CF-123_tu-tambien-me-rescataste.webp",
+     "mockup": "/assets/banco/mockups/CF-123.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "yo-mismo"
+    ],
+    "ocasion": [
+     "adopcion"
+    ],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-012",
+   "origen": "banco_2026-12-21",
+   "slug": "donde-empezo-todo",
+   "titulo": "Donde empezó todo",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-012_donde-empezo-todo.webp",
+   "mockup": "/assets/banco/mockups/CF-012.webp",
+   "variantes": [
+    {
+     "id": "CF-002",
+     "imagen": "/assets/banco/disenos/CF-002_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-002.webp"
+    },
+    {
+     "id": "CF-014",
+     "imagen": "/assets/banco/disenos/CF-014_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-014.webp"
+    },
+    {
+     "id": "CF-019",
+     "imagen": "/assets/banco/disenos/CF-019_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-019.webp"
+    },
+    {
+     "id": "CF-021",
+     "imagen": "/assets/banco/disenos/CF-021_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-021.webp"
+    },
+    {
+     "id": "CF-026",
+     "imagen": "/assets/banco/disenos/CF-026_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-026.webp"
+    },
+    {
+     "id": "CF-057",
+     "imagen": "/assets/banco/disenos/CF-057_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-057.webp"
+    },
+    {
+     "id": "CF-063",
+     "imagen": "/assets/banco/disenos/CF-063_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-063.webp"
+    },
+    {
+     "id": "CF-069",
+     "imagen": "/assets/banco/disenos/CF-069_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-069.webp"
+    },
+    {
+     "id": "CF-080",
+     "imagen": "/assets/banco/disenos/CF-080_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-080.webp"
+    },
+    {
+     "id": "CF-124",
+     "imagen": "/assets/banco/disenos/CF-124_donde-empezo-todo.webp",
+     "mockup": "/assets/banco/mockups/CF-124.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-070",
+   "origen": "banco_2026-12-21",
+   "slug": "abuelos-nuestro-mayor-tesoro",
+   "titulo": "Abuelos, nuestro mayor tesoro",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-070_abuelos-nuestro-mayor-tesoro.webp",
+   "mockup": "/assets/banco/mockups/CF-070.webp",
+   "variantes": [
+    {
+     "id": "CF-003",
+     "imagen": "/assets/banco/disenos/CF-003_abuelos-nuestro-mayor-tesoro.webp",
+     "mockup": "/assets/banco/mockups/CF-003.webp"
+    },
+    {
+     "id": "CF-058",
+     "imagen": "/assets/banco/disenos/CF-058_abuelos-nuestro-mayor-tesoro.webp",
+     "mockup": "/assets/banco/mockups/CF-058.webp"
+    },
+    {
+     "id": "CF-064",
+     "imagen": "/assets/banco/disenos/CF-064_abuelos-nuestro-mayor-tesoro.webp",
+     "mockup": "/assets/banco/mockups/CF-064.webp"
+    },
+    {
+     "id": "CF-081",
+     "imagen": "/assets/banco/disenos/CF-081_abuelos-nuestro-mayor-tesoro.webp",
+     "mockup": "/assets/banco/mockups/CF-081.webp"
+    },
+    {
+     "id": "CF-125",
+     "imagen": "/assets/banco/disenos/CF-125_abuelos-nuestro-mayor-tesoro.webp",
+     "mockup": "/assets/banco/mockups/CF-125.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "abuelos"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-065",
+   "origen": "banco_2026-12-21",
+   "slug": "una-pasion-heredada-azul-y-blanca",
+   "titulo": "Una pasión heredada azul y blanca",
+   "categoria": "futbol",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-065_una-pasion-heredada-azul-y-blanca.webp",
+   "mockup": "/assets/banco/mockups/CF-065.webp",
+   "variantes": [
+    {
+     "id": "CF-004",
+     "imagen": "/assets/banco/disenos/CF-004_una-pasion-heredada-azul-y-blanca.webp",
+     "mockup": "/assets/banco/mockups/CF-004.webp"
+    },
+    {
+     "id": "CF-059",
+     "imagen": "/assets/banco/disenos/CF-059_una-pasion-heredada-azul-y-blanca.webp",
+     "mockup": "/assets/banco/mockups/CF-059.webp"
+    },
+    {
+     "id": "CF-071",
+     "imagen": "/assets/banco/disenos/CF-071_una-pasion-heredada-azul-y-blanca.webp",
+     "mockup": "/assets/banco/mockups/CF-071.webp"
+    },
+    {
+     "id": "CF-082",
+     "imagen": "/assets/banco/disenos/CF-082_una-pasion-heredada-azul-y-blanca.webp",
+     "mockup": "/assets/banco/mockups/CF-082.webp"
+    },
+    {
+     "id": "CF-126",
+     "imagen": "/assets/banco/disenos/CF-126_una-pasion-heredada-azul-y-blanca.webp",
+     "mockup": "/assets/banco/mockups/CF-126.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 59,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "hincha",
+     "papa"
+    ],
+    "ocasion": [
+     "dia-del-padre"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-060",
+   "origen": "banco_2026-12-21",
+   "slug": "el-rey-de-la-casa",
+   "titulo": "El rey de la casa",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-060_el-rey-de-la-casa.webp",
+   "mockup": "/assets/banco/mockups/CF-060.webp",
+   "variantes": [
+    {
+     "id": "CF-005",
+     "imagen": "/assets/banco/disenos/CF-005_el-rey-de-la-casa.webp",
+     "mockup": "/assets/banco/mockups/CF-005.webp"
+    },
+    {
+     "id": "CF-066",
+     "imagen": "/assets/banco/disenos/CF-066_el-rey-de-la-casa.webp",
+     "mockup": "/assets/banco/mockups/CF-066.webp"
+    },
+    {
+     "id": "CF-072",
+     "imagen": "/assets/banco/disenos/CF-072_el-rey-de-la-casa.webp",
+     "mockup": "/assets/banco/mockups/CF-072.webp"
+    },
+    {
+     "id": "CF-083",
+     "imagen": "/assets/banco/disenos/CF-083_el-rey-de-la-casa.webp",
+     "mockup": "/assets/banco/mockups/CF-083.webp"
+    },
+    {
+     "id": "CF-127",
+     "imagen": "/assets/banco/disenos/CF-127_el-rey-de-la-casa.webp",
+     "mockup": "/assets/banco/mockups/CF-127.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-073",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-hermana-mi-mejor-amiga",
+   "titulo": "Mi hermana, mi mejor amiga",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-073_mi-hermana-mi-mejor-amiga.webp",
+   "mockup": "/assets/banco/mockups/CF-073.webp",
+   "variantes": [
+    {
+     "id": "CF-006",
+     "imagen": "/assets/banco/disenos/CF-006_mi-hermana-mi-mejor-amiga.webp",
+     "mockup": "/assets/banco/mockups/CF-006.webp"
+    },
+    {
+     "id": "CF-061",
+     "imagen": "/assets/banco/disenos/CF-061_mi-hermana-mi-mejor-amiga.webp",
+     "mockup": "/assets/banco/mockups/CF-061.webp"
+    },
+    {
+     "id": "CF-067",
+     "imagen": "/assets/banco/disenos/CF-067_mi-hermana-mi-mejor-amiga.webp",
+     "mockup": "/assets/banco/mockups/CF-067.webp"
+    },
+    {
+     "id": "CF-084",
+     "imagen": "/assets/banco/disenos/CF-084_mi-hermana-mi-mejor-amiga.webp",
+     "mockup": "/assets/banco/mockups/CF-084.webp"
+    },
+    {
+     "id": "CF-128",
+     "imagen": "/assets/banco/disenos/CF-128_mi-hermana-mi-mejor-amiga.webp",
+     "mockup": "/assets/banco/mockups/CF-128.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "hermanos"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-110",
+   "origen": "banco_2026-12-21",
+   "slug": "mision-espacial-felina",
+   "titulo": "Misión espacial felina",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-110_mision-espacial-felina.webp",
+   "mockup": "/assets/banco/mockups/CF-110.webp",
+   "variantes": [
+    {
+     "id": "CF-007",
+     "imagen": "/assets/banco/disenos/CF-007_mision-espacial-felina.webp",
+     "mockup": "/assets/banco/mockups/CF-007.webp"
+    },
+    {
+     "id": "CF-074",
+     "imagen": "/assets/banco/disenos/CF-074_mision-espacial-felina.webp",
+     "mockup": "/assets/banco/mockups/CF-074.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-085",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-verano-juntos",
+   "titulo": "Nuestro verano juntos",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-085_nuestro-verano-juntos.webp",
+   "mockup": "/assets/banco/mockups/CF-085.webp",
+   "variantes": [
+    {
+     "id": "CF-008",
+     "imagen": "/assets/banco/disenos/CF-008_nuestro-verano-juntos.webp",
+     "mockup": "/assets/banco/mockups/CF-008.webp"
+    },
+    {
+     "id": "CF-075",
+     "imagen": "/assets/banco/disenos/CF-075_nuestro-verano-juntos.webp",
+     "mockup": "/assets/banco/mockups/CF-075.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-009",
+   "origen": "banco_2026-12-21",
+   "slug": "el-pequeno-explorador",
+   "titulo": "El pequeño explorador",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-009_el-pequeno-explorador.webp",
+   "mockup": "/assets/banco/mockups/CF-009.webp",
+   "variantes": [
+    {
+     "id": "CF-076",
+     "imagen": "/assets/banco/disenos/CF-076_el-pequeno-explorador.webp",
+     "mockup": "/assets/banco/mockups/CF-076.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "hamster"
+    ],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-077",
+   "origen": "banco_2026-12-21",
+   "slug": "un-cafe-con-mi-mejor-amigo",
+   "titulo": "Un café con mi mejor amigo",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-077_un-cafe-con-mi-mejor-amigo.webp",
+   "mockup": "/assets/banco/mockups/CF-077.webp",
+   "variantes": [
+    {
+     "id": "CF-010",
+     "imagen": "/assets/banco/disenos/CF-010_un-cafe-con-mi-mejor-amigo.webp",
+     "mockup": "/assets/banco/mockups/CF-010.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 88,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "yo-mismo"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-038",
+   "origen": "banco_2026-12-21",
+   "slug": "tardes-de-lluvia-y-ronroneos",
+   "titulo": "Tardes de lluvia y ronroneos",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-038_tardes-de-lluvia-y-ronroneos.webp",
+   "mockup": "/assets/banco/mockups/CF-038.webp",
+   "variantes": [
+    {
+     "id": "CF-011",
+     "imagen": "/assets/banco/disenos/CF-011_tardes-de-lluvia-y-ronroneos.webp",
+     "mockup": "/assets/banco/mockups/CF-011.webp"
+    },
+    {
+     "id": "CF-078",
+     "imagen": "/assets/banco/disenos/CF-078_tardes-de-lluvia-y-ronroneos.webp",
+     "mockup": "/assets/banco/mockups/CF-078.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-013",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-companero-de-vida",
+   "titulo": "Mi compañero de vida",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-013_mi-companero-de-vida.webp",
+   "mockup": "/assets/banco/mockups/CF-013.webp",
+   "variantes": [
+    {
+     "id": "CF-031",
+     "imagen": "/assets/banco/disenos/CF-031_mi-companero-de-vida.webp",
+     "mockup": "/assets/banco/mockups/CF-031.webp"
+    },
+    {
+     "id": "CF-044",
+     "imagen": "/assets/banco/disenos/CF-044_mi-companero-de-vida.webp",
+     "mockup": "/assets/banco/mockups/CF-044.webp"
+    },
+    {
+     "id": "CF-050",
+     "imagen": "/assets/banco/disenos/CF-050_mi-companero-de-vida.webp",
+     "mockup": "/assets/banco/mockups/CF-050.webp"
+    },
+    {
+     "id": "CF-090",
+     "imagen": "/assets/banco/disenos/CF-090_mi-companero-de-vida.webp",
+     "mockup": "/assets/banco/mockups/CF-090.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 143,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-054",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-primer-hogar",
+   "titulo": "Nuestro primer hogar",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-054_nuestro-primer-hogar.webp",
+   "mockup": "/assets/banco/mockups/CF-054.webp",
+   "variantes": [
+    {
+     "id": "CF-015",
+     "imagen": "/assets/banco/disenos/CF-015_nuestro-primer-hogar.webp",
+     "mockup": "/assets/banco/mockups/CF-015.webp"
+    },
+    {
+     "id": "CF-022",
+     "imagen": "/assets/banco/disenos/CF-022_nuestro-primer-hogar.webp",
+     "mockup": "/assets/banco/mockups/CF-022.webp"
+    },
+    {
+     "id": "CF-027",
+     "imagen": "/assets/banco/disenos/CF-027_nuestro-primer-hogar.webp",
+     "mockup": "/assets/banco/mockups/CF-027.webp"
+    },
+    {
+     "id": "CF-048",
+     "imagen": "/assets/banco/disenos/CF-048_nuestro-primer-hogar.webp",
+     "mockup": "/assets/banco/mockups/CF-048.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-023",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-sobre-dos-ruedas",
+   "titulo": "Amor sobre dos ruedas",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-023_amor-sobre-dos-ruedas.webp",
+   "mockup": "/assets/banco/mockups/CF-023.webp",
+   "variantes": [
+    {
+     "id": "CF-016",
+     "imagen": "/assets/banco/disenos/CF-016_amor-sobre-dos-ruedas.webp",
+     "mockup": "/assets/banco/mockups/CF-016.webp"
+    },
+    {
+     "id": "CF-028",
+     "imagen": "/assets/banco/disenos/CF-028_amor-sobre-dos-ruedas.webp",
+     "mockup": "/assets/banco/mockups/CF-028.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "aventura"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-024",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-lugar-seguro",
+   "titulo": "Nuestro lugar seguro",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-024_nuestro-lugar-seguro.webp",
+   "mockup": "/assets/banco/mockups/CF-024.webp",
+   "variantes": [
+    {
+     "id": "CF-017",
+     "imagen": "/assets/banco/disenos/CF-017_nuestro-lugar-seguro.webp",
+     "mockup": "/assets/banco/mockups/CF-017.webp"
+    },
+    {
+     "id": "CF-029",
+     "imagen": "/assets/banco/disenos/CF-029_nuestro-lugar-seguro.webp",
+     "mockup": "/assets/banco/mockups/CF-029.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-018",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestra-cancion-bajo-las-estrellas",
+   "titulo": "Nuestra canción bajo las estrellas",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-018_nuestra-cancion-bajo-las-estrellas.webp",
+   "mockup": "/assets/banco/mockups/CF-018.webp",
+   "variantes": [
+    {
+     "id": "CF-025",
+     "imagen": "/assets/banco/disenos/CF-025_nuestra-cancion-bajo-las-estrellas.webp",
+     "mockup": "/assets/banco/mockups/CF-025.webp"
+    },
+    {
+     "id": "CF-030",
+     "imagen": "/assets/banco/disenos/CF-030_nuestra-cancion-bajo-las-estrellas.webp",
+     "mockup": "/assets/banco/mockups/CF-030.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-020",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-verdiblanco",
+   "titulo": "Amor verdiblanco",
+   "categoria": "futbol",
+   "equipo": "Deportivo Cali",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-020_amor-verdiblanco.webp",
+   "mockup": "/assets/banco/mockups/CF-020.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-032",
+   "origen": "banco_2026-12-21",
+   "slug": "la-pasion-escarlata",
+   "titulo": "La pasión escarlata",
+   "categoria": "futbol",
+   "equipo": "América de Cali",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-032_la-pasion-escarlata.webp",
+   "mockup": "/assets/banco/mockups/CF-032.webp",
+   "variantes": [
+    {
+     "id": "CF-036",
+     "imagen": "/assets/banco/disenos/CF-036_la-pasion-escarlata.webp",
+     "mockup": "/assets/banco/mockups/CF-036.webp"
+    },
+    {
+     "id": "CF-041",
+     "imagen": "/assets/banco/disenos/CF-041_la-pasion-escarlata.webp",
+     "mockup": "/assets/banco/mockups/CF-041.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-033",
+   "origen": "banco_2026-12-21",
+   "slug": "orgullo-verdolaga",
+   "titulo": "Orgullo verdolaga",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-033_orgullo-verdolaga.webp",
+   "mockup": "/assets/banco/mockups/CF-033.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [
+     "grado"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-034",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-corazon-es-azul",
+   "titulo": "Mi corazón es azul",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-034_mi-corazon-es-azul.webp",
+   "mockup": "/assets/banco/mockups/CF-034.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-035",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-cardenal-en-la-tribuna",
+   "titulo": "Amor cardenal en la tribuna",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-035_amor-cardenal-en-la-tribuna.webp",
+   "mockup": "/assets/banco/mockups/CF-035.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-037",
+   "origen": "banco_2026-12-21",
+   "slug": "orgullo-colombiano",
+   "titulo": "Orgullo colombiano",
+   "categoria": "futbol",
+   "equipo": "Selección Colombia",
+   "ambito_futbol": "seleccion",
+   "imagen": "/assets/banco/disenos/CF-037_orgullo-colombiano.webp",
+   "mockup": "/assets/banco/mockups/CF-037.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [
+     "grado"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-039",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-cardenal-con-perro",
+   "titulo": "Amor cardenal con perro",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-039_amor-cardenal-con-perro.webp",
+   "mockup": "/assets/banco/mockups/CF-039.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 64,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-040",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-pequeno-hincha-verdolaga",
+   "titulo": "Mi pequeño hincha verdolaga",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-040_mi-pequeno-hincha-verdolaga.webp",
+   "mockup": "/assets/banco/mockups/CF-040.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 62,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-042",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-tiburon",
+   "titulo": "Amor tiburón",
+   "categoria": "futbol",
+   "equipo": "Junior de Barranquilla",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-042_amor-tiburon.webp",
+   "mockup": "/assets/banco/mockups/CF-042.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 96,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-043",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-gato-vinotinto-y-oro",
+   "titulo": "Mi gato vinotinto y oro",
+   "categoria": "futbol",
+   "equipo": "Deportes Tolima",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-043_mi-gato-vinotinto-y-oro.webp",
+   "mockup": "/assets/banco/mockups/CF-043.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 95,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-051",
+   "origen": "banco_2026-12-21",
+   "slug": "siempre-a-mi-lado",
+   "titulo": "Siempre a mi lado",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-051_siempre-a-mi-lado.webp",
+   "mockup": "/assets/banco/mockups/CF-051.webp",
+   "variantes": [
+    {
+     "id": "CF-045",
+     "imagen": "/assets/banco/disenos/CF-045_siempre-a-mi-lado.webp",
+     "mockup": "/assets/banco/mockups/CF-045.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [
+     "homenaje-mascota"
+    ],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-052",
+   "origen": "banco_2026-12-21",
+   "slug": "mama-mi-lugar-seguro",
+   "titulo": "Mamá, mi lugar seguro",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-052_mama-mi-lugar-seguro.webp",
+   "mockup": "/assets/banco/mockups/CF-052.webp",
+   "variantes": [
+    {
+     "id": "CF-046",
+     "imagen": "/assets/banco/disenos/CF-046_mama-mi-lugar-seguro.webp",
+     "mockup": "/assets/banco/mockups/CF-046.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "mama"
+    ],
+    "ocasion": [
+     "dia-de-la-madre"
+    ],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-053",
+   "origen": "banco_2026-12-21",
+   "slug": "tu-yo-y-nuestros-peludos",
+   "titulo": "Tú, yo y nuestros peludos",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-053_tu-yo-y-nuestros-peludos.webp",
+   "mockup": "/assets/banco/mockups/CF-053.webp",
+   "variantes": [
+    {
+     "id": "CF-047",
+     "imagen": "/assets/banco/disenos/CF-047_tu-yo-y-nuestros-peludos.webp",
+     "mockup": "/assets/banco/mockups/CF-047.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "gato",
+     "perro"
+    ],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-055",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-primera-vez-alentando-a-colombia",
+   "titulo": "Mi primera vez alentando a Colombia",
+   "categoria": "futbol",
+   "equipo": "Selección Colombia",
+   "ambito_futbol": "seleccion",
+   "imagen": "/assets/banco/disenos/CF-055_mi-primera-vez-alentando-a-colombia.webp",
+   "mockup": "/assets/banco/mockups/CF-055.webp",
+   "variantes": [
+    {
+     "id": "CF-049",
+     "imagen": "/assets/banco/disenos/CF-049_mi-primera-vez-alentando-a-colombia.webp",
+     "mockup": "/assets/banco/mockups/CF-049.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "hincha",
+     "papa"
+    ],
+    "ocasion": [
+     "dia-del-padre"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-086",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-hogar-embajador",
+   "titulo": "Nuestro hogar embajador",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-086_nuestro-hogar-embajador.webp",
+   "mockup": "/assets/banco/mockups/CF-086.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 175,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-087",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-cardenal-con-gato",
+   "titulo": "Amor cardenal con gato",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-087_amor-cardenal-con-gato.webp",
+   "mockup": "/assets/banco/mockups/CF-087.webp",
+   "variantes": [
+    {
+     "id": "CF-088",
+     "imagen": "/assets/banco/disenos/CF-088_amor-cardenal-con-gato.webp",
+     "mockup": "/assets/banco/mockups/CF-088.webp"
+    },
+    {
+     "id": "CF-089",
+     "imagen": "/assets/banco/disenos/CF-089_amor-cardenal-con-gato.webp",
+     "mockup": "/assets/banco/mockups/CF-089.webp"
+    },
+    {
+     "id": "CF-107",
+     "imagen": "/assets/banco/disenos/CF-107_amor-cardenal-con-gato.webp",
+     "mockup": "/assets/banco/mockups/CF-107.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-091",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-embajador-en-la-tribuna",
+   "titulo": "Amor embajador en la tribuna",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-091_amor-embajador-en-la-tribuna.webp",
+   "mockup": "/assets/banco/mockups/CF-091.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-092",
+   "origen": "banco_2026-12-21",
+   "slug": "dos-peludos-embajadores",
+   "titulo": "Dos peludos embajadores",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-092_dos-peludos-embajadores.webp",
+   "mockup": "/assets/banco/mockups/CF-092.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato",
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-098",
+   "origen": "banco_2026-12-21",
+   "slug": "familia-cardenal",
+   "titulo": "Familia cardenal",
+   "categoria": "futbol",
+   "equipo": "Independiente Santa Fe",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-098_familia-cardenal.webp",
+   "mockup": "/assets/banco/mockups/CF-098.webp",
+   "variantes": [
+    {
+     "id": "CF-093",
+     "imagen": "/assets/banco/disenos/CF-093_familia-cardenal.webp",
+     "mockup": "/assets/banco/mockups/CF-093.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "familia",
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-094",
+   "origen": "banco_2026-12-21",
+   "slug": "un-beso-verdolaga",
+   "titulo": "Un beso verdolaga",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-094_un-beso-verdolaga.webp",
+   "mockup": "/assets/banco/mockups/CF-094.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-095",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-pequeno-madridista",
+   "titulo": "Mi pequeño madridista",
+   "categoria": "futbol",
+   "equipo": "Real Madrid",
+   "ambito_futbol": "internacional",
+   "imagen": "/assets/banco/disenos/CF-095_mi-pequeno-madridista.webp",
+   "mockup": "/assets/banco/mockups/CF-095.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 56,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-096",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-en-la-tribuna-verdolaga",
+   "titulo": "Amor en la tribuna verdolaga",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-096_amor-en-la-tribuna-verdolaga.webp",
+   "mockup": "/assets/banco/mockups/CF-096.webp",
+   "variantes": [
+    {
+     "id": "CF-111",
+     "imagen": "/assets/banco/disenos/CF-111_amor-en-la-tribuna-verdolaga.webp",
+     "mockup": "/assets/banco/mockups/CF-111.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-097",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-golden-colombiano",
+   "titulo": "Mi golden colombiano",
+   "categoria": "futbol",
+   "equipo": "Selección Colombia",
+   "ambito_futbol": "seleccion",
+   "imagen": "/assets/banco/disenos/CF-097_mi-golden-colombiano.webp",
+   "mockup": "/assets/banco/mockups/CF-097.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-099",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-gato-embajador",
+   "titulo": "Mi gato embajador",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-099_mi-gato-embajador.webp",
+   "mockup": "/assets/banco/mockups/CF-099.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-100",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-amor-blaugrana",
+   "titulo": "Nuestro amor blaugrana",
+   "categoria": "futbol",
+   "equipo": "FC Barcelona",
+   "ambito_futbol": "internacional",
+   "imagen": "/assets/banco/disenos/CF-100_nuestro-amor-blaugrana.webp",
+   "mockup": "/assets/banco/mockups/CF-100.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-101",
+   "origen": "banco_2026-12-21",
+   "slug": "peludos-madridistas",
+   "titulo": "Peludos madridistas",
+   "categoria": "futbol",
+   "equipo": "Real Madrid",
+   "ambito_futbol": "internacional",
+   "imagen": "/assets/banco/disenos/CF-101_peludos-madridistas.webp",
+   "mockup": "/assets/banco/mockups/CF-101.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato",
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-102",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-hogar-verdolaga-con-dos-peludos",
+   "titulo": "Nuestro hogar verdolaga con dos peludos",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-102_nuestro-hogar-verdolaga-con-dos-peludos.webp",
+   "mockup": "/assets/banco/mockups/CF-102.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "gato",
+     "perro"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-103",
+   "origen": "banco_2026-12-21",
+   "slug": "amor-escarlata",
+   "titulo": "Amor escarlata",
+   "categoria": "futbol",
+   "equipo": "América de Cali",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-103_amor-escarlata.webp",
+   "mockup": "/assets/banco/mockups/CF-103.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 87,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-104",
+   "origen": "banco_2026-12-21",
+   "slug": "familia-tiburona",
+   "titulo": "Familia tiburona",
+   "categoria": "futbol",
+   "equipo": "Junior de Barranquilla",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-104_familia-tiburona.webp",
+   "mockup": "/assets/banco/mockups/CF-104.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 56,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "familia",
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-105",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-hogar-blaugrana",
+   "titulo": "Nuestro hogar blaugrana",
+   "categoria": "futbol",
+   "equipo": "FC Barcelona",
+   "ambito_futbol": "internacional",
+   "imagen": "/assets/banco/disenos/CF-105_nuestro-hogar-blaugrana.webp",
+   "mockup": "/assets/banco/mockups/CF-105.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 58,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-106",
+   "origen": "banco_2026-12-21",
+   "slug": "familia-tricolor",
+   "titulo": "Familia tricolor",
+   "categoria": "futbol",
+   "equipo": "Selección Colombia",
+   "ambito_futbol": "seleccion",
+   "imagen": "/assets/banco/disenos/CF-106_familia-tricolor.webp",
+   "mockup": "/assets/banco/mockups/CF-106.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "familia",
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-108",
+   "origen": "banco_2026-12-21",
+   "slug": "pasion-de-generaciones",
+   "titulo": "Pasion de generaciones",
+   "categoria": "futbol",
+   "equipo": "Junior de Barranquilla",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-108_pasion-de-generaciones.webp",
+   "mockup": "/assets/banco/mockups/CF-108.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "abuelos",
+     "hincha"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-109",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-hogar-madridista",
+   "titulo": "Nuestro hogar madridista",
+   "categoria": "futbol",
+   "equipo": "Real Madrid",
+   "ambito_futbol": "internacional",
+   "imagen": "/assets/banco/disenos/CF-109_nuestro-hogar-madridista.webp",
+   "mockup": "/assets/banco/mockups/CF-109.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-112",
+   "origen": "banco_2026-12-21",
+   "slug": "amigos-de-cuatro-patas",
+   "titulo": "Amigos de cuatro patas",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-112_amigos-de-cuatro-patas.webp",
+   "mockup": "/assets/banco/mockups/CF-112.webp",
+   "variantes": [
+    {
+     "id": "CF-120",
+     "imagen": "/assets/banco/disenos/CF-120_amigos-de-cuatro-patas.webp",
+     "mockup": "/assets/banco/mockups/CF-120.webp"
+    }
+   ],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "amante-mascotas"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "gato",
+     "perro"
+    ],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-113",
+   "origen": "banco_2026-12-21",
+   "slug": "un-beso-al-atardecer",
+   "titulo": "Un beso al atardecer",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-113_un-beso-al-atardecer.webp",
+   "mockup": "/assets/banco/mockups/CF-113.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad",
+     "aniversario"
+    ],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-114",
+   "origen": "banco_2026-12-21",
+   "slug": "juntos-somos-hogar",
+   "titulo": "Juntos somos hogar",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-114_juntos-somos-hogar.webp",
+   "mockup": "/assets/banco/mockups/CF-114.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "familia"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-115",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-pequeno-campeon-blaugrana",
+   "titulo": "Mi pequeño campeón blaugrana",
+   "categoria": "futbol",
+   "equipo": "FC Barcelona",
+   "ambito_futbol": "internacional",
+   "imagen": "/assets/banco/disenos/CF-115_mi-pequeno-campeon-blaugrana.webp",
+   "mockup": "/assets/banco/mockups/CF-115.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hijos",
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-116",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-pequeno-peludo",
+   "titulo": "Mi pequeño peludo",
+   "categoria": "mascotas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-116_mi-pequeno-peludo.webp",
+   "mockup": "/assets/banco/mockups/CF-116.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-117",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-hogar-verdolaga",
+   "titulo": "Nuestro hogar verdolaga",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-117_nuestro-hogar-verdolaga.webp",
+   "mockup": "/assets/banco/mockups/CF-117.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 140,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-118",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-companero-embajador",
+   "titulo": "Mi compañero embajador",
+   "categoria": "futbol",
+   "equipo": "Millonarios",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-118_mi-companero-embajador.webp",
+   "mockup": "/assets/banco/mockups/CF-118.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 56,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "perro"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-119",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-companera-verdolaga",
+   "titulo": "Mi compañera verdolaga",
+   "categoria": "futbol",
+   "equipo": "Atlético Nacional",
+   "ambito_futbol": "colombia",
+   "imagen": "/assets/banco/disenos/CF-119_mi-companera-verdolaga.webp",
+   "mockup": "/assets/banco/mockups/CF-119.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 57,
+   "derechos_confirmados": false,
+   "aviso": "Ilustración personalizada de hincha. Producto no oficial, sin afiliación con el club.",
+   "etiquetas": {
+    "destinatario": [
+     "hincha",
+     "yo-mismo"
+    ],
+    "ocasion": [],
+    "mascota": [
+     "gato"
+    ],
+    "situacion": [
+     "estadio"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-121",
+   "origen": "banco_2026-12-21",
+   "slug": "mi-corazon-contigo",
+   "titulo": "Mi corazón contigo",
+   "categoria": "parejas",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-121_mi-corazon-contigo.webp",
+   "mockup": "/assets/banco/mockups/CF-121.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 83,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "pareja"
+    ],
+    "ocasion": [
+     "amor-y-amistad"
+    ],
+    "mascota": [],
+    "situacion": []
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  },
+  {
+   "id": "B-CF-122",
+   "origen": "banco_2026-12-21",
+   "slug": "nuestro-cumpleanos-en-familia",
+   "titulo": "Nuestro cumpleaños en familia",
+   "categoria": "familia",
+   "equipo": null,
+   "ambito_futbol": null,
+   "imagen": "/assets/banco/disenos/CF-122_nuestro-cumpleanos-en-familia.webp",
+   "mockup": "/assets/banco/mockups/CF-122.webp",
+   "variantes": [],
+   "marco_blanco": true,
+   "apto_impresion": false,
+   "ppp_20x25": 89,
+   "derechos_confirmados": false,
+   "etiquetas": {
+    "destinatario": [
+     "familia"
+    ],
+    "ocasion": [
+     "cumpleanos"
+    ],
+    "mascota": [],
+    "situacion": [
+     "celebracion"
+    ]
+   },
+   "revisar": [],
+   "precio_cop": 79000,
+   "incluye": "Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers",
+   "disponible_publicar": true
+  }
+ ]
+}

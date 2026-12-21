@@ -1,0 +1,42 @@
+{
+  "lienzo_px": [
+    1400,
+    1400
+  ],
+  "ajuste_default": "contain",
+  "plantillas": {
+    "02_hogar": {
+      "nombre": "Hogar calido / marco blanco",
+      "fondo": "02_hogar.png",
+      "quad": [
+        [
+          410,
+          155
+        ],
+        [
+          990,
+          155
+        ],
+        [
+          990,
+          880
+        ],
+        [
+          410,
+          880
+        ]
+      ],
+      "slot_size": [
+        580,
+        725
+      ],
+      "matte": [
+        244,
+        239,
+        228
+      ],
+      "uso": "Ambientacion de hogar, decoracion y regalos."
+    }
+  },
+  "nota": "Solo marco blanco (decisión 2026-12-21). Plantillas 01 (negro) y 03 (madera) retiradas."
+}

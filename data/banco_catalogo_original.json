@@ -1,0 +1,5604 @@
+{
+  "resumen": {
+    "fuentes_originales": 42,
+    "individuales": 18,
+    "recortes": 110,
+    "total_piezas": 128,
+    "conceptos_distintos_estimados": 59,
+    "por_categoria": {
+      "mascotas": 35,
+      "parejas": 29,
+      "familias": 16,
+      "futbol": 48
+    },
+    "conceptos_por_categoria": {
+      "mascotas": 11,
+      "parejas": 8,
+      "futbol": 35,
+      "familias": 5
+    },
+    "infografias_referencia": 4,
+    "mockups_por_diseno": 3,
+    "notas": "Las variantes de una misma idea no son nuevos conceptos. No representa el conteo de la operacion de 100 piezas aprobadas. Ningun archivo llega a resolucion nativa 2400 x 3000.",
+    "paquete_web": {
+      "formato": "WebP con perdida; ilustraciones sin reescalar; mockups 1000x1000",
+      "originales": "Conservar el ZIP maestro original de 214 MiB como respaldo; estos archivos no son masters de impresion.",
+      "partes": 3,
+      "notas": "128 ilustraciones y 384 mockups, 59 conceptos estimados, sin recortes adicionales ni deformacion."
+    }
+  },
+  "disenos": [
+    {
+      "id": "CF-001",
+      "titulo": "Tu tambien me rescataste",
+      "categoria": "mascotas",
+      "concepto": "adopcion-perrito",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-001_tu-tambien-me-rescataste.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_bright_highly_detailed_colorful_cinematic_3d.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        461,
+        555
+      ],
+      "ancho_px": 461,
+      "alto_px": 555,
+      "aspecto": 0.8306,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-001.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-001.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-001.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-001_tu-tambien-me-rescataste.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-002",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-002_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_bright_highly_detailed_colorful_cinematic_3d.png",
+      "panel": 2,
+      "recorte_px": [
+        472,
+        0,
+        930,
+        555
+      ],
+      "ancho_px": 458,
+      "alto_px": 555,
+      "aspecto": 0.8252,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-002.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-002.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-002.webp"
+      },
+      "version": 7,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-002_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-003",
+      "titulo": "Abuelos nuestro mayor tesoro",
+      "categoria": "familias",
+      "concepto": "abuelos-nietos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-003_abuelos-nuestro-mayor-tesoro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_bright_highly_detailed_colorful_cinematic_3d.png",
+      "panel": 3,
+      "recorte_px": [
+        941,
+        0,
+        1402,
+        555
+      ],
+      "ancho_px": 461,
+      "alto_px": 555,
+      "aspecto": 0.8306,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-003.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-003.webp",
+        "03_madera": "mockups/03_madera/familias/CF-003.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-003_abuelos-nuestro-mayor-tesoro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-004",
+      "titulo": "Una pasion heredada azul y blanca",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-azul",
+      "equipo": "Club no confirmado",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-004_una-pasion-heredada-azul-y-blanca.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_bright_highly_detailed_colorful_cinematic_3d.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        567,
+        461,
+        1122
+      ],
+      "ancho_px": 461,
+      "alto_px": 555,
+      "aspecto": 0.8306,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. Azul/blanco generico: no atribuir a un equipo concreto. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-004.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-004.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-004.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/futbol/CF-004_una-pasion-heredada-azul-y-blanca.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-005",
+      "titulo": "El rey de la casa",
+      "categoria": "mascotas",
+      "concepto": "gato-rey",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-005_el-rey-de-la-casa.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_bright_highly_detailed_colorful_cinematic_3d.png",
+      "panel": 5,
+      "recorte_px": [
+        472,
+        567,
+        930,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 555,
+      "aspecto": 0.8252,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-005.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-005.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-005.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-005_el-rey-de-la-casa.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-006",
+      "titulo": "Mi hermana mi mejor amiga",
+      "categoria": "familias",
+      "concepto": "hermanas-viajeras",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-006_mi-hermana-mi-mejor-amiga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_bright_highly_detailed_colorful_cinematic_3d.png",
+      "panel": 6,
+      "recorte_px": [
+        941,
+        567,
+        1402,
+        1122
+      ],
+      "ancho_px": 461,
+      "alto_px": 555,
+      "aspecto": 0.8306,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-006.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-006.webp",
+        "03_madera": "mockups/03_madera/familias/CF-006.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-006_mi-hermana-mi-mejor-amiga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-007",
+      "titulo": "Mision espacial felina",
+      "categoria": "mascotas",
+      "concepto": "gato-astronauta",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-007_mision-espacial-felina.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_detailed_cinematic_3d_animated_illustration_in.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        460,
+        554
+      ],
+      "ancho_px": 460,
+      "alto_px": 554,
+      "aspecto": 0.8303,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-007.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-007.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-007.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-007_mision-espacial-felina.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-008",
+      "titulo": "Nuestro verano juntos",
+      "categoria": "mascotas",
+      "concepto": "perro-playa",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-008_nuestro-verano-juntos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_detailed_cinematic_3d_animated_illustration_in.png",
+      "panel": 2,
+      "recorte_px": [
+        473,
+        0,
+        929,
+        554
+      ],
+      "ancho_px": 456,
+      "alto_px": 554,
+      "aspecto": 0.8231,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-008.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-008.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-008.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-008_nuestro-verano-juntos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-009",
+      "titulo": "El pequeno explorador",
+      "categoria": "mascotas",
+      "concepto": "hamster-explorador",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-009_el-pequeno-explorador.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_detailed_cinematic_3d_animated_illustration_in.png",
+      "panel": 3,
+      "recorte_px": [
+        942,
+        0,
+        1402,
+        554
+      ],
+      "ancho_px": 460,
+      "alto_px": 554,
+      "aspecto": 0.8303,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-009.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-009.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-009.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-009_el-pequeno-explorador.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-010",
+      "titulo": "Un cafe con mi mejor amigo",
+      "categoria": "mascotas",
+      "concepto": "bulldog-cafe",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-010_un-cafe-con-mi-mejor-amigo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_detailed_cinematic_3d_animated_illustration_in.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        566,
+        691,
+        1122
+      ],
+      "ancho_px": 691,
+      "alto_px": 556,
+      "aspecto": 1.2428,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 86,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-010.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-010.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-010.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-010_un-cafe-con-mi-mejor-amigo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-011",
+      "titulo": "Tardes de lluvia y ronroneos",
+      "categoria": "mascotas",
+      "concepto": "gato-negro-lectura",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-011_tardes-de-lluvia-y-ronroneos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_detailed_cinematic_3d_animated_illustration_in.png",
+      "panel": 5,
+      "recorte_px": [
+        705,
+        566,
+        1402,
+        1122
+      ],
+      "ancho_px": 697,
+      "alto_px": 556,
+      "aspecto": 1.2536,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-011.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-011.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-011.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-011_tardes-de-lluvia-y-ronroneos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-012",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-012_donde-empezo-todo.webp",
+      "origen": "individual",
+      "fuente": "a_detailed_cinematic_3d_animated_romantic_scene_i.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-012.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-012.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-012.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-012_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-013",
+      "titulo": "Mi companero de vida",
+      "categoria": "mascotas",
+      "concepto": "dueno-golden",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-013_mi-companero-de-vida.webp",
+      "origen": "individual",
+      "fuente": "a_detailed_vibrant_cinematic_3d_animated_illustr.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1145,
+        1374
+      ],
+      "ancho_px": 1145,
+      "alto_px": 1374,
+      "aspecto": 0.8333,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 143,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-013.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-013.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-013.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/mascotas/CF-013_mi-companero-de-vida.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-014",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-014_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_high_detail_colorful_cinematic_3d_cartoon_illu.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        456,
+        557
+      ],
+      "ancho_px": 456,
+      "alto_px": 557,
+      "aspecto": 0.8187,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-014.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-014.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-014.webp"
+      },
+      "version": 8,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-014_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-015",
+      "titulo": "Nuestro primer hogar",
+      "categoria": "parejas",
+      "concepto": "primer-hogar",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-015_nuestro-primer-hogar.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_high_detail_colorful_cinematic_3d_cartoon_illu.png",
+      "panel": 2,
+      "recorte_px": [
+        473,
+        0,
+        928,
+        557
+      ],
+      "ancho_px": 455,
+      "alto_px": 557,
+      "aspecto": 0.8169,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-015.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-015.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-015.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/parejas/CF-015_nuestro-primer-hogar.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-016",
+      "titulo": "Amor sobre dos ruedas",
+      "categoria": "parejas",
+      "concepto": "pareja-moto",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-016_amor-sobre-dos-ruedas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_high_detail_colorful_cinematic_3d_cartoon_illu.png",
+      "panel": 3,
+      "recorte_px": [
+        946,
+        0,
+        1402,
+        557
+      ],
+      "ancho_px": 456,
+      "alto_px": 557,
+      "aspecto": 0.8187,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-016.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-016.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-016.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-016_amor-sobre-dos-ruedas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-017",
+      "titulo": "Nuestro lugar seguro",
+      "categoria": "parejas",
+      "concepto": "pareja-peliculas",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-017_nuestro-lugar-seguro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_high_detail_colorful_cinematic_3d_cartoon_illu.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        570,
+        694,
+        1122
+      ],
+      "ancho_px": 694,
+      "alto_px": 552,
+      "aspecto": 1.2572,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-017.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-017.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-017.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-017_nuestro-lugar-seguro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-018",
+      "titulo": "Nuestra cancion bajo las estrellas",
+      "categoria": "parejas",
+      "concepto": "pareja-aniversario",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-018_nuestra-cancion-bajo-las-estrellas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_high_detail_colorful_cinematic_3d_cartoon_illu.png",
+      "panel": 5,
+      "recorte_px": [
+        708,
+        570,
+        1402,
+        1122
+      ],
+      "ancho_px": 694,
+      "alto_px": 552,
+      "aspecto": 1.2572,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-018.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-018.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-018.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-018_nuestra-cancion-bajo-las-estrellas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-019",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-019_donde-empezo-todo.webp",
+      "origen": "individual",
+      "fuente": "a_highly_detailed_cinematic_3d_animated_cartoon_s.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-019.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-019.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-019.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-019_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-020",
+      "titulo": "Amor verdiblanco",
+      "categoria": "futbol",
+      "concepto": "cali-pareja",
+      "equipo": "Deportivo Cali",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-020_amor-verdiblanco.webp",
+      "origen": "individual",
+      "fuente": "a_highly_detailed_cinematic_3d_cgi_style_illustra.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-020.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-020.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-020.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-020_amor-verdiblanco.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-021",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-021_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_animated.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        462,
+        558
+      ],
+      "ancho_px": 462,
+      "alto_px": 558,
+      "aspecto": 0.828,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-021.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-021.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-021.webp"
+      },
+      "version": 6,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-021_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-022",
+      "titulo": "Nuestro primer hogar",
+      "categoria": "parejas",
+      "concepto": "primer-hogar",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-022_nuestro-primer-hogar.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_animated.png",
+      "panel": 2,
+      "recorte_px": [
+        474,
+        0,
+        927,
+        558
+      ],
+      "ancho_px": 453,
+      "alto_px": 558,
+      "aspecto": 0.8118,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-022.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-022.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-022.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/parejas/CF-022_nuestro-primer-hogar.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-023",
+      "titulo": "Amor sobre dos ruedas",
+      "categoria": "parejas",
+      "concepto": "pareja-moto",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-023_amor-sobre-dos-ruedas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_animated.png",
+      "panel": 3,
+      "recorte_px": [
+        939,
+        0,
+        1402,
+        558
+      ],
+      "ancho_px": 463,
+      "alto_px": 558,
+      "aspecto": 0.8297,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-023.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-023.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-023.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-023_amor-sobre-dos-ruedas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-024",
+      "titulo": "Nuestro lugar seguro",
+      "categoria": "parejas",
+      "concepto": "pareja-peliculas",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-024_nuestro-lugar-seguro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_animated.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        569,
+        697,
+        1122
+      ],
+      "ancho_px": 697,
+      "alto_px": 553,
+      "aspecto": 1.2604,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-024.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-024.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-024.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-024_nuestro-lugar-seguro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-025",
+      "titulo": "Nuestra cancion bajo las estrellas",
+      "categoria": "parejas",
+      "concepto": "pareja-aniversario",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-025_nuestra-cancion-bajo-las-estrellas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_animated.png",
+      "panel": 5,
+      "recorte_px": [
+        711,
+        569,
+        1402,
+        1122
+      ],
+      "ancho_px": 691,
+      "alto_px": 553,
+      "aspecto": 1.2495,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 86,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-025.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-025.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-025.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-025_nuestra-cancion-bajo-las-estrellas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-026",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-026_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_cgi_illu.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        461,
+        560
+      ],
+      "ancho_px": 461,
+      "alto_px": 560,
+      "aspecto": 0.8232,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-026.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-026.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-026.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-026_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-027",
+      "titulo": "Nuestro primer hogar",
+      "categoria": "parejas",
+      "concepto": "primer-hogar",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-027_nuestro-primer-hogar.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_cgi_illu.png",
+      "panel": 2,
+      "recorte_px": [
+        475,
+        0,
+        928,
+        560
+      ],
+      "ancho_px": 453,
+      "alto_px": 560,
+      "aspecto": 0.8089,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-027.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-027.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-027.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/parejas/CF-027_nuestro-primer-hogar.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-028",
+      "titulo": "Amor sobre dos ruedas",
+      "categoria": "parejas",
+      "concepto": "pareja-moto",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-028_amor-sobre-dos-ruedas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_cgi_illu.png",
+      "panel": 3,
+      "recorte_px": [
+        941,
+        0,
+        1402,
+        560
+      ],
+      "ancho_px": 461,
+      "alto_px": 560,
+      "aspecto": 0.8232,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-028.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-028.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-028.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-028_amor-sobre-dos-ruedas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-029",
+      "titulo": "Nuestro lugar seguro",
+      "categoria": "parejas",
+      "concepto": "pareja-peliculas",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-029_nuestro-lugar-seguro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_cgi_illu.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        571,
+        694,
+        1122
+      ],
+      "ancho_px": 694,
+      "alto_px": 551,
+      "aspecto": 1.2595,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-029.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-029.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-029.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-029_nuestro-lugar-seguro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-030",
+      "titulo": "Nuestra cancion bajo las estrellas",
+      "categoria": "parejas",
+      "concepto": "pareja-aniversario",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-030_nuestra-cancion-bajo-las-estrellas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_cinematic_colorful_3d_cgi_illu.png",
+      "panel": 5,
+      "recorte_px": [
+        710,
+        571,
+        1402,
+        1122
+      ],
+      "ancho_px": 692,
+      "alto_px": 551,
+      "aspecto": 1.2559,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 86,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-030.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-030.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-030.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/parejas/CF-030_nuestra-cancion-bajo-las-estrellas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-031",
+      "titulo": "Mi companero de vida",
+      "categoria": "mascotas",
+      "concepto": "dueno-golden",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-031_mi-companero-de-vida.webp",
+      "origen": "individual",
+      "fuente": "a_highly_detailed_colorful_cinematic_3d_style_il.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-031.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-031.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-031.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/mascotas/CF-031_mi-companero-de-vida.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-032",
+      "titulo": "La pasion escarlata",
+      "categoria": "futbol",
+      "concepto": "america-hincha",
+      "equipo": "America de Cali",
+      "etiquetas": [],
+      "archivo": "disenos/futbol/CF-032_la-pasion-escarlata.webp",
+      "origen": "individual",
+      "fuente": "a_highly_detailed_vibrant_cinematic_3d_style_ill.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-032.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-032.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-032.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/futbol/CF-032_la-pasion-escarlata.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-033",
+      "titulo": "Orgullo verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-hincha",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [],
+      "archivo": "disenos/futbol/CF-033_orgullo-verdolaga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_vibrant_colorful_digital_illus.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        304,
+        867
+      ],
+      "ancho_px": 304,
+      "alto_px": 867,
+      "aspecto": 0.3506,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-033.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-033.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-033.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-033_orgullo-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-034",
+      "titulo": "Mi corazon es azul",
+      "categoria": "futbol",
+      "concepto": "millonarios-hincha",
+      "equipo": "Millonarios FC",
+      "etiquetas": [],
+      "archivo": "disenos/futbol/CF-034_mi-corazon-es-azul.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_vibrant_colorful_digital_illus.png",
+      "panel": 2,
+      "recorte_px": [
+        313,
+        0,
+        610,
+        867
+      ],
+      "ancho_px": 297,
+      "alto_px": 867,
+      "aspecto": 0.3426,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-034.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-034.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-034.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-034_mi-corazon-es-azul.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-035",
+      "titulo": "Amor cardenal en la tribuna",
+      "categoria": "futbol",
+      "concepto": "santa-fe-pareja-estadio",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-035_amor-cardenal-en-la-tribuna.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_vibrant_colorful_digital_illus.png",
+      "panel": 3,
+      "recorte_px": [
+        618,
+        0,
+        918,
+        867
+      ],
+      "ancho_px": 300,
+      "alto_px": 867,
+      "aspecto": 0.346,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-035.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-035.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-035.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-035_amor-cardenal-en-la-tribuna.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-036",
+      "titulo": "La pasion escarlata",
+      "categoria": "futbol",
+      "concepto": "america-hincha",
+      "equipo": "America de Cali",
+      "etiquetas": [],
+      "archivo": "disenos/futbol/CF-036_la-pasion-escarlata.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_vibrant_colorful_digital_illus.png",
+      "panel": 4,
+      "recorte_px": [
+        926,
+        0,
+        1225,
+        867
+      ],
+      "ancho_px": 299,
+      "alto_px": 867,
+      "aspecto": 0.3449,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-036.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-036.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-036.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/futbol/CF-036_la-pasion-escarlata.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-037",
+      "titulo": "Orgullo colombiano",
+      "categoria": "futbol",
+      "concepto": "colombia-hincha",
+      "equipo": "Seleccion Colombia",
+      "etiquetas": [],
+      "archivo": "disenos/futbol/CF-037_orgullo-colombiano.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_highly_detailed_vibrant_colorful_digital_illus.png",
+      "panel": 5,
+      "recorte_px": [
+        1233,
+        0,
+        1536,
+        867
+      ],
+      "ancho_px": 303,
+      "alto_px": 867,
+      "aspecto": 0.3495,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-037.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-037.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-037.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-037_orgullo-colombiano.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-038",
+      "titulo": "Tardes de lluvia y ronroneos",
+      "categoria": "mascotas",
+      "concepto": "gato-negro-lectura",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-038_tardes-de-lluvia-y-ronroneos.webp",
+      "origen": "individual",
+      "fuente": "a_highly_detailed_warmly_lit_cinematic_3d_animat.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-038.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-038.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-038.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-038_tardes-de-lluvia-y-ronroneos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-039",
+      "titulo": "Amor cardenal con perro",
+      "categoria": "futbol",
+      "concepto": "santa-fe-pareja-perro",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-039_amor-cardenal-con-perro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_polished_vibrant_cinematic_3d_animated_cartoon.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        516,
+        515
+      ],
+      "ancho_px": 516,
+      "alto_px": 515,
+      "aspecto": 1.0019,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 64,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-039.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-039.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-039.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-039_amor-cardenal-con-perro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-040",
+      "titulo": "Mi pequeno hincha verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-nino-perro",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "mascotas",
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-040_mi-pequeno-hincha-verdolaga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_polished_vibrant_cinematic_3d_animated_cartoon.png",
+      "panel": 2,
+      "recorte_px": [
+        527,
+        0,
+        1025,
+        515
+      ],
+      "ancho_px": 498,
+      "alto_px": 515,
+      "aspecto": 0.967,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 62,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-040.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-040.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-040.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-040_mi-pequeno-hincha-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-041",
+      "titulo": "La pasion escarlata",
+      "categoria": "futbol",
+      "concepto": "america-hincha",
+      "equipo": "America de Cali",
+      "etiquetas": [],
+      "archivo": "disenos/futbol/CF-041_la-pasion-escarlata.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_polished_vibrant_cinematic_3d_animated_cartoon.png",
+      "panel": 3,
+      "recorte_px": [
+        1035,
+        0,
+        1536,
+        515
+      ],
+      "ancho_px": 501,
+      "alto_px": 515,
+      "aspecto": 0.9728,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 63,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-041.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-041.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-041.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/futbol/CF-041_la-pasion-escarlata.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-042",
+      "titulo": "Amor tiburon",
+      "categoria": "futbol",
+      "concepto": "junior-pareja",
+      "equipo": "Junior de Barranquilla",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-042_amor-tiburon.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_polished_vibrant_cinematic_3d_animated_cartoon.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        524,
+        766,
+        1024
+      ],
+      "ancho_px": 766,
+      "alto_px": 500,
+      "aspecto": 1.532,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 96,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-042.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-042.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-042.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-042_amor-tiburon.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-043",
+      "titulo": "Mi gato vinotinto y oro",
+      "categoria": "futbol",
+      "concepto": "tolima-gato-dueno",
+      "equipo": "Deportes Tolima",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-043_mi-gato-vinotinto-y-oro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_polished_vibrant_cinematic_3d_animated_cartoon.png",
+      "panel": 5,
+      "recorte_px": [
+        777,
+        524,
+        1536,
+        1024
+      ],
+      "ancho_px": 759,
+      "alto_px": 500,
+      "aspecto": 1.518,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 95,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-043.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-043.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-043.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-043_mi-gato-vinotinto-y-oro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-044",
+      "titulo": "Mi companero de vida",
+      "categoria": "mascotas",
+      "concepto": "dueno-golden",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-044_mi-companero-de-vida.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_compilation_style_image_showing_six_se.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        567,
+        453
+      ],
+      "ancho_px": 567,
+      "alto_px": 453,
+      "aspecto": 1.2517,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 71,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-044.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-044.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-044.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/mascotas/CF-044_mi-companero-de-vida.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-045",
+      "titulo": "Siempre a mi lado",
+      "categoria": "mascotas",
+      "concepto": "homenaje-mascota",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-045_siempre-a-mi-lado.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_compilation_style_image_showing_six_se.png",
+      "panel": 2,
+      "recorte_px": [
+        578,
+        0,
+        1145,
+        453
+      ],
+      "ancho_px": 567,
+      "alto_px": 453,
+      "aspecto": 1.2517,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 71,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-045.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-045.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-045.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-045_siempre-a-mi-lado.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-046",
+      "titulo": "Mama mi lugar seguro",
+      "categoria": "familias",
+      "concepto": "madre-hija",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-046_mama-mi-lugar-seguro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_compilation_style_image_showing_six_se.png",
+      "panel": 3,
+      "recorte_px": [
+        0,
+        460,
+        567,
+        912
+      ],
+      "ancho_px": 567,
+      "alto_px": 452,
+      "aspecto": 1.2544,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 71,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-046.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-046.webp",
+        "03_madera": "mockups/03_madera/familias/CF-046.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/familias/CF-046_mama-mi-lugar-seguro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-047",
+      "titulo": "Tu yo y nuestros peludos",
+      "categoria": "parejas",
+      "concepto": "pareja-perro-gato",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-047_tu-yo-y-nuestros-peludos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_compilation_style_image_showing_six_se.png",
+      "panel": 4,
+      "recorte_px": [
+        578,
+        460,
+        1145,
+        912
+      ],
+      "ancho_px": 567,
+      "alto_px": 452,
+      "aspecto": 1.2544,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 71,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-047.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-047.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-047.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/parejas/CF-047_tu-yo-y-nuestros-peludos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-048",
+      "titulo": "Nuestro primer hogar",
+      "categoria": "parejas",
+      "concepto": "primer-hogar",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-048_nuestro-primer-hogar.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_compilation_style_image_showing_six_se.png",
+      "panel": 5,
+      "recorte_px": [
+        0,
+        920,
+        567,
+        1374
+      ],
+      "ancho_px": 567,
+      "alto_px": 454,
+      "aspecto": 1.2489,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 71,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-048.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-048.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-048.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/parejas/CF-048_nuestro-primer-hogar.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-049",
+      "titulo": "Mi primera vez alentando a Colombia",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-colombia",
+      "equipo": "Seleccion Colombia",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-049_mi-primera-vez-alentando-a-colombia.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_compilation_style_image_showing_six_se.png",
+      "panel": 6,
+      "recorte_px": [
+        578,
+        920,
+        1145,
+        1374
+      ],
+      "ancho_px": 567,
+      "alto_px": 454,
+      "aspecto": 1.2489,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 71,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-049.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-049.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-049.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/futbol/CF-049_mi-primera-vez-alentando-a-colombia.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-050",
+      "titulo": "Mi companero de vida",
+      "categoria": "mascotas",
+      "concepto": "dueno-golden",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-050_mi-companero-de-vida.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composed_image_containing_six_distinct.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        461,
+        555
+      ],
+      "ancho_px": 461,
+      "alto_px": 555,
+      "aspecto": 0.8306,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-050.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-050.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-050.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/mascotas/CF-050_mi-companero-de-vida.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-051",
+      "titulo": "Siempre a mi lado",
+      "categoria": "mascotas",
+      "concepto": "homenaje-mascota",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-051_siempre-a-mi-lado.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composed_image_containing_six_distinct.png",
+      "panel": 2,
+      "recorte_px": [
+        471,
+        0,
+        930,
+        555
+      ],
+      "ancho_px": 459,
+      "alto_px": 555,
+      "aspecto": 0.827,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-051.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-051.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-051.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-051_siempre-a-mi-lado.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-052",
+      "titulo": "Mama mi lugar seguro",
+      "categoria": "familias",
+      "concepto": "madre-hija",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-052_mama-mi-lugar-seguro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composed_image_containing_six_distinct.png",
+      "panel": 3,
+      "recorte_px": [
+        940,
+        0,
+        1402,
+        555
+      ],
+      "ancho_px": 462,
+      "alto_px": 555,
+      "aspecto": 0.8324,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-052.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-052.webp",
+        "03_madera": "mockups/03_madera/familias/CF-052.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/familias/CF-052_mama-mi-lugar-seguro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-053",
+      "titulo": "Tu yo y nuestros peludos",
+      "categoria": "parejas",
+      "concepto": "pareja-perro-gato",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-053_tu-yo-y-nuestros-peludos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composed_image_containing_six_distinct.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        564,
+        461,
+        1122
+      ],
+      "ancho_px": 461,
+      "alto_px": 558,
+      "aspecto": 0.8262,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-053.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-053.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-053.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/parejas/CF-053_tu-yo-y-nuestros-peludos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-054",
+      "titulo": "Nuestro primer hogar",
+      "categoria": "parejas",
+      "concepto": "primer-hogar",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-054_nuestro-primer-hogar.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composed_image_containing_six_distinct.png",
+      "panel": 5,
+      "recorte_px": [
+        472,
+        564,
+        930,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 558,
+      "aspecto": 0.8208,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-054.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-054.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-054.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/parejas/CF-054_nuestro-primer-hogar.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-055",
+      "titulo": "Mi primera vez alentando a Colombia",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-colombia",
+      "equipo": "Seleccion Colombia",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-055_mi-primera-vez-alentando-a-colombia.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composed_image_containing_six_distinct.png",
+      "panel": 6,
+      "recorte_px": [
+        940,
+        564,
+        1402,
+        1122
+      ],
+      "ancho_px": 462,
+      "alto_px": 558,
+      "aspecto": 0.828,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-055.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-055.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-055.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/futbol/CF-055_mi-primera-vez-alentando-a-colombia.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-056",
+      "titulo": "Tu tambien me rescataste",
+      "categoria": "mascotas",
+      "concepto": "adopcion-perrito",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-056_tu-tambien-me-rescataste.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_containing_six_independ.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        458,
+        555
+      ],
+      "ancho_px": 458,
+      "alto_px": 555,
+      "aspecto": 0.8252,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-056.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-056.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-056.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-056_tu-tambien-me-rescataste.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-057",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-057_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_containing_six_independ.png",
+      "panel": 2,
+      "recorte_px": [
+        468,
+        0,
+        935,
+        555
+      ],
+      "ancho_px": 467,
+      "alto_px": 555,
+      "aspecto": 0.8414,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-057.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-057.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-057.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-057_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-058",
+      "titulo": "Abuelos nuestro mayor tesoro",
+      "categoria": "familias",
+      "concepto": "abuelos-nietos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-058_abuelos-nuestro-mayor-tesoro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_containing_six_independ.png",
+      "panel": 3,
+      "recorte_px": [
+        944,
+        0,
+        1402,
+        555
+      ],
+      "ancho_px": 458,
+      "alto_px": 555,
+      "aspecto": 0.8252,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-058.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-058.webp",
+        "03_madera": "mockups/03_madera/familias/CF-058.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-058_abuelos-nuestro-mayor-tesoro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-059",
+      "titulo": "Una pasion heredada azul y blanca",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-azul",
+      "equipo": "Club no confirmado",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-059_una-pasion-heredada-azul-y-blanca.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_containing_six_independ.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        563,
+        458,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 559,
+      "aspecto": 0.8193,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. Azul/blanco generico: no atribuir a un equipo concreto. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-059.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-059.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-059.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/futbol/CF-059_una-pasion-heredada-azul-y-blanca.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-060",
+      "titulo": "El rey de la casa",
+      "categoria": "mascotas",
+      "concepto": "gato-rey",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-060_el-rey-de-la-casa.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_containing_six_independ.png",
+      "panel": 5,
+      "recorte_px": [
+        468,
+        563,
+        935,
+        1122
+      ],
+      "ancho_px": 467,
+      "alto_px": 559,
+      "aspecto": 0.8354,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-060.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-060.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-060.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-060_el-rey-de-la-casa.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-061",
+      "titulo": "Mi hermana mi mejor amiga",
+      "categoria": "familias",
+      "concepto": "hermanas-viajeras",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-061_mi-hermana-mi-mejor-amiga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_containing_six_independ.png",
+      "panel": 6,
+      "recorte_px": [
+        944,
+        563,
+        1402,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 559,
+      "aspecto": 0.8193,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-061.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-061.webp",
+        "03_madera": "mockups/03_madera/familias/CF-061.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-061_mi-hermana-mi-mejor-amiga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-062",
+      "titulo": "Tu tambien me rescataste",
+      "categoria": "mascotas",
+      "concepto": "adopcion-perrito",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-062_tu-tambien-me-rescataste.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_made_of_six_separate.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        468,
+        551
+      ],
+      "ancho_px": 468,
+      "alto_px": 551,
+      "aspecto": 0.8494,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-062.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-062.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-062.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-062_tu-tambien-me-rescataste.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-063",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-063_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_made_of_six_separate.png",
+      "panel": 2,
+      "recorte_px": [
+        478,
+        0,
+        936,
+        551
+      ],
+      "ancho_px": 458,
+      "alto_px": 551,
+      "aspecto": 0.8312,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-063.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-063.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-063.webp"
+      },
+      "version": 10,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-063_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-064",
+      "titulo": "Abuelos nuestro mayor tesoro",
+      "categoria": "familias",
+      "concepto": "abuelos-nietos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-064_abuelos-nuestro-mayor-tesoro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_made_of_six_separate.png",
+      "panel": 3,
+      "recorte_px": [
+        946,
+        0,
+        1402,
+        551
+      ],
+      "ancho_px": 456,
+      "alto_px": 551,
+      "aspecto": 0.8276,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-064.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-064.webp",
+        "03_madera": "mockups/03_madera/familias/CF-064.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-064_abuelos-nuestro-mayor-tesoro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-065",
+      "titulo": "Una pasion heredada azul y blanca",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-azul",
+      "equipo": "Club no confirmado",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-065_una-pasion-heredada-azul-y-blanca.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_made_of_six_separate.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        560,
+        471,
+        1122
+      ],
+      "ancho_px": 471,
+      "alto_px": 562,
+      "aspecto": 0.8381,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 59,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. Azul/blanco generico: no atribuir a un equipo concreto. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-065.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-065.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-065.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/futbol/CF-065_una-pasion-heredada-azul-y-blanca.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-066",
+      "titulo": "El rey de la casa",
+      "categoria": "mascotas",
+      "concepto": "gato-rey",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-066_el-rey-de-la-casa.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_made_of_six_separate.png",
+      "panel": 5,
+      "recorte_px": [
+        482,
+        560,
+        936,
+        1122
+      ],
+      "ancho_px": 454,
+      "alto_px": 562,
+      "aspecto": 0.8078,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-066.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-066.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-066.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-066_el-rey-de-la-casa.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-067",
+      "titulo": "Mi hermana mi mejor amiga",
+      "categoria": "familias",
+      "concepto": "hermanas-viajeras",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-067_mi-hermana-mi-mejor-amiga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_image_made_of_six_separate.png",
+      "panel": 6,
+      "recorte_px": [
+        946,
+        560,
+        1402,
+        1122
+      ],
+      "ancho_px": 456,
+      "alto_px": 562,
+      "aspecto": 0.8114,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-067.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-067.webp",
+        "03_madera": "mockups/03_madera/familias/CF-067.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-067_mi-hermana-mi-mejor-amiga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-068",
+      "titulo": "Tu tambien me rescataste",
+      "categoria": "mascotas",
+      "concepto": "adopcion-perrito",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-068_tu-tambien-me-rescataste.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_montage_image_an_overall_2_3_g.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        463,
+        557
+      ],
+      "ancho_px": 463,
+      "alto_px": 557,
+      "aspecto": 0.8312,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-068.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-068.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-068.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-068_tu-tambien-me-rescataste.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-069",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-069_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_montage_image_an_overall_2_3_g.png",
+      "panel": 2,
+      "recorte_px": [
+        470,
+        0,
+        933,
+        557
+      ],
+      "ancho_px": 463,
+      "alto_px": 557,
+      "aspecto": 0.8312,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-069.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-069.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-069.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-069_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-070",
+      "titulo": "Abuelos nuestro mayor tesoro",
+      "categoria": "familias",
+      "concepto": "abuelos-nietos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-070_abuelos-nuestro-mayor-tesoro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_montage_image_an_overall_2_3_g.png",
+      "panel": 3,
+      "recorte_px": [
+        940,
+        0,
+        1402,
+        557
+      ],
+      "ancho_px": 462,
+      "alto_px": 557,
+      "aspecto": 0.8294,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-070.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-070.webp",
+        "03_madera": "mockups/03_madera/familias/CF-070.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-070_abuelos-nuestro-mayor-tesoro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-071",
+      "titulo": "Una pasion heredada azul y blanca",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-azul",
+      "equipo": "Club no confirmado",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-071_una-pasion-heredada-azul-y-blanca.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_montage_image_an_overall_2_3_g.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        564,
+        463,
+        1122
+      ],
+      "ancho_px": 463,
+      "alto_px": 558,
+      "aspecto": 0.8297,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. Azul/blanco generico: no atribuir a un equipo concreto. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-071.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-071.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-071.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/futbol/CF-071_una-pasion-heredada-azul-y-blanca.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-072",
+      "titulo": "El rey de la casa",
+      "categoria": "mascotas",
+      "concepto": "gato-rey",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-072_el-rey-de-la-casa.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_montage_image_an_overall_2_3_g.png",
+      "panel": 5,
+      "recorte_px": [
+        470,
+        564,
+        933,
+        1122
+      ],
+      "ancho_px": 463,
+      "alto_px": 558,
+      "aspecto": 0.8297,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-072.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-072.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-072.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-072_el-rey-de-la-casa.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-073",
+      "titulo": "Mi hermana mi mejor amiga",
+      "categoria": "familias",
+      "concepto": "hermanas-viajeras",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-073_mi-hermana-mi-mejor-amiga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_montage_image_an_overall_2_3_g.png",
+      "panel": 6,
+      "recorte_px": [
+        940,
+        564,
+        1402,
+        1122
+      ],
+      "ancho_px": 462,
+      "alto_px": 558,
+      "aspecto": 0.828,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-073.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-073.webp",
+        "03_madera": "mockups/03_madera/familias/CF-073.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-073_mi-hermana-mi-mejor-amiga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-074",
+      "titulo": "Mision espacial felina",
+      "categoria": "mascotas",
+      "concepto": "gato-astronauta",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-074_mision-espacial-felina.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_output_consisting_of_five_separ.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        460,
+        530
+      ],
+      "ancho_px": 460,
+      "alto_px": 530,
+      "aspecto": 0.8679,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-074.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-074.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-074.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-074_mision-espacial-felina.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-075",
+      "titulo": "Nuestro verano juntos",
+      "categoria": "mascotas",
+      "concepto": "perro-playa",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-075_nuestro-verano-juntos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_output_consisting_of_five_separ.png",
+      "panel": 2,
+      "recorte_px": [
+        471,
+        0,
+        931,
+        530
+      ],
+      "ancho_px": 460,
+      "alto_px": 530,
+      "aspecto": 0.8679,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-075.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-075.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-075.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-075_nuestro-verano-juntos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-076",
+      "titulo": "El pequeno explorador",
+      "categoria": "mascotas",
+      "concepto": "hamster-explorador",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-076_el-pequeno-explorador.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_output_consisting_of_five_separ.png",
+      "panel": 3,
+      "recorte_px": [
+        944,
+        0,
+        1402,
+        530
+      ],
+      "ancho_px": 458,
+      "alto_px": 530,
+      "aspecto": 0.8642,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-076.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-076.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-076.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-076_el-pequeno-explorador.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-077",
+      "titulo": "Un cafe con mi mejor amigo",
+      "categoria": "mascotas",
+      "concepto": "bulldog-cafe",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-077_un-cafe-con-mi-mejor-amigo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_output_consisting_of_five_separ.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        541,
+        703,
+        1122
+      ],
+      "ancho_px": 703,
+      "alto_px": 581,
+      "aspecto": 1.21,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 88,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-077.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-077.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-077.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-077_un-cafe-con-mi-mejor-amigo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-078",
+      "titulo": "Tardes de lluvia y ronroneos",
+      "categoria": "mascotas",
+      "concepto": "gato-negro-lectura",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-078_tardes-de-lluvia-y-ronroneos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_composite_output_consisting_of_five_separ.png",
+      "panel": 5,
+      "recorte_px": [
+        715,
+        541,
+        1402,
+        1122
+      ],
+      "ancho_px": 687,
+      "alto_px": 581,
+      "aspecto": 1.1824,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 86,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-078.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-078.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-078.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-078_tardes-de-lluvia-y-ronroneos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-079",
+      "titulo": "Tu tambien me rescataste",
+      "categoria": "mascotas",
+      "concepto": "adopcion-perrito",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-079_tu-tambien-me-rescataste.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_detailed_prompt_describing_each_of_six.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        458,
+        554
+      ],
+      "ancho_px": 458,
+      "alto_px": 554,
+      "aspecto": 0.8267,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-079.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-079.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-079.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-079_tu-tambien-me-rescataste.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-080",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-080_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_detailed_prompt_describing_each_of_six.png",
+      "panel": 2,
+      "recorte_px": [
+        472,
+        0,
+        930,
+        554
+      ],
+      "ancho_px": 458,
+      "alto_px": 554,
+      "aspecto": 0.8267,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-080.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-080.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-080.webp"
+      },
+      "version": 9,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-080_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-081",
+      "titulo": "Abuelos nuestro mayor tesoro",
+      "categoria": "familias",
+      "concepto": "abuelos-nietos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-081_abuelos-nuestro-mayor-tesoro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_detailed_prompt_describing_each_of_six.png",
+      "panel": 3,
+      "recorte_px": [
+        944,
+        0,
+        1402,
+        554
+      ],
+      "ancho_px": 458,
+      "alto_px": 554,
+      "aspecto": 0.8267,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-081.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-081.webp",
+        "03_madera": "mockups/03_madera/familias/CF-081.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-081_abuelos-nuestro-mayor-tesoro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-082",
+      "titulo": "Una pasion heredada azul y blanca",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-azul",
+      "equipo": "Club no confirmado",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-082_una-pasion-heredada-azul-y-blanca.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_detailed_prompt_describing_each_of_six.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        565,
+        458,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 557,
+      "aspecto": 0.8223,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. Azul/blanco generico: no atribuir a un equipo concreto. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-082.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-082.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-082.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/futbol/CF-082_una-pasion-heredada-azul-y-blanca.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-083",
+      "titulo": "El rey de la casa",
+      "categoria": "mascotas",
+      "concepto": "gato-rey",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-083_el-rey-de-la-casa.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_detailed_prompt_describing_each_of_six.png",
+      "panel": 5,
+      "recorte_px": [
+        472,
+        565,
+        930,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 557,
+      "aspecto": 0.8223,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-083.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-083.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-083.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-083_el-rey-de-la-casa.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-084",
+      "titulo": "Mi hermana mi mejor amiga",
+      "categoria": "familias",
+      "concepto": "hermanas-viajeras",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-084_mi-hermana-mi-mejor-amiga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_single_detailed_prompt_describing_each_of_six.png",
+      "panel": 6,
+      "recorte_px": [
+        944,
+        565,
+        1402,
+        1122
+      ],
+      "ancho_px": 458,
+      "alto_px": 557,
+      "aspecto": 0.8223,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-084.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-084.webp",
+        "03_madera": "mockups/03_madera/familias/CF-084.webp"
+      },
+      "version": 5,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-084_mi-hermana-mi-mejor-amiga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-085",
+      "titulo": "Nuestro verano juntos",
+      "categoria": "mascotas",
+      "concepto": "perro-playa",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-085_nuestro-verano-juntos.webp",
+      "origen": "individual",
+      "fuente": "a_single_highly_detailed_polished_3d_animated.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-085.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-085.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-085.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-085_nuestro-verano-juntos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-086",
+      "titulo": "Nuestro hogar embajador",
+      "categoria": "futbol",
+      "concepto": "millonarios-pareja-perro",
+      "equipo": "Millonarios FC",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-086_nuestro-hogar-embajador.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_cinematic_3d_style_illustration_pixar.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1402,
+        1122
+      ],
+      "ancho_px": 1402,
+      "alto_px": 1122,
+      "aspecto": 1.2496,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 175,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-086.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-086.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-086.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-086_nuestro-hogar-embajador.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-087",
+      "titulo": "Amor cardenal con gato",
+      "categoria": "futbol",
+      "concepto": "santa-fe-pareja-gato",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-087_amor-cardenal-con-gato.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_cinematic_hyper_detailed_3d_animated_i.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-087.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-087.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-087.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 4,
+      "archivo_original_zip": "disenos/futbol/CF-087_amor-cardenal-con-gato.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-088",
+      "titulo": "Amor cardenal con gato",
+      "categoria": "futbol",
+      "concepto": "santa-fe-pareja-gato",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-088_amor-cardenal-con-gato.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_cinematic_hyper_detailed_3d_cartoon_st.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-088.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-088.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-088.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 4,
+      "archivo_original_zip": "disenos/futbol/CF-088_amor-cardenal-con-gato.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-089",
+      "titulo": "Amor cardenal con gato",
+      "categoria": "futbol",
+      "concepto": "santa-fe-pareja-gato",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-089_amor-cardenal-con-gato.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_detailed_3d_animated_cartoon_style_clos.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-089.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-089.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-089.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 4,
+      "archivo_original_zip": "disenos/futbol/CF-089_amor-cardenal-con-gato.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-090",
+      "titulo": "Mi companero de vida",
+      "categoria": "mascotas",
+      "concepto": "dueno-golden",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-090_mi-companero-de-vida.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_detailed_cinematic_3d_cgi_cartoon_styl.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-090.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-090.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-090.webp"
+      },
+      "version": 3,
+      "preferida": false,
+      "versiones_concepto": 5,
+      "archivo_original_zip": "disenos/mascotas/CF-090_mi-companero-de-vida.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-091",
+      "titulo": "Amor embajador en la tribuna",
+      "categoria": "futbol",
+      "concepto": "millonarios-pareja-estadio",
+      "equipo": "Millonarios FC",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-091_amor-embajador-en-la-tribuna.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_3d_cartoon_disney_pixar_st.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        695,
+        561
+      ],
+      "ancho_px": 695,
+      "alto_px": 561,
+      "aspecto": 1.2389,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-091.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-091.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-091.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-091_amor-embajador-en-la-tribuna.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-092",
+      "titulo": "Dos peludos embajadores",
+      "categoria": "futbol",
+      "concepto": "millonarios-perro-gato",
+      "equipo": "Millonarios FC",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-092_dos-peludos-embajadores.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_3d_cartoon_disney_pixar_st.png",
+      "panel": 2,
+      "recorte_px": [
+        709,
+        0,
+        1402,
+        561
+      ],
+      "ancho_px": 693,
+      "alto_px": 561,
+      "aspecto": 1.2353,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-092.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-092.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-092.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-092_dos-peludos-embajadores.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-093",
+      "titulo": "Familia cardenal",
+      "categoria": "futbol",
+      "concepto": "santa-fe-familia",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-093_familia-cardenal.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_3d_cartoon_disney_pixar_st.png",
+      "panel": 3,
+      "recorte_px": [
+        0,
+        574,
+        462,
+        1122
+      ],
+      "ancho_px": 462,
+      "alto_px": 548,
+      "aspecto": 0.8431,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-093.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-093.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-093.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/futbol/CF-093_familia-cardenal.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-094",
+      "titulo": "Un beso verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-pareja-beso",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-094_un-beso-verdolaga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_3d_cartoon_disney_pixar_st.png",
+      "panel": 4,
+      "recorte_px": [
+        474,
+        574,
+        939,
+        1122
+      ],
+      "ancho_px": 465,
+      "alto_px": 548,
+      "aspecto": 0.8485,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-094.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-094.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-094.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-094_un-beso-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-095",
+      "titulo": "Mi pequeno madridista",
+      "categoria": "futbol",
+      "concepto": "real-madrid-nino-perro",
+      "equipo": "Real Madrid",
+      "etiquetas": [
+        "mascotas",
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-095_mi-pequeno-madridista.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_3d_cartoon_disney_pixar_st.png",
+      "panel": 5,
+      "recorte_px": [
+        952,
+        574,
+        1402,
+        1122
+      ],
+      "ancho_px": 450,
+      "alto_px": 548,
+      "aspecto": 0.8212,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 56,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-095.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-095.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-095.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-095_mi-pequeno-madridista.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-096",
+      "titulo": "Amor en la tribuna verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-pareja-estadio",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-096_amor-en-la-tribuna-verdolaga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_cinematic_3d_cartoon_illus.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        462,
+        554
+      ],
+      "ancho_px": 462,
+      "alto_px": 554,
+      "aspecto": 0.8339,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-096.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-096.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-096.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/futbol/CF-096_amor-en-la-tribuna-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-097",
+      "titulo": "Mi golden colombiano",
+      "categoria": "futbol",
+      "concepto": "colombia-perro",
+      "equipo": "Seleccion Colombia",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-097_mi-golden-colombiano.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_cinematic_3d_cartoon_illus.png",
+      "panel": 2,
+      "recorte_px": [
+        473,
+        0,
+        928,
+        554
+      ],
+      "ancho_px": 455,
+      "alto_px": 554,
+      "aspecto": 0.8213,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-097.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-097.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-097.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-097_mi-golden-colombiano.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-098",
+      "titulo": "Familia cardenal",
+      "categoria": "futbol",
+      "concepto": "santa-fe-familia",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-098_familia-cardenal.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_cinematic_3d_cartoon_illus.png",
+      "panel": 3,
+      "recorte_px": [
+        939,
+        0,
+        1402,
+        554
+      ],
+      "ancho_px": 463,
+      "alto_px": 554,
+      "aspecto": 0.8357,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-098.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-098.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-098.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/futbol/CF-098_familia-cardenal.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-099",
+      "titulo": "Mi gato embajador",
+      "categoria": "futbol",
+      "concepto": "millonarios-gato",
+      "equipo": "Millonarios FC",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-099_mi-gato-embajador.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_cinematic_3d_cartoon_illus.png",
+      "panel": 4,
+      "recorte_px": [
+        0,
+        566,
+        462,
+        1122
+      ],
+      "ancho_px": 462,
+      "alto_px": 556,
+      "aspecto": 0.8309,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-099.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-099.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-099.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-099_mi-gato-embajador.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-100",
+      "titulo": "Nuestro amor blaugrana",
+      "categoria": "futbol",
+      "concepto": "barcelona-pareja-beso",
+      "equipo": "FC Barcelona",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-100_nuestro-amor-blaugrana.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_cinematic_3d_cartoon_illus.png",
+      "panel": 5,
+      "recorte_px": [
+        473,
+        566,
+        928,
+        1122
+      ],
+      "ancho_px": 455,
+      "alto_px": 556,
+      "aspecto": 0.8183,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-100.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-100.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-100.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-100_nuestro-amor-blaugrana.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-101",
+      "titulo": "Peludos madridistas",
+      "categoria": "futbol",
+      "concepto": "real-madrid-perro-gato",
+      "equipo": "Real Madrid",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-101_peludos-madridistas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_cinematic_3d_cartoon_illus.png",
+      "panel": 6,
+      "recorte_px": [
+        940,
+        566,
+        1402,
+        1122
+      ],
+      "ancho_px": 462,
+      "alto_px": 556,
+      "aspecto": 0.8309,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-101.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-101.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-101.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-101_peludos-madridistas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-102",
+      "titulo": "Nuestro hogar verdolaga con dos peludos",
+      "categoria": "futbol",
+      "concepto": "nacional-pareja-perro-gato",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-102_nuestro-hogar-verdolaga-con-dos-peludos.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_stylized_3d_cartoon_cuadr.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        694,
+        595
+      ],
+      "ancho_px": 694,
+      "alto_px": 595,
+      "aspecto": 1.1664,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-102.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-102.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-102.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-102_nuestro-hogar-verdolaga-con-dos-peludos.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-103",
+      "titulo": "Amor escarlata",
+      "categoria": "futbol",
+      "concepto": "america-pareja-estadio",
+      "equipo": "America de Cali",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-103_amor-escarlata.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_stylized_3d_cartoon_cuadr.png",
+      "panel": 2,
+      "recorte_px": [
+        708,
+        0,
+        1402,
+        595
+      ],
+      "ancho_px": 694,
+      "alto_px": 595,
+      "aspecto": 1.1664,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 87,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-103.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-103.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-103.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-103_amor-escarlata.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-104",
+      "titulo": "Familia tiburona",
+      "categoria": "futbol",
+      "concepto": "junior-familia",
+      "equipo": "Junior de Barranquilla",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-104_familia-tiburona.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_stylized_3d_cartoon_cuadr.png",
+      "panel": 3,
+      "recorte_px": [
+        0,
+        607,
+        451,
+        1122
+      ],
+      "ancho_px": 451,
+      "alto_px": 515,
+      "aspecto": 0.8757,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 56,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-104.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-104.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-104.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-104_familia-tiburona.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-105",
+      "titulo": "Nuestro hogar blaugrana",
+      "categoria": "futbol",
+      "concepto": "barcelona-pareja-gato",
+      "equipo": "FC Barcelona",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-105_nuestro-hogar-blaugrana.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_stylized_3d_cartoon_cuadr.png",
+      "panel": 4,
+      "recorte_px": [
+        465,
+        607,
+        932,
+        1122
+      ],
+      "ancho_px": 467,
+      "alto_px": 515,
+      "aspecto": 0.9068,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 58,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-105.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-105.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-105.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-105_nuestro-hogar-blaugrana.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-106",
+      "titulo": "Familia tricolor",
+      "categoria": "futbol",
+      "concepto": "colombia-familia",
+      "equipo": "Seleccion Colombia",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-106_familia-tricolor.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_high_detail_stylized_3d_cartoon_cuadr.png",
+      "panel": 5,
+      "recorte_px": [
+        945,
+        607,
+        1402,
+        1122
+      ],
+      "ancho_px": 457,
+      "alto_px": 515,
+      "aspecto": 0.8874,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-106.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-106.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-106.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-106_familia-tricolor.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-107",
+      "titulo": "Amor cardenal con gato",
+      "categoria": "futbol",
+      "concepto": "santa-fe-pareja-gato",
+      "equipo": "Independiente Santa Fe",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-107_amor-cardenal-con-gato.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_highly_detailed_3d_animated_cartoon_sty.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-107.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-107.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-107.webp"
+      },
+      "version": 4,
+      "preferida": false,
+      "versiones_concepto": 4,
+      "archivo_original_zip": "disenos/futbol/CF-107_amor-cardenal-con-gato.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-108",
+      "titulo": "Pasion de generaciones",
+      "categoria": "futbol",
+      "concepto": "junior-abuelo-nieto",
+      "equipo": "Junior de Barranquilla",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-108_pasion-de-generaciones.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_highly_detailed_3d_style_animated_illus.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-108.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-108.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-108.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-108_pasion-de-generaciones.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-109",
+      "titulo": "Nuestro hogar madridista",
+      "categoria": "futbol",
+      "concepto": "real-madrid-pareja-perro",
+      "equipo": "Real Madrid",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-109_nuestro-hogar-madridista.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_highly_detailed_cinematic_3d_animated.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-109.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-109.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-109.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-109_nuestro-hogar-madridista.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-110",
+      "titulo": "Mision espacial felina",
+      "categoria": "mascotas",
+      "concepto": "gato-astronauta",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-110_mision-espacial-felina.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_highly_detailed_cinematic_3d_cgi_style.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-110.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-110.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-110.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 3,
+      "archivo_original_zip": "disenos/mascotas/CF-110_mision-espacial-felina.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-111",
+      "titulo": "Amor en la tribuna verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-pareja-estadio",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-111_amor-en-la-tribuna-verdolaga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_cartoon.png",
+      "panel": 1,
+      "recorte_px": [
+        6,
+        8,
+        460,
+        556
+      ],
+      "ancho_px": 454,
+      "alto_px": 548,
+      "aspecto": 0.8285,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-111.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-111.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-111.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/futbol/CF-111_amor-en-la-tribuna-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-112",
+      "titulo": "Amigos de cuatro patas",
+      "categoria": "mascotas",
+      "concepto": "perro-gato",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-112_amigos-de-cuatro-patas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_cartoon.png",
+      "panel": 2,
+      "recorte_px": [
+        473,
+        8,
+        928,
+        556
+      ],
+      "ancho_px": 455,
+      "alto_px": 548,
+      "aspecto": 0.8303,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-112.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-112.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-112.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-112_amigos-de-cuatro-patas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-113",
+      "titulo": "Un beso al atardecer",
+      "categoria": "parejas",
+      "concepto": "pareja-beso-atardecer",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-113_un-beso-al-atardecer.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_cartoon.png",
+      "panel": 3,
+      "recorte_px": [
+        942,
+        8,
+        1396,
+        556
+      ],
+      "ancho_px": 454,
+      "alto_px": 548,
+      "aspecto": 0.8285,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-113.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-113.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-113.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/parejas/CF-113_un-beso-al-atardecer.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-114",
+      "titulo": "Juntos somos hogar",
+      "categoria": "familias",
+      "concepto": "familia-abrazo",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-114_juntos-somos-hogar.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_cartoon.png",
+      "panel": 4,
+      "recorte_px": [
+        6,
+        570,
+        460,
+        1116
+      ],
+      "ancho_px": 454,
+      "alto_px": 546,
+      "aspecto": 0.8315,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-114.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-114.webp",
+        "03_madera": "mockups/03_madera/familias/CF-114.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/familias/CF-114_juntos-somos-hogar.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-115",
+      "titulo": "Mi pequeno campeon blaugrana",
+      "categoria": "futbol",
+      "concepto": "barcelona-nino-hincha",
+      "equipo": "FC Barcelona",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-115_mi-pequeno-campeon-blaugrana.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_cartoon.png",
+      "panel": 5,
+      "recorte_px": [
+        473,
+        570,
+        928,
+        1116
+      ],
+      "ancho_px": 455,
+      "alto_px": 546,
+      "aspecto": 0.8333,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-115.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-115.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-115.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-115_mi-pequeno-campeon-blaugrana.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-116",
+      "titulo": "Mi pequeno peludo",
+      "categoria": "mascotas",
+      "concepto": "golden-sudadera",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-116_mi-pequeno-peludo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_cartoon.png",
+      "panel": 6,
+      "recorte_px": [
+        942,
+        570,
+        1396,
+        1116
+      ],
+      "ancho_px": 454,
+      "alto_px": 546,
+      "aspecto": 0.8315,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-116.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-116.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-116.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/mascotas/CF-116_mi-pequeno-peludo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-117",
+      "titulo": "Nuestro hogar verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-pareja-gato",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "mascotas",
+        "parejas"
+      ],
+      "archivo": "disenos/futbol/CF-117_nuestro-hogar-verdolaga.webp",
+      "origen": "individual",
+      "fuente": "a_vibrant_highly_detailed_colorful_3d_style_anim.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        1122,
+        1402
+      ],
+      "ancho_px": 1122,
+      "alto_px": 1402,
+      "aspecto": 0.8003,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 140,
+      "calidad": "referencia_alta_relativa",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-117.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-117.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-117.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-117_nuestro-hogar-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-118",
+      "titulo": "Mi companero embajador",
+      "categoria": "futbol",
+      "concepto": "millonarios-dueno-perro",
+      "equipo": "Millonarios FC",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-118_mi-companero-embajador.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_cartoon_3d_cg.png",
+      "panel": 1,
+      "recorte_px": [
+        10,
+        8,
+        461,
+        554
+      ],
+      "ancho_px": 451,
+      "alto_px": 546,
+      "aspecto": 0.826,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 56,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-118.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-118.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-118.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-118_mi-companero-embajador.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-119",
+      "titulo": "Mi companera verdolaga",
+      "categoria": "futbol",
+      "concepto": "nacional-duena-gato",
+      "equipo": "Atletico Nacional",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/futbol/CF-119_mi-companera-verdolaga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_cartoon_3d_cg.png",
+      "panel": 2,
+      "recorte_px": [
+        475,
+        8,
+        931,
+        554
+      ],
+      "ancho_px": 456,
+      "alto_px": 546,
+      "aspecto": 0.8352,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 57,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-119.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-119.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-119.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/futbol/CF-119_mi-companera-verdolaga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-120",
+      "titulo": "Amigos de cuatro patas",
+      "categoria": "mascotas",
+      "concepto": "perro-gato",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-120_amigos-de-cuatro-patas.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_cartoon_3d_cg.png",
+      "panel": 3,
+      "recorte_px": [
+        944,
+        8,
+        1393,
+        554
+      ],
+      "ancho_px": 449,
+      "alto_px": 546,
+      "aspecto": 0.8223,
+      "cercano_4_5": true,
+      "ppp_estimados_encaje_8x10": 56,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-120.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-120.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-120.webp"
+      },
+      "version": 2,
+      "preferida": false,
+      "versiones_concepto": 2,
+      "archivo_original_zip": "disenos/mascotas/CF-120_amigos-de-cuatro-patas.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-121",
+      "titulo": "Mi corazon contigo",
+      "categoria": "parejas",
+      "concepto": "pareja-corazon-manos",
+      "equipo": "",
+      "etiquetas": [
+        "parejas"
+      ],
+      "archivo": "disenos/parejas/CF-121_mi-corazon-contigo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_cartoon_3d_cg.png",
+      "panel": 4,
+      "recorte_px": [
+        9,
+        565,
+        670,
+        1114
+      ],
+      "ancho_px": 661,
+      "alto_px": 549,
+      "aspecto": 1.204,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 83,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-121.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-121.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-121.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/parejas/CF-121_mi-corazon-contigo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-122",
+      "titulo": "Nuestro cumpleanos en familia",
+      "categoria": "familias",
+      "concepto": "familia-cumpleanos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-122_nuestro-cumpleanos-en-familia.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_highly_detailed_colorful_cartoon_3d_cg.png",
+      "panel": 5,
+      "recorte_px": [
+        682,
+        565,
+        1394,
+        1114
+      ],
+      "ancho_px": 712,
+      "alto_px": 549,
+      "aspecto": 1.2969,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 89,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-122.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-122.webp",
+        "03_madera": "mockups/03_madera/familias/CF-122.webp"
+      },
+      "version": 1,
+      "preferida": true,
+      "versiones_concepto": 1,
+      "archivo_original_zip": "disenos/familias/CF-122_nuestro-cumpleanos-en-familia.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-123",
+      "titulo": "Tu tambien me rescataste",
+      "categoria": "mascotas",
+      "concepto": "adopcion-perrito",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/mascotas/CF-123_tu-tambien-me-rescataste.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_polished_3d_style_pixar_like_illustra.png",
+      "panel": 1,
+      "recorte_px": [
+        0,
+        0,
+        558,
+        462
+      ],
+      "ancho_px": 558,
+      "alto_px": 462,
+      "aspecto": 1.2078,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 70,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-123.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-123.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-123.webp"
+      },
+      "version": 6,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-123_tu-tambien-me-rescataste.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-124",
+      "titulo": "Donde empezo todo",
+      "categoria": "parejas",
+      "concepto": "primera-cita",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/parejas/CF-124_donde-empezo-todo.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_polished_3d_style_pixar_like_illustra.png",
+      "panel": 2,
+      "recorte_px": [
+        567,
+        0,
+        1122,
+        462
+      ],
+      "ancho_px": 555,
+      "alto_px": 462,
+      "aspecto": 1.2013,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 69,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/parejas/CF-124.webp",
+        "02_hogar": "mockups/02_hogar/parejas/CF-124.webp",
+        "03_madera": "mockups/03_madera/parejas/CF-124.webp"
+      },
+      "version": 11,
+      "preferida": false,
+      "versiones_concepto": 11,
+      "archivo_original_zip": "disenos/parejas/CF-124_donde-empezo-todo.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-125",
+      "titulo": "Abuelos nuestro mayor tesoro",
+      "categoria": "familias",
+      "concepto": "abuelos-nietos",
+      "equipo": "",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/familias/CF-125_abuelos-nuestro-mayor-tesoro.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_polished_3d_style_pixar_like_illustra.png",
+      "panel": 3,
+      "recorte_px": [
+        0,
+        470,
+        558,
+        927
+      ],
+      "ancho_px": 558,
+      "alto_px": 457,
+      "aspecto": 1.221,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 70,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-125.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-125.webp",
+        "03_madera": "mockups/03_madera/familias/CF-125.webp"
+      },
+      "version": 6,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-125_abuelos-nuestro-mayor-tesoro.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-126",
+      "titulo": "Una pasion heredada azul y blanca",
+      "categoria": "futbol",
+      "concepto": "padre-hijo-azul",
+      "equipo": "Club no confirmado",
+      "etiquetas": [
+        "familias"
+      ],
+      "archivo": "disenos/futbol/CF-126_una-pasion-heredada-azul-y-blanca.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_polished_3d_style_pixar_like_illustra.png",
+      "panel": 4,
+      "recorte_px": [
+        567,
+        470,
+        1122,
+        927
+      ],
+      "ancho_px": 555,
+      "alto_px": 457,
+      "aspecto": 1.2144,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 69,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "pendiente",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. Verificar escudo, camiseta y permisos de uso comercial; no se certifica fidelidad oficial. Azul/blanco generico: no atribuir a un equipo concreto. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/futbol/CF-126.webp",
+        "02_hogar": "mockups/02_hogar/futbol/CF-126.webp",
+        "03_madera": "mockups/03_madera/futbol/CF-126.webp"
+      },
+      "version": 6,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/futbol/CF-126_una-pasion-heredada-azul-y-blanca.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-127",
+      "titulo": "El rey de la casa",
+      "categoria": "mascotas",
+      "concepto": "gato-rey",
+      "equipo": "",
+      "etiquetas": [
+        "mascotas"
+      ],
+      "archivo": "disenos/mascotas/CF-127_el-rey-de-la-casa.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_polished_3d_style_pixar_like_illustra.png",
+      "panel": 5,
+      "recorte_px": [
+        0,
+        935,
+        558,
+        1402
+      ],
+      "ancho_px": 558,
+      "alto_px": 467,
+      "aspecto": 1.1949,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 70,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/mascotas/CF-127.webp",
+        "02_hogar": "mockups/02_hogar/mascotas/CF-127.webp",
+        "03_madera": "mockups/03_madera/mascotas/CF-127.webp"
+      },
+      "version": 6,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/mascotas/CF-127_el-rey-de-la-casa.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "id": "CF-128",
+      "titulo": "Mi hermana mi mejor amiga",
+      "categoria": "familias",
+      "concepto": "hermanas-viajeras",
+      "equipo": "",
+      "etiquetas": [],
+      "archivo": "disenos/familias/CF-128_mi-hermana-mi-mejor-amiga.webp",
+      "origen": "recorte_collage",
+      "fuente": "a_vibrant_polished_3d_style_pixar_like_illustra.png",
+      "panel": 6,
+      "recorte_px": [
+        567,
+        935,
+        1122,
+        1402
+      ],
+      "ancho_px": 555,
+      "alto_px": 467,
+      "aspecto": 1.1884,
+      "cercano_4_5": false,
+      "ppp_estimados_encaje_8x10": 69,
+      "calidad": "referencia_recortada",
+      "apto_impresion_300ppp": false,
+      "validacion_equipo": "no_aplica",
+      "notas": "Recorte de collage; no es original de resolucion completa. Proporcion diferente de 4:5; usar encaje con margen o regenerar, nunca deformar. No se ha realizado prueba de impresion fisica.",
+      "mockups": {
+        "01_estudio": "mockups/01_estudio/familias/CF-128.webp",
+        "02_hogar": "mockups/02_hogar/familias/CF-128.webp",
+        "03_madera": "mockups/03_madera/familias/CF-128.webp"
+      },
+      "version": 6,
+      "preferida": false,
+      "versiones_concepto": 6,
+      "archivo_original_zip": "disenos/familias/CF-128_mi-hermana-mi-mejor-amiga.png",
+      "formato_web": "webp",
+      "archivo_web_compresion": "con perdida, dimensiones originales conservadas",
+      "mockup_web_px": [
+        1000,
+        1000
+      ]
+    }
+  ]
+}
