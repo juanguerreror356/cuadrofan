@@ -10,7 +10,7 @@
 
 Uso: python3 tools/video_historia.py videos/historias/pareja_perro.json --voz voz.onnx
 """
-import json, math, random, subprocess, sys, tempfile, wave
+import json, re, math, random, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps, ImageFont
@@ -659,9 +659,11 @@ def main():
             frame.save(carpeta / 'miniatura.jpg', quality=90)
         if fi % 300 == 0: print(f'  {fi}/{total}', flush=True)
     ff.stdin.close(); ff.wait()
-    # loudnorm de una pasada queda ~1,3 dB bajo; ajuste fino a ~-14 LUFS con limitador (pico < -0,5 dBFS)
+    # loudnorm de una pasada no clava el objetivo; se mide y se ajusta a ~-14 LUFS con limitador (pico < -0,5 dBFS)
+    medida = subprocess.run(['ffmpeg', '-nostats', '-i', str(out), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    integrada = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', medida)[-1])
     tmp_out = TMP / 'ajuste.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-c:v', 'copy', '-af', 'volume=1.4dB,alimiter=limit=0.89:level=false',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-c:v', 'copy', '-af', f'volume={-14 - integrada:.2f}dB,alimiter=limit=0.89:level=false',
                     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(tmp_out)], check=True)
     tmp_out.replace(out)
     hoja = Image.new('RGB', (270 * 5 + 40, 520), (20, 20, 24))

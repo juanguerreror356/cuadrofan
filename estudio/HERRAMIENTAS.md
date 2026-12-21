@@ -26,3 +26,5 @@ Fuentes:
 - [Remotion pricing](https://www.remotion.dev/docs/license/pricing), [Remotion 5.0 changes](https://www.remotion.dev/docs/license/5-0-changes)
 - [HyperFrames](https://github.com/heygen-com/hyperframes)
 - [piper-voices es_MX](https://huggingface.co/rhasspy/piper-voices/tree/main/es)
+
+- 21 dic 2026: con Hugging Face habilitado (huggingface.co + us.aws.cdn.hf.co) quedan disponibles las voces Piper es_MX `claude-high` y `ald-medium`. Se guardan en el scratchpad (63 MB cada una), no en git. Descarga: `https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/<voz>/<calidad>/<archivo>.onnx` + `.onnx.json`.

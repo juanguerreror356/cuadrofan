@@ -29,3 +29,10 @@ Corregido en esta ronda: el fotograma 0 de C salía en blanco y ninguna variante
   2. Fotos con permiso de un pedido real y su ilustración entregada.
   3. Una foto real del cuadro físico y del kit del mismo diseño.
 - Costo de producción: $0. Todo es local y de código abierto: Piper TTS, u2netp (Apache-2.0), Unbounded (OFL) y ffmpeg.
+
+## Actualización: voz es_MX (21 dic 2026)
+- Sebastián autorizó huggingface.co y us.aws.cdn.hf.co.
+- Se descargaron las voces Piper `es_MX-claude-high` y `es_MX-ald-medium`. Son gratis y locales.
+- Se re-renderizó la variante C con `es_MX-claude-high`: 21,4 s y -14,0 LUFS. La versión anterior quedó en `..._C_transformacion_voz_carlfm/`.
+- El motor ahora mide el loudness y ajusta la ganancia automáticamente.
+- El puntaje de audio queda pendiente de que Sebastián escuche las muestras (`videos/salida/muestras_voz/`). No se sube la nota sin esa escucha.
