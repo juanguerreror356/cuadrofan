@@ -1,0 +1,38 @@
+{
+  "titulo": "De foto a película",
+  "salida": "piloto_pareja_perro_25s",
+  "aviso": "Prototipo · fotos de ejemplo",
+  "velocidad": 0.86,
+  "hipotesis": {
+    "publico": "Parejas con mascota, 22-40 años, Colombia",
+    "emocion": "Ternura y sorpresa por el parecido",
+    "ocasion": "Aniversario o regalo sin fecha",
+    "objecion": "¿Se va a parecer a nosotros?",
+    "prueba": "Foto real contra ilustración con barra, sin cortes",
+    "accion": "Escribir por WhatsApp con su foto"
+  },
+  "ganchos": {
+    "A_identificacion": {"tipo": "foto_cam", "mov": [2.1, 1.9, 0.58, 0.64, 0.58, 0.62], "fx": "punch",
+      "texto": "Tu perro | sale en todas | tus fotos… | pero nunca | como *protagonista.*"},
+    "B_curiosidad": {"tipo": "foto_cam", "mov": [1.0, 1.45, 0.50, 0.45, 0.50, 0.40], "fx": "shake",
+      "texto": "Esta foto | tiene un *secreto.* | Mírala | bien."},
+    "C_transformacion": {"tipo": "vida", "mov": [1.25, 1.1, 0.5, 0.42, 0.5, 0.42], "fx": "flash", "corazones": true,
+      "texto": "Esta foto… | ahora es | una *película.*"}
+  },
+  "escenas": [
+    {"tipo": "foto_cam", "mov": [1.05, 1.25, 0.30, 0.45, 0.62, 0.42], "fx": "whip",
+     "texto": "Un domingo, | un sofá | y tres | que se *quieren.*"},
+    {"tipo": "boceto_esc", "min": 3.6,
+     "texto": "La volvemos | a *dibujar,* | trazo | por trazo."},
+    {"tipo": "vida", "mov": [1.2, 1.35, 0.5, 0.42, 0.5, 0.38], "fx": "flash", "corazones": true,
+     "texto": "Y la foto | cobra *vida.*"},
+    {"tipo": "comparar", "fx": "whip", "ty": 960, "min": 3.0,
+     "texto": "Mismos *rizos.* | La misma | *sonrisa.*"},
+    {"tipo": "marco", "armar": true, "ty": 1600, "min": 1.8,
+     "texto": "Te llega | *enmarcada,*"},
+    {"tipo": "kit", "fx": "whip", "ty": 1560, "min": 2.0,
+     "texto": "con hoja | para *colorear* | y *stickers.*"},
+    {"tipo": "final", "fx": "flash", "final": true, "ty": 1250,
+     "texto": "¿Cuál es | *tu historia?*"}
+  ]
+}
