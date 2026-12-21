@@ -14,7 +14,7 @@ const state = {category:'mascotas', designId:'H-globo-golden', occasion:'', phra
 let catalog = [], listings = [], filtered = [], pageNumber = 0, galleryCategory = 'todos', club = 'todos', onlyFavorites = false, scene = null, worldView = 'front', presentation = [], toastTimer;
 const favorites = new Set(Array.isArray(readStorage(FAVORITES_KEY, [])) ? readStorage(FAVORITES_KEY, []) : []);
 const dialog = $('#studio-modal');
-const pageSize = 4;
+const pageSize = 12;
 const findDesign = id => catalog.find(design => design.id === id);
 const currentDesign = () => findDesign(state.designId);
 const currentPhoto = () => state.photos[state.activePhoto] ?? state.photos[0];
@@ -164,12 +164,12 @@ function renderCatalog() {
   const words = query.split(/\s+/).filter(Boolean);
   filtered = catalog.filter(design => (galleryCategory === 'todos' || design.category === galleryCategory) && (club === 'todos' || design.club === club) && (!onlyFavorites || favorites.has(design.id)) && words.every(word => searchCorpus(design).includes(word)));
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize)); pageNumber = Math.min(pageNumber, pages - 1);
-  const visible = filtered.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize);
+  const visible = filtered.slice(0, (pageNumber + 1) * pageSize);
   $('#design-grid').innerHTML = visible.map(design => `<article class="design-card"><div class="design-picture ${design.framed ? 'is-framed' : ''}"><button type="button" class="design-preview" data-design="${design.id}" aria-label="Personalizar: ${escapeHTML(design.title)}"><img src="${design.art}" alt="Ilustración de referencia: ${escapeHTML(design.title)}" width="750" height="960" loading="lazy" decoding="async"></button><span class="design-tag">${escapeHTML(categories[design.category])}</span><button type="button" class="design-favorite" data-favorite="${design.id}" aria-pressed="${favorites.has(design.id)}" aria-label="${favorites.has(design.id) ? 'Quitar de guardadas' : 'Guardar'}: ${escapeHTML(design.title)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><button type="button" class="design-select" data-design="${design.id}" aria-label="Elegir ${escapeHTML(design.title)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="design-meta"><div><h3>${escapeHTML(design.title)}</h3><p>Tu foto. Tu propia versión.</p></div><span>20 × 25 cm</span></div></article>`).join('');
   $('#design-grid').setAttribute('aria-busy', 'false'); $('#design-grid').hidden = !visible.length;
   $('#catalog-empty').hidden = !!visible.length;
   $('#catalog-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'historia' : 'historias'}${query ? ' para tu búsqueda' : ' para hacer tuyas'}`;
-  $('#catalog-page').textContent = `${pageNumber + 1} / ${pages}`;
+  $('#catalog-page').textContent = `Viendo ${visible.length} de ${filtered.length}`; $('#catalog-next').textContent = `Ver ${Math.min(pageSize, filtered.length - visible.length)} diseños más`;
   $('#catalog-prev').disabled = pageNumber === 0; $('#catalog-next').disabled = pageNumber >= pages - 1;
   $$('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === galleryCategory)));
   $('.club-filter').hidden = galleryCategory !== 'futbol';
@@ -210,7 +210,7 @@ function bindEvents() {
   $('#club-filter').addEventListener('change', e => {club = e.target.value; pageNumber = 0; renderCatalog();});
   $('#favorites-filter').addEventListener('click', () => {onlyFavorites = !onlyFavorites; pageNumber = 0; renderCatalog();});
   $('#design-grid').addEventListener('click', e => {const favorite = e.target.closest('[data-favorite]'), design = e.target.closest('[data-design]'); if(favorite) {const id = favorite.dataset.favorite; favorites.has(id) ? favorites.delete(id) : favorites.add(id); saveFavorites(); renderCatalog();} else if(design) chooseDesign(design.dataset.design,{open:true});});
-  for(const [id,delta] of [['catalog-prev',-1],['catalog-next',1]]) $(`#${id}`).addEventListener('click', () => {pageNumber += delta; renderCatalog(); $('#design-grid').scrollIntoView({behavior:reducedMotion ? 'instant' : 'smooth',block:'start'});});
+  for(const [id,delta] of [['catalog-prev',-1],['catalog-next',1]]) $(`#${id}`).addEventListener('click', () => {pageNumber += delta; renderCatalog();});
   $$('[data-transformation]').forEach(button => button.addEventListener('click', () => {const item = compareExamples[button.dataset.transformation]; $('#compare-before').src = item.before; $('#compare-after').src = item.after; $('#compare-before').alt = `Fotografía de referencia: ${item.label}`; $('#compare-after').alt = `Ilustración de referencia: ${item.label}`; $$('[data-transformation]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));}));
   $('#comparison-range').addEventListener('input', e => {$('#comparison').style.setProperty('--split', `${e.target.value}%`); e.target.setAttribute('aria-valuetext', `${e.target.value}% fotografía y ${100 - e.target.value}% ilustración`);});
   $$('[data-world-view]').forEach(button => button.addEventListener('click', () => setWorldView(button.dataset.worldView)));

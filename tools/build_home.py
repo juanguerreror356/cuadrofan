@@ -8,6 +8,7 @@ Uso: python3 tools/build_home.py [--produccion]
 """
 import json, re, shutil, sys, html
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'fuente_home'
@@ -79,6 +80,16 @@ def main():
     for a in ('globo-golden', 'pareja-brindis', 'papa-hijo-cumple', 'hincha-millos'):
         t = t.replace(f"'{a}'", f"'H-{a}'")
     t = t.replace("design.id.startsWith('gato')", "design.id.includes('gato')")
+    # galería: 12 por tanda y botón "Ver más" (antes carrusel de 4 en 28 páginas)
+    cambios = [("const pageSize = 4;", "const pageSize = 12;"),
+               ("const visible = filtered.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize);",
+                "const visible = filtered.slice(0, (pageNumber + 1) * pageSize);"),
+               ("$('#catalog-page').textContent = `${pageNumber + 1} / ${pages}`;",
+                "$('#catalog-page').textContent = `Viendo ${visible.length} de ${filtered.length}`; $('#catalog-next').textContent = `Ver ${Math.min(pageSize, filtered.length - visible.length)} diseños más`;"),
+               (" renderCatalog(); $('#design-grid').scrollIntoView({behavior:reducedMotion ? 'instant' : 'smooth',block:'start'});});", " renderCatalog();});")]
+    for a, b in cambios:
+        assert a in t, a
+        t = t.replace(a, b)
     st.write_text(t, encoding='utf-8')
 
     cat = catalogo_prototipo()
@@ -142,6 +153,22 @@ def main():
     h = h.replace('<footer class="site-footer">', explora + '<footer class="site-footer">', 1)
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
                   '<script src="/assets/eventos.js"></script>\n  <script type="module" src="js/cuadrofan-studio.js"></script>', 1)
+    # contenido recuperado de la portada clásica: colecciones, fútbol, galería completa, ambientes, publicaciones
+    import home_secciones as HS
+    m = re.search(r'\s*<section class="story".*?</section>', h, flags=re.S)
+    story = m.group(0); h = h.replace(story, '', 1)
+    h = h.replace('<section class="collection section-pad" id="disenos"',
+                  HS.colecciones(cat) + HS.futbol(cat, S['whatsapp']) + '<section class="collection section-pad" id="disenos"', 1)
+    # el recorrido 3D va después de la galería: primero producto, luego la experiencia
+    h = h.replace('<section class="transformation section-pad" id="transformacion"', story.strip() + '\n    <section class="transformation section-pad" id="transformacion"', 1)
+    h = h.replace('<section class="finish section-pad" id="crear">', HS.ambientes() + HS.publicaciones(json.loads((SRC / 'data' / 'publicaciones.json').read_text(encoding='utf-8')), cat, S['redes']) + '<section class="finish section-pad" id="crear">', 1)
+    h, k = re.subn(r'<div class="catalog-pagination">.*?</div>',
+                   '<div class="catalog-pagination cf-mas"><span id="catalog-page" aria-live="polite"></span><button type="button" id="catalog-prev" hidden></button><button type="button" class="cf-btn" id="catalog-next">Ver más diseños</button></div>', h, count=1, flags=re.S)
+    assert k == 1
+    h = h.replace('<a href="#disenos">Los universos</a>', '<a href="#colecciones">Colecciones</a><a href="#futbol">Fútbol</a>', 1)
+    h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
+                  '<script type="module" src="js/cuadrofan-studio.js"></script>\n  <script type="module" src="js/cuadrofan-portada.js"></script>', 1)
+    (WEB / 'js' / 'cuadrofan-portada.js').write_text(HS.JS, encoding='utf-8')
     (WEB / 'index.html').write_text(h, encoding='utf-8')
 
     css = WEB / 'css' / 'cuadrofan-studio.css'
@@ -151,7 +178,9 @@ def main():
 .cf-explora h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8bd7b;margin:0 0 12px}
 .cf-explora a{display:block;padding:4px 0;font-size:13px;color:var(--muted)}.cf-explora a:hover{color:var(--paper)}
 @media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}
-''', encoding='utf-8')
+#catalog-next:disabled{display:none}.catalog-pagination.cf-mas{gap:16px;align-items:center}#catalog-page{color:#6b6b70;font-size:13px}
+.story{height:380vh}@media(max-width:760px){.story{height:420vh}}
+''' + HS.CSS, encoding='utf-8')
     if faltantes:
         print('AVISO imágenes sin equivalente:', sorted(faltantes))
     print(f"Portada 3D {'PRODUCCION' if PROD else 'VISTA PREVIA'}: {len(cat)} diseños, {len(clubes)} clubes, {len(hist)} historias en el recorrido")
