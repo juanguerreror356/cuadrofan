@@ -55,7 +55,10 @@ def slug(s):
 def catalogo_prototipo():
     out = []
     for i in ITEMS:
-        if i.get('imagen'):
+        thumb = WEB / 'assets' / 'banco' / 'thumbs' / f"{i['id']}.webp"
+        if i['id'].startswith('B-') and thumb.exists():
+            art, framed = f"/assets/banco/thumbs/{i['id']}.webp", False
+        elif i.get('imagen'):
             art, framed = i['imagen'], False
         else:
             art, framed = i['mockup'], True
@@ -81,12 +84,13 @@ def main():
         t = t.replace(f"'{a}'", f"'H-{a}'")
     t = t.replace("design.id.startsWith('gato')", "design.id.includes('gato')")
     # galería: 12 por tanda y botón "Ver más" (antes carrusel de 4 en 28 páginas)
-    cambios = [("const pageSize = 4;", "const pageSize = 12;"),
+    cambios = [("const pageSize = 4;", "const pageSize = 8;"),
                ("const visible = filtered.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize);",
                 "const visible = filtered.slice(0, (pageNumber + 1) * pageSize);"),
                ("$('#catalog-page').textContent = `${pageNumber + 1} / ${pages}`;",
                 "$('#catalog-page').textContent = `Viendo ${visible.length} de ${filtered.length}`; $('#catalog-next').textContent = `Ver ${Math.min(pageSize, filtered.length - visible.length)} diseños más`;"),
                (" renderCatalog(); $('#design-grid').scrollIntoView({behavior:reducedMotion ? 'instant' : 'smooth',block:'start'});});", " renderCatalog();});")]
+    cambios.append(("const compareExamples = {", "const compareExamples = {\n  'pareja-perro':{before:'/assets/transformacion-pareja-perro-antes.webp',after:'/assets/transformacion-pareja-perro-despues.webp',label:'pareja con su perro'},"))
     for a, b in cambios:
         assert a in t, a
         t = t.replace(a, b)
@@ -136,7 +140,7 @@ def main():
 
     # navegación: catálogo, regalos y buscador
     h = h.replace('<nav class="desktop-nav" aria-label="Principal"><a href="#disenos">Los universos</a>',
-                  '<nav class="desktop-nav" aria-label="Principal"><a href="/catalogo/">Catálogo</a><a href="/regalos/">Regalos</a><a href="#disenos">Los universos</a>', 1)
+                  '<nav class="desktop-nav" aria-label="Principal"><a href="#disenos">Diseños</a><a href="#transformacion">Antes y después</a><a href="#kit">El kit</a><a href="#crear">Cómo pedir</a><a href="/regalos/">Regalos</a></nav><!--', 1)
     h = h.replace('<a href="#preguntas">Preguntas frecuentes</a>',
                   '<a href="/catalogo/">Catálogo completo</a><a href="/regalos/buscador/">Buscador de regalos</a><a href="/regalos/">Regalos por ocasión</a><a href="#preguntas">Preguntas frecuentes</a>', 1)
 
@@ -148,39 +152,51 @@ def main():
               ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]),
               ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'),
                          ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
+    import home_secciones as HS
+    PUBS = json.loads((SRC / 'data' / 'publicaciones.json').read_text(encoding='utf-8'))
     explora = ('<nav class="cf-explora" aria-label="Explora CuadroFan"><div class="in">' + ''.join(
-        f'<div><h2>{t}</h2>' + ''.join(f'<a href="{a}">{e(b)}</a>' for a, b in ls) + '</div>' for t, ls in grupos) + '</div></nav>\n  ')
+        f'<div><h2>{t}</h2>' + ''.join(f'<a href="{a}">{e(b)}</a>' for a, b in ls) + '</div>' for t, ls in grupos)
+        + HS.explora_compra(PUBS, S['redes']) + '</div></nav>\n  ')
     h = h.replace('<footer class="site-footer">', explora + '<footer class="site-footer">', 1)
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
                   '<script src="/assets/eventos.js"></script>\n  <script type="module" src="js/cuadrofan-studio.js"></script>', 1)
-    # contenido recuperado de la portada clásica: colecciones, fútbol, galería completa, ambientes, publicaciones
-    import home_secciones as HS
-    m = re.search(r'\s*<section class="story".*?</section>', h, flags=re.S)
-    story = m.group(0); h = h.replace(story, '', 1)
-    h = h.replace('<section class="collection section-pad" id="disenos"',
-                  HS.colecciones(cat) + HS.futbol(cat, S['whatsapp']) + '<section class="collection section-pad" id="disenos"', 1)
-    # el recorrido 3D va después de la galería: primero producto, luego la experiencia
-    h = h.replace('<section class="transformation section-pad" id="transformacion"', story.strip() + '\n    <section class="transformation section-pad" id="transformacion"', 1)
-    h = h.replace('<section class="finish section-pad" id="crear">', HS.ambientes() + HS.publicaciones(json.loads((SRC / 'data' / 'publicaciones.json').read_text(encoding='utf-8')), cat, S['redes']) + '<section class="finish section-pad" id="crear">', 1)
+    # portada compacta v2: sin recorrido por capítulos (alargaba el scroll); colecciones + fútbol + galería en un bloque
+    h = re.sub(r'<!--<a href="#transformacion">La transformación</a><a href="#kit">El kit</a></nav>', '', h, count=1)
+    h, k = re.subn(r'\s*<section class="story".*?</section>', '', h, count=1, flags=re.S); assert k == 1
+    h = h.replace('\n<script type="module" src="js/cuadrofan-historia.js"></script>', '')
+    h = h.replace('<a href="#disenos">Los universos</a><a href="#transformacion">La transformación</a>', '<a href="#disenos">Diseños</a><a href="#transformacion">Antes y después</a><a href="#crear">Cómo pedir</a>', 1)
+    h, k = re.subn(r'<p class="eyebrow"><span></span>TUS FOTOS\. NUESTRA IMAGINACIÓN\.</p><h1 id="hero-title">.*?</h1>',
+                   '<p class="eyebrow"><span></span>TU MASCOTA · TU PAREJA · TU FAMILIA · TU EQUIPO</p><h1 id="hero-title">Historias que sí puedes <em>enmarcar.</em></h1>', h, count=1, flags=re.S); assert k == 1
+    h = h.replace('<p class="hero-price">', HS.hero_categorias(cat) + '<p class="hero-price">', 1)
+    h = h.replace('<div class="design-grid" id="design-grid"', HS.chips_equipos(cat) + '<div class="design-grid" id="design-grid"', 1)
     h, k = re.subn(r'<div class="catalog-pagination">.*?</div>',
-                   '<div class="catalog-pagination cf-mas"><span id="catalog-page" aria-live="polite"></span><button type="button" id="catalog-prev" hidden></button><button type="button" class="cf-btn" id="catalog-next">Ver más diseños</button></div>', h, count=1, flags=re.S)
+                   '<div class="catalog-pagination cf-mas"><span id="catalog-page" aria-live="polite"></span><button type="button" id="catalog-prev" hidden></button><button type="button" class="cf-btn" id="catalog-next">Ver más diseños</button><a class="cf-ver-todo" href="/catalogo/">Ver los ' + str(len(cat)) + ' en el catálogo ↗</a></div>', h, count=1, flags=re.S)
     assert k == 1
-    h = h.replace('<a href="#disenos">Los universos</a>', '<a href="#colecciones">Colecciones</a><a href="#futbol">Fútbol</a>', 1)
+    h, k = re.subn(r'<h2 id="collection-title">.*?</h2>', '<h2 id="collection-title">Elige tu <em>historia.</em></h2>', h, count=1, flags=re.S); assert k == 1
+    h = h.replace('<button type="button" data-transformation="mascotas" aria-pressed="true">',
+                  '<button type="button" data-transformation="pareja-perro" aria-pressed="true">Pareja + perro</button><button type="button" data-transformation="mascotas" aria-pressed="false">', 1)
+    h, k = re.subn(r'<img id="compare-after" src="[^"]*" alt="[^"]*"', '<img id="compare-after" src="/assets/transformacion-pareja-perro-despues.webp" alt="Ilustración de referencia de una pareja con su perro"', h, count=1); assert k == 1
+    h, k = re.subn(r'<img id="compare-before" src="[^"]*" alt="[^"]*"', '<img id="compare-before" src="/assets/transformacion-pareja-perro-antes.webp" alt="Fotografía de referencia de una pareja con su perro"', h, count=1); assert k == 1
+    h, k = re.subn(r'<h2 id="transformation-title">.*?</h2>', '<h2 id="transformation-title">De tu foto<br>a <em>tu película.</em></h2>', h, count=1, flags=re.S); assert k == 1
+    h = h.replace('<span class="comparison-label before">Tu foto</span><span class="comparison-label after">Otra historia</span>',
+                  '<span class="comparison-label before">Foto real</span><span class="comparison-label after">Ilustración CuadroFan</span>', 1)
+    h = h.replace('<div class="kit-price">', HS.ambientes_mini() + '<div class="kit-price">', 1)
+    h, k = re.subn(r'<section class="finish section-pad" id="crear">.*?</section>\s*', HS.pasos(S['whatsapp']), h, count=1, flags=re.S); assert k == 1
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
                   '<script type="module" src="js/cuadrofan-studio.js"></script>\n  <script type="module" src="js/cuadrofan-portada.js"></script>', 1)
-    (WEB / 'js' / 'cuadrofan-portada.js').write_text(HS.JS, encoding='utf-8')
+    (WEB / 'js' / 'cuadrofan-portada.js').write_text(HS.JS2, encoding='utf-8')
     (WEB / 'index.html').write_text(h, encoding='utf-8')
 
     css = WEB / 'css' / 'cuadrofan-studio.css'
     css.write_text(css.read_text(encoding='utf-8') + '''
 .cf-explora{background:var(--ink);border-top:1px solid var(--line);padding:46px var(--page) 30px}
-.cf-explora .in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cf-explora .in{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
 .cf-explora h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8bd7b;margin:0 0 12px}
 .cf-explora a{display:block;padding:4px 0;font-size:13px;color:var(--muted)}.cf-explora a:hover{color:var(--paper)}
 @media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}
 #catalog-next:disabled{display:none}.catalog-pagination.cf-mas{gap:16px;align-items:center}#catalog-page{color:#6b6b70;font-size:13px}
-.story{height:380vh}@media(max-width:760px){.story{height:420vh}}
-''' + HS.CSS, encoding='utf-8')
+.cf-ver-todo{font-size:13px;font-weight:700;color:#141414;text-decoration:underline}
+''' + HS.THEME, encoding='utf-8')
     if faltantes:
         print('AVISO imágenes sin equivalente:', sorted(faltantes))
     print(f"Portada 3D {'PRODUCCION' if PROD else 'VISTA PREVIA'}: {len(cat)} diseños, {len(clubes)} clubes, {len(hist)} historias en el recorrido")

@@ -14,7 +14,7 @@ const state = {category:'mascotas', designId:'H-globo-golden', occasion:'', phra
 let catalog = [], listings = [], filtered = [], pageNumber = 0, galleryCategory = 'todos', club = 'todos', onlyFavorites = false, scene = null, worldView = 'front', presentation = [], toastTimer;
 const favorites = new Set(Array.isArray(readStorage(FAVORITES_KEY, [])) ? readStorage(FAVORITES_KEY, []) : []);
 const dialog = $('#studio-modal');
-const pageSize = 12;
+const pageSize = 8;
 const findDesign = id => catalog.find(design => design.id === id);
 const currentDesign = () => findDesign(state.designId);
 const currentPhoto = () => state.photos[state.activePhoto] ?? state.photos[0];
@@ -177,6 +177,7 @@ function renderCatalog() {
 }
 
 const compareExamples = {
+  'pareja-perro':{before:'/assets/transformacion-pareja-perro-antes.webp',after:'/assets/transformacion-pareja-perro-despues.webp',label:'pareja con su perro'},
   mascotas:{before:'/assets/images-cuadros-foto-original-pastor.webp',after:'/assets/images-cuadros-art-pastor-parque.webp',label:'paseo con una mascota'},
   parejas:{before:'/assets/images-cuadros-foto-original-picnic.webp',after:'/assets/images-cuadros-art-picnic-monserrate.webp',label:'pareja en un picnic'},
   familia:{before:'/assets/images-cuadros-foto-original-cumple.webp',after:'/assets/images-cuadros-art-papa-hijo-cumple.webp',label:'celebración de cumpleaños'}

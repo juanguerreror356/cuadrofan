@@ -228,3 +228,204 @@ document.addEventListener('click', ev => {
   }
 });
 '''
+
+
+# ===================== Portada compacta v2 (21-dic): llamativa y corta =====================
+COLOR_CAT = {'mascotas': '#ff8a1f', 'parejas': '#ff4d7d', 'familia': '#2fd3c8', 'futbol': '#2bd46b'}
+
+
+def hero_categorias(cat):
+    """Atajos visuales en el hero: 4 'stickers' con foto, uno por colección."""
+    por_id = {d['id']: d for d in cat}
+    out = []
+    for c, (nombre, _, ids) in CATS.items():
+        d = por_id.get(ids[0])
+        n = sum(1 for x in cat if x['category'] == c)
+        out.append(f'<button type="button" class="cf-sticker" data-cf-filtro="{c}" style="--cc:{COLOR_CAT[c]}">'
+                   f'{_img(d, w=96, h=120, eager=True) if d else ""}<span><b>{nombre}</b><small>{n} diseños</small></span></button>')
+    return '<div class="cf-stickers" role="group" aria-label="Elige una colección">' + ''.join(out) + '</div>'
+
+
+def chips_equipos(cat):
+    clubes = {}
+    for d in cat:
+        if d['category'] == 'futbol' and d['club']:
+            clubes.setdefault(d['club'], [d['clubName'], 0])[1] += 1
+    chips = ''.join(
+        f'<button type="button" class="cf-club" data-cf-filtro="futbol" data-cf-club="{s}" data-noscroll '
+        f'style="--c1:{COLORES.get(s, ("#888", "#fff"))[0]};--c2:{COLORES.get(s, ("#888", "#fff"))[1]}">'
+        f'<i aria-hidden="true"></i>{e(nm)} <span>{k}</span></button>'
+        for s, (nm, k) in sorted(clubes.items(), key=lambda x: -x[1][1]))
+    return (f'<div class="cf-clubes" id="cf-clubes" hidden role="group" aria-label="Filtrar por equipo">'
+            f'<button type="button" class="cf-club cf-club-todos" data-cf-filtro="futbol" data-noscroll>Todos los equipos</button>{chips}</div>'
+            '<p class="cf-nota cf-nota-fut" hidden>Ilustraciones de referencia hechas por CuadroFan. No somos tienda oficial ni tenemos licencia de los clubes.</p>')
+
+
+def pasos(wa):
+    msg = quote('Hola CuadroFan, quiero mi cuadro personalizado. Te cuento mi idea: ')
+    pasos_ = [('1', 'Elige tu historia', 'Un diseño de la galería o tu propia idea.'),
+              ('2', 'Mándanos tus fotos', 'Por WhatsApp. Te mostramos el diseño antes de imprimir.'),
+              ('3', 'Recibe tu kit', 'Cuadro 20 × 25 + hoja para colorear + stickers.')]
+    li = ''.join(f'<li><b>{n}</b><strong>{t}</strong><span>{s}</span></li>' for n, t, s in pasos_)
+    return ('<section class="cf-pasos" id="crear" aria-labelledby="cf-pasos-t"><div class="cf-pasos-in">'
+            '<h2 id="cf-pasos-t">Así de fácil <em>se pide.</em></h2>'
+            f'<ol>{li}</ol><div class="cf-pasos-cta"><a class="cf-btn cf-btn-wa cf-btn-xl" href="https://wa.me/{wa}?text={msg}" '
+            'data-evento="whatsapp_click" target="_blank" rel="noopener">Pedir por WhatsApp</a>'
+            '<button type="button" class="cf-btn cf-btn-dark cf-btn-xl" data-open-studio>Armarlo aquí primero</button>'
+            '<small>Desde $79.000 COP · envío cotizado según tu ciudad</small></div></div></section>\n    ')
+
+
+def ambientes_mini():
+    rooms = [('sala', 'Sala'), ('dormitorio', 'Mesa de noche'), ('escritorio', 'Escritorio'), ('familia', 'Repisa')]
+    return ('<div class="cf-amb-mini" aria-label="Así se ve en casa (montajes ilustrativos)">' + ''.join(
+        f'<figure><img src="/assets/ambiente-{r}.webp" alt="Cuadro CuadroFan en {t.lower()} (montaje ilustrativo)" width="300" height="300" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>'
+        for r, t in rooms) + '</div>')
+
+
+def explora_compra(pubs, redes):
+    """Columna del pie: una publicación de Mercado Libre por colección + redes."""
+    vistas, ls = set(), []
+    for p in pubs:
+        if p['category'] in vistas or 'verificar' in p['name'].lower() or p['category'] not in CATS:
+            continue
+        vistas.add(p['category']); ls.append((p['url'], f'Mercado Libre · {CATS[p["category"]][0]}'))
+    ls += [(u, 'Instagram' if 'instagram' in u else 'TikTok') for u in redes]
+    return ('<div><h2>Compra y síguenos</h2>' + ''.join(
+        f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for u, t in ls) + '</div>')
+
+
+JS2 = '''// Portada v2: atajos a la galería, chips de equipo visibles solo en Fútbol.
+const $ = s => document.querySelector(s);
+const clubes = $('#cf-clubes'), notaFut = $('.cf-nota-fut');
+function syncClubes() {
+  const fut = document.querySelector('[data-category="futbol"]')?.getAttribute('aria-pressed') === 'true';
+  if (clubes) clubes.hidden = !fut; if (notaFut) notaFut.hidden = !fut;
+  const actual = $('#club-filter')?.value || 'todos';
+  document.querySelectorAll('.cf-club').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.cfClub || 'todos') === actual)));
+}
+function filtrar(cat, club, scroll) {
+  document.querySelector(`[data-category="${cat}"]`)?.click();
+  const sel = $('#club-filter');
+  if (sel) { sel.value = club || 'todos'; sel.dispatchEvent(new Event('change')); }
+  syncClubes();
+  if (scroll) $('#disenos')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  window.cfTrack?.('filtro', {origen: 'portada', categoria: cat, equipo: club || ''});
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-cf-filtro]');
+  if (b) { ev.preventDefault(); filtrar(b.dataset.cfFiltro, b.dataset.cfClub, !b.hasAttribute('data-noscroll')); return; }
+  if (ev.target.closest('[data-category]')) setTimeout(syncClubes, 0);
+});
+syncClubes();
+'''
+
+THEME = '''
+/* ================= Tema CuadroFan v2: color, energía y menos scroll ================= */
+@font-face{font-family:"Unbounded";src:url(/assets/fuentes/unbounded-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--cf-morado:#5b2bd1;--cf-naranja:#ff8a1f;--cf-turquesa:#2fd3c8;--cf-amarillo:#ffd149;--cf-rojo:#f0442f;--cf-crema:#fff7ea}
+h1,h2,.cf-sticker b,.cf-pasos li strong,.category-tabs button{font-family:"Unbounded",Manrope,system-ui,sans-serif}
+h1,h2{letter-spacing:-.035em!important;font-weight:800!important}
+.hero{background:radial-gradient(60% 70% at 78% 40%,rgba(91,43,209,.55),transparent 70%),radial-gradient(40% 50% at 10% 95%,rgba(255,138,31,.30),transparent 70%),var(--ink)!important;height:auto!important;min-height:0!important;max-height:none!important;padding-top:44px!important;padding-bottom:118px!important}
+.hero h1{font-size:clamp(44px,5.2vw,82px)!important;line-height:.98!important;max-width:11ch}
+.cf-stickers,.cf-sticker{pointer-events:auto}
+.hero-price{margin-top:14px!important}
+.transformation-copy p,.transformation-copy small{color:#ece6ff!important;font-size:15px!important;line-height:1.55}
+.transformation-copy small{font-size:12px!important;opacity:.8}
+.transformation-tabs button{color:#fff!important;border-color:#ffffff66!important;font-size:12px!important;font-weight:700;padding:10px 16px!important}
+.transformation .eyebrow{color:var(--cf-amarillo)!important}
+.comparison-wrap>p{color:#ece6ff!important}
+.hero h1 em{background:linear-gradient(90deg,var(--cf-amarillo),var(--cf-naranja));-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:normal}
+.hero .eyebrow{color:var(--cf-turquesa)!important}
+.cf-stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px;max-width:620px}
+.cf-sticker{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:var(--cf-crema);color:#141414;border-radius:16px;padding:8px 8px 10px;cursor:pointer;box-shadow:0 4px 0 var(--cc),0 14px 28px rgba(0,0,0,.35);transition:transform .2s}
+.cf-sticker:nth-child(odd){transform:rotate(-2.5deg)}.cf-sticker:nth-child(even){transform:rotate(2deg)}
+.cf-sticker:hover{transform:rotate(0) translateY(-4px) scale(1.04)}
+.cf-sticker img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:10px}
+.cf-sticker span{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.cf-sticker b{font-size:13px;font-weight:800}.cf-sticker small{font-size:11px;color:#6b6460}
+.hero-description{margin-bottom:6px!important}
+.hero-index{display:none!important}
+/* galería */
+.collection{background:var(--cf-crema)!important;padding-top:64px!important;padding-bottom:56px!important}
+.collection .section-heading{margin-bottom:18px!important}
+.collection h2{font-size:clamp(34px,4.4vw,64px)!important}
+.collection h2 em{color:var(--cf-morado)!important;font-style:normal}
+.category-tabs{gap:8px!important;flex-wrap:wrap}
+.category-tabs button{border:2px solid #141414!important;border-radius:99px!important;padding:10px 18px!important;font-size:13px!important;font-weight:800!important;background:#fff!important;color:#141414!important;box-shadow:0 3px 0 #141414;transition:transform .15s}
+.category-tabs button:hover{transform:translateY(-2px)}
+.category-tabs button[aria-pressed="true"]{background:#141414!important;color:#fff!important}
+.category-tabs button[data-category="mascotas"][aria-pressed="true"]{background:var(--cf-naranja)!important;color:#141414!important}
+.category-tabs button[data-category="parejas"][aria-pressed="true"]{background:#ff4d7d!important;color:#141414!important}
+.category-tabs button[data-category="familia"][aria-pressed="true"]{background:var(--cf-turquesa)!important;color:#141414!important}
+.category-tabs button[data-category="futbol"][aria-pressed="true"]{background:#2bd46b!important;color:#141414!important}
+.category-tabs button span{opacity:.7}
+.cf-clubes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.cf-clubes[hidden],.cf-nota[hidden]{display:none}
+.cf-club{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #14141433;background:#fff;color:#141414;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cf-club[aria-pressed="true"]{border-color:#141414;background:#141414;color:#fff}
+.cf-club i{width:13px;height:13px;border-radius:50%;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%);box-shadow:0 0 0 1px #0003}
+.cf-club span{opacity:.6;font-weight:600}
+.cf-nota{color:#6b6460;font-size:12px;margin:8px 0 0}
+.design-grid{grid-template-columns:repeat(4,1fr)!important;gap:18px!important}
+.design-card .design-picture{border-radius:14px!important;background:#fff!important;padding:8px!important;box-shadow:0 10px 26px rgba(20,20,20,.12);transition:transform .25s}
+.design-card:nth-child(4n+1) .design-picture{transform:rotate(-1.2deg)}.design-card:nth-child(4n+3) .design-picture{transform:rotate(1.2deg)}
+.design-card:hover .design-picture{transform:rotate(0) translateY(-6px)}
+.design-card img{border-radius:8px}
+.design-meta h3{font-size:14px!important}.design-meta p{display:none}
+.catalog-footer{margin-top:22px!important}
+.cf-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;background:var(--cf-amarillo);color:#141414;font:inherit;font-weight:800;font-size:14px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #141414;text-decoration:none}
+.cf-btn:hover{transform:translateY(-2px)}
+.cf-btn-wa{background:#25d366;color:#06240f}.cf-btn-dark{background:#141414;color:#fff;box-shadow:0 4px 0 #00000055}
+.cf-btn-xl{font-size:16px;padding:16px 28px}
+#catalog-next:disabled{display:none}
+/* transformación */
+.transformation{background:linear-gradient(135deg,#3a1a8f,var(--cf-morado) 55%,#7b3fe4)!important;padding-top:64px!important;padding-bottom:64px!important;min-height:0!important}
+.transformation h2{font-size:clamp(34px,4.2vw,60px)!important}
+.transformation h2 em{color:var(--cf-amarillo)!important;font-style:normal}
+.transformation-tabs button[aria-pressed="true"]{background:var(--cf-amarillo)!important;color:#141414!important}
+.comparison{border:10px solid #fff!important;border-radius:6px!important;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(1.5deg)}
+.comparison-label{font-family:"Unbounded",sans-serif;font-weight:800;background:var(--cf-crema)!important;color:#3a1a8f!important;border-radius:10px!important;transform:rotate(-3deg)}
+/* kit */
+.kit{background:var(--cf-amarillo)!important;color:#141414!important;padding-top:64px!important;padding-bottom:64px!important}
+.kit h2,.kit h2 em,.kit .eyebrow,.kit-includes strong,.kit-price strong{color:#141414!important}
+.kit h2 em{color:var(--cf-morado)!important;font-style:normal}
+.kit-includes span,.kit-price span,.kit-detail-link{color:#3d3720!important}
+.kit-includes b{color:var(--cf-morado)!important}
+.kit .button{background:#141414!important;color:#fff!important}
+.kit-stamp{background:var(--cf-morado)!important;color:#fff!important}
+.cf-amb-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.cf-amb-mini figure{margin:0}.cf-amb-mini img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;border:3px solid #141414;display:block}
+.cf-amb-mini figcaption{font-size:11px;font-weight:700;margin-top:4px;color:#3d3720}
+/* pasos */
+.cf-pasos{background:var(--ink);color:#fff;padding:64px var(--page)}
+.cf-pasos-in{display:grid;grid-template-columns:1fr 1.6fr;gap:20px 48px;align-items:center}
+.cf-pasos h2{font-size:clamp(32px,3.8vw,56px);margin:0;line-height:1}.cf-pasos h2 em{color:var(--cf-turquesa);font-style:normal}
+.cf-pasos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cf-pasos li{background:#141b2e;border:1px solid #ffffff1f;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.cf-pasos li b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cf-amarillo);color:#141414;font-family:"Unbounded";font-weight:800}
+.cf-pasos li:nth-child(2) b{background:var(--cf-turquesa)}.cf-pasos li:nth-child(3) b{background:var(--cf-naranja)}
+.cf-pasos li strong{font-size:15px}.cf-pasos li span{font-size:13px;color:#aeb9d0}
+.cf-pasos-cta{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cf-pasos-cta small{color:#aeb9d0;font-size:13px}
+.faq{padding-top:56px!important;padding-bottom:56px!important}
+@media(max-width:760px){
+ .hero h1{font-size:40px!important}
+ .hero{padding-top:28px!important;padding-bottom:96px!important}
+ .cf-stickers{gap:8px;margin-top:16px}.cf-sticker{padding:5px 5px 7px;border-radius:12px}.cf-sticker b{font-size:10px}.cf-sticker small{display:none}
+ .collection{padding-top:40px!important;padding-bottom:36px!important}
+ .category-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--page)*-1);padding:2px 2px 6px}
+ .category-tabs button{flex:none;padding:8px 14px!important;font-size:12px!important}
+ .cf-clubes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--page)*-1)}.cf-club{flex:none}
+ .design-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-right:calc(var(--page)*-1);padding:6px 18px 10px 2px;scrollbar-width:none}
+ .design-grid .design-card{flex:0 0 68%;scroll-snap-align:start}
+ .design-card .design-picture{transform:none!important}
+ .catalog-footer{flex-direction:column;align-items:stretch!important;gap:10px}
+ .transformation,.kit,.cf-pasos{padding-top:44px!important;padding-bottom:44px!important}
+ .cf-pasos-in{grid-template-columns:1fr}.cf-pasos ol{grid-template-columns:1fr;gap:8px}
+ .cf-pasos li{flex-direction:row;align-items:center;gap:12px;padding:12px}.cf-pasos li span{display:none}
+ .cf-pasos-cta .cf-btn{width:100%}
+ .cf-amb-mini{grid-template-columns:repeat(4,1fr);gap:6px}.cf-amb-mini figcaption{display:none}
+ .cf-mas{flex-wrap:wrap;justify-content:center;gap:8px!important}.cf-mas #catalog-next{flex:1 1 100%}.cf-mas #catalog-page{font-size:12px}
+ .kit h2{font-size:38px!important}.transformation h2,.collection h2,.cf-pasos h2{font-size:36px!important}
+}
+'''
