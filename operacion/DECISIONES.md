@@ -93,3 +93,5 @@
 - **Fechas 2027 verificadas por calendario**: Día de la Madre 9 de mayo, Día del Padre 20 de junio, Amor y Amistad 18 de septiembre.
 - **Estado**: listo en vista previa. Publicar en cuadrofan.com requiere el sí de Sebastián.
 - **Computador y tablet**: Lighthouse de escritorio 100 en portada y mascotas. Corregido: en tablet el menú se montaba sobre el logo; en monitores de 1920 la portada quedaba pequeña y desalineada.
+- **Publicado en cuadrofan.com el 2026-12-22** con autorización de Sebastián. Correo público en `/privacidad/`: el de la cuenta, por decisión suya. Para volver a la versión anterior: Cloudflare, Deployments, Rollback a `b99b2980`.
+- **Versión en estilos y scripts**: `build_home.py --produccion` añade `?v=` porque el dominio deja que el navegador los guarde 4 horas.

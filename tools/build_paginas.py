@@ -496,10 +496,10 @@ ENVIOS_HTML = ('<section class="hero"><h1>Envíos y condiciones</h1><p class="le
                f'<h2>Fútbol y marcas</h2><p>{AVISO_FUTBOL} {RETIRO}</p></section>')
 # Nombre legal, documento y correo los entrega el fundador (data/paginas.json → sitio.responsable y sitio.correo). Mientras falten, no se inventan.
 QUIEN = f"{S['responsable']} · " if S.get('responsable') else ''
-CORREO = f" o al correo {S['correo']}" if S.get('correo') else ''
+CORREO = f""" o al correo <!--email_off--><a href="mailto:{S['correo']}">{S['correo']}</a><!--/email_off-->""" if S.get('correo') else ''
 PRIVACIDAD_HTML = ('<section class="hero"><h1>Fotos y privacidad</h1><p class="lead">Qué hacemos con lo que nos mandas, en palabras normales.</p></section>'
     f'<section class="blk prose"><h2>Quién responde</h2><p>{QUIEN}CuadroFan, {S["ciudad"]}, Colombia. Nos escribes por WhatsApp al +57 302 357 1724{CORREO}.</p>'
-    '<h2>Lo que pasa en esta web</h2><p>Si pruebas una foto en el personalizador, solo se ve en tu pantalla: la web no la sube ni la guarda. Tu referencia y tus textos quedan en tu propio dispositivo y los puedes borrar ahí mismo.</p><p>La web está alojada en Cloudflare, que registra datos técnicos de cada visita, como la dirección IP, para mostrar la página y protegerla.</p>'
+    '<h2>Lo que pasa en esta web</h2><p>Si pruebas una foto en el personalizador, solo se ve en tu pantalla: la web no la sube ni la guarda. Tu referencia y tus textos quedan en tu propio dispositivo y los puedes borrar ahí mismo.</p><p>La web está alojada en Cloudflare, que registra datos técnicos de cada visita, como la dirección IP, para mostrar la página y protegerla. También usamos sus estadísticas de visitas, que no ponen cookies.</p>'
     '<h2>Lo que nos mandas por WhatsApp</h2><ul><li><b>Fotos e historia:</b> para crear la ilustración de tu cuadro.</li><li><b>Nombre, celular y dirección:</b> para confirmar el pedido y entregárselo a la transportadora.</li><li><b>Pago:</b> lo haces desde Nequi, Daviplata o tu banco. No te pedimos claves ni códigos.</li></ul>'
     '<h2>Herramientas que usamos</h2><p>Ilustramos con ayuda de inteligencia artificial y otras herramientas digitales de terceros, que pueden procesar las fotos fuera de Colombia. Si prefieres que no usemos alguna foto así, dínoslo antes de empezar.</p>'
     '<h2>Niños y otras personas</h2><p>Manda fotos de menores solo si eres su mamá, su papá o su acudiente. Si en la foto sale alguien más, cuéntale antes.</p>'

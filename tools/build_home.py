@@ -234,5 +234,18 @@ def main():
     print(f"Portada 3D {'PRODUCCION' if PROD else 'VISTA PREVIA'}: {len(cat)} diseños, {len(clubes)} clubes, {len(hist)} historias en el recorrido")
 
 
+def versionar():
+    """Añade ?v= a los estilos y scripts: Cloudflare deja que el navegador los guarde 4 horas y, sin esto, quien vuelve vería la página nueva con estilos viejos."""
+    import hashlib
+    v = lambda f: hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+    js = WEB / 'js/cuadrofan-studio.js'
+    js.write_text(js.read_text('utf-8').replace("'./cuadrofan-world.js'", f"'./cuadrofan-world.js?v={v(WEB / 'js/cuadrofan-world.js')}'"), 'utf-8')
+    for f in WEB.rglob('*.html'):
+        h = f.read_text('utf-8')
+        n = re.sub(r'((?:href|src)="/?)((?:assets|css|js)/[\w./-]+\.(?:css|js))"', lambda m: f'{m[1]}{m[2]}?v={v(WEB / m[2])}"', h)
+        if n != h: f.write_text(n, 'utf-8')
+
+
 if __name__ == '__main__':
     main()
+    if PROD: versionar()
