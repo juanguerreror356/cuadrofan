@@ -242,10 +242,13 @@ async function start() {
     const params = new URLSearchParams(location.search);
     if(categories[params.get('categoria')]) {state.category = params.get('categoria'); state.designId = representatives[state.category]; galleryCategory = state.category;}
     if(findDesign(params.get('diseno'))) {const design = findDesign(params.get('diseno')); state.category = design.category; state.designId = design.id; galleryCategory = state.category;}
+    const linked = (params.get('idea') ?? '').trim().slice(0,400);
+    if(linked) {let previous = ''; try {previous = localStorage.getItem('cf-idea-enlace') ?? ''; localStorage.setItem('cf-idea-enlace', linked);} catch {}
+      state.designId = null; if(!state.idea.trim() || state.idea === previous) state.idea = linked;}
     $('#studio-categories').innerHTML = Object.entries(categories).map(([id,label]) => `<button type="button" class="studio-category" data-studio-category="${id}" aria-pressed="${id === state.category}"><img src="${categoryPictures[id]}" alt="" width="400" height="270" loading="lazy"><span>${label}</span></button>`).join('');
     for(const id of [...favorites]) if(!findDesign(id)) favorites.delete(id);
     saveFavorites(); syncFields(); syncStudioOptions(); updatePreview(); updateWorld(); renderCatalog(); bindEvents();
-    if(location.hash === '#crear' || params.has('diseno') || params.has('categoria')) openStudio(params.has('diseno') ? 1 : 0);
+    if(location.hash === '#crear' || params.has('diseno') || params.has('categoria')) openStudio(params.has('diseno') || linked ? 1 : 0);
     event('page_enter', {page:location.pathname});
     try {const module = await import('./cuadrofan-world.js'); scene = await module.createWorld($('#world-canvas'), $('#world')); updateWorld(); scene.setView(worldView); window.cfWorld = scene; dispatchEvent(new CustomEvent('cf:world')); $('#world').classList.add('ready'); $('#world').dataset.renderer = 'webgl';}
     catch(error) {$('#world').dataset.renderer = 'fallback'; $('#world-hint span').textContent = 'Explora el cuadro, el reverso y el kit'; console.warn('CuadroFan: se usa la vista alternativa del producto.',error.message);}

@@ -13,7 +13,7 @@
 | 2026-12-21 | Pagos: **solo WhatsApp** por ahora. Se descarta la pasarela (Wompi) en esta fase. Consecuencia: Google Shopping/Merchant Center queda en pausa; el SEO orgánico, Business Profile y Bing siguen. | Sebastián |
 | 2026-12-21 | Reparto de trabajo: **Claude** = UX/UI, arquitectura, construcción, diseño del sistema, integración y control de calidad. **ChatGPT y otras IAs de imagen y video (cuenta personal, no corporativa)** = trabajo repetitivo en lote (imágenes, variantes, descripciones, copys) a partir de los briefs y plantillas que entrega Claude. Claude integra y verifica todo. | Sebastián |
 | 2026-12-21 | Medios de pago publicados: **Nequi, Daviplata y transferencia bancaria**. No se menciona tarjeta. | Sebastián |
-| 2026-12-21 | Ubicación: despacho desde **Bogotá** (zona Castilla). Negocio desde casa: en Google Business Profile se configura como **zona de servicio sin mostrar dirección**. No se publica la dirección. | Sebastián |
+| 2026-12-21 | Ubicación: despacho desde **Bogotá**. Negocio desde casa: en Google Business Profile se configura como **zona de servicio sin mostrar dirección**. No se publica la dirección. | Sebastián |
 | 2026-12-21 | Redes: Instagram https://www.instagram.com/cuadrofan_oficial/ · TikTok https://www.tiktok.com/@cuadrofan_oficial | Sebastián |
 | 2026-12-21 | Políticas: hasta **2 ajustes sin costo** antes de imprimir; **reposición sin costo** si llega dañado y se avisa en **48 h** con fotos; las **fotos del cliente se borran 30 días** después de la entrega. | Sebastián |
 
@@ -59,3 +59,11 @@
 - **ChatGPT:** la carga de catálogo figura para EE. UU., Canadá y México, no para Colombia. La vía es dejar entrar a OAI-SearchBot (robots de producción lo permite) y tener presencia en sitios que ya consulta. Al conectar el dominio en Cloudflare hay que revisar que no bloquee los robots de IA de búsqueda.
 - **Antes de Merchant Center:** confirmar la política vigente para imágenes, títulos y descripciones hechos con IA, y configurar el costo de envío.
 - **Vista previa** actualizada con autorización: deployment 8bd47c3d, 478 archivos, noindex. Incluye las historias, 3 videos y 5 antes y después. Producción (ec21dfad) sin tocar.
+
+## 2026-12-22 · Equipo de agentes y revisión previa al lanzamiento
+- **Dominio `cuadrofan.com` comprado** por Sebastián en Cloudflare. Falta conectarlo; producción sin tocar.
+- **Agentes nuevos** (nombres solo internos): `ultron` (posicionamiento), `cr7` (conversión), `venom` (riesgos), `stitch` (historias).
+- **Corregido:** la barra fija y "paso a paso" conservan lo que la persona estaba viendo; condiciones de pago, envío y daño junto al botón; personalizador legible y con "Siguiente" siempre visible; página 404; imagen para compartir; respuesta directa a "¿dónde comprar un cuadro personalizado en Colombia?"; textos propios más largos en las 46 fichas; el buscador queda fuera del índice.
+- **Aviso de marcas de terceros** en toda página que muestra alguno de los diseños de `data/marcas_visibles.json`, y canal de retiro en condiciones.
+- **Página `/privacidad/`** en borrador. Faltan nombre legal, documento y correo (`data/paginas.json` → `sitio.responsable` y `sitio.correo`), y revisión de un abogado: datos de menores, IA fuera del país y retracto en productos personalizados.
+- **Pendiente:** al publicar, dejar fuera `LEEME.txt`, `clasico/` y los originales del banco; medir con pedidos reales el despacho en menos de 24 h.

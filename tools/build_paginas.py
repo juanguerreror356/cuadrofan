@@ -5,7 +5,7 @@ Uso:  python3 tools/build_paginas.py               # vista previa: noindex en to
       python3 tools/build_paginas.py --produccion  # quita noindex y escribe robots.txt de producción
 No toca la portada (/index.html), que es el bundle de la app.
 """
-import json, sys, html
+import json, re, sys, html
 from pathlib import Path
 from urllib.parse import quote
 from datetime import date
@@ -20,6 +20,11 @@ ITEMS = [i for i in CAT['items'] if i['disponible_publicar']]
 PRECIO = f"${CAT['precio_cop']:,}".replace(',', '.')
 AVISO_FUTBOL = ('Ilustración personalizada de hincha. Producto no oficial, sin afiliación, patrocinio ni licencia de los '
                 'clubes, federaciones o jugadores mencionados. Los nombres y escudos pertenecen a sus titulares.')
+MARCAS = set(json.loads((ROOT / 'data/marcas_visibles.json').read_text(encoding='utf-8'))['ids'])
+AVISO_MARCAS = ('Algunos diseños muestran camisetas, escudos, jugadores o marcas de terceros. Son ilustraciones de hinchas, no productos oficiales, '
+                'sin afiliación, patrocinio ni licencia de sus titulares.')
+CONFIANZA = '<p class="count">Pagas cuando apruebes el diseño, por Nequi, Daviplata o transferencia. Antes te confirmamos el envío a tu ciudad. Si llega dañado, avísanos en 48 horas con fotos y lo reponemos sin costo.</p>'
+RETIRO = ('Si eres titular de una marca, un escudo o una imagen y quieres que retiremos un diseño, escríbenos por WhatsApp con la referencia y lo retiramos mientras lo revisamos.')
 ETQ = {  # nombres visibles de las etiquetas
     'destinatario': {'pareja': 'Para pareja', 'papa': 'Para papá', 'mama': 'Para mamá', 'hijos': 'Con hijos',
                      'abuelos': 'Abuelos', 'hermanos': 'Hermanos', 'familia': 'En familia', 'hincha': 'Hincha',
@@ -57,15 +62,22 @@ NAV = [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol
        ('/cuadros-personalizados-familia/', 'Familia'), ('/regalos/', 'Regalos'), ('/como-funciona/', 'Cómo funciona')]
 
 
+SIN_INDICE = {'/regalos/buscador/'}  # repite el catálogo completo: útil para la gente, no para Google
+
+
 def layout(path, title, desc, migas, cuerpo, og_img=None, ld=()):
     url = S['url'] + path
+    c_ = next((v for k, v in (('futbol', 'futbol'), ('mascota', 'mascotas'), ('pareja', 'parejas'), ('aniversario', 'parejas'), ('amor', 'parejas'), ('valentin', 'parejas'), ('boda', 'parejas')) if k in path), 'familia')
+    cuerpo = cuerpo.replace('href="/?idea=', f'href="/?categoria={c_}&amp;idea=')
+    m_ = re.search(r'<a class="btn btn-wa" href="([^"]+)"', cuerpo)
+    wa_barra = m_[1] if m_ else WA_GENERAL  # la barra fija conserva lo que la persona está viendo
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
     bc_html = '<nav class="bc w" aria-label="Migas de pan"><ol>' + ''.join(
         f'<li>{f"<a href={chr(34)}{h}{chr(34)}>{e(t)}</a>" if h else e(t)}</li>' for t, h in migas) + '</ol></nav>'
     bc_ld = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': k + 1, 'name': t, 'item': S['url'] + (h or path)} for k, (t, h) in enumerate(migas)]}
     img = S['url'] + (og_img or S['logo'])
-    robots = '' if PROD else '<meta name="robots" content="noindex,nofollow">'
+    robots = ('<meta name="robots" content="noindex,follow">' if path in SIN_INDICE else '') if PROD else '<meta name="robots" content="noindex,nofollow">'
     return f'''<!doctype html>
 <html lang="es-CO">
 <head>
@@ -101,9 +113,9 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=()):
 <p><a href="{WA_GENERAL}">WhatsApp</a> · <a href="{S['redes'][0]}" rel="me">Instagram</a> · <a href="{S['redes'][1]}" rel="me">TikTok</a></p>
 <p style="font-size:12px">Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
 <div><h3>Colecciones</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:6])}</ul></div>
-<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
+<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 </div></footer>
-<div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{WA_GENERAL}">Pedir por WhatsApp</a></div>
+<div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{wa_barra}">Pedir por WhatsApp</a></div>
 <script src="/assets/filtros.js" defer></script>
 <script src="/assets/eventos.js" defer></script>
 </body>
@@ -149,14 +161,16 @@ def filtros(items, grupos):
 
 
 def galeria(items, grupos=()):
-    return (filtros(items, grupos) + f'<p class="count" aria-live="polite">{len(items)} diseños</p><ul class="grid">'
+    av = f'<p class="aviso">{AVISO_MARCAS}</p>' if any(i['id'] in MARCAS for i in items) and not all(i['categoria'] == 'futbol' for i in items) else ''
+    return (av + filtros(items, grupos) + f'<p class="count" aria-live="polite">{len(items)} diseños</p><ul class="grid">'
             + ''.join(tarjeta(i, k < 4) for k, i in enumerate(items)) + '</ul>')
 
 
 def hero(kick, h1, intro, cta_msg):
+    idea = cta_msg.replace('Hola CuadroFan, ', '')
     return f'''<section class="hero"><p class="kick">{e(kick)}</p><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
 <p class="price"><strong>{PRECIO}</strong><span>Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers · Envío según ciudad</span></p>
-<div class="acts"><a class="btn btn-wa" href="{wa(cta_msg)}">Pedir por WhatsApp</a><a class="btn btn-g" href="/#crear">Personalizar paso a paso</a></div>
+<div class="acts"><a class="btn btn-wa" href="{wa(cta_msg)}">Pedir por WhatsApp</a><a class="btn btn-g" href="/?idea={quote(idea[0].upper() + idea[1:])}#crear">Personalizar paso a paso</a></div>{CONFIANZA}
 <ul class="ben"><li><b>1 cuadro, 3 regalos</b>Cuadro + hoja para colorear + stickers</li><li><b>Lo ves antes de imprimir</b>Hasta 2 ajustes sin costo</li><li><b>Despacho en menos de 24 h</b>Con tus fotos y datos completos</li></ul></section>'''
 
 
@@ -264,6 +278,7 @@ def main():
                                                              ('dia-de-la-madre', 'Día de la Madre'), ('grado', 'Grado'), ('boda', 'Boda'), ('', 'Sin fecha')]) +
               '</form>'
               '<section class="res" id="res" aria-live="polite"><h2 id="res-t">Tus ideas aparecen aquí</h2><p class="count" id="res-p">Responde al menos una pregunta.</p>'
+              f'<p class="aviso">{AVISO_MARCAS}</p>'
               '<ul class="grid" id="res-g">' + ''.join(tarjeta(i) for i in ITEMS) + '</ul>'
               '<div class="vacio" id="res-x" hidden><p>No tenemos un diseño exacto para esa combinación, pero lo creamos a la medida.</p></div>'
               f'<p class="acts"><a class="btn btn-wa" id="res-wa" href="{WA_GENERAL}">Pedir asesoría por WhatsApp</a>'
@@ -278,9 +293,15 @@ def main():
         escribir(path, layout(path, title, desc, [('Inicio', '/'), (nombre, None)], html_), paginas)
 
     paginas += seo
+    # página de error: sin ella Cloudflare Pages responde la portada en cualquier dirección inexistente
+    err = ('<section class="hero"><p class="kick">Error 404</p><h1>Esta página se movió justo cuando íbamos a tomar la foto</h1><p class="lead">Pasa mucho con perros y gatos. Vuelve al catálogo o cuéntanos qué buscabas.</p>'
+           f'<div class="acts"><a class="btn btn-p" href="/catalogo/">Ver el catálogo</a><a class="btn btn-wa" href="{WA_GENERAL}">Preguntar por WhatsApp</a></div></section>' + enlaces('Colecciones', NAV[1:6]))
+    err = layout('/404.html', 'Página no encontrada | CuadroFan', 'La dirección no existe. Vuelve al catálogo de cuadros personalizados de CuadroFan.', [('Inicio', '/'), ('No encontrada', None)], err)
+    err = err.replace('<meta name="robots" content="noindex,nofollow">', '').replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
+    (WEB / '404.html').write_text(err, encoding='utf-8')
     patch_home(links_equipos, links_ocasiones)
     hoy = date.today().isoformat()
-    urls = ['/'] + paginas
+    urls = ['/'] + [p for p in paginas if p not in SIN_INDICE]
     (WEB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{S["url"]}{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     if PROD:
@@ -353,6 +374,8 @@ def patch_home(links_equipos, links_ocasiones):
 
 
 FAQ = [
+    ('¿Dónde comprar un cuadro personalizado en Colombia?', f'En CuadroFan ilustramos tus fotos y enviamos desde {S["ciudad"]} a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan {PRECIO} COP, más el envío. Se pide por WhatsApp al +57 302 357 1724.'),
+    ('¿Pueden juntar personas de fotos diferentes?', 'Sí. Mándanos una foto clara de cada persona o mascota, aunque sean de días o años distintos, y las reunimos en una sola ilustración.'),
     ('¿Qué incluye mi CuadroFan?', 'Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño: 1 cuadro, 3 regalos.'),
     ('¿Cuánto cuesta?', f'{PRECIO} COP más el envío, que depende de tu ciudad y te confirmamos por WhatsApp antes de pagar.'),
     ('¿Cuánto se demora?', 'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad.'),
@@ -385,8 +408,20 @@ ENVIOS_HTML = ('<section class="hero"><p class="kick">Condiciones</p><h1>Envíos
                '<h2>Tus fotos y datos</h2><ul><li>Usamos tus fotos solo para crear tu cuadro.</li><li>No publicamos tu cuadro ni tus fotos sin tu autorización.</li>'
                '<li>Borramos tus fotos 30 días después de la entrega; puedes pedir que las borremos antes por WhatsApp.</li></ul>'
                '<h2>Imágenes de la web</h2><p>Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo, no fotos de clientes reales.</p>'
-               f'<h2>Fútbol</h2><p>{AVISO_FUTBOL}</p></section>')
+               f'<h2>Fútbol y marcas</h2><p>{AVISO_FUTBOL} {RETIRO}</p></section>')
+# Nombre legal, documento y correo los entrega el fundador (data/paginas.json → sitio.responsable y sitio.correo). Mientras falten, no se inventan.
+QUIEN = f"{S['responsable']} · " if S.get('responsable') else ''
+CORREO = f" o al correo {S['correo']}" if S.get('correo') else ''
+PRIVACIDAD_HTML = ('<section class="hero"><p class="kick">Tus fotos son tuyas</p><h1>Fotos y privacidad</h1><p class="lead">Qué hacemos con lo que nos mandas, en palabras normales.</p></section>'
+    f'<section class="blk prose"><h2>Quién responde</h2><p>{QUIEN}CuadroFan, {S["ciudad"]}, Colombia. Nos escribes por WhatsApp al +57 302 357 1724{CORREO}.</p>'
+    '<h2>Lo que pasa en esta web</h2><p>Si pruebas una foto en el personalizador, solo se ve en tu pantalla: la web no la sube ni la guarda. Tu referencia y tus textos quedan en tu propio dispositivo y los puedes borrar ahí mismo.</p>'
+    '<h2>Lo que nos mandas por WhatsApp</h2><ul><li><b>Fotos e historia:</b> para crear la ilustración de tu cuadro.</li><li><b>Nombre, celular y dirección:</b> para confirmar el pedido y entregárselo a la transportadora.</li><li><b>Pago:</b> lo haces desde Nequi, Daviplata o tu banco. No te pedimos claves ni códigos.</li></ul>'
+    '<h2>Herramientas que usamos</h2><p>Ilustramos con ayuda de inteligencia artificial y otras herramientas digitales de terceros, que pueden procesar las fotos fuera de Colombia. Si prefieres que no usemos alguna foto así, dínoslo antes de empezar.</p>'
+    '<h2>Niños y otras personas</h2><p>Manda fotos de menores solo si eres su mamá, su papá o su acudiente. Si en la foto sale alguien más, cuéntale antes.</p>'
+    '<h2>Cuánto tiempo las guardamos</h2><p>Borramos tus fotos 30 días después de la entrega, o antes si nos lo pides.</p>'
+    '<h2>Tus derechos</h2><p>Puedes conocer, actualizar, corregir y pedir que borremos tus datos, y retirar tu autorización, escribiéndonos por WhatsApp. No publicamos tus fotos ni tu cuadro sin tu permiso.</p></section>')
 INFO = [
+    ('/privacidad/', 'Fotos y privacidad | CuadroFan', 'Qué hace CuadroFan con tus fotos y datos: para qué los usa, cuánto los guarda, cuándo los borra y cómo pedir que los elimine.', 'Fotos y privacidad', PRIVACIDAD_HTML),
     ('/como-funciona/', 'Cómo funciona: de tus fotos a tu cuadro | CuadroFan',
      f'Así creamos tu cuadro personalizado: eliges, envías tus fotos, apruebas la propuesta y lo despachamos en menos de 24 h. {PRECIO}.', 'Cómo funciona', COMO_HTML),
     ('/preguntas-frecuentes/', 'Preguntas frecuentes | CuadroFan',

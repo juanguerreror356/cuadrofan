@@ -11,9 +11,9 @@
     var a = ev.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
     if (h.indexOf('wa.me/') > -1) {
-      var ref = (decodeURIComponent(h).match(/ref\. ([A-Z]-CF-\d+|[A-Z]-[\w-]+)/) || [])[1] || '';
-      cfTrack('whatsapp_click', { ref: ref, origen: a.closest('.card') ? 'tarjeta' : a.closest('.mbar') ? 'barra_movil' : a.id === 'res-wa' ? 'buscador' : 'general' });
-    } else if (h.indexOf('/#crear') > -1) cfTrack('personalizador_click', {});
+      var ref = (decodeURIComponent(h).match(/(?:ref\. |\()([BH]-[\w-]+)/) || [])[1] || '';
+      cfTrack('whatsapp_click', { ref: ref, origen: a.closest('.card') ? 'tarjeta' : a.closest('.mbar') ? 'barra_movil' : a.id === 'res-wa' ? 'buscador' : a.id === 'studio-whatsapp' ? 'personalizador' : 'general' });
+    } else if (h.indexOf('#crear') > -1 && h.charAt(0) === '/') cfTrack('personalizador_click', {});
     else if (h.indexOf('/regalos/buscador/') > -1) cfTrack('buscador_click', {});
   }, true);
   document.addEventListener('click', function (ev) {

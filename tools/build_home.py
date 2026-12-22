@@ -22,7 +22,7 @@ e = lambda t: html.escape(str(t), quote=True)
 
 ENLACES = {'index.html': '/', 'mascotas.html': '/cuadros-personalizados-mascotas/', 'parejas.html': '/cuadros-personalizados-parejas/',
            'familia.html': '/cuadros-personalizados-familia/', 'futbol.html': '/cuadros-personalizados-futbol/',
-           'privacidad.html': '/envios-y-condiciones/', 'cuadro-personalizado-20x25.html': '/como-funciona/'}
+           'privacidad.html': '/privacidad/', 'cuadro-personalizado-20x25.html': '/como-funciona/'}
 faltantes = set()
 
 
@@ -123,6 +123,18 @@ def main():
     h = h.replace('data-historias="__HISTORIAS__"', f'data-historias="{e(json.dumps(hist, ensure_ascii=False))}"')
 
     # SEO
+    def una(h, a, b):
+        assert h.count(a) == 1, (h.count(a), a)
+        return h.replace(a, b)
+    h = una(h, 'https://cuadrofan.pages.dev/images/seo/og-cuadrofan.jpg', S['url'] + '/assets/og-cuadrofan.jpg')
+    h = una(h, 'La fecha de producción, disponibilidad y entrega se confirman según tu idea y ciudad de destino al coordinar el pedido. El costo del envío es adicional.',
+            'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad. El envío se paga aparte.')
+    h = una(h, 'El diseño personalizado y su revisión se coordinan contigo por WhatsApp antes de producirlo.', 'Sí. Te mandamos la propuesta por WhatsApp y puedes pedir hasta 2 ajustes sin costo antes de imprimir.')
+    h = una(h, 'Ilustraciones de referencia, no pedidos entregados.<br>', 'Ilustraciones de referencia hechas con IA, no pedidos entregados.<br>Algunos diseños muestran escudos, jugadores o marcas de terceros: son ilustraciones de hinchas, no productos oficiales ni licenciados.<br>')
+    h = una(h, '<strong>Elige o arrastra tus fotos</strong>', '<strong>Prueba una foto en el marco (opcional)</strong>')
+    h = una(h, 'Opcional. También puedes compartirlas directamente en el chat.', 'Aquí solo la ves tú. Al final la adjuntas en WhatsApp.')
+    h = re.sub(r'39 historias para hacer tuyas', f'{len(cat)} historias para hacer tuyas', h)
+    h = una(h, '<div class="faq-items">', '<div class="faq-items"><details><summary>¿Dónde comprar un cuadro personalizado en Colombia?</summary><p>En CuadroFan ilustramos tus fotos y enviamos desde Bogotá a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan $79.000 COP, más el envío. Se pide por WhatsApp.</p></details>')
     titulo = 'Cuadros personalizados con tus fotos en Colombia | CuadroFan'
     desc = ('Cuadros personalizados 20 × 25 cm con marco blanco, hoja para colorear y stickers: mascotas, parejas, familia y fútbol. '
             'Desde $79.000 COP. Pide por WhatsApp.')
@@ -155,7 +167,7 @@ def main():
               ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']] + [(f"/{s['slug']}/", s['nav']) for s in SEO['situaciones']]),
               ('Por raza', [(f"/cuadros-personalizados-mascotas/{r['slug']}/", r['nombre'][0].upper() + r['nombre'][1:]) for r in SEO['razas']]),
               ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'),
-                         ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
+                         ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones'), ('/privacidad/', 'Fotos y privacidad')])]
     import home_secciones as HS
     PUBS = json.loads((SRC / 'data' / 'publicaciones.json').read_text(encoding='utf-8'))
     explora = ('<nav class="cf-explora" aria-label="Explora CuadroFan"><div class="in">' + ''.join(
