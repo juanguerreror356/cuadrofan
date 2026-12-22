@@ -1,0 +1,32 @@
+# Para continuar en un chat nuevo
+
+Lee esto primero, luego `CLAUDE.md`, `AGENTS.md` y el final de `operacion/DECISIONES.md`. Rama de trabajo: `semana-1-catalogo`.
+
+## Dónde estamos (22 de diciembre de 2026)
+- **cuadrofan.com está publicada** con el rediseño "la pared": 161 páginas, 112 diseños (66 de fútbol), pedidos por WhatsApp.
+- Meta: ser la primera opción en Colombia para cuadros y regalos personalizados, en Google y en asistentes de IA. Enero de 2027 es el primer mes de operación coordinada.
+- Sebastián es el fundador y Sofía la cofundadora. Español colombiano natural y directo, con veredicto propio.
+- Fútbol se queda. Mascotas, parejas y familia deben crecer para no depender de marcas ajenas.
+
+## Lo que sigue, en orden
+1. **Google**: enviar `https://cuadrofan.com/sitemap.xml` en Search Console y pedir indexación de portada, mascotas, parejas, regalos y fútbol. Lo hace Sebastián con su cuenta.
+2. **Ganancia por cuadro**: Sebastián dice que ya mandó el dato, pero no aparece en el repo, los archivos ni la conversación. Pedírselo en una línea: marco, impresión, hoja, stickers, empaque y tiempo.
+3. **Tres fotos reales** de un cuadro terminado: frente, reverso y kit completo.
+4. **Pedido de prueba** completo por WhatsApp desde un celular.
+5. Enlace de la web en Instagram y TikTok.
+6. Nombre de la persona o empresa que responde en `/privacidad/`: hoy dice CuadroFan, que es la marca. Confirmar con un contador o abogado si basta.
+7. Después: dos videos piloto, Merchant Center (sin fútbol), importar el sitio a Bing.
+
+## Cómo publicar (solo con el sí explícito de Sebastián)
+1. Copia limpia: `git archive HEAD | tar -x -C CARPETA`. Ahí, `python3 tools/build_paginas.py --produccion` y luego `python3 tools/build_home.py --produccion`.
+2. En `web_preview/` de esa copia, quita `LEEME.txt`, `clasico`, `assets/banco/disenos` y `assets/banco/mockups`. Deja `arte`, `marcos`, `thumbs` y `assets/og`.
+3. `python3 tools/publicar/preparar.py CARPETA/web_preview TRABAJO`.
+4. Con el conector de Cloudflare, pide el `upload-token` del proyecto Pages `cuadrofan`, guárdalo en `TRABAJO/jwt`, corre `python3 tools/publicar/subir.py TRABAJO` y borra `jwt`.
+5. Crea el deployment (`manifest`, `branch=main`, `commit_message` y `_headers` como campo aparte; sin ese campo las cabeceras no se aplican). Parte de `result.files` del deployment vigente y cambia solo lo distinto. Compara la huella del manifest con la de `preparar.py` antes de publicar.
+6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
+7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
+
+Deployment vigente: `6c80443a`. Anterior al rediseño: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+
+## Lo que no está en el repo
+El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
