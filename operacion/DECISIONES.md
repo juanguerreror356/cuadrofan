@@ -83,3 +83,4 @@
 - **Fuera de esta versión:** historias en video, `clasico/`, `LEEME.txt` y originales del banco.
 - **Pendiente:** nombre legal y correo en `/privacidad/`, mencionar ahí las estadísticas de Cloudflare, enviar sitemap a Search Console, y las reglas de `_headers`, que no se aplican en esta forma de subida.
 - **HTTPS forzado** (Always Use HTTPS) activado con autorización de Sebastián el 2026-12-22.
+- **Pulido de portada** (pedido por Sebastián al ver una foto en blanco y preguntar si se ve hecha con IA): miniaturas de ambientes de 400 px que cargan de una vez, textos de 13 px en adelante salvo etiquetas de 12, y fuera la numeración 01/02/03 y el sello morado. Estilos en `fuente_home/css/pulido.css`. Listo en local, sin publicar.

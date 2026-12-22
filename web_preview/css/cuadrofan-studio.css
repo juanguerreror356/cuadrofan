@@ -259,3 +259,21 @@ h1,h2{letter-spacing:-.035em!important;font-weight:800!important}
   .cf-wa-flot{bottom:84px;width:50px;height:50px}
 }
 @media (prefers-reduced-motion:reduce){.cf-cap,.cf-cap.is-past{transition:none;transform:none}.cf-down span{animation:none}}
+
+/* Pulido 22-dic-2026: nada por debajo de 13 px, contraste de lectura y menos adornos de plantilla */
+main :is(.section-heading>p,.favorites-filter,.favorites-filter *,.catalog-result-count,.catalog-footer>p,.collection-links>*,.design-meta>span,.transformation-copy small,.transformation-tabs button,.comparison-wrap>p,.kit-price>span,.kit-detail-link,.cf-amb-mini figcaption),.site-footer :is(p,a,span){font-size:13px;line-height:1.5}
+main :is(.design-tag,.comparison-label){font-size:12px}
+main .kit-includes strong{font-size:17px}main .kit-includes span{font-size:15px;line-height:1.5}main .kit-price>span{font-size:14px}
+main .faq-items summary{font-size:16px}main .faq-items details p{font-size:15px;line-height:1.6}
+main .eyebrow,.cf-kicker{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}
+.cf-capnav button{font-size:13px;letter-spacing:0;text-transform:none;color:#aab3c5}.cf-skip,.cf-skip *{font-size:13px}.cf-ficha dt,.cf-escena dt,main dt{font-size:13px;letter-spacing:0;text-transform:none}
+.collection :is(.section-heading>p,.favorites-filter,.catalog-result-count,.catalog-footer>p,.collection-links>span,.design-meta>span){color:#5a564c}.kit :is(.kit-price>span,.kit-detail-link,figcaption,.kit-includes span){color:#2b2614}
+.kit h2 em,.collection .section-heading h2 em{color:inherit}
+.kit-includes>div{grid-template-columns:1fr!important}.brand small{display:none}
+.cf-amb-mini img{background:#e9dcc0}
+.site-footer :is(p,a){color:#b9c2d3}
+.desktop-nav a{font-size:14px!important}.site-header .button-small{font-size:14px}
+main dt,.cf-escena dl dt{font-size:13px!important;letter-spacing:0!important;text-transform:none!important}
+.collection button span{font-size:12px!important}.kit-price{flex-wrap:wrap}main .kit-price small,main .kit-price strong+*{font-size:13px;color:#3d3720}
+@media(max-width:580px){.site-header .button-small{font-size:13px}main .design-meta{flex-wrap:wrap}}
+main .eyebrow{font-size:14px!important;letter-spacing:0!important}.mobile-order-bar :is(span,small){font-size:12.5px}

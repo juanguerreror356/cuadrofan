@@ -195,7 +195,7 @@ def main():
     h, k = re.subn(r'<img id="compare-before" src="[^"]*" alt="[^"]*"', '<img id="compare-before" src="/assets/transformacion-pareja-perro-antes.webp" alt="Fotografía de referencia de una pareja con su perro"', h, count=1); assert k == 1
     h, k = re.subn(r'<h2 id="transformation-title">.*?</h2>', '<h2 id="transformation-title">De tu foto<br>a <em>tu película.</em></h2>', h, count=1, flags=re.S); assert k == 1
     h = h.replace('<span class="comparison-label before">Tu foto</span><span class="comparison-label after">Otra historia</span>',
-                  '<span class="comparison-label before">Foto de ejemplo</span><span class="comparison-label after">Ilustración CuadroFan</span>', 1)
+                  '<span class="comparison-label before">Foto de ejemplo</span><span class="comparison-label after">Ilustración</span>', 1)
     h = h.replace('<div class="kit-price">', HS.ambientes_mini() + '<div class="kit-price">', 1)
     h, k = re.subn(r'<section class="finish section-pad" id="crear">.*?</section>\s*', HS.pasos(S['whatsapp']), h, count=1, flags=re.S); assert k == 1
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
@@ -222,6 +222,7 @@ def main():
 ''' + HS.THEME + HI.CSS, encoding='utf-8')
     if faltantes:
         print('AVISO imágenes sin equivalente:', sorted(faltantes))
+    css.write_text(css.read_text(encoding='utf-8') + (ROOT / 'fuente_home/css/pulido.css').read_text(encoding='utf-8'), encoding='utf-8')
     print(f"Portada 3D {'PRODUCCION' if PROD else 'VISTA PREVIA'}: {len(cat)} diseños, {len(clubes)} clubes, {len(hist)} historias en el recorrido")
 
 

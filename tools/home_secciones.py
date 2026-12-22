@@ -278,7 +278,7 @@ def pasos(wa):
 def ambientes_mini():
     rooms = [('sala', 'Sala'), ('dormitorio', 'Mesa de noche'), ('escritorio', 'Escritorio'), ('familia', 'Repisa')]
     return ('<div class="cf-amb-mini" aria-label="Así se ve en casa (montajes ilustrativos)">' + ''.join(
-        f'<figure><img src="/assets/ambiente-{r}.webp" alt="Cuadro CuadroFan en {t.lower()} (montaje ilustrativo)" width="300" height="300" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>'
+        f'<figure><img src="/assets/ambiente-{r}-400.webp" alt="Cuadro CuadroFan en {t.lower()} (montaje ilustrativo)" width="400" height="400" fetchpriority="low" decoding="async"><figcaption>{t}</figcaption></figure>'
         for r, t in rooms) + '</div>')
 
 
