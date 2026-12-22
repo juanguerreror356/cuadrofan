@@ -75,3 +75,10 @@
 - **No se hizo:** datos de producto ni feed de Google Shopping para fútbol, ni ficha propia para los 16 diseños con figuras (sí están en catálogo, equipo y colección).
 - **Etiquetas corregidas** a mano en `data/catalogo.json` (equipo de la hincha eufórica, escenas en casa). `tools/build_catalogo.py` las pisaría si se vuelve a correr.
 - **Para retirar un diseño sin borrarlo:** `disponible_publicar: false` en `data/catalogo.json` y reconstruir.
+
+## 2026-12-22 · Lanzamiento
+- **Publicada en producción** con autorización expresa de Sebastián ("sí, te autorizo, súbela a Cloudflare y conéctale cuadrofan.com"): deployment `b99b2980`, 528 archivos, 158 páginas en el sitemap, 112 diseños.
+- **Dominio:** `cuadrofan.com` y `www.cuadrofan.com` agregados al proyecto de Pages, con CNAME a `cuadrofan.pages.dev`.
+- **Para devolverse:** la versión anterior es el deployment `ec21dfad`; en Cloudflare, Deployments → Rollback.
+- **Fuera de esta versión:** historias en video, `clasico/`, `LEEME.txt` y originales del banco.
+- **Pendiente:** nombre legal y correo en `/privacidad/`, forzar HTTPS, enviar sitemap a Search Console, y las reglas de `_headers`, que no se aplican en esta forma de subida.
