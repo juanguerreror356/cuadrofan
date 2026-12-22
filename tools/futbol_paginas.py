@@ -55,8 +55,6 @@ def generar(B, paginas, links_ocasiones):
     dl = '<datalist id="fut-clubes">' + ''.join(f'<option value="{x(k)}">' for k in lista_clubes) + '</datalist>'
     cards = ''.join(B.tarjeta(i, k < 4).replace('<li class="card" ', f'<li class="card" data-buscar="{x(buscable(i, apodos))}" data-figuras="{"si" if i["id"] in F["figuras"] else ""}" ', 1) for k, i in enumerate(todos))
     cuerpo = B.hero('Fútbol · Colombia y el mundo', c['h1'], c['intro'], 'Hola CuadroFan, quiero un cuadro de hincha. Mi equipo es: ')
-    arriba, resto = cuerpo.split('<p class="price">', 1)
-    cuerpo = arriba + '</section>'
     cuerpo += (f'<section class="blk fut" id="buscar"><h2>Encuentra tu equipo</h2><form class="fut-f" id="fut-f" onsubmit="return false" role="search">'
                f'<label class="fut-q"><span>Equipo, apodo o escena</span><input type="search" id="fut-q" list="fut-clubes" autocomplete="off" placeholder="Millonarios, verdolaga, papá, gato…"></label>'
                f'<label><span>Equipo</span><select id="fut-e"><option value="">Todos</option>{op_eq}</select></label>'
@@ -68,12 +66,11 @@ def generar(B, paginas, links_ocasiones):
                f'<ul class="grid" id="fut-g">{cards}</ul><p class="acts" id="fut-mas" hidden><button type="button" class="btn btn-g">Ver más diseños</button></p>'
                '<div class="vacio" id="fut-x" hidden><h3>Todavía no tenemos ese ejemplo</h3><p>No es un problema: lo ilustramos desde tus fotos y los colores de tu equipo.</p>'
                f'<a class="btn btn-wa" id="fut-xwa" href="{B.WA_GENERAL}">Pedirlo por WhatsApp</a></div></section>')
-    cuerpo += '<section class="hero"><p class="price">' + resto
     portada = {}
     for k, its in cols:  # una foto distinta por colección
         portada[k['slug']] = next((i['id'] for i in its if i['id'] not in portada.values()), its[0]['id'])
     cuerpo += ('<section class="blk"><h2>Escoge por historia</h2><ul class="fut-col">' + ''.join(
-        f'<li><a href="{BASE}{k["slug"]}/"><img src="/assets/banco/thumbs/{portada[k["slug"]]}.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><b>{x(k["nav"])}</b><span>{len(its)} diseños</span></a></li>'
+        f'<li><a href="{BASE}{k["slug"]}/"><img src="{B.foto(portada[k["slug"]])[0]}" alt="" width="447" height="547" loading="lazy" decoding="async"><b>{x(k["nav"])}</b><span>{len(its)} diseños</span></a></li>'
         for k, its in cols) + '</ul></section>')
     sel = lambda i, t, ops: f'<label><span>{t}</span><select id="{i}">' + ''.join(f'<option>{x(o)}</option>' for o in ops) + '</select></label>'
     cuerpo += ('<section class="blk fut" id="armar"><h2>Arma tu escena</h2><p>Cuatro datos y te escribimos el mensaje. Las fotos las mandas en el chat.</p><form class="fut-f" id="fut-p" onsubmit="return false">'
@@ -86,8 +83,7 @@ def generar(B, paginas, links_ocasiones):
                             + ([(BASE + 'todos-los-equipos/', '¿No está el tuyo? Mira todos')] if a == 'internacional' else []))
     cuerpo += B.PASOS + B.enlaces('Para leer en el entretiempo', l_guia) + B.enlaces('Regalos por ocasión', links_ocasiones)
     cuerpo += f'<script>window.CF_WA="{B.S["whatsapp"]}"</script><script src="/assets/futbol.js" defer></script>'
-    B.escribir(BASE, B.layout(BASE, c['title'], c['description'], [('Inicio', '/'), ('Fútbol', None)], cuerpo, f"/assets/banco/thumbs/{todos[0]['id']}.webp",
-                              ld=[lista_ld(B, todos, 'Diseños de fútbol para hinchas')]), paginas)
+    B.escribir(BASE, B.layout(BASE, c['title'], c['description'], [('Inicio', '/'), ('Fútbol', None)], cuerpo, ld=[lista_ld(B, todos, 'Diseños de fútbol para hinchas')]), paginas)
 
     # ---- equipos
     for k, t in conf.items():
@@ -101,7 +97,7 @@ def generar(B, paginas, links_ocasiones):
         cuerpo += B.enlaces('Escoge por historia', l_col) + B.enlaces('Otros equipos', [p for p in l_eq if p[1] != k][:10] + [(BASE + 'todos-los-equipos/', 'Todos los equipos')])
         B.escribir(path, B.layout(path, f'Cuadros de {k} personalizados | CuadroFan',
                                   f'Regalo para hincha {t["apodo"]}: ilustración personalizada con tus fotos. Cuadro 20 × 25 + hoja para colorear + stickers. {B.PRECIO}. No oficial.',
-                                  [('Inicio', '/'), ('Fútbol', BASE), (k, None)], cuerpo, f"/assets/banco/thumbs/{items[0]['id']}.webp", ld=[lista_ld(B, items, f'Diseños para hinchas de {k}')]), paginas)
+                                  [('Inicio', '/'), ('Fútbol', BASE), (k, None)], cuerpo, ld=[lista_ld(B, items, f'Diseños para hinchas de {k}')]), paginas)
 
     # ---- colecciones
     for c, items in cols:
@@ -109,13 +105,12 @@ def generar(B, paginas, links_ocasiones):
         cuerpo = B.hero('Fútbol · ' + c['nav'], c['h1'], c['intro'], f"Hola CuadroFan, quiero un cuadro de fútbol ({c['nav'].lower()}). Mi equipo es: ") + aviso
         cuerpo += '<section><h2>Escenas de esta colección</h2>' + B.galeria(items, ['equipo']) + '</section>' + bloques(B, c['bloques']) + B.PASOS
         cuerpo += B.enlaces('Otras colecciones', [p for p in l_col if p[0] != path]) + B.enlaces('Por equipo', l_eq[:10] + [(BASE + 'todos-los-equipos/', 'Todos los equipos')])
-        B.escribir(path, B.layout(path, c['title'], c['desc'], [('Inicio', '/'), ('Fútbol', BASE), (c['nav'], None)], cuerpo,
-                                  f"/assets/banco/thumbs/{items[0]['id']}.webp", ld=[lista_ld(B, items, c['h1'])]), paginas)
+        B.escribir(path, B.layout(path, c['title'], c['desc'], [('Inicio', '/'), ('Fútbol', BASE), (c['nav'], None)], cuerpo, ld=[lista_ld(B, items, c['h1'])]), paginas)
 
     # ---- guías
     for g in F['guias']:
         path = f"/guias/{g['slug']}/"
-        cuerpo = (f'<section class="hero"><p class="kick">Guía para hinchas</p><h1>{x(g["h1"])}</h1><p class="lead">{x(g["lead"])}</p></section><section class="blk prose">'
+        cuerpo = (f'<section class="hero"><h1>{x(g["h1"])}</h1><p class="lead">{x(g["lead"])}</p></section><section class="blk prose">'
                   + ''.join(f'<h2>{x(t)}</h2>' + ''.join(f'<p>{x(p)}</p>' for p in ps) for t, ps in g['secs'])
                   + f'<p class="acts"><a class="btn btn-wa" href="{B.wa(g["cta"])}">Escríbenos por WhatsApp</a><a class="btn btn-g" href="{BASE}">Ver diseños de fútbol</a></p></section>')
         cuerpo += B.enlaces('Escoge por historia', l_col) + B.enlaces('Más guías', [p for p in l_guia if p[0] != path])
@@ -132,19 +127,18 @@ def generar(B, paginas, links_ocasiones):
         rel = sorted((k for k in todos if k['id'] != i['id'] and k['id'] in F['disenos']), key=lambda k: (k['equipo'] != eq, -len(tags & {v for g in k['etiquetas'].values() for v in g})))[:4]
         msg = f"Hola CuadroFan, quiero este diseño: {i['titulo']} (ref. {i['id']}). ¿Me ayudas a personalizarlo?"
         mis = [p for (p, (c, its)) in zip(l_col, cols) if i in its]
-        cuerpo = (f'<section class="ficha"><img src="/assets/banco/thumbs/{i["id"]}.webp" alt="Cuadro de hincha {x(i["titulo"])}: simulación digital con marco blanco" width="480" height="600">'
-                  f'<div><p class="kick">{x(eq or "Fútbol")} · Ref. {i["id"]}</p><h1>{x(i["titulo"])}</h1><p class="lead">{x(t)}</p>'
-                  f'<p class="price"><strong>{B.PRECIO}</strong><span>COP · envío aparte según ciudad</span></p>'
-                  f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div>{B.CONFIANZA}'
+        cuerpo = (f'<section class="ficha"><img src="{B.foto(i["id"])[0]}" alt="Cuadro de hincha {x(i["titulo"])}: simulación digital con marco blanco" width="447" height="547" fetchpriority="high">'
+                  f'<div><h1>{x(i["titulo"])}</h1><p class="ref">{x(eq or "Fútbol")}. Referencia {i["id"]}</p><p class="lead">{x(t)}</p>'
+                  f'<p class="price"><strong>{B.PRECIO}</strong><span>Envío aparte, según tu ciudad.</span></p>'
+                  f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk"><h2>Qué recibes</h2>'
                   '<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Eliges camiseta, época y lugar, o la versión solo con colores.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
-                  f'<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>{aviso}</div></section>')
+                  f'<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>{aviso}</section>')
         if eq:
             cuerpo += B.enlaces(f'Más para hinchas de {eq}', [(f"{BASE}{conf[eq]['slug']}/", f'Todos los de {eq}')] + mis)
         elif mis:
             cuerpo += B.enlaces('Más escenas de fútbol', mis)
         cuerpo += '<section><h2>Parecidos a este</h2>' + B.galeria(rel) + '</section>' + B.PASOS
         d = f'{t[:105].rsplit(" ", 1)[0]}…'.replace('.…', '.') + f' Hazlo con tus fotos. {B.PRECIO}.'
-        B.escribir(path, B.layout(path, (i['titulo'] if not eq or eq.split()[-1].lower() in i['titulo'].lower() else f"{i['titulo']} · {eq}")[:52].rstrip(' ·') + ' | CuadroFan', d,
-                                  [('Inicio', '/'), ('Fútbol', BASE)] + ([(eq, f"{BASE}{conf[eq]['slug']}/")] if eq else []) + [(i['titulo'], None)], cuerpo,
-                                  f"/assets/banco/thumbs/{i['id']}.webp"), paginas)
+        B.escribir(path, B.layout(path, (f"{i['titulo']}: cuadro de {eq}" if eq and eq.split()[-1].lower() not in i['titulo'].lower() and len(i['titulo'] + eq) < 42 else i['titulo'] + (': cuadro de hincha' if len(i['titulo']) < 34 else '')) + ' | CuadroFan', d,
+                                  [('Inicio', '/'), ('Fútbol', BASE)] + ([(eq, f"{BASE}{conf[eq]['slug']}/")] if eq else []) + [(i['titulo'], None)], cuerpo, color_=B.pared_de(i)), paginas)
     print(f'Fútbol: {len(todos)} diseños, {len(conf)} equipos, {len(cols)} colecciones, {len(F["disenos"])} fichas, {len(F["guias"])} guías')

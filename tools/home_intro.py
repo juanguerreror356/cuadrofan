@@ -9,12 +9,17 @@ from urllib.parse import quote
 e = html.escape
 A = '/assets/'
 # categoría → (nombre, frase, diseño con kit real de hoja + stickers)
-HIST = [('mascotas', 'Mascotas', 'Su amor merece una aventura inolvidable.', 'globo-golden'),
-        ('parejas', 'Parejas', 'Para ese lugar que es solo de los dos.', 'picnic-monserrate'),
+HIST = [('mascotas', 'Mascotas', 'Tu perro o tu gato en globo o bajo el mar. Con sus manchas y su cara.', 'globo-golden'),
+        ('parejas', 'Parejas', 'La primera cita, la boda o un domingo de cobija.', 'picnic-monserrate'),
         ('futbol', 'Fútbol', 'Hay pasiones que se llevan en el corazón… y ahora también en la pared.', 'hincha-millos'),
-        ('familia', 'Familia', 'Los momentos que más importan merecen un lugar especial.', 'papa-hijo-cumple')]
+        ('familia', 'Familia', 'Cumpleaños, grados y los abuelos con todos los nietos.', 'papa-hijo-cumple')]
 CAPS = ['Descubre', 'El cuadro', 'Historias', 'Reverso', 'La tuya']
 FL = '<span aria-hidden="true">→</span>'
+
+
+def slug_club(s):
+    import re, unicodedata
+    return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()).strip('-')
 
 
 def intro(wa):
@@ -28,44 +33,39 @@ def intro(wa):
     return f'''<section class="cf-intro" id="inicio" aria-labelledby="hero-title" data-hist="{e(datos)}">
       <div class="cf-pin">
         <div class="hero-world" id="world" aria-label="Vista del cuadro blanco y su kit">
-          <div class="world-fallback" id="world-fallback"><div class="fallback-frame"><img src="{A}images-cuadros-art-globo-golden.webp" alt="Ejemplo de ilustración de una persona con su perro en un globo aerostático" width="750" height="960" fetchpriority="high"></div></div>
+          <div class="world-fallback" id="world-fallback"><div class="fallback-frame"><img src="/assets/portada-560.webp" alt="Ejemplo de ilustración de una persona con su perro en un globo aerostático" width="560" height="717" fetchpriority="high"></div></div>
           <canvas id="world-canvas" aria-hidden="true"></canvas>
           <div class="world-label" hidden><span id="world-label"></span></div>
           <div class="world-hint" id="world-hint" hidden><span></span></div>
         </div>
         <div class="cf-caps">
           <article class="cf-cap is-on" data-cap="0">
-            <p class="cf-kicker">Cuadros personalizados · Colombia</p>
-            <h1 id="hero-title">Historias que sí puedes <em>enmarcar.</em></h1>
-            <p class="cf-lead">Convertimos tus fotos en una ilustración de película y te la entregamos enmarcada, con hoja para colorear y stickers de la misma escena.</p>
-            <p class="cf-meta"><b>Cuadro 20 × 25 cm · Desde $79.000 COP</b> · Envío aparte</p>
-            <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro {FL}</button><a class="cf-b cf-b-o" href="#disenos">Ver diseños</a></div>
+            <h1 id="hero-title">Historias que sí puedes enmarcar.</h1>
+            <p class="cf-lead">Tu mascota, tu pareja, tu familia o tu equipo, ilustrados desde tus fotos y enmarcados, con hoja para colorear y stickers.</p>
+            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm. Envío aparte.</p>
+            <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="#disenos">Ver diseños</a></div>
             <p class="cf-down"><span aria-hidden="true">↓</span> Desliza para conocer el cuadro</p>
           </article>
           <article class="cf-cap" data-cap="1">
-            <p class="cf-kicker">Conoce el cuadro</p>
             <h2>Pequeño, para tenerlo cerca.</h2>
             <dl class="cf-specs"><div><dt>Formato</dt><dd>20 × 25 cm, vertical</dd></div><div><dt>Marco</dt><dd>Blanco, con vidrio</dd></div><div><dt>Incluye</dt><dd>Hoja para colorear y stickers</dd></div></dl>
           </article>
           <article class="cf-cap" data-cap="2">
-            <p class="cf-kicker">Explora historias</p>
             <h2 class="cf-hist-name" aria-live="polite">{HIST[0][1]}</h2>
             <p class="cf-lead cf-hist-frase">{HIST[0][2]}</p>
             <div class="cf-hist-tabs" role="group" aria-label="Categorías">{tabs}</div>
-            <details class="cf-recibes"><summary><small>Lo que recibes</small><span>Tu historia, en un cuadro. <em>Y dos extras</em> para disfrutarla.</span><i aria-hidden="true">+</i></summary>
+            <details class="cf-recibes"><summary><span>Ver qué incluye</span><i aria-hidden="true">+</i></summary>
               <ul><li>Cuadro 20 × 25 cm, marco blanco con vidrio</li><li>Hoja para colorear con la misma escena</li><li>Stickers de tu historia</li></ul></details>
-            <button type="button" class="cf-b cf-b-y cf-hist-cta" data-cf-filtro="{HIST[0][0]}">Quiero uno de {HIST[0][1].lower()} {FL}</button>
+            <button type="button" class="cf-b cf-b-y cf-hist-cta" data-cf-filtro="{HIST[0][0]}">Quiero uno de {HIST[0][1].lower()}</button>
           </article>
           <article class="cf-cap" data-cap="3">
-            <p class="cf-kicker">Reverso y acabados</p>
-            <h2>Por detrás, <em class="cf-c">también.</em></h2>
+            <h2>Así es por detrás</h2>
             <ul class="cf-back"><li><b>Respaldo kraft</b> con 4 seguros metálicos que sostienen la lámina.</li><li><b>Atril plegable</b> para ponerlo de pie en un escritorio o mesa de noche.</li></ul>
           </article>
           <article class="cf-cap" data-cap="4">
-            <p class="cf-kicker">Tu turno</p>
-            <h2>Ahora, <em>la tuya.</em></h2>
-            <p class="cf-lead">Cuadro + hoja para colorear + stickers desde <b>$79.000 COP</b>. Envío cotizado aparte.</p>
-            <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro {FL}</button><a class="cf-b cf-b-o" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+            <h2>Ahora, la tuya</h2>
+            <p class="cf-lead">El cuadro, la hoja para colorear y los stickers por <b>$79.000</b>. El envío va aparte.</p>
+            <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" target="_blank" rel="noopener">WhatsApp</a></div>
           </article>
         </div>
         <nav class="cf-capnav" aria-label="Capítulos">{nav}<a class="cf-skip" href="#disenos">Saltar<span class="cf-skip-t"> historia</span> <span aria-hidden="true">›</span></a></nav>
@@ -104,14 +104,21 @@ if (sec) {
   const setHH = () => document.documentElement.style.setProperty('--hh', (header?.offsetHeight || 72) + 'px');
   setHH(); addEventListener('resize', setHH);
 
+  // la pared toma el color de la colección que se está mostrando
+  const PARED = {mascotas: '#f29a38', parejas: '#ea7089', futbol: '#17753f', familia: '#37b9ad'};
+  function pintar() {
+    const cat = cap === 2 ? hist[Math.max(hi, 0)].cat : '', pin = sec.querySelector('.cf-pin');
+    pin.style.backgroundColor = PARED[cat] || ''; pin.classList.toggle('es-clara', !!cat && cat !== 'futbol'); pin.classList.toggle('es-pared', !!cat);
+  }
   function setHist(i) {
     if (i === hi) return; hi = i; const h = hist[i];
     sec.querySelector('.cf-hist-name').textContent = h.name;
     sec.querySelector('.cf-hist-frase').textContent = h.frase;
-    const cta = sec.querySelector('.cf-hist-cta'); cta.dataset.cfFiltro = h.cat; cta.firstChild.textContent = `Quiero uno de ${h.name.toLowerCase()} `;
+    const cta = sec.querySelector('.cf-hist-cta'); cta.dataset.cfFiltro = h.cat; cta.firstChild.textContent = `Quiero uno de ${h.name.toLowerCase()}`;
     sec.querySelectorAll('[data-cf-hist]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.cfHist === i)));
     world?.setKit(h.art, h.col, h.stk);
     if (cap === 2 && fb) fb.src = h.art;
+    pintar();
     sec.querySelector('.cf-caps [data-cap="2"]').classList.remove('cf-swap'); void sec.offsetWidth;
     sec.querySelector('.cf-caps [data-cap="2"]').classList.add('cf-swap');
   }
@@ -121,9 +128,10 @@ if (sec) {
     nav.forEach((b, i) => b.toggleAttribute('aria-current', i === c));
     if (nav[c]) nav[c].setAttribute('aria-current', 'step');
     sec.dataset.cap = c;
+    pintar();
     const pose = POSE(mobile())[c];
     if (world) { world.setView(pose.view); world.setPose(pose.p); }
-    if (fb) fb.src = c === 2 ? hist[Math.max(hi, 0)].art : c === 3 ? '/assets/images-kraft.webp' : '/assets/images-cuadros-art-globo-golden.webp';
+    if (fb) fb.src = c === 2 ? hist[Math.max(hi, 0)].art : c === 3 ? '/assets/images-kraft.webp' : '/assets/portada-560.webp';
     if (c !== 2 && world) world.setArt('/assets/images-cuadros-art-globo-golden.webp', false);
     window.cfTrack?.('intro_capitulo', {capitulo: c + 1});
   }
@@ -153,7 +161,7 @@ if (sec) {
 
 CSS = r'''
 /* ================= Intro por capítulos (modelo 16-nov) ================= */
-.cf-intro{--y:#ffc83d;--c:#38d6e8;position:relative;height:calc(100svh + 7 * 58svh);background:#0a1020;color:#f4f1ea}
+.cf-intro{--y:#ffc83d;--c:#38d6e8;position:relative;height:calc(100svh + 7 * 44svh);background:#0a1020;color:#f4f1ea}
 .cf-pin{position:sticky;top:var(--hh,72px);height:calc(100svh - var(--hh,72px));overflow:hidden;
   background:radial-gradient(60% 50% at 0% 100%,#3a2410 0,transparent 70%),radial-gradient(70% 70% at 75% 40%,#13213d 0,transparent 75%),#0a1020}
 .cf-intro .hero-world{position:absolute;inset:0 0 54px 34%;margin:0;max-width:none;width:auto;height:auto;min-height:0;aspect-ratio:auto;transform:none;border:0;background:none}
@@ -206,7 +214,7 @@ CSS = r'''
 .cf-wa-flot{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;color:#0b2414;display:grid;place-items:center;box-shadow:0 6px 18px #0006}
 .cf-wa-flot svg{width:30px;height:30px}
 @media (max-width:759px){
-  .cf-intro{height:calc(100svh + 7 * 50svh)}
+  .cf-intro{height:calc(100svh + 7 * 36svh)}
   .cf-intro .hero-world{inset:auto 0 46px 0;height:52%}
   .cf-intro .world-fallback{inset:4% 26%}
   .cf-caps{inset:0 0 auto 0;width:auto;height:50%;padding:16px 20px 0;align-items:start}

@@ -20,14 +20,21 @@ if (sec) {
   const setHH = () => document.documentElement.style.setProperty('--hh', (header?.offsetHeight || 72) + 'px');
   setHH(); addEventListener('resize', setHH);
 
+  // la pared toma el color de la colección que se está mostrando
+  const PARED = {mascotas: '#f29a38', parejas: '#ea7089', futbol: '#17753f', familia: '#37b9ad'};
+  function pintar() {
+    const cat = cap === 2 ? hist[Math.max(hi, 0)].cat : '', pin = sec.querySelector('.cf-pin');
+    pin.style.backgroundColor = PARED[cat] || ''; pin.classList.toggle('es-clara', !!cat && cat !== 'futbol'); pin.classList.toggle('es-pared', !!cat);
+  }
   function setHist(i) {
     if (i === hi) return; hi = i; const h = hist[i];
     sec.querySelector('.cf-hist-name').textContent = h.name;
     sec.querySelector('.cf-hist-frase').textContent = h.frase;
-    const cta = sec.querySelector('.cf-hist-cta'); cta.dataset.cfFiltro = h.cat; cta.firstChild.textContent = `Quiero uno de ${h.name.toLowerCase()} `;
+    const cta = sec.querySelector('.cf-hist-cta'); cta.dataset.cfFiltro = h.cat; cta.firstChild.textContent = `Quiero uno de ${h.name.toLowerCase()}`;
     sec.querySelectorAll('[data-cf-hist]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.cfHist === i)));
     world?.setKit(h.art, h.col, h.stk);
     if (cap === 2 && fb) fb.src = h.art;
+    pintar();
     sec.querySelector('.cf-caps [data-cap="2"]').classList.remove('cf-swap'); void sec.offsetWidth;
     sec.querySelector('.cf-caps [data-cap="2"]').classList.add('cf-swap');
   }
@@ -37,9 +44,10 @@ if (sec) {
     nav.forEach((b, i) => b.toggleAttribute('aria-current', i === c));
     if (nav[c]) nav[c].setAttribute('aria-current', 'step');
     sec.dataset.cap = c;
+    pintar();
     const pose = POSE(mobile())[c];
     if (world) { world.setView(pose.view); world.setPose(pose.p); }
-    if (fb) fb.src = c === 2 ? hist[Math.max(hi, 0)].art : c === 3 ? '/assets/images-kraft.webp' : '/assets/images-cuadros-art-globo-golden.webp';
+    if (fb) fb.src = c === 2 ? hist[Math.max(hi, 0)].art : c === 3 ? '/assets/images-kraft.webp' : '/assets/portada-560.webp';
     if (c !== 2 && world) world.setArt('/assets/images-cuadros-art-globo-golden.webp', false);
     window.cfTrack?.('intro_capitulo', {capitulo: c + 1});
   }

@@ -30,6 +30,7 @@ function syncFields() {futbolFields.forEach(key => $(`#studio-${key}`).value = s
 function updatePreview() {
   const design = currentDesign(), photo = currentPhoto();
   const image = $('#studio-art');
+  $('#studio-modal').dataset.category = state.category;
   image.src = photo?.url ?? design?.art ?? categoryPictures[state.category];
   image.alt = photo ? 'Tu fotografía original como referencia en el marco' : `Referencia ilustrativa: ${design?.title ?? categories[state.category]}`;
   $('#studio-frame').classList.toggle('is-framed', !photo && !!design?.framed);
@@ -46,7 +47,7 @@ function updateWorld() {
   const art = design?.art ?? categoryPictures[state.category];
   $('#world-label').textContent = (design?.title ?? `Tu propia idea · ${categories[state.category]}`).toUpperCase();
   const fallback = $('#world-fallback img');
-  if(worldView === 'front') {fallback.src = art; fallback.alt = design?.title ?? 'Ilustración de referencia';}
+  if(worldView === 'front' && !$('.cf-intro')) {fallback.src = art; fallback.alt = design?.title ?? 'Ilustración de referencia';}
   scene?.setArt(art, !!design?.framed);
 }
 
@@ -100,34 +101,34 @@ function closeStudio() {dialog.close(); if(location.hash === '#crear') history.r
 function showStep(number, move = true) {syncFutbol(); 
   state.step = Math.min(2, Math.max(0, number));
   $$('.studio-step').forEach(step => step.hidden = Number(step.dataset.step) !== state.step);
-  const titles = ['¿Para quién es<br>este universo?', 'Esos detalles<br>que solo tú sabes.', 'Así empieza<br>tu CuadroFan.'];
+  const titles = ['Elige un diseño', 'Cuéntanos los detalles', 'Revisa y envíalo'];
   $('#studio-title').innerHTML = titles[state.step];
-  $('#studio-step-label').textContent = ['01 / TU HISTORIA','02 / TUS DETALLES','03 / TU SOLICITUD'][state.step];
+  $('#studio-step-label').textContent = `Paso ${state.step + 1} de 3`;
   $('#studio-progress-fill').style.width = `${(state.step + 1) / 3 * 100}%`;
   $('#studio-back').hidden = state.step === 0;
   $('#studio-next').hidden = state.step === 2;
-  $('#studio-next').textContent = state.step === 0 ? 'Elegir los detalles →' : 'Revisar mi solicitud →';
+  $('#studio-next').textContent = state.step === 0 ? 'Seguir con los detalles' : 'Revisar mi pedido';
   if(state.step === 2) renderSummary();
   if(move) {$('#studio-title').focus({preventScroll:true}); if(innerWidth < 581) dialog.scrollTo({top:$('.studio-content').offsetTop - 58, behavior:reducedMotion ? 'instant' : 'smooth'});}
 }
 
 function getSummaryText() {
   const design = currentDesign();
-  return ['¡Hola, CuadroFan! Quiero personalizar mi historia.', '', `Categoría: ${categories[state.category]}.`, ...(state.category === 'futbol' ? [`Equipo: ${state.equipo.trim() || design?.clubName || 'te cuento en el chat'}.`, state.camiseta ? `Camiseta: ${state.camiseta}.` : null, state.lugar ? `Lugar: ${state.lugar}.` : null] : []), `Referencia: ${design?.title ?? 'Mi propia idea'}${design ? ` (${design.id})` : ''}.`, state.occasion ? `Ocasión: ${state.occasion}.` : null, state.phrase.trim() ? `Frase: ${state.phrase.trim()}` : null, state.idea.trim() ? `Mi idea: ${state.idea.trim()}` : null, '', 'Formato: cuadro 20 × 25 cm, marco blanco.', 'Incluye hoja para colorear y stickers.', 'Precio de referencia: desde $79.000 COP. Envío aparte.', 'Quiero confirmar el diseño, el total y la fecha de entrega.', '', state.photos.length ? `Tengo ${state.photos.length} foto(s) de referencia para adjuntar en este chat.` : 'Comparto mis fotos de referencia en este chat.'].filter(line => line !== null).join('\n');
+  return ['Hola CuadroFan, quiero personalizar mi cuadro.', '', `Categoría: ${categories[state.category]}.`, ...(state.category === 'futbol' ? [`Equipo: ${state.equipo.trim() || design?.clubName || 'te cuento en el chat'}.`, state.camiseta ? `Camiseta: ${state.camiseta}.` : null, state.lugar ? `Lugar: ${state.lugar}.` : null] : []), `Referencia: ${design?.title ?? 'Mi propia idea'}${design ? ` (${design.id})` : ''}.`, state.occasion ? `Ocasión: ${state.occasion}.` : null, state.phrase.trim() ? `Frase: ${state.phrase.trim()}` : null, state.idea.trim() ? `Mi idea: ${state.idea.trim()}` : null, '', 'Formato: cuadro 20 × 25 cm, marco blanco.', 'Incluye hoja para colorear y stickers.', 'Precio de referencia: desde $79.000 COP. Envío aparte.', 'Quiero confirmar el diseño, el total y la fecha de entrega.', '', state.photos.length ? `Tengo ${state.photos.length} foto(s) de referencia para adjuntar en este chat.` : 'Comparto mis fotos de referencia en este chat.'].filter(line => line !== null).join('\n');
 }
 
 function renderSummary() {
   const design = currentDesign();
-  const entries = [['Historia', categories[state.category]],['Referencia',design?.title ?? 'Mi propia idea'],['Fotos',state.photos.length ? `${state.photos.length} para compartir en el chat` : 'Las comparto en el chat'],...(state.category === 'futbol' ? [['Equipo',state.equipo.trim() || design?.clubName || 'Lo cuento en el chat'],['Camiseta',state.camiseta || 'Que me propongan'],['Lugar',state.lugar || 'Como en la referencia']] : []),['Ocasión',state.occasion || 'Porque sí también cuenta'],['Frase',state.phrase.trim() || 'Sin frase'],['Mi idea',state.idea.trim() || 'La cuento en el chat'],['El kit','Cuadro 20 × 25 cm + hoja para colorear + stickers']];
-  $('#order-summary').innerHTML = entries.map(([label,value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('') + '<div class="summary-total"><dt>Precio desde</dt><dd>$79.000 COP<small>Envío aparte. Total confirmado por WhatsApp.</small></dd></div>';
-  $('#attachment-reminder').textContent = state.photos.length ? `Al abrir WhatsApp, adjunta tus ${state.photos.length} foto(s) con el clip del chat. La web no las envía automáticamente.` : 'Puedes adjuntar tus fotos directamente en WhatsApp. Coordinamos contigo el diseño final.';
+  const entries = [['Historia', categories[state.category]],['Referencia',design?.title ?? 'Mi propia idea'],['Fotos',state.photos.length ? `${state.photos.length} para compartir en el chat` : 'Las comparto en el chat'],...(state.category === 'futbol' ? [['Equipo',state.equipo.trim() || design?.clubName || 'Lo cuento en el chat'],['Camiseta',state.camiseta || 'Que me propongan'],['Lugar',state.lugar || 'Como en la referencia']] : []),['Ocasión',state.occasion || 'Porque sí también cuenta'],['Frase',state.phrase.trim() || 'Sin frase'],['Mi idea',state.idea.trim() || 'La cuento en el chat'],['El kit','Cuadro 20 × 25 cm, hoja para colorear y stickers']].filter(([,value]) => !['Que me propongan','Como en la referencia','Porque sí también cuenta','Sin frase','La cuento en el chat'].includes(value));
+  $('#order-summary').innerHTML = entries.map(([label,value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('') + '<div class="summary-total"><dt>Precio</dt><dd>$79.000<small>Envío aparte. Te confirmamos el total por WhatsApp.</small></dd></div>';
+  $('#attachment-reminder').textContent = state.photos.length ? `Al abrir WhatsApp, adjunta tus ${state.photos.length} foto(s) con el clip del chat. La web no las envía automáticamente.` : '';
   $('#studio-whatsapp').href = 'https://wa.me/573023571724?text=' + encodeURIComponent(getSummaryText());
   $('#share-photos').hidden = true;
   try {$('#share-photos').hidden = !state.photos.length || !navigator.canShare?.({files:state.photos.map(photo => photo.file)});} catch {}
   const related = listings.filter(listing => listing.category === state.category);
   $('#market-summary').textContent = `Ver publicaciones de ${categories[state.category].toLowerCase()} en Mercado Libre (${related.length})`;
   $('#market-links').replaceChildren();
-  for(const listing of related) {const link = document.createElement('a'); link.href = listing.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = `${listing.name} · ${listing.id} ↗`; $('#market-links').append(link);}
+  for(const listing of related) {const link = document.createElement('a'); link.href = listing.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = `${listing.name} · ${listing.id}`; $('#market-links').append(link);}
   event('order_review', {category:state.category, design:state.designId, photos:state.photos.length});
 }
 
@@ -167,7 +168,7 @@ function renderCatalog() {
   filtered = catalog.filter(design => (galleryCategory === 'todos' || design.category === galleryCategory) && (club === 'todos' || design.club === club) && (!onlyFavorites || favorites.has(design.id)) && words.every(word => searchCorpus(design).includes(word)));
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize)); pageNumber = Math.min(pageNumber, pages - 1);
   const visible = filtered.slice(0, (pageNumber + 1) * pageSize);
-  $('#design-grid').innerHTML = visible.map(design => `<article class="design-card"><div class="design-picture ${design.framed ? 'is-framed' : ''}"><button type="button" class="design-preview" data-design="${design.id}" aria-label="Personalizar: ${escapeHTML(design.title)}"><img src="${design.art}" alt="Ilustración de referencia: ${escapeHTML(design.title)}" width="750" height="960" loading="lazy" decoding="async"></button><span class="design-tag">${escapeHTML(categories[design.category])}</span><button type="button" class="design-favorite" data-favorite="${design.id}" aria-pressed="${favorites.has(design.id)}" aria-label="${favorites.has(design.id) ? 'Quitar de guardadas' : 'Guardar'}: ${escapeHTML(design.title)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><button type="button" class="design-select" data-design="${design.id}" aria-label="Elegir ${escapeHTML(design.title)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="design-meta"><div><h3>${escapeHTML(design.title)}</h3><p>Tu foto. Tu propia versión.</p></div><span>20 × 25 cm</span></div></article>`).join('');
+  $('#design-grid').innerHTML = visible.map(design => `<article class="design-card"><div class="design-picture ${design.framed ? 'is-framed' : ''} ${design.card ? 'is-card' : ''}"><button type="button" class="design-preview" data-design="${design.id}" aria-label="Personalizar: ${escapeHTML(design.title)}"><img src="${design.card ?? design.art}" alt="Ilustración de referencia: ${escapeHTML(design.title)}" width="447" height="547" loading="lazy" decoding="async"></button><button type="button" class="design-favorite" data-favorite="${design.id}" aria-pressed="${favorites.has(design.id)}" aria-label="${favorites.has(design.id) ? 'Quitar de guardadas' : 'Guardar'}: ${escapeHTML(design.title)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><button type="button" class="design-select" data-design="${design.id}" aria-label="Elegir ${escapeHTML(design.title)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><div class="design-meta"><div><h3>${escapeHTML(design.title)}</h3><p>${escapeHTML(design.clubName ?? categories[design.category])}</p></div></div></article>`).join('');
   $('#design-grid').setAttribute('aria-busy', 'false'); $('#design-grid').hidden = !visible.length;
   $('#catalog-empty').hidden = !!visible.length;
   $('#catalog-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'historia' : 'historias'}${query ? ' para tu búsqueda' : ' para hacer tuyas'}`;
@@ -254,6 +255,9 @@ async function start() {
     saveFavorites(); syncFields(); syncStudioOptions(); updatePreview(); updateWorld(); renderCatalog(); bindEvents();
     if(location.hash === '#crear' || params.has('diseno') || params.has('categoria')) openStudio(params.has('diseno') || linked ? 1 : 0);
     event('page_enter', {page:location.pathname});
+    // El 3D pesa: se carga cuando la persona empieza a usar la página, no mientras se pinta la primera pantalla.
+    if(!navigator.connection?.saveData) await new Promise(ready => {const start = () => {signals.forEach(name => window.removeEventListener(name, start)); ready();}; const signals = ['pointerdown','pointermove','touchstart','wheel','scroll','keydown']; signals.forEach(name => window.addEventListener(name, start, {passive:true}));});
+    else return;
     try {const module = await import('./cuadrofan-world.js'); scene = await module.createWorld($('#world-canvas'), $('#world')); updateWorld(); scene.setView(worldView); window.cfWorld = scene; dispatchEvent(new CustomEvent('cf:world')); $('#world').classList.add('ready'); $('#world').dataset.renderer = 'webgl';}
     catch(error) {$('#world').dataset.renderer = 'fallback'; $('#world-hint span').textContent = 'Explora el cuadro, el reverso y el kit'; console.warn('CuadroFan: se usa la vista alternativa del producto.',error.message);}
   } catch(error) {$('#design-grid').setAttribute('aria-busy','false'); $('#catalog-count').textContent = 'Explora las colecciones completas en los enlaces de abajo.'; console.error(error);}

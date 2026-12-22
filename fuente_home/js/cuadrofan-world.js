@@ -107,8 +107,8 @@ export async function createWorld(canvas, host) {
   for(let i=0;i<45;i++){const a=i*2.39996,r=1.3+(i%7)*.13;particlePositions[i*3]=Math.cos(a)*r;particlePositions[i*3+1]=Math.sin(a)*r*.8;particlePositions[i*3+2]=-1.7-(i%4)*.22;}
   const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));
   const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({color:0xe2c77e,size:.011,transparent:true,opacity:.6,sizeAttenuation:true}));scene.add(dust);
-  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=64;const sc=shadowCanvas.getContext('2d');const gradient=sc.createRadialGradient(64,32,0,64,32,60);gradient.addColorStop(0,'rgba(0,0,0,.65)');gradient.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=gradient;sc.fillRect(0,0,128,64);
-  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.9,.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}));shadow.position.set(.1,-1.63,-.2);scene.add(shadow);
+  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=64;const sc=shadowCanvas.getContext('2d');sc.scale(1,.5);const gradient=sc.createRadialGradient(64,64,0,64,64,62);gradient.addColorStop(0,'rgba(0,0,0,.42)');gradient.addColorStop(.55,'rgba(0,0,0,.16)');gradient.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=gradient;sc.fillRect(0,0,128,128);
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.9,.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}));shadow.position.set(.1,-1.63,-.2);if(!document.querySelector('.cf-intro'))scene.add(shadow);
 
   let visible=true,disposed=false,raf=0,last=0,lastRender=0,drag=null,userYaw=0,hover={x:0,y:0};
   const target={x:0,y:0,rx:.055,ry:-.23,rz:-.10,scale:1};

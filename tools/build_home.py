@@ -57,14 +57,15 @@ def catalogo_prototipo():
     for i in ITEMS:
         thumb = WEB / 'assets' / 'banco' / 'thumbs' / f"{i['id']}.webp"
         if i['id'].startswith('B-') and thumb.exists():
-            art, framed = f"/assets/banco/thumbs/{i['id']}.webp", False
+            art, framed = f"/assets/banco/arte/{i['id']}.webp", False
         elif i.get('imagen'):
             art, framed = i['imagen'], False
         else:
             art, framed = i['mockup'], True
         out.append({'id': i['id'], 'title': i['titulo'], 'category': i['categoria'],
                     'club': slug(i['equipo']) if i['equipo'] else None, 'clubName': i['equipo'],
-                    'art': art, 'image': art, 'framed': framed})
+                    'art': art, 'framed': framed,
+                    **({'card': f"/assets/banco/marcos/{i['id']}.webp"} if (WEB / f"assets/banco/marcos/{i['id']}.webp").exists() else {})})
     # las historias ilustradas con fondo completo primero: lucen mejor en tarjetas 4:5
     out.sort(key=lambda d: (d['framed'], not d['id'].startswith('H-')))
     return out
@@ -74,6 +75,7 @@ def main():
     for sub in ('css', 'js', 'fonts'):
         shutil.rmtree(WEB / sub, ignore_errors=True)
         shutil.copytree(SRC / sub, WEB / sub)
+    shutil.rmtree(WEB / 'fonts')  # el TTF solo lo usan los videos; la web usa assets/fuentes/manrope-latin.woff2
     for f in list((WEB / 'css').glob('*.css')) + list((WEB / 'js').glob('*.js')):
         f.write_text(reescribir(f.read_text(encoding='utf-8')), encoding='utf-8')
 
@@ -126,7 +128,7 @@ def main():
     def una(h, a, b):
         assert h.count(a) == 1, (h.count(a), a)
         return h.replace(a, b)
-    h = una(h, 'https://cuadrofan.pages.dev/images/seo/og-cuadrofan.jpg', S['url'] + '/assets/og-cuadrofan.jpg')
+    h = una(h, 'https://cuadrofan.pages.dev/images/seo/og-cuadrofan.jpg', S['url'] + '/assets/og/' + next((WEB / 'assets/og').glob('portada-*.jpg')).name)
     h = una(h, 'La fecha de producción, disponibilidad y entrega se confirman según tu idea y ciudad de destino al coordinar el pedido. El costo del envío es adicional.',
             'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad. El envío se paga aparte.')
     h = una(h, 'El diseño personalizado y su revisión se coordinan contigo por WhatsApp antes de producirlo.', 'Sí. Te mandamos la propuesta por WhatsApp y puedes pedir hasta 2 ajustes sin costo antes de imprimir.')
@@ -147,6 +149,12 @@ def main():
         {'@type': 'Organization', '@id': S['url'] + '/#org', 'name': 'CuadroFan', 'url': S['url'] + '/', 'logo': S['url'] + S['logo'],
          'slogan': S['eslogan'], 'sameAs': S['redes'], 'areaServed': 'CO',
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+' + S['whatsapp'], 'availableLanguage': 'es'}},
+        {'@type': 'Product', '@id': S['url'] + '/#producto', 'name': 'Cuadro personalizado con tus fotos, 20 × 25 cm',
+         'description': 'Ilustración hecha desde tus fotos en un cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers de la misma escena. Apruebas el diseño antes de imprimir.',
+         'image': [S['url'] + '/assets/banco/marcos/H-globo-golden.webp', S['url'] + '/assets/banco/marcos/H-pareja-brindis.webp'],
+         'brand': {'@type': 'Brand', 'name': 'CuadroFan'}, 'category': 'Cuadros personalizados', 'size': '20 × 25 cm', 'color': 'Blanco',
+         'offers': {'@type': 'Offer', 'url': S['url'] + '/', 'price': CAT['precio_cop'], 'priceCurrency': 'COP', 'availability': 'https://schema.org/InStock',
+                    'itemCondition': 'https://schema.org/NewCondition', 'areaServed': 'CO', 'seller': {'@id': S['url'] + '/#org'}}},
         {'@type': 'WebSite', 'name': 'CuadroFan', 'url': S['url'] + '/', 'inLanguage': 'es-CO', 'publisher': {'@id': S['url'] + '/#org'}}]}
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>', h, count=1, flags=re.S)
     cabeza = ('' if PROD else '<meta name="robots" content="noindex,nofollow">\n  ') + f'<link rel="canonical" href="{S["url"]}/">\n  '
@@ -186,14 +194,14 @@ def main():
     h = h.replace('<p class="hero-price">', HS.hero_categorias(cat) + '<p class="hero-price">', 1)
     h = h.replace('<div class="design-grid" id="design-grid"', HS.chips_equipos(cat) + '<div class="design-grid" id="design-grid"', 1)
     h, k = re.subn(r'<div class="catalog-pagination">.*?</div>',
-                   '<div class="catalog-pagination cf-mas"><span id="catalog-page" aria-live="polite"></span><button type="button" id="catalog-prev" hidden></button><button type="button" class="cf-btn" id="catalog-next">Ver más diseños</button><a class="cf-ver-todo" href="/catalogo/">Ver los ' + str(len(cat)) + ' en el catálogo ↗</a></div>', h, count=1, flags=re.S)
+                   '<div class="catalog-pagination cf-mas"><span id="catalog-page" aria-live="polite"></span><button type="button" id="catalog-prev" hidden></button><button type="button" class="cf-btn" id="catalog-next">Ver más diseños</button><a class="cf-ver-todo" href="/catalogo/">Ver los ' + str(len(cat)) + ' en el catálogo</a></div>', h, count=1, flags=re.S)
     assert k == 1
-    h, k = re.subn(r'<h2 id="collection-title">.*?</h2>', '<h2 id="collection-title">Elige tu <em>historia.</em></h2>', h, count=1, flags=re.S); assert k == 1
+    h, k = re.subn(r'<h2 id="collection-title">.*?</h2>', '<h2 id="collection-title">Elige tu historia</h2>', h, count=1, flags=re.S); assert k == 1
     h = h.replace('<button type="button" data-transformation="mascotas" aria-pressed="true">',
                   '<button type="button" data-transformation="pareja-perro" aria-pressed="true">Pareja + perro</button><button type="button" data-transformation="mascotas" aria-pressed="false">', 1)
     h, k = re.subn(r'<img id="compare-after" src="[^"]*" alt="[^"]*"', '<img id="compare-after" src="/assets/transformacion-pareja-perro-despues.webp" alt="Ilustración de referencia de una pareja con su perro"', h, count=1); assert k == 1
     h, k = re.subn(r'<img id="compare-before" src="[^"]*" alt="[^"]*"', '<img id="compare-before" src="/assets/transformacion-pareja-perro-antes.webp" alt="Fotografía de referencia de una pareja con su perro"', h, count=1); assert k == 1
-    h, k = re.subn(r'<h2 id="transformation-title">.*?</h2>', '<h2 id="transformation-title">De tu foto<br>a <em>tu película.</em></h2>', h, count=1, flags=re.S); assert k == 1
+    h, k = re.subn(r'<h2 id="transformation-title">.*?</h2>', '<h2 id="transformation-title">De tus fotos a una ilustración</h2>', h, count=1, flags=re.S); assert k == 1
     h = h.replace('<span class="comparison-label before">Tu foto</span><span class="comparison-label after">Otra historia</span>',
                   '<span class="comparison-label before">Foto de ejemplo</span><span class="comparison-label after">Ilustración</span>', 1)
     h = h.replace('<div class="kit-price">', HS.ambientes_mini() + '<div class="kit-price">', 1)
@@ -214,7 +222,7 @@ def main():
     css.write_text(css.read_text(encoding='utf-8') + '''
 .cf-explora{background:var(--ink);border-top:1px solid var(--line);padding:46px var(--page) 30px}
 .cf-explora .in{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
-.cf-explora h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8bd7b;margin:0 0 12px}
+.cf-explora h2{font-size:16px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
 .cf-explora a{display:block;padding:4px 0;font-size:13px;color:var(--muted)}.cf-explora a:hover{color:var(--paper)}
 @media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}
 #catalog-next:disabled{display:none}.catalog-pagination.cf-mas{gap:16px;align-items:center}#catalog-page{color:#6b6b70;font-size:13px}

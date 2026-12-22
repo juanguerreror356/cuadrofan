@@ -25,7 +25,8 @@ AVISO_FUTBOL = ('Ilustración personalizada de hincha. Producto no oficial, sin 
 MARCAS = set(json.loads((ROOT / 'data/marcas_visibles.json').read_text(encoding='utf-8'))['ids'])
 AVISO_MARCAS = ('Algunos diseños muestran camisetas, escudos, jugadores o marcas de terceros. Son ilustraciones de hinchas, no productos oficiales, '
                 'sin afiliación, patrocinio ni licencia de sus titulares.')
-CONFIANZA = '<p class="count">Pagas cuando apruebes el diseño, por Nequi, Daviplata o transferencia. Antes te confirmamos el envío a tu ciudad. Si llega dañado, avísanos en 48 horas con fotos y lo reponemos sin costo.</p>'
+CONFIANZA = ('<ul class="ben"><li><b>Lo ves antes de imprimir</b>Hasta 2 ajustes sin costo.</li><li><b>Pagas cuando apruebes</b>Nequi, Daviplata o transferencia.</li>'
+             '<li><b>Sale en menos de 24 horas</b>Con tus fotos, tus datos y el diseño aprobado.</li><li><b>Si llega dañado, lo reponemos</b>Avísanos en 48 horas con fotos.</li></ul>')
 RETIRO = ('Si eres titular de una marca, un escudo o una imagen y quieres que retiremos un diseño, escríbenos por WhatsApp con la referencia y lo retiramos mientras lo revisamos.')
 ETQ = {  # nombres visibles de las etiquetas
     'destinatario': {'pareja': 'Para pareja', 'papa': 'Para papá', 'mama': 'Para mamá', 'hijos': 'Con hijos',
@@ -64,21 +65,92 @@ NAV = [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol
        ('/cuadros-personalizados-familia/', 'Familia'), ('/regalos/', 'Regalos'), ('/como-funciona/', 'Cómo funciona')]
 
 
+# La pared: cada colección tiene su color y encima se cuelgan cuadros de verdad del catálogo.
+PARED = {'futbol': '#17753f', 'mascotas': '#f29a38', 'parejas': '#ea7089', 'familia': '#37b9ad', 'regalos': '#4b2aa8', 'info': '#ffc83d'}
+from home_secciones import COLORES as CAMISETAS
+_lin = lambda c: ((c / 255) / 12.92 if c / 255 <= .03928 else (((c / 255) + .055) / 1.055) ** 2.4)
+def _lum(h):
+    return sum(k * _lin(int(h[n:n + 2], 16)) for k, n in ((.2126, 1), (.7152, 3), (.0722, 5)))
+
+
+def pared(path):
+    """Color de la pared y si el texto va claro (elige el que más contraste)."""
+    ultimo = path.strip('/').split('/')[-1]
+    if ultimo in CAMISETAS:
+        a, b = CAMISETAS[ultimo]
+        color = '#2b2f6b' if ultimo == 'real-madrid' else a if a != '#ffffff' else b
+    elif path.startswith('/regalos/'):
+        color = PARED['regalos']
+    elif path.startswith(('/catalogo', '/como', '/preguntas', '/envios', '/privacidad', '/404')):
+        color = PARED['info']
+    else:
+        color = PARED[tema(path)]
+    claro = 1.05 / (_lum(color) + .05) > (_lum(color) + .05) / (_lum('#11141c') + .05)
+    while claro and 1.05 / (_lum(color) + .05) < 4.8:   # texto pequeño legible sobre la pared
+        color = '#' + ''.join(f'{int(int(color[n:n + 2], 16) * .96):02x}' for n in (1, 3, 5))
+    return color, claro
+
+
+def pared_de(i):
+    """La ficha se cuelga en la pared de su equipo o de su colección."""
+    from home_intro import slug_club
+    s = slug_club(i['equipo']) if i['equipo'] else ''
+    return pared('/' + s) if s in CAMISETAS else pared({'futbol': '/cuadros-personalizados-futbol/', 'mascotas': '/mascotas/', 'parejas': '/parejas/', 'familia': '/familia/'}[i['categoria']])
+
+
+MUESTRA = {'/regalos/': ['H-pareja-brindis', 'H-papa-grado', 'B-CF-122'], '/regalos/buscador/': ['H-mama-hijo-cumple', 'B-CF-092', 'H-hincha-millos'],
+           '/cuadros-personalizados-futbol/todos-los-equipos/': ['H-hincha-nacional', 'B-CF-104', 'B-CF-114'], '/como-funciona/': ['H-globo-golden', 'H-boda-playa', 'B-CF-106']}
+
+
+def tema(path):
+    return next((v for k, v in (('futbol', 'futbol'), ('guias', 'futbol'), ('mascota', 'mascotas'), ('pareja', 'parejas'), ('aniversario', 'parejas'), ('amor', 'parejas'), ('valentin', 'parejas'), ('boda', 'parejas')) if k in path), 'familia')
+
+
+def con_marco(i):
+    return (WEB / f'assets/banco/marcos/{i}.webp').exists()
+
+
+def foto(i):
+    """El marco recortado si existe; si no, la foto completa del montaje."""
+    return (f'/assets/banco/marcos/{i}.webp', 447, 547) if con_marco(i) else (f'/assets/banco/thumbs/{i}.webp', 480, 600)
+
+
+def colgar(cuerpo, color, claro, muestra=()):
+    """Sube la primera sección a una pared de color a todo el ancho y le cuelga hasta 3 cuadros de la propia página."""
+    fin = cuerpo.index('</section>') + len('</section>')
+    top, resto = cuerpo[:fin], cuerpo[fin:]
+    if 'class="hero"' in top:
+        ids = list(muestra) or [i for i in dict.fromkeys(re.findall(r'banco/(?:marcos|thumbs)/([\w-]+)\.webp', resto)) if con_marco(i)]
+        # tres escenas distintas: arranca por la primera y salta para no repetir el mismo encuadre
+        ids = ids[:1] + ids[len(ids) // 3:][:1] + ids[2 * len(ids) // 3:][:1] if len(ids) > 5 else ids[:3]
+        ids = list(dict.fromkeys(ids))
+        if ids:
+            cuadros = ''.join(f'<img src="/assets/banco/marcos/{i}.webp" alt="" width="447" height="547"{" fetchpriority=high" if k == 0 else ""} decoding="async">' for k, i in enumerate(ids))
+            top = top.replace('<section class="hero">', '<section class="hero"><div class="tx">', 1)[:-len('</section>')] + f'</div><div class="cuelga n{len(ids)}" aria-hidden="true">{cuadros}</div></section>'
+    return f'<div class="pared{" noche" if claro else ""}" style="--pared:{color}"><div class="w">{{MIGAS}}{top}</div></div>', resto
+
+
 SIN_INDICE = {'/regalos/buscador/'}  # repite el catálogo completo: útil para la gente, no para Google
 
 
-def layout(path, title, desc, migas, cuerpo, og_img=None, ld=()):
+def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
     url = S['url'] + path
-    c_ = next((v for k, v in (('futbol', 'futbol'), ('mascota', 'mascotas'), ('pareja', 'parejas'), ('aniversario', 'parejas'), ('amor', 'parejas'), ('valentin', 'parejas'), ('boda', 'parejas')) if k in path), 'familia')
+    c_ = tema(path)
     cuerpo = cuerpo.replace('href="/?idea=', f'href="/?categoria={c_}&amp;idea=')
     m_ = re.search(r'<a class="btn btn-wa" href="([^"]+)"', cuerpo)
     wa_barra = m_[1] if m_ else WA_GENERAL  # la barra fija conserva lo que la persona está viendo
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    bc_html = '<nav class="bc w" aria-label="Migas de pan"><ol>' + ''.join(
+    bc_html = '<nav class="bc" aria-label="Migas de pan"><ol>' + ''.join(
         f'<li>{f"<a href={chr(34)}{h}{chr(34)}>{e(t)}</a>" if h else e(t)}</li>' for t, h in migas) + '</ol></nav>'
     bc_ld = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': k + 1, 'name': t, 'item': S['url'] + (h or path)} for k, (t, h) in enumerate(migas)]}
-    img = S['url'] + (og_img or S['logo'])
+    color, claro = color_ or pared(path)
+    muro, cuerpo = colgar(cuerpo, color, claro, MUESTRA.get(path, ()))
+    muro = muro.replace('{MIGAS}', bc_html)
+    import og_imagenes
+    colgados = list(dict.fromkeys(re.findall(r'banco/marcos/([\w-]+)\.webp', muro)))[:3] or ['H-globo-golden', 'H-pareja-brindis', 'H-hincha-millos']
+    h1 = html.unescape(re.search(r'<h1>(.*?)</h1>', muro)[1])
+    img = S['url'] + og_imagenes.generar(sys.modules[__name__], path, h1, color, claro, colgados)
     robots = ('<meta name="robots" content="noindex,follow">' if path in SIN_INDICE else '') if PROD else '<meta name="robots" content="noindex,nofollow">'
     return f'''<!doctype html>
 <html lang="es-CO">
@@ -92,28 +164,31 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=()):
 <meta name="theme-color" content="#0b1020">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="CuadroFan">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{img}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(h1)}: cuadros personalizados colgados en una pared">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{S['logo']}">
+<link rel="icon" href="/assets/logo-128.webp" type="image/webp">
 <link rel="preload" href="/assets/fuentes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/paginas.css">
 {jsonld({'@context': 'https://schema.org', '@graph': [ORG, bc_ld, *ld]})}
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="hd"><div class="w">
-<a class="brand" href="/"><img src="{S['logo']}" alt="" width="38" height="38"><span>CUADRO<b>FAN</b></span></a>
+<a class="brand" href="/"><img src="/assets/logo-128.webp" alt="" width="38" height="38"><span>CUADRO<b>FAN</b></span></a>
 <nav class="nav" aria-label="Principal">{nav}</nav>
 <a class="btn btn-p" href="/#crear">Crear mi cuadro</a>
 </div></header>
-{bc_html}
-<main id="contenido" class="w">
+<main id="contenido">
+{muro}
+<div class="w">
 {cuerpo}
+</div>
 </main>
 <footer class="ft"><div class="w">
 <div><h3>CuadroFan</h3><p>{e(S['eslogan'])}<br>Cuadros personalizados desde tus fotos. Despachamos desde {S['ciudad']} a todo Colombia.</p>
 <p><a href="{WA_GENERAL}">WhatsApp</a> · <a href="{S['redes'][0]}" rel="me">Instagram</a> · <a href="{S['redes'][1]}" rel="me">TikTok</a></p>
-<p style="font-size:12px">Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
+<p>Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
 <div><h3>Colecciones</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:6])}</ul></div>
 <div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 </div></footer>
@@ -135,12 +210,12 @@ def tarjeta(i, eager=False):
     data = ' '.join(f'data-{g}="{e("|".join(v))}"' for g, v in i['etiquetas'].items())
     data += f' data-equipo="{e(i["equipo"] or "")}" data-categoria="{i["categoria"]}"'
     msg = f"Hola CuadroFan, quiero este diseño: {i['titulo']} (ref. {i['id']}). ¿Me ayudas a personalizarlo?"
-    return (f'<li class="card" {data}><div class="ph"><img src="/assets/banco/thumbs/{i["id"]}.webp" '
-            f'alt="Cuadro personalizado {e(i["titulo"])} · {e(sub)}" width="480" height="600" '
+    src, w, h = foto(i['id'])
+    return (f'<li class="card" {data}><div class="ph{"" if con_marco(i["id"]) else " foto"}"><img src="{src}" '
+            f'alt="Cuadro personalizado {e(i["titulo"])} · {e(sub)}" width="{w}" height="{h}" '
             f'loading="{"eager" if eager else "lazy"}" decoding="async"></div><div class="bd">'
-            f'<h3>{titulo_enlazado(i)}</h3><p class="meta">{e(sub)} · {PRECIO} · cuadro + kit</p>'
-            f'<p class="ref">Ref. {i["id"]}</p>'
-            f'<a class="btn btn-p" href="{wa(msg)}">Pedir este diseño</a></div></li>')
+            f'<h3>{titulo_enlazado(i)}</h3><p class="meta">{e(sub)} <span>Ref. {i["id"]}</span></p>'
+            f'<a class="btn btn-o" href="{wa(msg)}">Pedir este diseño</a></div></li>')
 
 
 def filtros(items, grupos):
@@ -170,13 +245,12 @@ def galeria(items, grupos=()):
 
 def hero(kick, h1, intro, cta_msg):
     idea = cta_msg.replace('Hola CuadroFan, ', '')
-    return f'''<section class="hero"><p class="kick">{e(kick)}</p><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
-<p class="price"><strong>{PRECIO}</strong><span>Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers · Envío según ciudad</span></p>
-<div class="acts"><a class="btn btn-wa" href="{wa(cta_msg)}">Pedir por WhatsApp</a><a class="btn btn-g" href="/?idea={quote(idea[0].upper() + idea[1:])}#crear">Personalizar paso a paso</a></div>{CONFIANZA}
-<ul class="ben"><li><b>1 cuadro, 3 regalos</b>Cuadro + hoja para colorear + stickers</li><li><b>Lo ves antes de imprimir</b>Hasta 2 ajustes sin costo</li><li><b>Despacho en menos de 24 h</b>Con tus fotos y datos completos</li></ul></section>'''
+    return f'''<section class="hero"><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
+<p class="price"><strong>{PRECIO}</strong><span>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers. Envío aparte.</span></p>
+<div class="acts"><a class="btn btn-wa" href="{wa(cta_msg)}">Pedir por WhatsApp</a><a class="btn btn-g" href="/?idea={quote(idea[0].upper() + idea[1:])}#crear">Personalizar paso a paso</a></div></section>{CONFIANZA}'''
 
 
-PASOS = '''<section class="blk"><h2>Así de fácil</h2><ol class="steps"><li><b>Elige</b>un diseño o cuéntanos tu idea.</li><li><b>Envía tus fotos</b>por WhatsApp.</li><li><b>Aprueba</b>la propuesta (hasta 2 ajustes).</li><li><b>Recíbelo</b>producido y despachado en menos de 24 h.</li></ol></section>'''
+PASOS = '''<section class="blk"><h2>Cómo se pide</h2><ol class="steps"><li><b>Elige un diseño</b>o cuéntanos tu idea.</li><li><b>Manda tus fotos</b>por WhatsApp.</li><li><b>Aprueba la propuesta</b>y paga por Nequi, Daviplata o transferencia.</li><li><b>Recibe tu cuadro</b>con la hoja para colorear y los stickers.</li></ol></section>'''
 
 
 def enlaces(titulo, pares):
@@ -213,18 +287,20 @@ def main():
         cuerpo += enlaces('Situaciones especiales', l_sit)
         cuerpo += enlaces('Regalos por ocasión', links_ocasiones)
         escribir(path, layout(path, c['title'], c['description'], [('Inicio', '/'), (c['nav'], None)], cuerpo,
-                              f"/assets/banco/thumbs/{items[0]['id']}.webp"), paginas)
+                              ld=[seo_paginas.lista_ld(sys.modules[__name__], items, c['h1'])]), paginas)
 
     for o in CFG['ocasiones']:
-        items = [i for i in ITEMS if o['tag'] in i['etiquetas']['ocasion'] or o.get('extra_dest') in i['etiquetas']['destinatario']]
-        if o.get('solo_cat'):
+        items = [i for i in ITEMS if o.get('tag') in i['etiquetas']['ocasion'] or o.get('extra_dest') in i['etiquetas']['destinatario']]
+        if o.get('dis'):
+            items = [next(i for i in ITEMS if i['id'] == k) for k in o['dis']]
+        elif o.get('solo_cat'):
             items = [i for i in items if i['categoria'] == o['solo_cat']]
         path = f"/regalos/{o['slug']}/"
         cuerpo = hero('Regalos por ocasión', o['h1'], o['intro'], f"Hola CuadroFan, busco un regalo de {o['nav']}.")
-        cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + PASOS
+        cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + futbol_paginas.bloques(sys.modules[__name__], o['bloques']) + PASOS
         cuerpo += enlaces('Otras ocasiones', [p for p in links_ocasiones if o['slug'] not in p[0]])
         escribir(path, layout(path, o['title'], o['description'], [('Inicio', '/'), ('Regalos', '/regalos/'), (o['nav'], None)],
-                              cuerpo, f"/assets/banco/thumbs/{items[0]['id']}.webp"), paginas)
+                              cuerpo, ld=[seo_paginas.lista_ld(sys.modules[__name__], items, o['h1'])]), paginas)
 
     cuerpo = hero('Ideas de regalo', 'Regalos personalizados por ocasión',
                   'Encuentra el regalo según la fecha: aniversarios, Amor y Amistad, Día de la Madre, Día del Padre, cumpleaños y grados.',
@@ -250,7 +326,7 @@ def main():
         return (f'<fieldset class="q" data-q="{nombre}"><legend><span>{n}</span>{e(titulo)}</legend><div class="opts">' +
                 ''.join(f'<label class="opt"><input type="radio" name="{nombre}" value="{v}"><span>{e(t)}</span></label>' for v, t in opciones) +
                 '</div></fieldset>')
-    cuerpo = ('<section class="hero"><p class="kick">Buscador de regalos</p><h1>Encuentra el regalo ideal en 3 preguntas</h1>'
+    cuerpo = ('<section class="hero"><h1>Encuentra el regalo ideal en 3 preguntas</h1>'
               '<p class="lead">Responde y te mostramos los diseños que mejor encajan. Luego lo personalizamos con tus fotos.</p></section>'
               '<form class="quiz" id="quiz" onsubmit="return false">' +
               pregunta(1, 'quien', '¿Para quién es?', [('pareja', 'Mi pareja'), ('papa', 'Papá'), ('mama', 'Mamá'), ('hijos', 'Mis hijos'),
@@ -280,16 +356,39 @@ def main():
 
     paginas += seo
     # página de error: sin ella Cloudflare Pages responde la portada en cualquier dirección inexistente
-    err = ('<section class="hero"><p class="kick">Error 404</p><h1>Esta página se movió justo cuando íbamos a tomar la foto</h1><p class="lead">Pasa mucho con perros y gatos. Vuelve al catálogo o cuéntanos qué buscabas.</p>'
+    err = ('<section class="hero"><h1>Esta página se movió justo cuando íbamos a tomar la foto</h1><p class="lead">Pasa mucho con perros y gatos. Vuelve al catálogo o cuéntanos qué buscabas.</p>'
            f'<div class="acts"><a class="btn btn-p" href="/catalogo/">Ver el catálogo</a><a class="btn btn-wa" href="{WA_GENERAL}">Preguntar por WhatsApp</a></div></section>' + enlaces('Colecciones', NAV[1:6]))
     err = layout('/404.html', 'Página no encontrada | CuadroFan', 'La dirección no existe. Vuelve al catálogo de cuadros personalizados de CuadroFan.', [('Inicio', '/'), ('No encontrada', None)], err)
     err = err.replace('<meta name="robots" content="noindex,nofollow">', '').replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
     (WEB / '404.html').write_text(err, encoding='utf-8')
     patch_home(links_equipos, links_ocasiones)
+    import og_imagenes
+    og_imagenes.generar(sys.modules[__name__], '/', S['eslogan'], '#0a1020', True, ['H-globo-golden', 'H-pareja-brindis', 'B-CF-122'])
+    og_imagenes.limpiar(sys.modules[__name__])
     hoy = date.today().isoformat()
     urls = ['/'] + [p for p in paginas if p not in SIN_INDICE]
-    (WEB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'<url><loc>{S["url"]}{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+
+    def imagenes(u):  # Google Imágenes: los cuadros que se ven en cada página (la ficha solo declara el suyo)
+        h = '' if u == '/' else (WEB / u.strip('/') / 'index.html').read_text('utf-8')
+        ids = ['H-globo-golden'] if u == '/' else list(dict.fromkeys(re.findall(r'<img src="(/assets/banco/(?:marcos|thumbs)/[\w-]+\.webp)" alt="[^"]', h)))
+        ids = ['/assets/banco/marcos/H-globo-golden.webp'] if u == '/' else ids[:1] if u.startswith('/disenos/') else ids[:60]
+        return ''.join(f'<image:image><image:loc>{S["url"]}{k}</image:loc></image:image>' for k in ids)
+    (WEB / 'llms.txt').write_text(f'''# CuadroFan
+
+> {S['eslogan']} CuadroFan convierte fotos de personas y mascotas en una ilustración personalizada y la entrega enmarcada en Colombia.
+
+- Producto: cuadro vertical de aprox. 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers de la misma escena.
+- Precio: {PRECIO} COP. El envío se paga aparte y depende de la ciudad.
+- Pedido: por WhatsApp, +57 302 357 1724. El cliente ve la propuesta antes de imprimir, con hasta 2 ajustes sin costo.
+- Tiempo: producción y despacho en menos de 24 horas desde que están las fotos, los datos y el diseño aprobado. La entrega depende de la transportadora.
+- Pago: Nequi, Daviplata o transferencia. Despachos desde {S['ciudad']} a todo Colombia.
+- Las imágenes del sitio son ejemplos hechos con IA y simulaciones del cuadro. Los diseños de fútbol no son productos oficiales ni licenciados.
+
+## Colecciones
+''' + ''.join(f'- [{t}]({S["url"]}{h})\n' for h, t in NAV[:6]) + '\n## Regalos por ocasión\n' + ''.join(f'- [{t}]({S["url"]}{h})\n' for h, t in links_ocasiones)
+        + '\n## Ayuda\n' + ''.join(f'- [{n}]({S["url"]}{h}): {d}\n' for h, _, d, n, _ in INFO), encoding='utf-8')
+    (WEB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+        ''.join(f'<url><loc>{S["url"]}{u}</loc><lastmod>{hoy}</lastmod>{imagenes(u)}</url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     if PROD:
         (WEB / 'robots.txt').write_text('# Buscadores y asistentes de IA bienvenidos (Google, Bing, ChatGPT: OAI-SearchBot, Perplexity, Claude)\n'
                                         f'User-agent: *\nAllow: /\n\nSitemap: {S["url"]}/sitemap.xml\n', encoding='utf-8')
@@ -374,7 +473,7 @@ FAQ = [
     ('¿Hacen cuadros de cualquier equipo?', 'Sí, ilustramos al hincha con el equipo de su preferencia. Es una ilustración personalizada no oficial, sin afiliación con los clubes.'),
     ('¿Las imágenes de la web son fotos reales?', 'Los mockups son simulaciones digitales del cuadro terminado y las ilustraciones son ejemplos de estilo, no fotos de clientes.'),
 ]
-FAQ_HTML = ('<section class="hero"><p class="kick">Ayuda</p><h1>Preguntas frecuentes</h1><p class="lead">Todo lo que necesitas saber antes de pedir tu CuadroFan.</p></section>'
+FAQ_HTML = ('<section class="hero"><h1>Preguntas frecuentes</h1><p class="lead">Todo lo que necesitas saber antes de pedir tu CuadroFan.</p></section>'
             '<section class="blk faq">' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ) + '</section>'
             f'<p><a class="btn btn-wa" href="{WA_GENERAL}">¿Otra duda? Escríbenos</a></p>')
 COMO_HTML = (hero('Cómo funciona', 'Cómo funciona CuadroFan',
@@ -384,7 +483,7 @@ COMO_HTML = (hero('Cómo funciona', 'Cómo funciona CuadroFan',
              '<li>La historia: equipo, ocasión, lugar, ropa o accesorios especiales.</li><li>Una frase, si quieres que aparezca en el cuadro.</li>'
              '<li>Nombre, celular y dirección de quien recibe.</li></ul>'
              '<h2>Qué recibes</h2><ul><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear con tu misma ilustración.</li><li>Hoja de stickers del mismo diseño.</li></ul></section>')
-ENVIOS_HTML = ('<section class="hero"><p class="kick">Condiciones</p><h1>Envíos y condiciones</h1><p class="lead">Reglas claras antes de pagar.</p></section>'
+ENVIOS_HTML = ('<section class="hero"><h1>Envíos y condiciones</h1><p class="lead">Reglas claras antes de pagar.</p></section>'
                '<section class="blk prose"><h2>Envíos</h2><ul><li>Enviamos desde Bogotá a todo Colombia. El costo depende de la ciudad y te lo confirmamos antes del pago.</li>'
                '<li>Producción y despacho: menos de 24 horas desde que tenemos tus fotos, tus datos completos y la propuesta aprobada.</li>'
                '<li>Entrega: según la transportadora y el destino. Te compartimos la guía de seguimiento.</li></ul>'
@@ -398,9 +497,9 @@ ENVIOS_HTML = ('<section class="hero"><p class="kick">Condiciones</p><h1>Envíos
 # Nombre legal, documento y correo los entrega el fundador (data/paginas.json → sitio.responsable y sitio.correo). Mientras falten, no se inventan.
 QUIEN = f"{S['responsable']} · " if S.get('responsable') else ''
 CORREO = f" o al correo {S['correo']}" if S.get('correo') else ''
-PRIVACIDAD_HTML = ('<section class="hero"><p class="kick">Tus fotos son tuyas</p><h1>Fotos y privacidad</h1><p class="lead">Qué hacemos con lo que nos mandas, en palabras normales.</p></section>'
+PRIVACIDAD_HTML = ('<section class="hero"><h1>Fotos y privacidad</h1><p class="lead">Qué hacemos con lo que nos mandas, en palabras normales.</p></section>'
     f'<section class="blk prose"><h2>Quién responde</h2><p>{QUIEN}CuadroFan, {S["ciudad"]}, Colombia. Nos escribes por WhatsApp al +57 302 357 1724{CORREO}.</p>'
-    '<h2>Lo que pasa en esta web</h2><p>Si pruebas una foto en el personalizador, solo se ve en tu pantalla: la web no la sube ni la guarda. Tu referencia y tus textos quedan en tu propio dispositivo y los puedes borrar ahí mismo.</p>'
+    '<h2>Lo que pasa en esta web</h2><p>Si pruebas una foto en el personalizador, solo se ve en tu pantalla: la web no la sube ni la guarda. Tu referencia y tus textos quedan en tu propio dispositivo y los puedes borrar ahí mismo.</p><p>La web está alojada en Cloudflare, que registra datos técnicos de cada visita, como la dirección IP, para mostrar la página y protegerla.</p>'
     '<h2>Lo que nos mandas por WhatsApp</h2><ul><li><b>Fotos e historia:</b> para crear la ilustración de tu cuadro.</li><li><b>Nombre, celular y dirección:</b> para confirmar el pedido y entregárselo a la transportadora.</li><li><b>Pago:</b> lo haces desde Nequi, Daviplata o tu banco. No te pedimos claves ni códigos.</li></ul>'
     '<h2>Herramientas que usamos</h2><p>Ilustramos con ayuda de inteligencia artificial y otras herramientas digitales de terceros, que pueden procesar las fotos fuera de Colombia. Si prefieres que no usemos alguna foto así, dínoslo antes de empezar.</p>'
     '<h2>Niños y otras personas</h2><p>Manda fotos de menores solo si eres su mamá, su papá o su acudiente. Si en la foto sale alguien más, cuéntale antes.</p>'

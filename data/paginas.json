@@ -190,7 +190,24 @@
       "title": "Regalo de San Valentín personalizado con sus fotos | CuadroFan",
       "description": "Regalo para el 14 de febrero hecho con sus fotos: su primera cita, su viaje o su sofá, ilustrados y enmarcados. $79.000, envío aparte.",
       "h1": "Regalos de San Valentín que no se marchitan el lunes",
-      "intro": "El 14 de febrero regala la escena que solo ustedes entienden: la primera cita, el viaje que salió mal o el domingo de cobija. La ilustramos con sus fotos, aunque nunca hayan salido bien en la misma."
+      "intro": "El 14 de febrero regala la escena que solo ustedes entienden: la primera cita, el viaje que salió mal o el domingo de cobija. La ilustramos con sus fotos, aunque nunca hayan salido bien en la misma.",
+      "bloques": [
+        [
+          "Escenas que funcionan para el 14 de febrero",
+          [
+            "La primera cita, aunque haya sido en una cafetería sin foto. Con una foto de cada uno la armamos.",
+            "Ese viaje que salió mal y ahora es la historia que más cuentan.",
+            "Un domingo normal: cobija, película y crispetas. Es la que más se parece a su vida."
+          ]
+        ],
+        [
+          "Para que te llegue a tiempo",
+          [
+            "El 14 de febrero de 2027 cae domingo. Escríbenos con varios días de margen: el despacho sale en menos de 24 horas desde que apruebas el diseño, y la transportadora se demora según tu ciudad.",
+            "Si es sorpresa, dinos. Hablamos solo contigo y puedes poner tu dirección para la entrega."
+          ]
+        ]
+      ]
     },
     {
       "slug": "amor-y-amistad",
@@ -199,7 +216,24 @@
       "title": "Regalos de Amor y Amistad personalizados | CuadroFan",
       "description": "Ideas de regalo para Amor y Amistad: su historia ilustrada en un cuadro 20 × 25 con hoja para colorear y stickers. Parejas, amigos y peludos. $79.000.",
       "h1": "Regalos personalizados para Amor y Amistad",
-      "intro": "En septiembre, regala algo que no se encuentra en ninguna tienda: su historia convertida en ilustración. Para la pareja, el mejor amigo o la familia."
+      "intro": "En septiembre, regala algo que no se encuentra en ninguna tienda: su historia convertida en ilustración. Para la pareja, el mejor amigo o la familia.",
+      "bloques": [
+        [
+          "Ideas según para quién es",
+          [
+            "Tu pareja: el lugar donde se conocieron, con la ropa de ese día.",
+            "Tu mejor amiga o amigo: el plan que repiten siempre, así sea el parqueadero o la tienda de la esquina.",
+            "El amigo secreto: su mascota de protagonista. No falla con el que solo sube fotos del perro."
+          ]
+        ],
+        [
+          "Cuándo pedirlo",
+          [
+            "En Colombia se celebra el tercer sábado de septiembre. En 2027 es el 18.",
+            "Pídelo con una semana de margen: el viaje depende de la transportadora y de tu ciudad."
+          ]
+        ]
+      ]
     },
     {
       "slug": "aniversario",
@@ -208,7 +242,25 @@
       "title": "Regalo de aniversario personalizado y original | CuadroFan",
       "description": "Regalo de aniversario original: su historia de amor ilustrada desde sus fotos. Cuadro 20 × 25 con marco blanco + colorear + stickers. $79.000.",
       "h1": "Regalos de aniversario personalizados",
-      "intro": "Cuando ya tienen de todo, regálale su historia. Ilustramos el momento que los define: la primera cita, un viaje, su hogar o la tribuna de su equipo."
+      "intro": "Cuando ya tienen de todo, regálale su historia. Ilustramos el momento que los define: la primera cita, un viaje, su hogar o la tribuna de su equipo.",
+      "bloques": [
+        [
+          "Qué contar según los años que llevan",
+          [
+            "Primer año: la primera cita o el primer viaje.",
+            "Varios años: la casa, los hijos o el perro que adoptaron en el camino.",
+            "Toda una vida: ellos de jóvenes, a partir de fotos viejas. Una foto de una foto sirve si la cara se ve."
+          ]
+        ],
+        [
+          "Detalles que lo hacen de ustedes",
+          [
+            "La fecha o una frase corta dentro de la ilustración.",
+            "La canción, el plato o el lugar que solo ustedes entienden.",
+            "La camiseta del equipo, si el amor también es por la tribuna."
+          ]
+        ]
+      ]
     },
     {
       "slug": "dia-del-padre",
@@ -218,7 +270,24 @@
       "title": "Regalo personalizado para el Día del Padre | CuadroFan",
       "description": "Regalo para el Día del Padre: papá ilustrado con sus hijos, en su grado o alentando a su equipo. Cuadro 20 × 25 + colorear + stickers. $79.000.",
       "h1": "Regalos personalizados para el Día del Padre",
-      "intro": "Para el papá hincha, el papá orgulloso o el que enseñó a amar un equipo. Una ilustración de los dos (o de toda la familia) hecha desde tus fotos."
+      "intro": "Para el papá hincha, el papá orgulloso o el que enseñó a amar un equipo. Una ilustración de los dos (o de toda la familia) hecha desde tus fotos.",
+      "bloques": [
+        [
+          "Ideas para cada papá",
+          [
+            "El papá hincha: con sus hijos en la tribuna y la camiseta de siempre.",
+            "El papá de perro, que decía que no quería perro.",
+            "El abuelo con todos los nietos, aunque nunca hayan estado en la misma foto."
+          ]
+        ],
+        [
+          "Fecha y fotos",
+          [
+            "En Colombia es el tercer domingo de junio. En 2027 cae el 20.",
+            "Mándanos una foto de frente de él y una de cada hijo. Pueden ser de días distintos."
+          ]
+        ]
+      ]
     },
     {
       "slug": "dia-de-la-madre",
@@ -228,7 +297,24 @@
       "title": "Regalo personalizado para el Día de la Madre | CuadroFan",
       "description": "Regalo para mamá: ilustración personalizada desde tus fotos en un cuadro 20 × 25 con hoja para colorear y stickers. $79.000. Envíos a toda Colombia.",
       "h1": "Regalos personalizados para el Día de la Madre",
-      "intro": "Mamá es el lugar seguro de la casa. Regálale un recuerdo con sus hijos, sus nietos o sus mascotas, ilustrado desde tus fotos."
+      "intro": "Mamá es el lugar seguro de la casa. Regálale un recuerdo con sus hijos, sus nietos o sus mascotas, ilustrado desde tus fotos.",
+      "bloques": [
+        [
+          "Ideas para cada mamá",
+          [
+            "Con sus hijos ya grandes, abrazados como en la foto de cuando eran chiquitos.",
+            "La abuela con sus nietos en la cocina de la casa.",
+            "La mamá de gato o de perro. También cuenta."
+          ]
+        ],
+        [
+          "Fecha y fotos",
+          [
+            "En Colombia es el segundo domingo de mayo. En 2027 cae el 9.",
+            "Si es sorpresa, busca las fotos en el chat de la familia: sirven las del celular si la cara se ve bien."
+          ]
+        ]
+      ]
     },
     {
       "slug": "cumpleanos",
@@ -237,7 +323,24 @@
       "title": "Regalo de cumpleaños personalizado | CuadroFan",
       "description": "Regalo de cumpleaños original: una ilustración personalizada con pastel, globos y su gente. Cuadro 20 × 25 + colorear + stickers. $79.000.",
       "h1": "Regalos de cumpleaños personalizados",
-      "intro": "Pastel, globos y las personas (o mascotas) que más quiere, en una ilustración hecha para ese día."
+      "intro": "Pastel, globos y las personas (o mascotas) que más quiere, en una ilustración hecha para ese día.",
+      "bloques": [
+        [
+          "Ideas para que no sea otro regalo más",
+          [
+            "El cumpleañero con su mascota y el pastel.",
+            "Todo el grupo de amigos en el plan que siempre aplazan.",
+            "El niño convertido en explorador, astronauta o goleador, con su cara y no con la de un muñeco."
+          ]
+        ],
+        [
+          "Para niños",
+          [
+            "El kit trae una hoja para colorear con la misma escena: el cumpleañero se colorea a sí mismo.",
+            "También trae stickers de los personajes, para el cuaderno o el termo."
+          ]
+        ]
+      ]
     },
     {
       "slug": "grados",
@@ -246,7 +349,138 @@
       "title": "Regalo de grado personalizado | CuadroFan",
       "description": "Regalo de grado: el graduado y su familia ilustrados desde tus fotos. Cuadro 20 × 25 con marco blanco + colorear + stickers. $79.000.",
       "h1": "Regalos de grado personalizados",
-      "intro": "El orgullo de un grado merece quedarse en la pared. Ilustramos al graduado con su familia desde tus fotos."
+      "intro": "El orgullo de un grado merece quedarse en la pared. Ilustramos al graduado con su familia desde tus fotos.",
+      "bloques": [
+        [
+          "Ideas para el grado",
+          [
+            "El graduado con toga y birrete en medio de quienes lo ayudaron a llegar.",
+            "Con la mascota que lo acompañó en las trasnochadas.",
+            "Con el papá, la mamá o la abuela que no pudo estar en la ceremonia."
+          ]
+        ],
+        [
+          "Qué mandarnos",
+          [
+            "Una foto del graduado de frente. La toga la ponemos nosotros si no hay foto con ella.",
+            "El color de la universidad o del colegio, el título y el año, si los quieres en el cuadro."
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "para-novio",
+      "nav": "Para tu novio",
+      "title": "Regalo para mi novio personalizado con fotos | CuadroFan",
+      "description": "Regalo para tu novio hecho con sus fotos: los dos en la tribuna, en su viaje o en el sofá. Cuadro 20 × 25, hoja para colorear y stickers. $79.000.",
+      "h1": "Regalos personalizados para tu novio",
+      "intro": "Para el que dice que no necesita nada. Los ilustramos juntos desde sus fotos, en la tribuna, en la moto o en el plan de siempre, y te lo enviamos enmarcado.",
+      "dis": [
+        "H-hincha-millos",
+        "H-pareja-santafe",
+        "B-CF-020",
+        "B-CF-023",
+        "B-CF-024",
+        "H-noche-gamer-pareja",
+        "B-CF-091",
+        "B-CF-042",
+        "H-picnic-monserrate",
+        "B-CF-105",
+        "B-CF-018",
+        "H-pareja-confeti"
+      ],
+      "bloques": [
+        [
+          "Escenas según cómo es él",
+          [
+            "Futbolero: los dos con la camiseta de su equipo. Si tú eres del otro, también se puede y queda mejor.",
+            "Gamer: control en mano, luces y tú ganándole.",
+            "De los que no hablan mucho: un domingo en el sofá. Sin frase, para que no le toque leer en voz alta."
+          ]
+        ],
+        [
+          "Lo que casi siempre nos preguntan",
+          [
+            "¿Y si no tenemos una foto buena juntos? Manda una de cada uno. Los reunimos en la ilustración.",
+            "¿Puedo ponerle una frase? Sí, corta. Escríbela en el chat tal como la quieres.",
+            "¿Lo puedo ver antes? Sí. Apruebas la propuesta antes de imprimir y tienes hasta 2 ajustes sin costo."
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "para-novia",
+      "nav": "Para tu novia",
+      "title": "Regalo para mi novia personalizado con fotos | CuadroFan",
+      "description": "Regalo para tu novia que no se marchita: su historia ilustrada desde sus fotos y enmarcada, con hoja para colorear y stickers. $79.000, envío aparte.",
+      "h1": "Regalos personalizados para tu novia",
+      "intro": "Las flores duran una semana. Esto se queda en la mesa de noche: ustedes dos ilustrados desde sus fotos, en el lugar que les cambió la vida o en la cafetería donde todo empezó.",
+      "dis": [
+        "H-picnic-monserrate",
+        "H-pareja-brindis",
+        "H-boda-playa",
+        "H-pareja-globos-regalos",
+        "B-CF-018",
+        "H-pareja-confeti",
+        "B-CF-121",
+        "B-CF-024",
+        "B-CF-077",
+        "H-pareja-cocinando",
+        "B-CF-053",
+        "H-aniversario-romantico"
+      ],
+      "bloques": [
+        [
+          "Si no sabes qué escena escoger",
+          [
+            "Piensa en la foto que ella tiene de fondo en el celular. Esa es.",
+            "Si adoptaron un perro o un gato, tiene que salir. Es probable que lo mire primero a él.",
+            "El lugar de la primera cita, aunque ya no exista el local. Con una descripción lo recreamos."
+          ]
+        ],
+        [
+          "Para que sea sorpresa",
+          [
+            "Dinos en el chat que es sorpresa y coordinamos todo solo contigo.",
+            "Puedes recibirlo tú y entregarlo en persona. El cuadro ya va enmarcado."
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "matrimonio",
+      "nav": "Matrimonio",
+      "title": "Regalo de matrimonio personalizado para los novios | CuadroFan",
+      "description": "Regalo de matrimonio diferente: los novios ilustrados desde sus fotos en un cuadro 20 × 25 con marco blanco, hoja para colorear y stickers. $79.000.",
+      "h1": "Regalos de matrimonio con la cara de los novios",
+      "intro": "Van a recibir tres licuadoras. Regálales el día de la boda, la pedida de mano o a ellos con su perro de padrino, ilustrados desde sus fotos y listos para colgar en la casa nueva.",
+      "dis": [
+        "H-boda-playa",
+        "H-boda-anillos",
+        "H-boda-ramo-rosas",
+        "B-CF-012",
+        "H-pareja-brindis",
+        "B-CF-018",
+        "H-aniversario-romantico",
+        "B-CF-070"
+      ],
+      "bloques": [
+        [
+          "Tres momentos para regalarlo",
+          [
+            "Antes de la boda: la pedida de mano o la historia de cómo se conocieron.",
+            "El día de la boda: con el vestido y el traje, si nos cuentas cómo son.",
+            "Después: con las fotos de la ceremonia, cuando ya pasó el corre corre."
+          ]
+        ],
+        [
+          "Si lo regalan entre varios",
+          [
+            "Un solo amigo habla con nosotros y aprueba el diseño. Así no hay doce opiniones en el chat.",
+            "Pueden firmar con una frase corta dentro de la ilustración."
+          ]
+        ]
+      ]
     }
   ]
 }

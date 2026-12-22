@@ -13,7 +13,7 @@ Negocio: CuadroFan, cuadros personalizados en Colombia. Cuadro 20 × 25 cm, marc
   - Cuadro 3D: `fuente_home/js/cuadrofan-world.js` (API: `setArt`, `setKit`, `setPose`, `setView`).
   - Personalizador y galería: `fuente_home/js/cuadrofan-studio.js`, parcheado desde `build_home.py`.
 - La única fuente de diseños es `catalogo_maestro.json`. No inventes ids, no borres referencias y no dupliques diseños. Una imagen de kit, un mockup o un thumbnail no cuentan como un diseño nuevo.
-- Imágenes de la galería: `web_preview/assets/banco/thumbs/{id}.webp`, en 480 × 600 (4:5).
+- Imágenes de la galería: `web_preview/assets/banco/thumbs/{id}.webp`, en 480 × 600 (4:5). Se reencuadran con `tools/encuadrar_miniaturas.py`; `marcos/{id}.webp` trae solo el cuadro y `arte/{id}.webp` solo la ilustración. Las imágenes para compartir (`assets/og/`) se generan al construir.
 
 ## Reglas que no se negocian
 - No publiques, no despliegues, no compres nada y no envíes mensajes. Eso solo lo hace Sebastián.

@@ -263,16 +263,16 @@ def chips_equipos(cat):
 
 def pasos(wa):
     msg = quote('Hola CuadroFan, quiero mi cuadro personalizado. Te cuento mi idea: ')
-    pasos_ = [('1', 'Elige tu historia', 'Un diseño de la galería o tu propia idea.'),
-              ('2', 'Mándanos tus fotos', 'Por WhatsApp. Te mostramos el diseño antes de imprimir.'),
-              ('3', 'Recibe tu kit', 'Cuadro 20 × 25 + hoja para colorear + stickers.')]
-    li = ''.join(f'<li><b>{n}</b><strong>{t}</strong><span>{s}</span></li>' for n, t, s in pasos_)
+    pasos_ = [('Elige un diseño', 'o cuéntanos tu idea.'), ('Manda tus fotos', 'por WhatsApp.'),
+              ('Aprueba la propuesta', 'y paga por Nequi, Daviplata o transferencia. Tienes hasta 2 ajustes sin costo.'),
+              ('Recibe tu cuadro', 'Sale en menos de 24 horas desde que está aprobado. El tiempo de viaje depende de tu ciudad.')]
+    li = ''.join(f'<li><strong>{t}</strong><span>{s}</span></li>' for t, s in pasos_)
     return ('<section class="cf-pasos" id="crear" aria-labelledby="cf-pasos-t"><div class="cf-pasos-in">'
-            '<h2 id="cf-pasos-t">Así de fácil <em>se pide.</em></h2>'
+            '<h2 id="cf-pasos-t">Cómo se pide</h2>'
             f'<ol>{li}</ol><div class="cf-pasos-cta"><a class="cf-btn cf-btn-wa cf-btn-xl" href="https://wa.me/{wa}?text={msg}" '
             'data-evento="whatsapp_click" target="_blank" rel="noopener">Pedir por WhatsApp</a>'
-            '<button type="button" class="cf-btn cf-btn-dark cf-btn-xl" data-open-studio>Armarlo aquí primero</button>'
-            '<small>Desde $79.000 COP · envío cotizado según tu ciudad</small></div></div></section>\n    ')
+            '<button type="button" class="cf-btn cf-btn-dark cf-btn-xl" data-open-studio>Personalizar mi cuadro</button>'
+            '<small>Si llega dañado, avísanos en 48 horas con fotos y lo reponemos.</small></div></div></section>\n    ')
 
 
 def ambientes_mini():
@@ -291,7 +291,7 @@ def explora_compra(pubs, redes):
         vistas.add(p['category']); ls.append((p['url'], f'Mercado Libre · {CATS[p["category"]][0]}'))
     ls += [(u, 'Instagram' if 'instagram' in u else 'TikTok') for u in redes]
     return ('<div><h2>Compra y síguenos</h2>' + ''.join(
-        f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for u, t in ls) + '</div>')
+        f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for u, t in ls) + '</div>')
 
 
 JS2 = '''// Portada v2: atajos a la galería, chips de equipo visibles solo en Fútbol.

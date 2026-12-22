@@ -84,3 +84,11 @@
 - **Pendiente:** nombre legal y correo en `/privacidad/`, mencionar ahí las estadísticas de Cloudflare, enviar sitemap a Search Console, y las reglas de `_headers`, que no se aplican en esta forma de subida.
 - **HTTPS forzado** (Always Use HTTPS) activado con autorización de Sebastián el 2026-12-22.
 - **Pulido de portada** (pedido por Sebastián al ver una foto en blanco y preguntar si se ve hecha con IA): miniaturas de ambientes de 400 px que cargan de una vez, textos de 13 px en adelante salvo etiquetas de 12, y fuera la numeración 01/02/03 y el sello morado. Estilos en `fuente_home/css/pulido.css`. Listo en local, sin publicar.
+
+## 2026-12-22 · Rediseño "la pared", velocidad y posicionamiento
+- **Diseño**: cada página abre con una pared del color de su colección o equipo y cuadros del catálogo colgados; debajo, fondo blanco. Se quitaron rótulos en mayúsculas, palabras de color, degradados y flechas decorativas. Se conservan los 112 diseños, la galería, el 3D, el configurador y WhatsApp.
+- **Miniaturas**: `tools/encuadrar_miniaturas.py` reencuadró los diseños dentro del marco (21 se veían como una franja con mucho blanco). `thumbs/` = cuadro completo, `marcos/` = solo el cuadro enmarcado, `arte/` = solo la ilustración. Los originales de `banco/disenos` no se tocaron. No correrlo dos veces sobre miniaturas ya reencuadradas.
+- **Velocidad (Lighthouse celular, local)**: portada de 56 a 97, bloqueo de 6.250 ms a 0 ms. Fútbol 98, mascotas 100, ficha 100; accesibilidad 100 en las cuatro. El 3D carga con la primera interacción.
+- **Posicionamiento**: páginas nuevas para novio, novia y matrimonio; contenido propio en las 7 ocasiones; imagen para compartir por página (`tools/og_imagenes.py`, se genera al construir, fuera de git); sitemap con imágenes; `llms.txt`; datos estructurados de producto en la portada (sin fútbol) y listas de diseños.
+- **Fechas 2027 verificadas por calendario**: Día de la Madre 9 de mayo, Día del Padre 20 de junio, Amor y Amistad 18 de septiembre.
+- **Estado**: listo en vista previa. Publicar en cuadrofan.com requiere el sí de Sebastián.
