@@ -5,6 +5,7 @@ Usa el mismo mundo 3D del personalizador (#world), no un segundo canvas. Sin Web
 """
 import html
 from urllib.parse import quote
+from escenas import escena
 
 e = html.escape
 A = '/assets/'
@@ -30,10 +31,12 @@ def intro(wa):
                    for i, (c, n, f, s) in enumerate(HIST))
     cur = ' aria-current="step"'
     nav = ''.join(f'<button type="button" data-cf-cap="{i}"{cur if i == 0 else ""}>{c}</button>' for i, c in enumerate(CAPS))
-    return f'''<section class="cf-intro" id="inicio" aria-labelledby="hero-title" data-hist="{e(datos)}">
+    return f'''<section class="cf-intro" id="inicio" data-cap="0" aria-labelledby="hero-title" data-hist="{e(datos)}">
       <div class="cf-pin">
+        <img class="cf-casa" data-en="0" src="{escena('H-globo-golden', 'portada', 1400)}" alt="Cuadro CuadroFan sobre una mesa de noche (montaje ilustrativo)" width="1400" height="1400" fetchpriority="high">
+        <img class="cf-casa" data-en="4" src="{escena('H-pareja-brindis', 'sala')}" alt="" width="1000" height="1000" loading="lazy" decoding="async">
         <div class="hero-world" id="world" aria-label="Vista del cuadro blanco y su kit">
-          <div class="world-fallback" id="world-fallback"><div class="fallback-frame"><img src="/assets/portada-560.webp" alt="Ejemplo de ilustración de una persona con su perro en un globo aerostático" width="560" height="717" fetchpriority="high"></div></div>
+          <div class="world-fallback" id="world-fallback"><div class="fallback-frame"><img src="/assets/portada-560.webp" alt="Ejemplo de ilustración de una persona con su perro en un globo aerostático" width="560" height="717" loading="lazy" decoding="async"></div></div>
           <canvas id="world-canvas" aria-hidden="true"></canvas>
           <div class="world-label" hidden><span id="world-label"></span></div>
           <div class="world-hint" id="world-hint" hidden><span></span></div>
@@ -104,12 +107,6 @@ if (sec) {
   const setHH = () => document.documentElement.style.setProperty('--hh', (header?.offsetHeight || 72) + 'px');
   setHH(); addEventListener('resize', setHH);
 
-  // la pared toma el color de la colección que se está mostrando
-  const PARED = {mascotas: '#f29a38', parejas: '#ea7089', futbol: '#17753f', familia: '#37b9ad'};
-  function pintar() {
-    const cat = cap === 2 ? hist[Math.max(hi, 0)].cat : '', pin = sec.querySelector('.cf-pin');
-    pin.style.backgroundColor = PARED[cat] || ''; pin.classList.toggle('es-clara', !!cat && cat !== 'futbol'); pin.classList.toggle('es-pared', !!cat);
-  }
   function setHist(i) {
     if (i === hi) return; hi = i; const h = hist[i];
     sec.querySelector('.cf-hist-name').textContent = h.name;
@@ -118,7 +115,6 @@ if (sec) {
     sec.querySelectorAll('[data-cf-hist]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.cfHist === i)));
     world?.setKit(h.art, h.col, h.stk);
     if (cap === 2 && fb) fb.src = h.art;
-    pintar();
     sec.querySelector('.cf-caps [data-cap="2"]').classList.remove('cf-swap'); void sec.offsetWidth;
     sec.querySelector('.cf-caps [data-cap="2"]').classList.add('cf-swap');
   }
@@ -128,7 +124,6 @@ if (sec) {
     nav.forEach((b, i) => b.toggleAttribute('aria-current', i === c));
     if (nav[c]) nav[c].setAttribute('aria-current', 'step');
     sec.dataset.cap = c;
-    pintar();
     const pose = POSE(mobile())[c];
     if (world) { world.setView(pose.view); world.setPose(pose.p); }
     if (fb) fb.src = c === 2 ? hist[Math.max(hi, 0)].art : c === 3 ? '/assets/images-kraft.webp' : '/assets/portada-560.webp';
@@ -175,7 +170,7 @@ CSS = r'''
 .cf-cap.is-past{transform:translateY(-26px)}
 .cf-cap.is-on{opacity:1;transform:none;visibility:visible;pointer-events:auto}
 .cf-kicker{margin:0 0 14px;font:800 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
-.cf-intro h1,.cf-intro h2{margin:0;font-family:"Unbounded",Manrope,system-ui,sans-serif;font-weight:900!important;text-transform:uppercase;letter-spacing:-.02em!important;line-height:.94;color:#fff}
+.cf-intro h1,.cf-intro h2{margin:0;font-family:"Familjen Grotesk",Manrope,system-ui,sans-serif;font-weight:900!important;text-transform:uppercase;letter-spacing:-.02em!important;line-height:.94;color:#fff}
 .cf-intro h1{font-size:clamp(40px,5vw,76px)}.cf-intro h2{font-size:clamp(34px,4.3vw,64px)}
 .cf-intro h1 em,.cf-intro h2 em{font-style:normal;color:var(--y)}.cf-intro h2 em.cf-c{color:var(--c)}
 .cf-lead{margin:18px 0 0;max-width:44ch;font-size:17px;line-height:1.5;color:#c9cdd6}
@@ -199,7 +194,7 @@ CSS = r'''
 .cf-recibes summary{list-style:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:14px 16px;cursor:pointer}
 .cf-recibes summary::-webkit-details-marker{display:none}
 .cf-recibes small{grid-column:1;font:800 10px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
-.cf-recibes summary span{grid-column:1;font:900 13px/1.25 "Unbounded",sans-serif;text-transform:uppercase;color:#fff}.cf-recibes summary em{font-style:normal;color:var(--y)}
+.cf-recibes summary span{grid-column:1;font:900 13px/1.25 "Familjen Grotesk",sans-serif;text-transform:uppercase;color:#fff}.cf-recibes summary em{font-style:normal;color:var(--y)}
 .cf-recibes i{grid-column:2;grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--y);color:#17120a;display:grid;place-items:center;font:900 18px/1 Manrope;font-style:normal;transition:transform .2s}
 .cf-recibes[open] i{transform:rotate(45deg)}
 .cf-recibes ul{margin:0;padding:0 16px 14px 32px;color:#c9cdd6;font-size:14px;line-height:1.6}

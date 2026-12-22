@@ -276,10 +276,11 @@ def pasos(wa):
 
 
 def ambientes_mini():
-    rooms = [('sala', 'Sala'), ('dormitorio', 'Mesa de noche'), ('escritorio', 'Escritorio'), ('familia', 'Repisa')]
+    from escenas import escena
+    rooms = [('sala', 'Sala', 'H-boda-playa'), ('dormitorio', 'Mesa de noche', 'H-gato-velero'), ('escritorio', 'Escritorio', 'H-hincha-millos'), ('repisa', 'Repisa', 'H-mama-grado')]
     return ('<div class="cf-amb-mini" aria-label="Así se ve en casa (montajes ilustrativos)">' + ''.join(
-        f'<figure><img src="/assets/ambiente-{r}-400.webp" alt="Cuadro CuadroFan en {t.lower()} (montaje ilustrativo)" width="400" height="400" fetchpriority="low" decoding="async"><figcaption>{t}</figcaption></figure>'
-        for r, t in rooms) + '</div>')
+        f'<figure><img src="{escena(d, r)}" alt="Cuadro CuadroFan en {t.lower()} (montaje ilustrativo)" width="1000" height="1000" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>'
+        for r, t, d in rooms) + '</div>')
 
 
 def explora_compra(pubs, redes):
@@ -321,9 +322,9 @@ syncClubes();
 
 THEME = '''
 /* ================= Tema CuadroFan v2: color, energía y menos scroll ================= */
-@font-face{font-family:"Unbounded";src:url(/assets/fuentes/unbounded-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(/assets/fuentes/familjen-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{--cf-morado:#5b2bd1;--cf-naranja:#ff8a1f;--cf-turquesa:#2fd3c8;--cf-amarillo:#ffd149;--cf-rojo:#f0442f;--cf-crema:#fff7ea}
-h1,h2,.cf-sticker b,.cf-pasos li strong,.category-tabs button{font-family:"Unbounded",Manrope,system-ui,sans-serif}
+h1,h2,.cf-sticker b,.cf-pasos li strong,.category-tabs button{font-family:"Familjen Grotesk",Manrope,system-ui,sans-serif}
 h1,h2{letter-spacing:-.035em!important;font-weight:800!important}
 .hero{background:radial-gradient(60% 70% at 78% 40%,rgba(91,43,209,.55),transparent 70%),radial-gradient(40% 50% at 10% 95%,rgba(255,138,31,.30),transparent 70%),var(--ink)!important;height:auto!important;min-height:0!important;max-height:none!important;padding-top:44px!important;padding-bottom:118px!important}
 .hero h1{font-size:clamp(44px,5.2vw,82px)!important;line-height:.98!important;max-width:11ch}
@@ -384,7 +385,7 @@ h1,h2{letter-spacing:-.035em!important;font-weight:800!important}
 .transformation h2 em{color:var(--cf-amarillo)!important;font-style:normal}
 .transformation-tabs button[aria-pressed="true"]{background:var(--cf-amarillo)!important;color:#141414!important}
 .comparison{border:10px solid #fff!important;border-radius:6px!important;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(1.5deg)}
-.comparison-label{font-family:"Unbounded",sans-serif;font-weight:800;background:var(--cf-crema)!important;color:#3a1a8f!important;border-radius:10px!important;transform:rotate(-3deg)}
+.comparison-label{font-family:"Familjen Grotesk",sans-serif;font-weight:800;background:var(--cf-crema)!important;color:#3a1a8f!important;border-radius:10px!important;transform:rotate(-3deg)}
 /* kit */
 .kit{background:var(--cf-amarillo)!important;color:#141414!important;padding-top:64px!important;padding-bottom:64px!important}
 .kit h2,.kit h2 em,.kit .eyebrow,.kit-includes strong,.kit-price strong{color:#141414!important}
@@ -402,7 +403,7 @@ h1,h2{letter-spacing:-.035em!important;font-weight:800!important}
 .cf-pasos h2{font-size:clamp(32px,3.8vw,56px);margin:0;line-height:1}.cf-pasos h2 em{color:var(--cf-turquesa);font-style:normal}
 .cf-pasos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .cf-pasos li{background:#141b2e;border:1px solid #ffffff1f;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
-.cf-pasos li b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cf-amarillo);color:#141414;font-family:"Unbounded";font-weight:800}
+.cf-pasos li b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cf-amarillo);color:#141414;font-family:"Familjen Grotesk";font-weight:800}
 .cf-pasos li:nth-child(2) b{background:var(--cf-turquesa)}.cf-pasos li:nth-child(3) b{background:var(--cf-naranja)}
 .cf-pasos li strong{font-size:15px}.cf-pasos li span{font-size:13px;color:#aeb9d0}
 .cf-pasos-cta{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}

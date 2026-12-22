@@ -1,31 +1,30 @@
-"""Imágenes para compartir (1200 × 630 JPG): pared del color de la página, cuadros colgados, título y precio.
+"""Imágenes para compartir (1200 × 630 JPG): título y precio a la izquierda, el cuadro en un cuarto a la derecha.
 
 WhatsApp, Facebook y X muestran esta imagen al pegar un enlace. Se generan al construir el sitio (assets/og/, fuera de git)
-y solo se rehacen si cambia el color, el título o los cuadros."""
+y solo se rehacen si cambia el título o el cuadro."""
 import hashlib
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-def generar(B, path, titulo, color, claro, ids):
-    clave = hashlib.sha1(f'v2|{titulo}|{color}|{claro}|{ids}'.encode()).hexdigest()[:8]
+def generar(B, path, titulo, color, did):
+    import escenas
+    clave = hashlib.sha1(f'v3|{titulo}|{color}|{did}'.encode()).hexdigest()[:8]
     nombre = (path.strip('/').replace('/', '-') or 'portada') + f'-{clave}.jpg'
     carpeta = B.WEB / 'assets/og'; carpeta.mkdir(exist_ok=True)
     f = carpeta / nombre
     USADAS.add(nombre)
     if f.exists():
         return '/assets/og/' + nombre
-    im = Image.new('RGB', (1200, 630), color); d = ImageDraw.Draw(im)
-    d.rectangle((0, 604, 1200, 630), fill='#ffffff'); d.line((0, 603, 1200, 603), fill=(0, 0, 0), width=1)
-    tinta = '#ffffff' if claro else '#11141c'
-    cajas = [(690, 70, 380)] if len(ids) == 1 else [(610, 95, 330), (968, 52, 190), (968, 312, 190)]
-    for i, (x, y, w) in zip(ids, cajas):
-        m = Image.open(B.WEB / f'assets/banco/marcos/{i}.webp').convert('RGB'); m = m.resize((w, round(w * m.height / m.width)), Image.Resampling.LANCZOS)
-        s = Image.new('L', im.size, 0); ImageDraw.Draw(s).rectangle((x + 4, y + 14, x + w - 4, y + m.height + 14), fill=120)
-        im.paste((0, 0, 0), mask=s.filter(ImageFilter.GaussianBlur(14))); im.paste(m, (x, y))
-    d = ImageDraw.Draw(im); ancho = 510 if len(ids) > 1 else 560
-    for tam in range(58, 27, -2):
-        fu = letra(B, tam, 800); lineas, l = [], ''
+    im = Image.new('RGB', (1200, 630), color); tinta = '#1c1b19'
+    if escenas.sirve(did):
+        m = Image.open(B.WEB / escenas.escena(did, escenas.cuarto_de(escenas.CAT[did], path)).lstrip('/')).convert('RGB').resize((640, 640), Image.Resampling.LANCZOS).crop((0, 5, 640, 635))
+        im.paste(m, (560, 0))
+    else:
+        m = Image.open(B.WEB / f'assets/banco/thumbs/{did}.webp').convert('RGB'); m = m.resize((504, round(504 * m.height / m.width)), Image.Resampling.LANCZOS); im.paste(m, (696, (630 - m.height) // 2))
+    d = ImageDraw.Draw(im); ancho = 470
+    for tam in range(64, 29, -2):
+        fu = letra(B, tam, 700); lineas, l = [], ''
         for p in titulo.split():
             if d.textlength(f'{l} {p}'.strip(), font=fu) <= ancho: l = f'{l} {p}'.strip()
             else: lineas.append(l); l = p
@@ -45,7 +44,7 @@ USADAS = set()
 
 
 @lru_cache(None)
-def _ruta(B_ROOT): return str(B_ROOT / 'tools/fuentes/Unbounded.ttf')
+def _ruta(B_ROOT): return str(B_ROOT / 'tools/fuentes/FamiljenGrotesk.ttf')
 
 
 def letra(B, tam, peso):

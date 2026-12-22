@@ -8,6 +8,9 @@ Lee esto primero, luego `CLAUDE.md`, `AGENTS.md` y el final de `operacion/DECISI
 - Sebastián es el fundador y Sofía la cofundadora. Español colombiano natural y directo, con veredicto propio.
 - Fútbol se queda. Mascotas, parejas y familia deben crecer para no depender de marcas ajenas.
 
+## Pendiente de aprobación: versión calmada (22 de diciembre, noche)
+Sebastián vio la web publicada "muy colorinchuda y de IA". En la rama ya está la versión nueva y **no está publicada**: blanco, yeso (`#edebe8`) y tinta, letra Familjen Grotesk, verde solo para WhatsApp, y el cuadro puesto en cuartos a tamaño creíble (`tools/escenas.py`, se genera al construir). Ya no hay color por colección ni por equipo. Falta su sí para publicar.
+
 ## Lo que sigue, en orden
 1. **Google**: enviar `https://cuadrofan.com/sitemap.xml` en Search Console y pedir indexación de portada, mascotas, parejas, regalos y fútbol. Lo hace Sebastián con su cuenta.
 2. **Ganancia por cuadro**: Sebastián dice que ya mandó el dato, pero no aparece en el repo, los archivos ni la conversación. Pedírselo en una línea: marco, impresión, hoja, stickers, empaque y tiempo.
@@ -19,7 +22,7 @@ Lee esto primero, luego `CLAUDE.md`, `AGENTS.md` y el final de `operacion/DECISI
 
 ## Cómo publicar (solo con el sí explícito de Sebastián)
 1. Copia limpia: `git archive HEAD | tar -x -C CARPETA`. Ahí, `python3 tools/build_paginas.py --produccion` y luego `python3 tools/build_home.py --produccion`.
-2. En `web_preview/` de esa copia, quita `LEEME.txt`, `clasico`, `assets/banco/disenos` y `assets/banco/mockups`. Deja `arte`, `marcos`, `thumbs` y `assets/og`.
+2. En `web_preview/` de esa copia, quita `LEEME.txt`, `clasico`, `assets/banco/disenos` y `assets/banco/mockups`. Deja `arte`, `marcos`, `thumbs`, `assets/og` y `assets/escenas`.
 3. `python3 tools/publicar/preparar.py CARPETA/web_preview TRABAJO`.
 4. Con el conector de Cloudflare, pide el `upload-token` del proyecto Pages `cuadrofan`, guárdalo en `TRABAJO/jwt`, corre `python3 tools/publicar/subir.py TRABAJO` y borra `jwt`.
 5. Crea el deployment (`manifest`, `branch=main`, `commit_message` y `_headers` como campo aparte; sin ese campo las cabeceras no se aplican). Parte de `result.files` del deployment vigente y cambia solo lo distinto. Compara la huella del manifest con la de `preparar.py` antes de publicar.

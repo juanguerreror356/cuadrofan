@@ -102,18 +102,21 @@ def generar(B, paginas):
                      key=lambda k: (-len(tags & {v for g in k['etiquetas'].values() for v in g}), k['categoria'] != i['categoria']))[:4]
         ideal = [B.ETQ[g][v] for g in ('destinatario', 'ocasion') for v in i['etiquetas'][g] if v in B.ETQ[g]]
         msg = f"Hola CuadroFan, quiero este diseño: {i['titulo']} (ref. {i['id']}). ¿Me ayudas a personalizarlo?"
+        import escenas
+        cuarto = (f'<img src="{escenas.escena(i["id"], escenas.cuarto_de(escenas.CAT[i["id"]]))}" alt="{x(i["titulo"])}, a tamaño aproximado en un cuarto (montaje ilustrativo)" width="1000" height="1000" loading="lazy" decoding="async">'
+                  if escenas.sirve(i['id']) else '')
         c = (f'<section class="ficha"><img src="{B.foto(i["id"])[0]}" alt="Cuadro personalizado {x(i["titulo"])}: simulación digital con marco blanco" width="447" height="547" fetchpriority="high">'
              f'<div><h1>{x(i["titulo"])}</h1><p class="ref">{x(cat["nav"])}. Referencia {i["id"]}</p><p class="lead">{x(t)}</p>'
              f'<p class="price"><strong>{B.PRECIO}</strong><span>Envío aparte, según tu ciudad.</span></p>'
-             f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk"><h2>Qué recibes</h2>'
+             f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk{" con-foto" if cuarto else ""}">{cuarto}<div><h2>Qué recibes</h2>'
              f'<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear y stickers del mismo diseño.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
              + (f'<p class="count">Va bien para: {x(", ".join(ideal).lower())}.</p>' if ideal else '')
-             + '<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>' + (f'<p class="aviso">{B.AVISO_MARCAS}</p>' if i['id'] in B.MARCAS else '') + '</section>')
+             + '<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>' + (f'<p class="aviso">{B.AVISO_MARCAS}</p>' if i['id'] in B.MARCAS else '') + '</div></section>')
         c += f'<section class="blk prose"><h2>Cómo lo volvemos tuyo</h2><p>{x(D["detalle"][i["id"]])}</p><p>Mira también <a href="/como-funciona/">cómo funciona</a> y las <a href="/envios-y-condiciones/">condiciones de envío</a>.</p></section>'
         c += '<section><h2>Parecidos a este</h2>' + B.galeria(rel) + '</section>' + B.PASOS
         B.escribir(path, B.layout(path, titulo_corto(i['titulo']), f'{t[:112].rsplit(" ", 1)[0] if len(t) > 112 else t}… Hazlo con tus fotos. {B.PRECIO}.'.replace('.…', '.'),
                                   [('Inicio', '/'), (cat['nav'], f"/{cat['slug']}/"), (i['titulo'], None)], c,
-                                  ld=[producto(B, i, t, url)], color_=B.pared_de(i)), paginas)
+                                  ld=[producto(B, i, t, url)]), paginas)
         if i['id'] not in fuera:
             feed.append(f"<item><g:id>{i['id']}</g:id><g:title>{xe('Cuadro personalizado con tus fotos: ' + i['titulo'])}</g:title><g:description>{xe(t + ' ' + INCLUYE)}</g:description>"
                         f"<g:link>{url}</g:link><g:image_link>{S['url']}/assets/banco/thumbs/{i['id']}.webp</g:image_link><g:availability>in_stock</g:availability>"

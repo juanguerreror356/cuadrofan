@@ -65,37 +65,8 @@ NAV = [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol
        ('/cuadros-personalizados-familia/', 'Familia'), ('/regalos/', 'Regalos'), ('/como-funciona/', 'Cómo funciona')]
 
 
-# La pared: cada colección tiene su color y encima se cuelgan cuadros de verdad del catálogo.
-PARED = {'futbol': '#17753f', 'mascotas': '#f29a38', 'parejas': '#ea7089', 'familia': '#37b9ad', 'regalos': '#4b2aa8', 'info': '#ffc83d'}
-from home_secciones import COLORES as CAMISETAS
-_lin = lambda c: ((c / 255) / 12.92 if c / 255 <= .03928 else (((c / 255) + .055) / 1.055) ** 2.4)
-def _lum(h):
-    return sum(k * _lin(int(h[n:n + 2], 16)) for k, n in ((.2126, 1), (.7152, 3), (.0722, 5)))
-
-
-def pared(path):
-    """Color de la pared y si el texto va claro (elige el que más contraste)."""
-    ultimo = path.strip('/').split('/')[-1]
-    if ultimo in CAMISETAS:
-        a, b = CAMISETAS[ultimo]
-        color = '#2b2f6b' if ultimo == 'real-madrid' else a if a != '#ffffff' else b
-    elif path.startswith('/regalos/'):
-        color = PARED['regalos']
-    elif path.startswith(('/catalogo', '/como', '/preguntas', '/envios', '/privacidad', '/404')):
-        color = PARED['info']
-    else:
-        color = PARED[tema(path)]
-    claro = 1.05 / (_lum(color) + .05) > (_lum(color) + .05) / (_lum('#11141c') + .05)
-    while claro and 1.05 / (_lum(color) + .05) < 4.8:   # texto pequeño legible sobre la pared
-        color = '#' + ''.join(f'{int(int(color[n:n + 2], 16) * .96):02x}' for n in (1, 3, 5))
-    return color, claro
-
-
-def pared_de(i):
-    """La ficha se cuelga en la pared de su equipo o de su colección."""
-    from home_intro import slug_club
-    s = slug_club(i['equipo']) if i['equipo'] else ''
-    return pared('/' + s) if s in CAMISETAS else pared({'futbol': '/cuadros-personalizados-futbol/', 'mascotas': '/mascotas/', 'parejas': '/parejas/', 'familia': '/familia/'}[i['categoria']])
+# La pared es neutra y el cuadro se muestra dentro de un cuarto, a tamaño creíble (tools/escenas.py).
+PARED = '#edebe8'   # yeso claro: el color lo ponen los cuadros
 
 
 MUESTRA = {'/regalos/': ['H-pareja-brindis', 'H-papa-grado', 'B-CF-122'], '/regalos/buscador/': ['H-mama-hijo-cumple', 'B-CF-092', 'H-hincha-millos'],
@@ -115,19 +86,21 @@ def foto(i):
     return (f'/assets/banco/marcos/{i}.webp', 447, 547) if con_marco(i) else (f'/assets/banco/thumbs/{i}.webp', 480, 600)
 
 
-def colgar(cuerpo, color, claro, muestra=()):
-    """Sube la primera sección a una pared de color a todo el ancho y le cuelga hasta 3 cuadros de la propia página."""
+def colgar(cuerpo, path, muestra=()):
+    """La primera sección va sobre la pared neutra, con un diseño de la propia página puesto en un cuarto."""
+    import escenas
     fin = cuerpo.index('</section>') + len('</section>')
     top, resto = cuerpo[:fin], cuerpo[fin:]
+    foto_ = ''
     if 'class="hero"' in top:
-        ids = list(muestra) or [i for i in dict.fromkeys(re.findall(r'banco/(?:marcos|thumbs)/([\w-]+)\.webp', resto)) if con_marco(i)]
-        # tres escenas distintas: arranca por la primera y salta para no repetir el mismo encuadre
-        ids = ids[:1] + ids[len(ids) // 3:][:1] + ids[2 * len(ids) // 3:][:1] if len(ids) > 5 else ids[:3]
-        ids = list(dict.fromkeys(ids))
+        ids = [i for i in [*muestra, *re.findall(r'banco/(?:marcos|thumbs)/([\w-]+)\.webp', resto)] if escenas.sirve(i)]
         if ids:
-            cuadros = ''.join(f'<img src="/assets/banco/marcos/{i}.webp" alt="" width="447" height="547"{" fetchpriority=high" if k == 0 else ""} decoding="async">' for k, i in enumerate(ids))
-            top = top.replace('<section class="hero">', '<section class="hero"><div class="tx">', 1)[:-len('</section>')] + f'</div><div class="cuelga n{len(ids)}" aria-hidden="true">{cuadros}</div></section>'
-    return f'<div class="pared{" noche" if claro else ""}" style="--pared:{color}"><div class="w">{{MIGAS}}{top}</div></div>', resto
+            d = escenas.CAT[ids[0]]
+            src = escenas.escena(ids[0], escenas.cuarto_de(d, path))
+            foto_ = f'<img class="escena" data-id="{ids[0]}" src="{src}" alt="Cuadro {e(d["title"])} en un cuarto (montaje ilustrativo)" width="1000" height="1000" fetchpriority="high" decoding="async">'
+        if foto_:
+            top = top.replace('<section class="hero">', '<section class="hero"><div class="tx">', 1)[:-len('</section>')] + f'</div>{foto_}</section>'
+    return f'<div class="pared{" con-escena" if 'class="escena"' in foto_ else ""}"><div class="w">{{MIGAS}}{top}</div></div>', resto
 
 
 SIN_INDICE = {'/regalos/buscador/'}  # repite el catálogo completo: útil para la gente, no para Google
@@ -144,13 +117,13 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
         f'<li>{f"<a href={chr(34)}{h}{chr(34)}>{e(t)}</a>" if h else e(t)}</li>' for t, h in migas) + '</ol></nav>'
     bc_ld = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': k + 1, 'name': t, 'item': S['url'] + (h or path)} for k, (t, h) in enumerate(migas)]}
-    color, claro = color_ or pared(path)
-    muro, cuerpo = colgar(cuerpo, color, claro, MUESTRA.get(path, ()))
+    muro, cuerpo = colgar(cuerpo, path, MUESTRA.get(path, ()))
     muro = muro.replace('{MIGAS}', bc_html)
     import og_imagenes
-    colgados = list(dict.fromkeys(re.findall(r'banco/marcos/([\w-]+)\.webp', muro)))[:3] or ['H-globo-golden', 'H-pareja-brindis', 'H-hincha-millos']
+    m_ = re.search(r'data-id="([\w-]+)"', muro) or re.search(r'banco/(?:marcos|thumbs)/([\w-]+)\.webp', muro)
+    colgado = m_[1] if m_ else 'H-globo-golden'
     h1 = html.unescape(re.search(r'<h1>(.*?)</h1>', muro)[1])
-    img = S['url'] + og_imagenes.generar(sys.modules[__name__], path, h1, color, claro, colgados)
+    img = S['url'] + og_imagenes.generar(sys.modules[__name__], path, h1, PARED, colgado)
     robots = ('<meta name="robots" content="noindex,follow">' if path in SIN_INDICE else '') if PROD else '<meta name="robots" content="noindex,nofollow">'
     return f'''<!doctype html>
 <html lang="es-CO">
@@ -161,13 +134,13 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
 <meta name="description" content="{e(desc)}">
 {robots}
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="CuadroFan">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(h1)}: cuadros personalizados colgados en una pared">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo-128.webp" type="image/webp">
-<link rel="preload" href="/assets/fuentes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fuentes/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/paginas.css">
 {jsonld({'@context': 'https://schema.org', '@graph': [ORG, bc_ld, *ld]})}
@@ -215,7 +188,7 @@ def tarjeta(i, eager=False):
             f'alt="Cuadro personalizado {e(i["titulo"])} · {e(sub)}" width="{w}" height="{h}" '
             f'loading="{"eager" if eager else "lazy"}" decoding="async"></div><div class="bd">'
             f'<h3>{titulo_enlazado(i)}</h3><p class="meta">{e(sub)} <span>Ref. {i["id"]}</span></p>'
-            f'<a class="btn btn-o" href="{wa(msg)}">Pedir este diseño</a></div></li>')
+            f'<a class="pide" href="{wa(msg)}">Pedir este diseño</a></div></li>')
 
 
 def filtros(items, grupos):
@@ -363,7 +336,7 @@ def main():
     (WEB / '404.html').write_text(err, encoding='utf-8')
     patch_home(links_equipos, links_ocasiones)
     import og_imagenes
-    og_imagenes.generar(sys.modules[__name__], '/', S['eslogan'], '#0a1020', True, ['H-globo-golden', 'H-pareja-brindis', 'B-CF-122'])
+    og_imagenes.generar(sys.modules[__name__], '/', S['eslogan'], PARED, 'H-globo-golden')
     og_imagenes.limpiar(sys.modules[__name__])
     hoy = date.today().isoformat()
     urls = ['/'] + [p for p in paginas if p not in SIN_INDICE]

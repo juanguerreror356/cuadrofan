@@ -11,3 +11,5 @@ web_preview/historias/
 web_preview/assets/historias/
 # Se generan al construir (tools/og_imagenes.py)
 web_preview/assets/og/
+# Se generan al construir (tools/escenas.py)
+web_preview/assets/escenas/

@@ -95,3 +95,9 @@
 - **Computador y tablet**: Lighthouse de escritorio 100 en portada y mascotas. Corregido: en tablet el menú se montaba sobre el logo; en monitores de 1920 la portada quedaba pequeña y desalineada.
 - **Publicado en cuadrofan.com el 2026-12-22** con autorización de Sebastián. Correo público en `/privacidad/`: el de la cuenta, por decisión suya. Para volver a la versión anterior: Cloudflare, Deployments, Rollback a `b99b2980`. Deployment vigente: `6c80443a`.
 - **Versión en estilos y scripts**: `build_home.py --produccion` añade `?v=` porque el dominio deja que el navegador los guarde 4 horas.
+
+## 22 de diciembre de 2026 (noche): la web se calma
+- Los fondos fuertes competían con ilustraciones que ya traen mucho color. La pared pasa a neutra y el color lo pone el cuadro.
+- Las escenas de cuarto usan el marco a unos 24 cm por fuera frente a muebles estimados; el montaje anterior de sala lo mostraba más grande de lo creíble.
+- Páginas de equipos que solo tienen láminas con jugadores: sin imagen grande arriba; los diseños siguen en su galería.
+- En vista previa local. No publicado.

@@ -140,5 +140,5 @@ def generar(B, paginas, links_ocasiones):
         cuerpo += '<section><h2>Parecidos a este</h2>' + B.galeria(rel) + '</section>' + B.PASOS
         d = f'{t[:105].rsplit(" ", 1)[0]}…'.replace('.…', '.') + f' Hazlo con tus fotos. {B.PRECIO}.'
         B.escribir(path, B.layout(path, (f"{i['titulo']}: cuadro de {eq}" if eq and eq.split()[-1].lower() not in i['titulo'].lower() and len(i['titulo'] + eq) < 42 else i['titulo'] + (': cuadro de hincha' if len(i['titulo']) < 34 else '')) + ' | CuadroFan', d,
-                                  [('Inicio', '/'), ('Fútbol', BASE)] + ([(eq, f"{BASE}{conf[eq]['slug']}/")] if eq else []) + [(i['titulo'], None)], cuerpo, color_=B.pared_de(i)), paginas)
+                                  [('Inicio', '/'), ('Fútbol', BASE)] + ([(eq, f"{BASE}{conf[eq]['slug']}/")] if eq else []) + [(i['titulo'], None)], cuerpo), paginas)
     print(f'Fútbol: {len(todos)} diseños, {len(conf)} equipos, {len(cols)} colecciones, {len(F["disenos"])} fichas, {len(F["guias"])} guías')
