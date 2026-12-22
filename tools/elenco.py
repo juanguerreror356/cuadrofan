@@ -187,11 +187,12 @@ LH = (92, 46, 34); PELO = (58, 34, 28)
 def mano(c, x, y, ang, tipo='puno', lado=1):
     c.save(); c.translate(x, y); c.rotate(ang); c.scale(lado, 1)
     piel = degr((-30, -30), (30, 40), [PIEL_L, PIEL, PIEL_O])
-    if tipo == 'abierta':
+    if tipo in ('abierta', 'anillo'):
         for a, L in ((-34, 54), (-12, 62), (10, 60), (30, 50)):
             r = math.radians(a); salchicha(c, [(math.sin(r) * 18, -math.cos(r) * 18), (math.sin(r) * L, -math.cos(r) * L)], [13, 11], piel, 5, LH, 8)
         salchicha(c, [(-20, 6), (-46, -14)], [14, 11], piel, 5, LH, 8)
         elipse(c, 0, 0, 33, 34, piel, 5, LH); elipse(c, 0, 0, 29, 30, piel)
+        if tipo == 'anillo': c.save(); c.rotate(10); c.drawLine(-13, -40, 13, -40, trazo(12, (150, 96, 20))); c.drawLine(-12, -40, 12, -40, trazo(7, (255, 214, 90))); c.restore()
     else:  # agarra: dedos doblados al frente
         elipse(c, 0, 0, 36, 36, piel, 5, LH)
         for k in range(4): salchicha(c, [(-6, -25 + k * 17), (26, -25 + k * 17)], [10, 9.5], piel, 4, LH, 6)
@@ -212,7 +213,7 @@ def ojo_dueno(c, x, y, e, l):
     if ab < 1:
         yy = y - 38 + 74 * (1 - ab); inc = e.get('parpado_inc', 0) * l
         q = skia.Path(); q.moveTo(x - 44, y - 60); q.lineTo(x + 44, y - 60); q.lineTo(x + 44, yy + inc); q.lineTo(x - 44, yy - inc); q.close()
-        c.drawPath(q, rell((222, 156, 112))); c.drawLine(x - 40, yy - inc, x + 40, yy + inc, trazo(7, (50, 26, 22)))
+        c.drawPath(q, rell(e.get('parp', (222, 156, 112)))); c.drawLine(x - 40, yy - inc, x + 40, yy + inc, trazo(7, (50, 26, 22)))
     c.restore()
     if ab >= 1: c.drawPath(curva([(x - 34 * 1, y - 2), (x - 14, y - 32), (x + 14, y - 32), (x + 34, y - 2)], False), trazo(8, (50, 26, 22)))
 
@@ -305,3 +306,138 @@ def gato(c, t=0):
         elipse(c, l * 30, 84, 40, 30, GL)
     forma(c, curva([(-20, 50), (20, 50), (0, 72)]), rell((240, 140, 150)), 5, L)
     c.drawPath(curva([(-54, 116), (-22, 98), (0, 82), (22, 98), (54, 116)], False), trazo(7, L))
+
+
+# ---------------------------------------------------------------- PERSONAS POR ESTILO (abuela, abuelo y ellos de jóvenes)
+GRIS = ((250, 250, 252), (222, 220, 226), (170, 168, 180), (140, 136, 150)); CAFE = ((112, 70, 52), (62, 38, 32), (34, 20, 20), (26, 12, 12))
+LILA = ((206, 170, 226), (168, 126, 198), (120, 82, 152), (76, 46, 104)); CREMA_S = ((255, 248, 230), (238, 222, 192), (200, 176, 140), (120, 94, 66))
+ESTILO = {
+    'abuela': dict(pelo='mono', cab=GRIS, ropa=LILA, gafas=1, arrugas=1, mujer=1, cejas=(150, 146, 158)),
+    'abuelo': dict(pelo='calva', cab=GRIS, ropa=CREMA_S, bigote=1, arrugas=1, camisa=1, cejas=(196, 194, 202)),
+    'ella': dict(pelo='largo', cab=CAFE, ropa=LILA, mujer=1, cejas=(50, 30, 26)),
+    'el': dict(pelo='corto', cab=CAFE, ropa=CREMA_S, camisa=0, cejas=(44, 26, 22))}
+PM = ((255, 214, 184), (240, 184, 146), (206, 140, 104))
+
+
+def _union(L, dx=0):
+    m = skia.Path()
+    for x, y, q in L: o = skia.Path(); o.addCircle(x + dx, y, q); m = skia.Op(m, o, skia.PathOp.kUnion_PathOp)
+    return m
+
+
+MASA = {'mono': ((-108, -36, 46), (-124, -88, 50), (-98, -142, 56), (-34, -174, 58), (34, -176, 58), (98, -142, 56), (124, -88, 50), (108, -36, 46), (0, -118, 112)),
+        'corto': ((-108, -36, 32), (-116, -84, 40), (-92, -138, 48), (-38, -172, 52), (30, -180, 54), (90, -148, 50), (116, -88, 42), (108, -36, 32), (0, -110, 100)),
+        'calva': ((-114, -8, 26), (-118, -48, 32), (-106, -88, 34), (106, -88, 34), (118, -48, 32), (114, -8, 26)),
+        'largo': ((-116, -30, 50), (-126, -88, 52), (-98, -144, 58), (-34, -176, 60), (34, -178, 60), (98, -144, 58), (126, -88, 52), (116, -30, 50), (0, -118, 112))}
+
+
+def persona(c, e, quien, objeto=None, fase='todo'):
+    """Origen: asiento. Alto ≈ 820. fase: 'cuerpo' | 'brazos' | 'todo' (permite poner la mesa entre los dos)."""
+    S = ESTILO[quien]; HL, HM, HO, HK = S['cab']; RL, RM, RO, RK = S['ropa']; e = dict(parp=(226, 164, 126), **e)
+    c.save(); c.rotate(e.get('inclina', 0)); r = e.get('respira', 0); hu = e.get('hombros', 0)
+    if fase != 'brazos':
+        hx, hy = e.get('cab', (0, 0)); tx, ty = e.get('gira', (0, 0)); fx, fy = tx * 34, ty * 24
+        if S['pelo'] == 'largo': forma(c, curva([(-120 + hx, -640), (120 + hx, -640), (176 + hx, -480), (168, -330), (110, -250), (-110, -250), (-168, -330), (-176 + hx, -480)]), degr((-150, -600), (150, -260), [HM, HO, HO]), 6, HK)
+        to = curva([(-70, -436 + hu), (70, -436 + hu), (160, -400 + hu), (190 + r, -250), (186, -40), (168, 48), (-168, 48), (-186, -40), (-190 - r, -250), (-160, -400 + hu)])
+        forma(c, to, degr((-190, -400), (190, 0), [RL, RM, RO]), 6, RK); recorte(c, to)
+        for xx in range(-184, 200, 26): c.drawPath(curva([(xx, -410), (xx * 1.06 + 4, -220), (xx, 60)], False), trazo(3, RO, 66))
+        if S['pelo'] == 'mono':   # saco abierto con blusa
+            forma(c, curva([(-44, -468 + hu), (44, -468 + hu), (52, -300), (60, 66), (-60, 66), (-52, -300)]), degr((-60, 0), (60, 0), [(255, 250, 242), (246, 234, 220), (222, 204, 190)]), 5, RK)
+            for by in (-340, -270, -200, -130): elipse(c, 0, by, 7, 7, (214, 184, 160))
+        c.restore()
+        if S.get('camisa'):
+            for l in (-1, 1): forma(c, curva([(0, -372 + hu), (l * 22, -432 + hu), (l * 74, -440 + hu), (l * 70, -392 + hu), (l * 40, -350 + hu)]), degr((0, -440), (0, -350), [(214, 232, 250), (160, 190, 224)]), 5, (66, 84, 120))
+        else: forma(c, curva([(-66, -446 + hu), (0, -420 + hu), (66, -446 + hu), (72, -410 + hu), (0, -380 + hu), (-72, -410 + hu)]), degr((-70, 0), (70, 0), [RL, RM, RO]), 5, RK)
+        salchicha(c, [(0, -414 + hu), (hx * .6, -474 + hu + hy * .5)], [38, 37], degr((0, -478), (0, -400), [PM[2], PM[1]]), 6, LH, 8)
+        if e.get('corbatin'):
+            for l in (-1, 1): forma(c, curva([(0, -388 + hu), (l * 46, -416 + hu), (l * 52, -388 + hu), (l * 46, -360 + hu)]), degr((0, -416), (0, -360), [(240, 80, 74), (180, 30, 44)]), 5, (100, 14, 26))
+            elipse(c, 0, -388 + hu, 12, 14, (214, 50, 56), 4, (100, 14, 26))
+        # ---- cabeza
+        c.save(); c.translate(hx, -452 + hu + hy); c.rotate(e.get('ladea', 0)); c.translate(0, -128)
+        if S['pelo'] == 'mono': elipse(c, 6 - fx * .3, -226, 58, 50, radial((-10, -244), 80, [HL, HM, HO]), 6, HK); [c.drawPath(curva([(-34 - fx * .3, -226 + k), (6, -242 + k), (44 - fx * .3, -224 + k)], False), trazo(5, HO, 170)) for k in (0, 18)]
+        forma(c, _union(MASA[S['pelo']], fx * .15), degr((-100, -210), (110, 0), [HL, HM, HO]), 6, HK)
+        for l in (-1, 1):
+            elipse(c, l * 122 - fx * .4, 16 + fy * .5, 22 + 4 * (not S.get('mujer')), 31, degr((0, -20), (0, 44), [PM[1], PM[2]]), 6, LH)
+            if S.get('mujer'): c.drawCircle(l * 126 - fx * .4, 62 + fy * .5, 15, trazo(10, (140, 90, 24))); c.drawCircle(l * 126 - fx * .4, 62 + fy * .5, 15, trazo(5, (255, 210, 96)))
+        q = 0 if S.get('mujer') else 8
+        ca = curva([(0, -136), (82, -120), (121, -50), (119, 36), (88 + q, 102), (38 + q, 141), (-38 - q, 141), (-88 - q, 102), (-119, 36), (-121, -50), (-82, -120)])
+        forma(c, ca, radial((-40 + fx, -40 + fy), 240, PM), 6, LH); recorte(c, ca)
+        for l in (-1, 1): elipse(c, l * 78 + fx, 58 + fy, 34, 23, rell((244, 104, 98), 84))
+        if S['pelo'] != 'calva': elipse(c, fx * .4, -122, 150, 58, rell((150, 90, 80), 74))
+        else: elipse(c, -34 + fx * .5, -104, 34, 12, rell((255, 246, 232), 120))
+        if S.get('arrugas'):
+            for k in ((-84, 34), (-68, 26)) if S['pelo'] == 'calva' else (): c.drawPath(curva([(-k[1] + fx, k[0] + fy), (fx, k[0] - 5 + fy), (k[1] + fx, k[0] + fy)], False), trazo(3.5, PM[2], 120))
+            for l in (-1, 1):
+                for a in (-6, 8): c.drawLine(l * 96 + fx, 2 + a * .5 + fy, l * 112 + fx, a * 1.5 + fy, trazo(3.5, PM[2], 170))
+                c.drawPath(curva([(l * 40 + fx * 1.3, 62 + fy), (l * 58 + fx * 1.2, 84 + fy), (l * 56 + fx * 1.2, 106 + fy)], False), trazo(4, PM[2], 170))
+        c.restore()
+        for l in (-1, 1):
+            x, y = l * 51 + fx * (1 - .1 * l * tx), 4 + fy; ojo_dueno(c, x, y, e, l); ab = e.get('ojo_i' if l < 0 else 'ojo_d', e.get('ojo', 1))
+            if S.get('mujer') and ab > .3: [c.drawLine(x + l * (30 + k * 2), y - 12 - k * 9 + (1 - ab) * 34, x + l * (43 + k * 1), y - 20 - k * 13 + (1 - ab) * 34, trazo(5, (50, 26, 22))) for k in (0, 1)]
+            if e.get('llanto') and ab > .2: elipse(c, x + e.get('mira', (0, 0))[0] * 8, y + 24, 22, 6, rell((206, 236, 255), int(220 * e['llanto'])))
+            c.save(); c.translate(x, y - 56 - e.get('ceja', 0)); c.rotate(l * e.get('ceja_inc', 4)); c.drawPath(curva([(-l * 30, 1), (l * 2, -7), (l * 34, 6)], False), trazo(9 if S.get('mujer') else 17, S['cejas'])); c.restore()
+        # nariz y boca
+        nx, ny = fx * 1.45, 50 + fy * 1.25; g = 1 if S.get('mujer') else 1.3
+        elipse(c, nx, ny, 20 * g, 15 * g, radial((nx - 5, ny - 6), 28 * g, [(255, 200, 170), (226, 152, 116)])); c.drawPath(curva([(nx - 16 * g, ny + 8 * g), (nx, ny + 15 * g), (nx + 16 * g, ny + 8 * g)], False), trazo(5, (190, 112, 82)))
+        m, bx, by, h = e.get('boca', 'sonrie'), fx * 1.25, 98 + fy * 1.15, e.get('habla', 0); lab = (190, 62, 76) if S.get('mujer') else (124, 54, 46)
+        if h > .15: elipse(c, bx, by + 4, 20 + 5 * h, 5 + 17 * h, rell((112, 26, 38)), 7, lab)
+        elif m == 'rie':
+            p = curva([(bx - 48, by - 14), (bx, by - 6), (bx + 48, by - 14), (bx + 33, by + 20), (bx, by + 34), (bx - 33, by + 20)]); forma(c, p, rell((112, 26, 38)), 7, lab)
+            recorte(c, p); elipse(c, bx, by - 16, 52, 18, (255, 255, 255)); elipse(c, bx, by + 36, 28, 18, (240, 106, 116)); c.restore()
+        elif m == 'o': elipse(c, bx, by + 5, 14, 18, rell((112, 26, 38)), 7, lab)
+        else:
+            P = {'triste': [(-30, 13), (0, -1), (30, 13)], 'tiembla': [(-32, 11), (-12, 1), (0, 8), (12, 1), (32, 11)], 'recta': [(-28, 3), (0, 3), (28, 3)], 'media': [(-28, 6), (0, 9), (34, -5)]}.get(m, [(-38, -5), (0, 14), (38, -5)])
+            c.drawPath(curva([(bx + a, by + b) for a, b in P], False), trazo(8, lab))
+        if S.get('bigote'):
+            ab_ = -7 * (h > .15 or m == 'rie'); forma(c, curva([(bx, by - 25 + ab_), (bx + 34, by - 30 + ab_), (bx + 66, by - 4 + ab_), (bx + 40, by - 2 + ab_), (bx, by - 9 + ab_), (bx - 40, by - 2 + ab_), (bx - 66, by - 4 + ab_), (bx - 34, by - 30 + ab_)]), degr((0, by - 30), (0, by), [HL, HM, HO]), 5, HK)
+        # pelo al frente
+        k = fx * .5
+        F = {'mono': [(-116, -34), (-120, -100), (-72, -158), (0 + k, -170), (72, -158), (120, -100), (116, -34), (96, -78), (52, -106), (10 + k, -124), (-46, -108), (-94, -80)],
+             'corto': [(-116, -36), (-122, -110), (-84, -176), (0, -206), (76, -190), (122, -120), (117, -36), (104, -78), (62, -98), (12 + k, -86), (-30 + k, -108), (-70, -84), (-100, -80)],
+             'largo': [(-120, -20), (-126, -100), (-76, -164), (14 + k, -176), (80, -164), (126, -100), (120, -20), (104, -70), (66, -110), (30 + k, -138), (-20 + k, -108), (-84, -76)]}.get(S['pelo'])
+        if F:
+            forma(c, curva(F), degr((-90, -170), (100, -50), [HL, HM, HO]), 5, HK)
+            for a, b, d in ((-86, -124, -50), (-40, -146, -30), (46, -146, 36), (88, -122, 52)): c.drawPath(curva([(a, b), (a * 1.12, b + 26), (a * 1.18 + d * .1, b + 48)], False), trazo(5, HO if S['pelo'] == 'mono' else (150, 98, 72), 150))
+        if S['pelo'] == 'largo':
+            for l in (-1, 1): salchicha(c, [(l * 116, -50), (l * 134, 40), (l * 118, 120), (l * 138, 210)], [24, 30, 30, 10], degr((l * 100, 0), (l * 150, 200), [HL, HM, HO]), 6, HK)
+        if S['pelo'] == 'calva': c.drawPath(curva([(-70, -124), (-20, -152), (40, -146)], False), trazo(7, HM)); c.drawPath(curva([(-60, -118), (0, -140), (66, -128)], False), trazo(6, HL))
+        if S.get('gafas'):
+            gl = trazo(6, (176, 120, 60))
+            for l in (-1, 1): x, y = l * 51 + fx, 7 + fy; c.drawCircle(x, y, 46, rell((214, 234, 246), 30)); c.drawCircle(x, y, 46, gl); c.drawPath(curva([(x - 30, y - 16), (x - 20, y - 28), (x - 6, y - 34)], False), trazo(5, (255, 255, 255), 170)); c.drawLine(l * 97 + fx, 2 + fy, l * 118 - fx * .3, 8 + fy, gl)
+            c.drawPath(curva([(-6 + fx, 4 + fy), (fx, -2 + fy), (6 + fx, 4 + fy)], False), gl)
+        L = e.get('lagrima', 0)
+        if 0 < L < 1: x, y = -64 + fx, 42 + fy + 84 * L; c.drawLine(x, 40 + fy, x, y, trazo(7, (206, 238, 255), 120)); forma(c, curva([(x, y - 16), (x + 9, y + 2), (x, y + 12), (x - 9, y + 2)]), rell((190, 230, 255)), 3, (110, 160, 210))
+        if e.get('sombrero'):
+            forma(c, curva([(-86, -122), (-78, -212), (-40, -236), (0, -222), (40, -236), (78, -212), (86, -122)]), degr((-80, 0), (80, 0), [(190, 140, 96), (150, 100, 66), (104, 66, 44)]), 6, (60, 34, 24)); c.drawPath(curva([(-88, -136), (0, -120), (88, -136)], False), trazo(24, (74, 40, 34)))
+            forma(c, curva([(-176, -116), (0, -138), (176, -116), (120, -92), (0, -100), (-120, -92)]), degr((-170, 0), (170, 0), [(200, 150, 104), (156, 106, 70), (110, 70, 48)]), 6, (60, 34, 24))
+        c.restore()
+    if objeto is not None: objeto(c)
+    if fase != 'cuerpo':
+        for l, k in ((-1, 'mano_i'), (1, 'mano_d')):
+            h = (l * 144, -366 + hu); q = e.get(k, (l * 96, -44)); q3 = q[:2]; z = q[4] if len(q) > 4 else 1; cod = codo(h, q3, 196 * z, 184 * z, l * .5)
+            salchicha(c, [h, cod, q3], [46, 40, 32], degr((h[0] - 60, 0), (h[0] + 60, 0), [RL, RM, RO]), 6, RK)
+            dx, dy = q3[0] - cod[0], q3[1] - cod[1]; d = math.hypot(dx, dy) or 1
+            salchicha(c, [(q3[0] - dx / d * 14, q3[1] - dy / d * 14), (q3[0] + dx / d * 4, q3[1] + dy / d * 4)], [35, 34], rell(RL), 5, RK, 5)
+            mano(c, q3[0] + dx / d * 33, q3[1] + dy / d * 33, q[2] if len(q) > 2 else math.degrees(math.atan2(dy, dx)) + 90, q[3] if len(q) > 3 else 'puno', l)
+    c.restore()
+
+
+def espalda(c, e, quien):
+    """La misma persona vista de espaldas."""
+    S = ESTILO[quien]; HL, HM, HO, HK = S['cab']; RL, RM, RO, RK = S['ropa']; r = e.get('respira', 0); hx, hy = e.get('cab', (0, 0)); c.save(); c.rotate(e.get('inclina', 0))
+    for l in ((-1,) if e.get('sin_d') else (-1, 1)): salchicha(c, [(l * 146, -366), (l * 196, -210), (l * 186, 40)], [48, 48, 46], degr((l * 146 - 60, 0), (l * 146 + 60, 0), [RL, RM, RO]), 6, RK)
+    to = curva([(-70, -440), (70, -440), (164, -402), (186 + r, -250), (182, 60), (-182, 60), (-186 - r, -250), (-164, -402)]); forma(c, to, degr((-190, -400), (190, 0), [RL, RM, RO]), 6, RK); recorte(c, to)
+    for xx in range(-184, 200, 26): c.drawPath(curva([(xx, -430), (xx * 1.06, -220), (xx, 60)], False), trazo(3, RO, 66))
+    c.restore(); salchicha(c, [(0, -416), (hx * .6, -480 + hy * .5)], [40, 40], degr((0, -480), (0, -410), [PM[2], PM[1]]), 6, LH, 8)
+    c.save(); c.translate(hx, -452 + hy); c.rotate(e.get('ladea', 0)); c.translate(0, -128)
+    for l in (-1, 1): elipse(c, l * 124, 16, 24, 31, degr((0, -20), (0, 44), [PM[1], PM[2]]), 6, LH)
+    if S['pelo'] == 'calva':
+        forma(c, curva([(0, -138), (84, -120), (122, -50), (112, 50), (60, 116), (-60, 116), (-112, 50), (-122, -50), (-84, -120)]), radial((-30, -70), 240, PM), 6, LH)
+        forma(c, curva([(-124, -46), (-80, -30), (0, -44), (80, -30), (124, -46), (122, 40), (70, 116), (0, 124), (-70, 116), (-122, 40)]), degr((-100, -40), (100, 110), [HL, HM, HO]), 6, HK)
+        for a in (-84, -50, -17, 17, 50, 84): c.drawPath(curva([(a, -14), (a * .96, 40), (a * .7, 92)], False), trazo(5, HO, 170))
+    else:
+        forma(c, skia.Op(_union(MASA['mono']), curva([(-128, -60), (128, -60), (112, 60), (50, 118), (-50, 118), (-112, 60)]), skia.PathOp.kUnion_PathOp), degr((-100, -200), (110, 100), [HL, HM, HO]), 6, HK)
+        elipse(c, 0, -190, 66, 58, radial((-16, -212), 90, [HL, HM, HO]), 6, HK)
+        for a in (-80, -40, 0, 40, 80): c.drawPath(curva([(a, 96), (a * 1.1, 0), (a * .5, -124)], False), trazo(5, HO, 170))
+        for l in (-1, 1): c.drawCircle(l * 126, 60, 15, trazo(10, (140, 90, 24))); c.drawCircle(l * 126, 60, 15, trazo(5, (255, 210, 96)))
+    c.restore(); c.restore()
