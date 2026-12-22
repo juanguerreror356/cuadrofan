@@ -57,7 +57,7 @@ NAV = [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol
        ('/cuadros-personalizados-familia/', 'Familia'), ('/regalos/', 'Regalos'), ('/como-funciona/', 'Cómo funciona')]
 
 
-def layout(path, title, desc, migas, cuerpo, og_img=None):
+def layout(path, title, desc, migas, cuerpo, og_img=None, ld=()):
     url = S['url'] + path
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
     bc_html = '<nav class="bc w" aria-label="Migas de pan"><ol>' + ''.join(
@@ -83,7 +83,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None):
 <link rel="icon" href="{S['logo']}">
 <link rel="preload" href="/assets/fuentes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/paginas.css">
-{jsonld({'@context': 'https://schema.org', '@graph': [ORG, bc_ld]})}
+{jsonld({'@context': 'https://schema.org', '@graph': [ORG, bc_ld, *ld]})}
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -111,6 +111,11 @@ def layout(path, title, desc, migas, cuerpo, og_img=None):
 '''
 
 
+def titulo_enlazado(i):
+    t = e(i['titulo'])
+    return t if i['categoria'] == 'futbol' else f'<a href="/disenos/{i["slug"]}/">{t}</a>'
+
+
 def tarjeta(i, eager=False):
     sub = i['equipo'] or CAT_NOMBRE[i['categoria']]
     data = ' '.join(f'data-{g}="{e("|".join(v))}"' for g, v in i['etiquetas'].items())
@@ -119,7 +124,7 @@ def tarjeta(i, eager=False):
     return (f'<li class="card" {data}><div class="ph"><img src="/assets/banco/thumbs/{i["id"]}.webp" '
             f'alt="Cuadro personalizado {e(i["titulo"])} · {e(sub)}" width="480" height="600" '
             f'loading="{"eager" if eager else "lazy"}" decoding="async"></div><div class="bd">'
-            f'<h3>{e(i["titulo"])}</h3><p class="meta">{e(sub)} · {PRECIO} · cuadro + kit</p>'
+            f'<h3>{titulo_enlazado(i)}</h3><p class="meta">{e(sub)} · {PRECIO} · cuadro + kit</p>'
             f'<p class="ref">Ref. {i["id"]}</p>'
             f'<a class="btn btn-p" href="{wa(msg)}">Pedir este diseño</a></div></li>')
 
@@ -171,7 +176,10 @@ def escribir(path, contenido, paginas):
 
 
 def main():
+    import seo_paginas
     paginas = []
+    seo = []
+    l_razas, l_sit = seo_paginas.generar(sys.modules[__name__], seo)
     equipos_con_pagina = {t['equipo']: t for t in CFG['equipos'] if sum(1 for i in ITEMS if i['equipo'] == t['equipo']) >= 3}
     links_equipos = [(f"/cuadros-personalizados-futbol/{t['slug']}/", f"Cuadros de {t['equipo']}") for t in equipos_con_pagina.values()]
     links_ocasiones = [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]
@@ -184,7 +192,11 @@ def main():
             cuerpo += f'<p class="aviso">{AVISO_FUTBOL}</p>'
         cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS
         if c['categoria'] == 'futbol':
-            cuerpo += enlaces('Cuadros por equipo', links_equipos)
+            cuerpo += enlaces('Cuadros por equipo', links_equipos + [('/cuadros-personalizados-futbol/todos-los-equipos/', 'Todos los equipos')])
+        if c['categoria'] == 'mascotas':
+            cuerpo += enlaces('Por raza', l_razas)
+        if c['categoria'] != 'futbol':
+            cuerpo += enlaces('Situaciones especiales', l_sit)
         cuerpo += enlaces('Regalos por ocasión', links_ocasiones)
         escribir(path, layout(path, c['title'], c['description'], [('Inicio', '/'), (c['nav'], None)], cuerpo,
                               f"/assets/banco/thumbs/{items[0]['id']}.webp"), paginas)
@@ -205,6 +217,8 @@ def main():
 
     for o in CFG['ocasiones']:
         items = [i for i in ITEMS if o['tag'] in i['etiquetas']['ocasion'] or o.get('extra_dest') in i['etiquetas']['destinatario']]
+        if o.get('solo_cat'):
+            items = [i for i in items if i['categoria'] == o['solo_cat']]
         path = f"/regalos/{o['slug']}/"
         cuerpo = hero('Regalos por ocasión', o['h1'], o['intro'], f"Hola CuadroFan, busco un regalo de {o['nav']}.")
         cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + PASOS
@@ -263,13 +277,15 @@ def main():
     for path, title, desc, nombre, html_ in INFO:
         escribir(path, layout(path, title, desc, [('Inicio', '/'), (nombre, None)], html_), paginas)
 
+    paginas += seo
     patch_home(links_equipos, links_ocasiones)
     hoy = date.today().isoformat()
     urls = ['/'] + paginas
     (WEB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{S["url"]}{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     if PROD:
-        (WEB / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {S["url"]}/sitemap.xml\n', encoding='utf-8')
+        (WEB / 'robots.txt').write_text('# Buscadores y asistentes de IA bienvenidos (Google, Bing, ChatGPT: OAI-SearchBot, Perplexity, Claude)\n'
+                                        f'User-agent: *\nAllow: /\n\nSitemap: {S["url"]}/sitemap.xml\n', encoding='utf-8')
     print(f"{'PRODUCCION' if PROD else 'VISTA PREVIA (noindex)'}: {len(paginas)} páginas + sitemap con {len(urls)} URLs")
     for p in paginas:
         print(' ', p)

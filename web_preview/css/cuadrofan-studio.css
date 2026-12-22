@@ -59,7 +59,7 @@
 @media(max-width:900px){.story-text h2{font-size:clamp(30px,8.4vw,44px)}.story-dots{bottom:94px}.story-skip{display:none}}
 
 .cf-explora{background:var(--ink);border-top:1px solid var(--line);padding:46px var(--page) 30px}
-.cf-explora .in{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.cf-explora .in{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .cf-explora h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8bd7b;margin:0 0 12px}
 .cf-explora a{display:block;padding:4px 0;font-size:13px;color:var(--muted)}.cf-explora a:hover{color:var(--paper)}
 @media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}

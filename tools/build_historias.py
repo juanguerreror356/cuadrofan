@@ -119,6 +119,16 @@ def paginas():
 
 
 INI, FIN = '<!--cf-historias-->', '<!--/cf-historias-->'
+EN_PAGINAS = {'juntar-fotos-en-un-cuadro': 'familia', 'cuadros-para-abuelos': 'abuelos', 'cuadros-personalizados-mascotas/salchicha': 'mascotas'}
+def pares_en_paginas(quitar=False):
+    """Pone un antes y después en las páginas donde responde la duda principal: ¿sirven fotos sueltas?"""
+    for ruta, k in EN_PAGINAS.items():
+        f = WEB / ruta / 'index.html'; t = limpiar(f.read_text(encoding='utf-8'))
+        if not quitar:
+            assert t.count('<!--cf-par-->') == 1, ruta
+            t = t.replace('<!--cf-par-->', '<!--cf-par-->' + INI + f'<section class="blk" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;align-items:center"><div><h2>Así llegan las fotos. Así queda el cuadro.</h2><p class="lead">{P[k][2]} fotos sueltas de ejemplo y una sola escena. Toca los botones para comparar.</p><p><a class="btn btn-g" href="/historias/">Ver las historias animadas</a></p></div>{comparador(k)}</section>' + FIN)
+            t = t.replace('</head>', INI + '<link rel="stylesheet" href="/assets/historias/historias.css">' + FIN + '</head>').replace('</body>', INI + '<script src="/assets/historias/historias.js" defer></script>' + FIN + '</body>')
+        f.write_text(t, encoding='utf-8')
 def limpiar(t): return re.sub(re.escape(INI) + '.*?' + re.escape(FIN), '', t, flags=re.S).replace(' data-cf-oculto hidden', '')
 def portada(quitar=False):
     """Sin alargar la portada: las fotos sueltas entran como pestañas del comparador que ya existe."""
@@ -136,5 +146,5 @@ def portada(quitar=False):
 
 if __name__ == '__main__':
     if B.PROD: sys.exit('NO: los pares no tienen aprobación de publicación. Solo vista previa.')
-    if '--limpiar' in sys.argv: portada(True); print('portada limpia'); sys.exit()
-    medios(); paginas(); portada(); print('historias:', ', '.join(h['slug'] for h in H))
+    if '--limpiar' in sys.argv: portada(True); pares_en_paginas(True); print('portada limpia'); sys.exit()
+    medios(); paginas(); portada(); pares_en_paginas(); print('historias:', ', '.join(h['slug'] for h in H))

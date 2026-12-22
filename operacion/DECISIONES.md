@@ -49,3 +49,13 @@
 - **Piloto "Intento 64"** (25,5 s, mascotas): `tools/corto_intento64.py`. **Páginas de historia:** `tools/build_historias.py`, solo vista previa local.
 - Portada: la etiqueta "Foto real" del comparador pasa a "Foto de ejemplo", porque varias imágenes son generadas con IA.
 - Investigación de enero: `estudio/INVESTIGACION_ENERO_2027.md` (todo desde resúmenes de búsqueda; confirmar fechas antes de publicar).
+
+## 2026-12-22 · Plan para que nos encuentren (Google y asistentes de IA)
+- **Meta (Sebastián):** ser la primera opción en cuadros y regalos personalizados en Colombia, en buscadores y en ChatGPT, creciendo por razas, parejas, situaciones y equipos aunque no haya diseño todavía.
+- **Veredicto:** SÍ CON CAMBIOS. Nadie puede garantizar el primer puesto. Se construye por búsquedas específicas (raza, ocasión, situación) y luego por las generales. Un buscador probado el 22-dic no devuelve ningún resultado para el nombre "CuadroFan".
+- **Creado:** 12 páginas de mascota (11 de perros y 1 de gatos), 3 de situaciones, San Valentín, una sola página con todos los equipos, 46 fichas de producto con datos estructurados y `productos.xml` (42 productos) para Google Merchant Center. Fuente: `data/seo.json` + `tools/seo_paginas.py`.
+- **No se hizo a propósito:** una página por cada club o ciudad sin contenido propio (Google lo trata como páginas puerta o contenido masivo).
+- **Feed sin fútbol ni camisetas de marca:** los escudos son marcas de terceros y pueden hacer rechazar la cuenta de Merchant Center.
+- **ChatGPT:** la carga de catálogo figura para EE. UU., Canadá y México, no para Colombia. La vía es dejar entrar a OAI-SearchBot (robots de producción lo permite) y tener presencia en sitios que ya consulta. Al conectar el dominio en Cloudflare hay que revisar que no bloquee los robots de IA de búsqueda.
+- **Antes de Merchant Center:** confirmar la política vigente para imágenes, títulos y descripciones hechos con IA, y configurar el costo de envío.
+- **Vista previa** actualizada con autorización: deployment 8bd47c3d, 478 archivos, noindex. Incluye las historias, 3 videos y 5 antes y después. Producción (ec21dfad) sin tocar.

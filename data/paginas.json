@@ -123,6 +123,16 @@
   ],
   "ocasiones": [
     {
+      "slug": "san-valentin",
+      "tag": "amor-y-amistad",
+      "solo_cat": "parejas",
+      "nav": "San Valentín",
+      "title": "Regalo de San Valentín personalizado con sus fotos | CuadroFan",
+      "description": "Regalo para el 14 de febrero hecho con sus fotos: su primera cita, su viaje o su sofá, ilustrados y enmarcados. $79.000, envío aparte.",
+      "h1": "Regalos de San Valentín que no se marchitan el lunes",
+      "intro": "El 14 de febrero regala la escena que solo ustedes entienden: la primera cita, el viaje que salió mal o el domingo de cobija. La ilustramos con sus fotos, aunque nunca hayan salido bien en la misma."
+    },
+    {
       "slug": "amor-y-amistad",
       "tag": "amor-y-amistad",
       "nav": "Amor y Amistad",

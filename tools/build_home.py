@@ -148,10 +148,12 @@ def main():
 
     # bloque "Explora" (enlaces internos para Google) antes del pie
     equipos = [t for t in CFG['equipos'] if sum(1 for i in ITEMS if i['equipo'] == t['equipo']) >= 3]
+    SEO = json.loads((ROOT / 'data/seo.json').read_text(encoding='utf-8'))
     grupos = [('Colecciones', [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol'), ('/cuadros-personalizados-mascotas/', 'Mascotas'),
                                ('/cuadros-personalizados-parejas/', 'Parejas'), ('/cuadros-personalizados-familia/', 'Familia')]),
-              ('Por equipo', [(f"/cuadros-personalizados-futbol/{t['slug']}/", t['equipo']) for t in equipos]),
-              ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]),
+              ('Por equipo', [(f"/cuadros-personalizados-futbol/{t['slug']}/", t['equipo']) for t in equipos] + [('/cuadros-personalizados-futbol/todos-los-equipos/', 'Todos los equipos')]),
+              ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']] + [(f"/{s['slug']}/", s['nav']) for s in SEO['situaciones']]),
+              ('Por raza', [(f"/cuadros-personalizados-mascotas/{r['slug']}/", r['nombre'][0].upper() + r['nombre'][1:]) for r in SEO['razas']]),
               ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'),
                          ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
     import home_secciones as HS
@@ -199,7 +201,7 @@ def main():
     css = WEB / 'css' / 'cuadrofan-studio.css'
     css.write_text(css.read_text(encoding='utf-8') + '''
 .cf-explora{background:var(--ink);border-top:1px solid var(--line);padding:46px var(--page) 30px}
-.cf-explora .in{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.cf-explora .in{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .cf-explora h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8bd7b;margin:0 0 12px}
 .cf-explora a{display:block;padding:4px 0;font-size:13px;color:var(--muted)}.cf-explora a:hover{color:var(--paper)}
 @media(max-width:800px){.cf-explora .in{grid-template-columns:1fr 1fr}}
