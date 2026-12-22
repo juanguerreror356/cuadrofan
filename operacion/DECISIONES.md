@@ -81,4 +81,5 @@
 - **Dominio:** `cuadrofan.com` y `www.cuadrofan.com` agregados al proyecto de Pages, con CNAME a `cuadrofan.pages.dev`.
 - **Para devolverse:** la versión anterior es el deployment `ec21dfad`; en Cloudflare, Deployments → Rollback.
 - **Fuera de esta versión:** historias en video, `clasico/`, `LEEME.txt` y originales del banco.
-- **Pendiente:** nombre legal y correo en `/privacidad/`, forzar HTTPS, enviar sitemap a Search Console, y las reglas de `_headers`, que no se aplican en esta forma de subida.
+- **Pendiente:** nombre legal y correo en `/privacidad/`, mencionar ahí las estadísticas de Cloudflare, enviar sitemap a Search Console, y las reglas de `_headers`, que no se aplican en esta forma de subida.
+- **HTTPS forzado** (Always Use HTTPS) activado con autorización de Sebastián el 2026-12-22.
