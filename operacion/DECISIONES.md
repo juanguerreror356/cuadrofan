@@ -41,3 +41,11 @@
 - Capítulo Historias: 4 categorías con su kit real (hoja para colorear + stickers): globo-golden, picnic-monserrate, hincha-millos, papa-hijo-cumple.
 - `cuadrofan-world.js`: `setKit()`, hojas en papel vertical a los lados, opción `deco:false` para quitar anillos y partículas.
 - Botón flotante de WhatsApp. QA local: 0 errores, 0 imágenes rotas, sin desbordes, filtros y personalizador funcionando.
+
+## 2026-12-22 · Microhistorias conectadas con la web
+- **Dirección (Sebastián):** microhistorias de 10 a 30 s en cuatro universos (fútbol, parejas, mascotas, familias); mostrar que bastan fotos casuales sueltas; cada historia lleva a su categoría, diseño o personalización.
+- **Dos líneas de web:** el zip del 22-dic trae la rama de Codex (58 diseños, portada clara); la nuestra tiene 112 diseños, páginas por equipo y ocasión, buscador e intro 3D. Se sigue sobre la nuestra; de Codex quedan por evaluar la guía de fotos, las fichas por diseño y el borrador de WhatsApp. No se mezclaron archivos.
+- **93 pares de antes y después:** sirven 5 para la web (abuelos, mujer con perro y gato, mamá e hija, familia con golden, hermanos). 87 son recortes de 170 a 500 px y hay que regenerarlos; 1 es legado. Ninguno tiene aprobación de publicación, así que no se suben al repositorio público.
+- **Piloto "Intento 64"** (25,5 s, mascotas): `tools/corto_intento64.py`. **Páginas de historia:** `tools/build_historias.py`, solo vista previa local.
+- Portada: la etiqueta "Foto real" del comparador pasa a "Foto de ejemplo", porque varias imágenes son generadas con IA.
+- Investigación de enero: `estudio/INVESTIGACION_ENERO_2027.md` (todo desde resúmenes de búsqueda; confirmar fechas antes de publicar).

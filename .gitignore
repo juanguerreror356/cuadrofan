@@ -6,3 +6,6 @@ VERIFICACION_HISTORICA.md
 __pycache__/
 entregas/CuadroFan_web_codex.zip
 videos/salida/
+# Historias: usan pares de antes y después sin aprobación de publicación (se regeneran con tools/build_historias.py)
+web_preview/historias/
+web_preview/assets/historias/

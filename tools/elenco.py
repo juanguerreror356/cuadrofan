@@ -315,7 +315,8 @@ ESTILO = {
     'abuela': dict(pelo='mono', cab=GRIS, ropa=LILA, gafas=1, arrugas=1, mujer=1, cejas=(150, 146, 158)),
     'abuelo': dict(pelo='calva', cab=GRIS, ropa=CREMA_S, bigote=1, arrugas=1, camisa=1, cejas=(196, 194, 202)),
     'ella': dict(pelo='largo', cab=CAFE, ropa=LILA, mujer=1, cejas=(50, 30, 26)),
-    'el': dict(pelo='corto', cab=CAFE, ropa=CREMA_S, camisa=0, cejas=(44, 26, 22))}
+    'el': dict(pelo='corto', cab=CAFE, ropa=CREMA_S, camisa=0, cejas=(44, 26, 22)),
+    'lectora': dict(pelo='largo', cab=((206, 104, 66), (150, 62, 44), (96, 36, 32), (60, 20, 22)), ropa=((84, 150, 150), (52, 112, 116), (30, 76, 84), (16, 46, 54)), gafas=1, mujer=1, cejas=(110, 48, 36))}
 PM = ((255, 214, 184), (240, 184, 146), (206, 140, 104))
 
 
@@ -441,3 +442,95 @@ def espalda(c, e, quien):
         for a in (-80, -40, 0, 40, 80): c.drawPath(curva([(a, 96), (a * 1.1, 0), (a * .5, -124)], False), trazo(5, HO, 170))
         for l in (-1, 1): c.drawCircle(l * 126, 60, 15, trazo(10, (140, 90, 24))); c.drawCircle(l * 126, 60, 15, trazo(5, (255, 210, 96)))
     c.restore(); c.restore()
+
+
+# ---------------------------------------------------------------- SALCHICHA (teckel) Y MICHI NARANJA
+NE = ((104, 90, 98), (62, 52, 60), (34, 27, 35), (20, 13, 19)); FU = ((250, 194, 126), (220, 148, 84), (170, 100, 54))
+NJ = ((255, 196, 120), (240, 148, 66), (200, 104, 40), (110, 50, 22)); BL = ((255, 252, 244), (238, 226, 210))
+
+
+def ojo_bicho(c, x, y, rx, ry, e, l, iris, piel, L, rend=None):
+    ab = e.get('ojo_i' if l < 0 else 'ojo_d', e.get('ojo', 1)); mx, my = e.get('mira', (0, 0))
+    if ab < .12: s = -1 if e.get('feliz') else 1; c.drawPath(curva([(x - rx, y - 3 * s), (x, y + 10 * s), (x + rx, y - 3 * s)], False), trazo(8, L)); return
+    p = skia.Path(); p.addOval(skia.Rect.MakeLTRB(x - rx, y - ry, x + rx, y + ry)); c.drawPath(p, rell((255, 253, 246))); recorte(c, p); ix, iy = x + mx * rx * .32, y + my * ry * .32
+    elipse(c, ix, iy, rx * .86, ry * .88, degr((ix, iy - ry), (ix, iy + ry), iris)); elipse(c, ix, iy, rx * (rend or .5), ry * (.74 if rend else .55), (18, 10, 14)); elipse(c, ix - rx * .28, iy - ry * .34, rx * .26, ry * .28, (255, 255, 255)); elipse(c, ix + rx * .3, iy + ry * .34, rx * .13, ry * .13, rell((255, 255, 255), 210))
+    if ab < 1:
+        yy = y - ry - 4 + (2 * ry + 8) * (1 - ab); q = e.get('parpado_inc', 0) * l; k = skia.Path(); k.moveTo(x - rx - 9, y - ry - 20); k.lineTo(x + rx + 9, y - ry - 20); k.lineTo(x + rx + 9, yy - q); k.lineTo(x - rx - 9, yy + q); k.close(); c.drawPath(k, rell(piel)); c.drawLine(x - rx - 6, yy + q, x + rx + 6, yy - q, trazo(7, L))
+    c.restore(); c.drawPath(p, trazo(5, L))
+
+
+def cabeza_teckel(c, e):
+    """Origen: centro del cráneo, de frente."""
+    A, B, D, L = NE; tx, ty = e.get('gira', (0, 0)); fx, fy = tx * 26, ty * 20
+    ca = curva([(0, -98), (62, -88), (96, -36), (92, 28), (60, 78), (0, 92), (-60, 78), (-92, 28), (-96, -36), (-62, -88)]); forma(c, ca, radial((-34 + fx, -56 + fy), 190, [A, B, D]), 6, L)
+    for l in (-1, 1): elipse(c, l * 38 + fx, -52 + fy, 14, 10, FU[1])
+    forma(c, curva([(fx - 40, 2 + fy), (fx, -20 + fy), (fx + 40, 2 + fy), (fx * 1.3 + 54, 56 + fy), (fx * 1.3 + 30, 100 + fy), (fx * 1.3 - 30, 100 + fy), (fx * 1.3 - 54, 56 + fy)]), radial((fx - 10, 20 + fy), 110, FU), 0)
+    c.drawPath(curva([(fx - 15, -30 + fy), (fx + 15, -30 + fy), (fx * 1.4 + 20, 34 + fy), (fx * 1.4 - 20, 34 + fy)]), rell(B))
+    for l in (-1, 1): ojo_bicho(c, l * 42 + fx, -16 + fy, 21, 25, e, l, [(40, 20, 14), (96, 54, 28), (150, 92, 48)], B, L)
+    nx, ny = fx * 1.6, 42 + fy * 1.2; b = e.get('boca', 0)
+    if b > .05:
+        p = curva([(nx - 36, ny + 26), (nx, ny + 32), (nx + 36, ny + 26), (nx + 22, ny + 34 + 34 * b), (nx, ny + 40 + 44 * b), (nx - 22, ny + 34 + 34 * b)]); forma(c, p, rell((104, 26, 38)), 5, L); lx = e.get('lengua_x', 4); forma(c, curva([(nx + lx - 15, ny + 38), (nx + lx + 15, ny + 38), (nx + lx + 17, ny + 44 + 50 * b), (nx + lx, ny + 54 + 60 * b), (nx + lx - 17, ny + 44 + 50 * b)]), degr((0, ny + 38), (0, ny + 110), [(226, 84, 100), (255, 140, 150)]), 4, (130, 34, 50))
+    c.drawPath(curva([(nx - 40, ny + 20), (nx - 20, ny + 33), (nx, ny + 20), (nx + 20, ny + 33), (nx + 40, ny + 20)], False), trazo(6, L)); forma(c, curva([(nx - 25, ny - 8), (nx, ny - 15), (nx + 25, ny - 8), (nx + 15, ny + 11), (nx, ny + 17), (nx - 15, ny + 11)]), degr((0, ny - 15), (0, ny + 15), [(70, 58, 66), (18, 12, 18)]), 4, L); elipse(c, nx - 8, ny - 7, 7, 4, rell((255, 255, 255), 190))
+    for l in (-1, 1): c.save(); c.translate(l * 78 - fx * .3, -58); c.rotate(-l * e.get('oreja', 0)); forma(c, curva([(-l * 12, -12), (l * 26, 0), (l * 54, 66), (l * 50, 146), (l * 16, 164), (-l * 8, 120), (-l * 6, 50)]), degr((0, -10), (0, 160), [A, B, D]), 6, L); c.restore()
+
+
+def teckel(c, e):
+    """Origen: base, sentado de frente. Alto ≈ 470."""
+    A, B, D, L = NE; r = e.get('respira', 0); c.save(); sq = e.get('aplasta', 0); c.scale(1 + sq * .5, 1 - sq)
+    c.save(); c.translate(70, -34); c.rotate(e.get('cola', 0)); salchicha(c, [(0, 0), (56, -16), (96, -72)], [17, 13, 6], degr((0, 0), (90, -70), [B, A]), 6, L); c.restore()
+    for l in (-1, 1): elipse(c, l * 76, -42, 46, 46, radial((l * 66, -60), 70, [A, B, D]), 6, L)
+    cu = curva([(-52, -286), (52, -286), (76 + r, -160), (84 + r, -60), (62, -4), (-62, -4), (-84 - r, -60), (-76 - r, -160)]); forma(c, cu, degr((-80, -200), (80, 0), [A, B, D]), 6, L)
+    for l in (-1, 1): elipse(c, l * 40, -186, 15, 24, radial((l * 38, -194), 32, FU))
+    for l in (-1, 1): salchicha(c, [(l * 34, -120), (l * 38, -26)], [23, 20], degr((l * 34 - 20, 0), (l * 34 + 20, 0), [A, B, D]), 5, L); elipse(c, l * 40, -14, 30, 18, radial((l * 34, -20), 34, FU), 5, L); [c.drawLine(l * 40 + k, -10, l * 40 + k, 0, trazo(4, L)) for k in (-8, 8)]
+    c.drawPath(curva([(-54, -276), (0, -254), (54, -276)], False), trazo(26, L)); c.drawPath(curva([(-54, -276), (0, -254), (54, -276)], False), trazo(17, (54, 120, 214)))
+    for x in (-13, 13):
+        for y in (-7, 7): c.drawCircle(x, -230 + y, 8, trazo(8, (110, 90, 60)))
+    c.drawLine(-12, -230, 12, -230, trazo(20, (110, 90, 60))); [c.drawCircle(x, -230 + y, 7, rell((244, 224, 176))) for x in (-13, 13) for y in (-7, 7)]; c.drawLine(-12, -230, 12, -230, trazo(12, (244, 224, 176)))
+    hx, hy = e.get('cab', (0, 0)); c.translate(hx, -330 + hy); c.rotate(e.get('ladea', 0)); c.translate(0, -44); cabeza_teckel(c, e); c.restore()
+
+
+def teckel_lado(c, largo, t):
+    """De perfil, caminando a la derecha. Origen: punta de la pata delantera. El cuerpo mide lo que haga falta."""
+    A, B, D, L = NE; bo = 7 * math.sin(t * 24)
+    c.save(); c.translate(-largo, -150 + bo * .5); c.rotate(-20 + 22 * math.sin(t * 30)); salchicha(c, [(0, 0), (-90, -30), (-160, -110)], [26, 18, 7], rell(B), 7, L); c.restore()
+    for k, x in enumerate((-largo + 40, -largo + 110, -110, -40)):
+        a = 26 * math.sin(t * 24 + k * 1.7); salchicha(c, [(x, -96), (x + a * .5, -50), (x + a, -14)], [36, 30, 24], degr((0, -100), (0, 0), [B, D]), 7, L); elipse(c, x + a + 12, -10, 36, 18, FU[1], 6, L)
+    n = max(3, int(largo / 220)); P = [(-largo + 20 + (largo - 40) * i / n, -150 + bo * math.sin(i * 1.1 + t * 9)) for i in range(n + 1)]; salchicha(c, P, [84] + [88] * (n - 1) + [92], degr((0, -240), (0, -60), [A, B, D]), 7, L, 40)
+    c.drawPath(curva([(x, y - 58) for x, y in P], False), trazo(12, (150, 134, 142), 120)); salchicha(c, [(-10, -170), (60, -270)], [70, 58], degr((0, -300), (0, -120), [A, B, D]), 7, L)
+    c.drawLine(2, -262, 92, -204, trazo(34, L)); c.drawLine(4, -260, 90, -205, trazo(22, (54, 120, 214)))
+    c.save(); c.translate(86, -330 + bo); forma(c, curva([(-66, -40), (0, -84), (70, -52), (170, -8), (222, 18), (214, 50), (120, 66), (20, 70), (-60, 40)]), degr((0, -80), (0, 70), [A, B, D]), 7, L); c.drawPath(curva([(60, 24), (150, 14), (212, 32), (204, 46), (120, 60), (56, 58)]), rell(FU[1])); elipse(c, 216, 10, 22, 17, (24, 16, 22), 5, L); elipse(c, 210, 4, 7, 4, (255, 255, 255))
+    elipse(c, 54, -18, 19, 22, (255, 252, 246), 5, L); elipse(c, 60, -16, 14, 17, (60, 34, 22)); elipse(c, 56, -23, 5, 6, (255, 255, 255)); elipse(c, 58, -50, 13, 8, FU[1]); c.drawPath(curva([(206, 48), (150, 56), (104, 44)], False), trazo(6, L))
+    c.translate(-22, -40); c.rotate(14 * math.sin(t * 24)); forma(c, curva([(-18, -10), (30, 0), (46, 80), (30, 160), (-20, 164), (-40, 80)]), degr((0, 0), (0, 160), [A, B, D]), 7, L); c.restore()
+
+
+def michi(c, e):
+    """Gato naranja sentado de frente. Origen: base. Alto ≈ 500."""
+    A, B, D, L = NJ; r = e.get('respira', 0); k = e.get('cola', 0); c.save(); sq = e.get('aplasta', 0); c.scale(1 + sq * .5, 1 - sq)
+    salchicha(c, [(60, -30), (140, -26), (176, -90), (150 + k, -160), (178 + k * 1.6, -214)], [22, 24, 23, 21, 14], degr((60, 0), (180, -200), [D, B, A]), 6, L)
+    cu = curva([(-50, -270), (50, -270), (92 + r, -150), (112 + r, -52), (80, -4), (-80, -4), (-112 - r, -52), (-92 - r, -150)]); forma(c, cu, degr((-100, -200), (100, 0), [A, B, D]), 6, L); recorte(c, cu)
+    for l in (-1, 1): [c.drawPath(curva([(l * 116, y), (l * 84, y + 6), (l * 58, y - 4)], False), trazo(13, D, 190)) for y in (-170, -128, -86)]
+    elipse(c, 0, -206, 44, 62, BL[0]); c.restore()
+    for l in (-1, 1): salchicha(c, [(l * 27, -130), (l * 30, -26)], [23, 21], degr((l * 27 - 22, 0), (l * 27 + 22, 0), [A, B, D]), 5, L); elipse(c, l * 32, -14, 30, 18, degr((0, -30), (0, 4), BL), 5, L); [c.drawLine(l * 32 + q, -10, l * 32 + q, 0, trazo(4, L)) for q in (-8, 8)]
+    hx, hy = e.get('cab', (0, 0)); tx, ty = e.get('gira', (0, 0)); fx, fy = tx * 24, ty * 18; c.translate(hx, -290 + hy); c.rotate(e.get('ladea', 0)); c.translate(0, -74)
+    for l in (-1, 1):
+        c.save(); c.translate(l * 74 - fx * .3, -56); c.rotate(l * e.get('oreja', 0)); forma(c, curva([(-l * 34, 6), (l * 8, -86), (l * 22, -88), (l * 42, 20)]), degr((0, -90), (0, 10), [B, D]), 6, L); c.drawPath(curva([(-l * 16, -6), (l * 11, -60), (l * 26, 6)]), rell((255, 176, 166))); c.restore()
+    ca = curva([(0, -92), (66, -84), (112, -28), (108, 34), (62, 82), (0, 92), (-62, 82), (-108, 34), (-112, -28), (-66, -84)]); forma(c, ca, radial((-34 + fx, -46 + fy), 200, [A, B, D]), 6, L); recorte(c, ca)
+    for x in (-24, 0, 24): c.drawPath(curva([(x + fx * .6, -98), (x * .8 + fx * .8, -76), (x * .6 + fx, -56)], False), trazo(11, D))
+    for l in (-1, 1): [c.drawLine(l * 116 + fx * .2, y, l * 84 + fx * .4, y + 5, trazo(9, D)) for y in (4, 28)]
+    c.restore()
+    for l in (-1, 1): elipse(c, l * 22 + fx * 1.2, 46 + fy, 31, 25, BL[0])
+    elipse(c, fx * 1.2, 66 + fy, 24, 17, BL[0])
+    for l in (-1, 1): ojo_bicho(c, l * 47 + fx, -4 + fy, 27, 28, e, l, [(120, 150, 50), (196, 204, 74), (250, 226, 110)], B, L, e.get('rendija', .2)); [c.drawLine(l * 44 + fx, 44 + q * .5 + fy, l * 132 + fx, 34 + q * 1.5 + fy, trazo(3.5, (255, 250, 240))) for q in (-8, 6, 20)]
+    nx, ny = fx * 1.4, 30 + fy; forma(c, curva([(nx - 14, ny - 5), (nx + 14, ny - 5), (nx, ny + 10)]), rell((244, 130, 140)), 4, L); m = e.get('boca', 0); c.drawPath(curva([(nx - 27, ny + 18 - 6 * m), (nx - 13, ny + 26), (nx, ny + 13), (nx + 13, ny + 26), (nx + 27, ny + 18 - 6 * m)], False), trazo(5.5, L)); c.restore()
+
+
+def michi_espalda(c, e):
+    """El mismo gato, dándole la espalda a la cámara. Origen: base."""
+    A, B, D, L = NJ; k = e.get('cola', 0); c.save()
+    for l in (-1, 1): forma(c, curva([(l * 34, -330), (l * 62, -424), (l * 78, -424), (l * 98, -330)]), degr((0, -420), (0, -330), [B, D]), 6, L)
+    elipse(c, 0, -316, 102, 80, degr((0, -390), (0, -240), [A, B]), 6, L); [c.drawPath(curva([(x, -386), (x * .9, -350), (x * .8, -322)], False), trazo(12, D)) for x in (-28, 0, 28)]
+    cu = curva([(-60, -272), (60, -272), (112, -170), (138, -66), (96, -2), (-96, -2), (-138, -66), (-112, -170)]); forma(c, cu, degr((-120, -240), (120, 0), [A, B, D]), 6, L); recorte(c, cu)
+    for y in (-226, -176, -126): c.drawPath(curva([(-120, y + 22), (0, y - 4), (120, y + 22)], False), trazo(15, D, 200))
+    c.restore()
+    for l in (-1, 1): elipse(c, l * 74, -12, 44, 20, degr((0, -30), (0, 6), BL), 5, L)
+    salchicha(c, [(0, -50), (10 + k * .3, -170), (-14 + k * .8, -300), (24 + k * 1.4, -420), (70 + k * 2, -470)], [27, 28, 27, 25, 15], degr((-40, 0), (60, -400), [A, B, D]), 6, L); [c.drawLine(x + k * f - 22, y, x + k * f + 22, y - 8, trazo(12, D)) for x, y, f in ((2, -130, .25), (-6, -210, .5), (-10, -290, .8), (10, -370, 1.1))]; c.restore()
