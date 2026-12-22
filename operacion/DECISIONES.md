@@ -92,3 +92,4 @@
 - **Posicionamiento**: páginas nuevas para novio, novia y matrimonio; contenido propio en las 7 ocasiones; imagen para compartir por página (`tools/og_imagenes.py`, se genera al construir, fuera de git); sitemap con imágenes; `llms.txt`; datos estructurados de producto en la portada (sin fútbol) y listas de diseños.
 - **Fechas 2027 verificadas por calendario**: Día de la Madre 9 de mayo, Día del Padre 20 de junio, Amor y Amistad 18 de septiembre.
 - **Estado**: listo en vista previa. Publicar en cuadrofan.com requiere el sí de Sebastián.
+- **Computador y tablet**: Lighthouse de escritorio 100 en portada y mascotas. Corregido: en tablet el menú se montaba sobre el logo; en monitores de 1920 la portada quedaba pequeña y desalineada.
