@@ -119,6 +119,66 @@
       "slug": "bayern-munich",
       "apodo": "bávaro",
       "texto": "Para el hincha del Bayern, incluido el que lo sigue por Luis Díaz."
+    },
+    {
+      "equipo": "Deportivo Cali",
+      "slug": "deportivo-cali",
+      "apodo": "azucarero",
+      "texto": "Verde también, pero que nadie los confunda: al hincha azucarero eso le duele más que perder."
+    },
+    {
+      "equipo": "Deportes Tolima",
+      "slug": "deportes-tolima",
+      "apodo": "pijao",
+      "texto": "El pijao puede vivir en Ibagué o en cualquier parte, pero el domingo la casa se vuelve vinotinto."
+    },
+    {
+      "equipo": "Atlético Bucaramanga",
+      "slug": "atletico-bucaramanga",
+      "apodo": "leopardo",
+      "texto": "Hinchas que aguantaron años de paciencia y por eso celebran el doble."
+    },
+    {
+      "equipo": "Manchester United",
+      "slug": "manchester-united",
+      "apodo": "del United",
+      "texto": "Una hinchada que se hereda por los noventa: la mayoría se enamoró viendo resúmenes con el papá."
+    },
+    {
+      "equipo": "Manchester City",
+      "slug": "manchester-city",
+      "apodo": "citizen",
+      "texto": "Para el que ya era del City antes de que fuera fácil, y se lo recuerda a todo el mundo."
+    },
+    {
+      "equipo": "Liverpool",
+      "slug": "liverpool",
+      "apodo": "red",
+      "texto": "Una bufanda arriba, la tribuna cantando y un hincha con los ojos aguados que va a decir que es alergia."
+    },
+    {
+      "equipo": "Arsenal",
+      "slug": "arsenal",
+      "apodo": "gunner",
+      "texto": "Para el gunner paciente, que es la única clase que hay."
+    },
+    {
+      "equipo": "Chelsea",
+      "slug": "chelsea",
+      "apodo": "blue",
+      "texto": "Brazos cruzados, mirada seria y cara de que vino a definir."
+    },
+    {
+      "equipo": "Inter de Milán",
+      "slug": "inter-de-milan",
+      "apodo": "nerazzurro",
+      "texto": "Bandera al viento, luces azules y un hincha que explica el catenaccio en las reuniones familiares."
+    },
+    {
+      "equipo": "PSG",
+      "slug": "psg",
+      "apodo": "parisino",
+      "texto": "París, luces y un hincha de rodillas con la mano en el corazón."
     }
   ],
   "ocasiones": [

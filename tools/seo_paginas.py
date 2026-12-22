@@ -61,10 +61,10 @@ def generar(B, paginas):
         B.escribir(path, B.layout(path, s['title'], s['description'], [('Inicio', '/'), (s['nav'], None)], c, f"/assets/banco/thumbs/{its[0]['id']}.webp"), paginas)
 
     # Un solo lugar para todos los clubes, tengan o no diseño publicado
-    con_pag = {t['equipo']: t for t in B.CFG['equipos'] if sum(i['equipo'] == t['equipo'] for i in B.ITEMS) >= 3}
+    con_pag = {t['equipo']: t for t in B.CFG['equipos'] if sum(i['equipo'] == t['equipo'] for i in B.ITEMS) }
     def fila(eq, detalle):
         k = sum(i['equipo'] == eq for i in B.ITEMS)
-        est = (f'<a href="/cuadros-personalizados-futbol/{con_pag[eq]["slug"]}/">Ver {k} diseños</a>' if eq in con_pag
+        est = (f'<a href="/cuadros-personalizados-futbol/{con_pag[eq]["slug"]}/">Ver {k} diseño{"s" if k > 1 else ""}</a>' if eq in con_pag
                else 'Hay un diseño de ejemplo' if k == 1 else f'Hay {k} diseños de ejemplo' if k else 'Sin ejemplo todavía: lo creamos')
         return (f'<li><b>{x(eq)}</b><span>{x(detalle)}</span><span>{est}</span>'
                 f'<a class="btn btn-g" href="{B.wa(f"Hola CuadroFan, quiero un cuadro de hincha de {eq}.")}">Pedirlo</a></li>')

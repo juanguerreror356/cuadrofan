@@ -17,6 +17,8 @@ CAT = json.loads((ROOT / 'data/catalogo.json').read_text(encoding='utf-8'))
 CFG = json.loads((ROOT / 'data/paginas.json').read_text(encoding='utf-8'))
 S = CFG['sitio']
 ITEMS = [i for i in CAT['items'] if i['disponible_publicar']]
+SEO = json.loads((ROOT / 'data/seo.json').read_text(encoding='utf-8'))
+FICHA_FUTBOL = set(json.loads((ROOT / 'data/futbol.json').read_text(encoding='utf-8'))['disenos'])
 PRECIO = f"${CAT['precio_cop']:,}".replace(',', '.')
 AVISO_FUTBOL = ('Ilustración personalizada de hincha. Producto no oficial, sin afiliación, patrocinio ni licencia de los '
                 'clubes, federaciones o jugadores mencionados. Los nombres y escudos pertenecen a sus titulares.')
@@ -125,7 +127,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=()):
 
 def titulo_enlazado(i):
     t = e(i['titulo'])
-    return t if i['categoria'] == 'futbol' else f'<a href="/disenos/{i["slug"]}/">{t}</a>'
+    return t if i['categoria'] == 'futbol' and i['id'] not in FICHA_FUTBOL else f'<a href="/disenos/{i["slug"]}/">{t}</a>'
 
 
 def tarjeta(i, eager=False):
@@ -162,7 +164,7 @@ def filtros(items, grupos):
 
 def galeria(items, grupos=()):
     av = f'<p class="aviso">{AVISO_MARCAS}</p>' if any(i['id'] in MARCAS for i in items) and not all(i['categoria'] == 'futbol' for i in items) else ''
-    return (av + filtros(items, grupos) + f'<p class="count" aria-live="polite">{len(items)} diseños</p><ul class="grid">'
+    return (av + filtros(items, grupos) + f'<p class="count" aria-live="polite">{len(items)} diseño{"s" if len(items) != 1 else ""}</p><ul class="grid">'
             + ''.join(tarjeta(i, k < 4) for k, i in enumerate(items)) + '</ul>')
 
 
@@ -190,44 +192,28 @@ def escribir(path, contenido, paginas):
 
 
 def main():
-    import seo_paginas
+    import futbol_paginas, seo_paginas
     paginas = []
     seo = []
     l_razas, l_sit = seo_paginas.generar(sys.modules[__name__], seo)
-    equipos_con_pagina = {t['equipo']: t for t in CFG['equipos'] if sum(1 for i in ITEMS if i['equipo'] == t['equipo']) >= 3}
-    links_equipos = [(f"/cuadros-personalizados-futbol/{t['slug']}/", f"Cuadros de {t['equipo']}") for t in equipos_con_pagina.values()]
+    cuenta = {k: sum(i['equipo'] == k for i in ITEMS) for k in {t['equipo'] for t in CFG['equipos']}}
+    links_equipos = [(f"/cuadros-personalizados-futbol/{t['slug']}/", t['equipo']) for t in sorted(CFG['equipos'], key=lambda t: -cuenta[t['equipo']]) if cuenta[t['equipo']]][:9] + [('/cuadros-personalizados-futbol/', 'Buscar mi equipo')]
     links_ocasiones = [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]
 
+    futbol_paginas.generar(sys.modules[__name__], paginas, links_ocasiones)
     for c in CFG['categorias']:
+        if c['categoria'] == 'futbol':
+            continue  # la construye futbol_paginas.py
         items = [i for i in ITEMS if i['categoria'] == c['categoria']]
         path = f"/{c['slug']}/"
         cuerpo = hero('Regalos personalizados · Colombia', c['h1'], c['intro'], f"Hola CuadroFan, quiero un cuadro de {c['nav'].lower()}.")
-        if c['categoria'] == 'futbol':
-            cuerpo += f'<p class="aviso">{AVISO_FUTBOL}</p>'
         cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS
-        if c['categoria'] == 'futbol':
-            cuerpo += enlaces('Cuadros por equipo', links_equipos + [('/cuadros-personalizados-futbol/todos-los-equipos/', 'Todos los equipos')])
         if c['categoria'] == 'mascotas':
             cuerpo += enlaces('Por raza', l_razas)
-        if c['categoria'] != 'futbol':
-            cuerpo += enlaces('Situaciones especiales', l_sit)
+        cuerpo += enlaces('Situaciones especiales', l_sit)
         cuerpo += enlaces('Regalos por ocasión', links_ocasiones)
         escribir(path, layout(path, c['title'], c['description'], [('Inicio', '/'), (c['nav'], None)], cuerpo,
                               f"/assets/banco/thumbs/{items[0]['id']}.webp"), paginas)
-
-    for t in equipos_con_pagina.values():
-        items = [i for i in ITEMS if i['equipo'] == t['equipo']]
-        path = f"/cuadros-personalizados-futbol/{t['slug']}/"
-        title = f"Cuadros de {t['equipo']} personalizados | CuadroFan"
-        desc = (f"Regalo para hincha {t['apodo']}: ilustración personalizada de {t['equipo']} desde tus fotos. "
-                f"Cuadro 20 × 25 + colorear + stickers. {PRECIO}.")
-        cuerpo = hero(f"Hincha {t['apodo']} · Fútbol", f"Cuadros personalizados de {t['equipo']}", t['texto'],
-                      f"Hola CuadroFan, quiero un cuadro de hincha de {t['equipo']}.")
-        cuerpo += f'<p class="aviso">{AVISO_FUTBOL}</p>'
-        cuerpo += f'<section><h2>Diseños de {e(t["equipo"])}</h2>' + galeria(items, ['destinatario']) + '</section>' + PASOS
-        cuerpo += enlaces('Otros equipos', [p for p in links_equipos if t['slug'] not in p[0]])
-        escribir(path, layout(path, title, desc, [('Inicio', '/'), ('Fútbol', '/cuadros-personalizados-futbol/'), (t['equipo'], None)],
-                              cuerpo, f"/assets/banco/thumbs/{items[0]['id']}.webp"), paginas)
 
     for o in CFG['ocasiones']:
         items = [i for i in ITEMS if o['tag'] in i['etiquetas']['ocasion'] or o.get('extra_dest') in i['etiquetas']['destinatario']]

@@ -1149,8 +1149,8 @@
    "slug": "hincha-euforica-en-el-estadio",
    "titulo": "Hincha eufórica en el estadio",
    "categoria": "futbol",
-   "equipo": null,
-   "ambito_futbol": null,
+   "equipo": "América de Cali",
+   "ambito_futbol": "colombia",
    "imagen": null,
    "mockup": "/assets/recuperado-hincha-euforica-estadio.webp",
    "variantes": [],
@@ -2717,9 +2717,7 @@
      "hincha",
      "yo-mismo"
     ],
-    "ocasion": [
-     "grado"
-    ],
+    "ocasion": [],
     "mascota": [],
     "situacion": [
      "estadio"
@@ -2820,9 +2818,7 @@
      "hincha",
      "yo-mismo"
     ],
-    "ocasion": [
-     "grado"
-    ],
+    "ocasion": [],
     "mascota": [],
     "situacion": [
      "estadio"
@@ -2862,7 +2858,7 @@
      "perro"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -2897,7 +2893,7 @@
      "perro"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -2932,7 +2928,7 @@
     ],
     "mascota": [],
     "situacion": [
-     "estadio"
+     "aventura"
     ]
    },
    "revisar": [],
@@ -2966,7 +2962,7 @@
      "gato"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3210,7 +3206,7 @@
      "gato"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3279,7 +3275,7 @@
      "perro"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3352,7 +3348,7 @@
     ],
     "mascota": [],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3386,7 +3382,7 @@
      "perro"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3461,7 +3457,7 @@
      "perro"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3495,7 +3491,7 @@
      "gato"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3564,7 +3560,7 @@
      "perro"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],
@@ -3748,7 +3744,7 @@
    "id": "B-CF-108",
    "origen": "banco_2026-12-21",
    "slug": "pasion-de-generaciones",
-   "titulo": "Pasion de generaciones",
+   "titulo": "Pasión de generaciones",
    "categoria": "futbol",
    "equipo": "Junior de Barranquilla",
    "ambito_futbol": "colombia",
@@ -4071,7 +4067,7 @@
      "gato"
     ],
     "situacion": [
-     "estadio"
+     "hogar"
     ]
    },
    "revisar": [],

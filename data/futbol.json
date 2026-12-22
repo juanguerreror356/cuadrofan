@@ -1,0 +1,604 @@
+{
+ "equipos": {
+  "Atlético Nacional": [
+   "Verde y blanco",
+   "En una casa verdolaga el calendario se organiza alrededor del partido y nadie pone matrimonios en domingo de clásico. Podemos ilustrar esa casa: el neón en la pared, la cobija del equipo y el gato que solo aparece cuando hay crispetas. O llevarlos a la tribuna, que es donde sales gritando en todas las fotos.",
+   [
+    "Pareja en la tribuna, con el beso del gol",
+    "El niño que ya se sabe los cantos y todavía no se sabe las tablas",
+    "El gato con pañoleta verde, aunque no haya pedido ser hincha"
+   ]
+  ],
+  "Millonarios": [
+   "Azul y blanco",
+   "El embajador se reconoce porque responde 'azul' cuando le preguntan cómo está. Aquí sale con su gente: en El Campín, en la sala con el control en la mano o con los dos peludos de pañoleta. Si quieres un detalle de esos que solo entiendes tú, dínoslo: la entrada guardada, la bandera del papá, la fila donde siempre se sienta.",
+   [
+    "Pareja que se conoció en la tribuna",
+    "Perro y gato con pañoleta azul, firmando la paz por noventa minutos",
+    "La hincha con cartel hecho a mano"
+   ]
+  ],
+  "Independiente Santa Fe": [
+   "Rojo y blanco",
+   "Al cardenal casi siempre lo hizo hincha alguien: el papá, la abuela, un tío terco. Por eso esta colección tiene tanta familia. Con una foto de cada uno los sentamos en la misma tribuna, incluso si hoy viven en ciudades distintas o si el que les heredó la camiseta ya no va al estadio.",
+   [
+    "Papá e hija con la misma bufanda",
+    "Los cuatro de la casa con la cara pintada",
+    "La pareja, el gato y la cobija roja en día de partido"
+   ]
+  ],
+  "América de Cali": [
+   "Rojo",
+   "El escarlata celebra con todo el cuerpo, y así lo dibujamos: brazos arriba, papelitos en el aire y la voz ya perdida. Sirve para la pareja que se abraza en el gol, para la hincha que va sola porque así no la distraen y para el que se fue de Cali y se llevó la camiseta en el equipaje de mano.",
+   [
+    "El abrazo del gol, con papelitos rojos",
+    "La hincha que llega primero y se va de última",
+    "Cali de noche detrás de la bandera"
+   ]
+  ],
+  "Junior de Barranquilla": [
+   "Rojo, blanco y azul",
+   "Al tiburón le caben el partido, el sombrero vueltiao y el mar en la misma foto. Aquí hay un abuelo con su nieto, una familia completa y una pareja en el malecón. Dinos si los quieres en el estadio, en la terraza o en la playa; el calor lo ponemos nosotros.",
+   [
+    "Abuelo de sombrero vueltiao y nieto con la cara pintada",
+    "Pareja con el mar atrás",
+    "La familia entera con la misma camiseta"
+   ]
+  ],
+  "Deportivo Cali": [
+   "Verde y blanco",
+   "Verde también, pero que nadie los confunda: al hincha azucarero eso le duele más que perder. Por eso preguntamos siempre equipo, época y tono de la camiseta antes de dibujar. Va bien para la pareja de toda la vida y para el que aprendió a sumar viendo la tabla de posiciones.",
+   [
+    "Pareja en la tribuna al atardecer",
+    "El cartel con la frase que tú escribas",
+    "La camiseta de la época que más recuerdas"
+   ]
+  ],
+  "Deportes Tolima": [
+   "Vinotinto y oro",
+   "El pijao puede vivir en Ibagué o en cualquier parte, pero el domingo la casa se vuelve vinotinto. Tenemos la escena del hincha abrazado a su gato en el sofá; si tienes perro, abuela o tamal en la mesa, también entran.",
+   [
+    "El hincha y su gato, los dos dormidos en el entretiempo",
+    "La familia en Ibagué con los colores puestos",
+    "El que ve el partido lejos y con los audífonos"
+   ]
+  ],
+  "Atlético Bucaramanga": [
+   "Amarillo y verde",
+   "Hinchas que aguantaron años de paciencia y por eso celebran el doble. Mándanos la foto de quien nunca cambió de equipo y lo ponemos donde merece: en el centro, con el puño arriba y los papelitos cayendo.",
+   [
+    "La hincha con el puño arriba y papelitos amarillos",
+    "El papá que guardó la camiseta vieja",
+    "La tribuna santandereana de fondo"
+   ]
+  ],
+  "Selección Colombia": [
+   "Amarillo, azul y rojo",
+   "El único equipo que pone de acuerdo a toda la familia, por lo menos noventa minutos. Sirve para el primer partido de un hijo en hombros del papá, para la familia repartida por el mundo y para el golden que ladra cuando suena el himno.",
+   [
+    "El primer partido en hombros de papá",
+    "La familia repartida en varios países, junta en la misma tribuna",
+    "El perro con la camiseta amarilla"
+   ]
+  ],
+  "FC Barcelona": [
+   "Azul y grana",
+   "El culé colombiano desayuna con el partido y almuerza con el resumen. Aquí hay parejas en el sofá, un niño que celebra como si lo hubieran convocado y escenas de estadio. También podemos poner Barcelona al fondo si ese viaje existió o sigue pendiente.",
+   [
+    "Pareja en Barcelona al atardecer, con o sin pasaporte",
+    "El niño campeón de su propia final",
+    "Siesta de tres: dos hinchas y un gato"
+   ]
+  ],
+  "Real Madrid": [
+   "Blanco y dorado",
+   "Para el madridista que sufre hasta el minuto noventa y después dice que siempre lo supo. Hay sala con trofeos de mentiras, niños con su bulldog y peludos vestidos de blanco, que es valentía pura. Se personaliza con las caras de tu casa.",
+   [
+    "El niño y su bulldog con pañoleta blanca",
+    "La pareja jugando consola antes del partido",
+    "Perro y gato de blanco, sin una sola mancha: pura ficción"
+   ]
+  ],
+  "Bayern Múnich": [
+   "Rojo y blanco",
+   "Desde que un guajiro se fue a jugar allá, en Colombia hay más hinchas bávaros que cerveza alemana. Ponemos al hincha en hombros, en la cancha o con el balón en los pies, y con su propia frase arriba.",
+   [
+    "El hincha en hombros, como si hubiera hecho el gol",
+    "La jugada soñada con su cara",
+    "Tarde de partido en familia, con pretzel o con arepa"
+   ]
+  ],
+  "Manchester United": [
+   "Rojo, blanco y negro",
+   "Una hinchada que se hereda por los noventa: la mayoría se enamoró viendo resúmenes con el papá. Hay festejo de rodillas en la cancha y retrato de estadio, los dos con la cara de su hincha.",
+   [
+    "El festejo de rodillas en el pasto",
+    "Papá e hijo, cada uno con la camiseta de su época",
+    "La noche de partido en la sala"
+   ]
+  ],
+  "Manchester City": [
+   "Celeste y blanco",
+   "Para el que ya era del City antes de que fuera fácil, y se lo recuerda a todo el mundo. La escena es una chilena imposible: tú en el aire, la espalda intacta y nadie filmando mal.",
+   [
+    "La chilena que en la vida real termina en urgencias",
+    "El amigo del fútbol cinco con cara de figura",
+    "La camiseta celeste en la terraza"
+   ]
+  ],
+  "Liverpool": [
+   "Rojo",
+   "Una bufanda arriba, la tribuna cantando y un hincha con los ojos aguados que va a decir que es alergia. Si en tu casa cantan antes de cada partido, esa es la escena.",
+   [
+    "La bufanda en alto",
+    "Los amigos que cantan sin saber inglés",
+    "El hincha y su perro, ambos de rojo"
+   ]
+  ],
+  "Arsenal": [
+   "Rojo y blanco",
+   "Para el gunner paciente, que es la única clase que hay. Retrato de estadio con luces de noche, pensado para la hincha que se sabe las alineaciones de memoria y las usa en discusiones que nadie empezó.",
+   [
+    "La hincha en el centro, con las luces del estadio",
+    "La camiseta de la época que la enamoró",
+    "El partido de las siete de la mañana, en pijama"
+   ]
+  ],
+  "Chelsea": [
+   "Azul",
+   "Brazos cruzados, mirada seria y cara de que vino a definir. Es la pose de figura de colección, con el hincha en el centro. Queda bien para el que se toma en serio el fútbol cinco de los miércoles.",
+   [
+    "Pose de figura, con brazos cruzados",
+    "El equipo de los miércoles, completo",
+    "El hincha azul y su gato igual de serio"
+   ]
+  ],
+  "Inter de Milán": [
+   "Azul y negro",
+   "Bandera al viento, luces azules y un hincha que explica el catenaccio en las reuniones familiares. Lo ponemos de pie en la cancha, celebrando, con su frase en la parte de arriba.",
+   [
+    "La bandera al viento, de noche",
+    "El amigo que discute de táctica en los asados",
+    "La pareja que viajó a Milán, o que sigue ahorrando"
+   ]
+  ],
+  "PSG": [
+   "Azul, rojo y blanco",
+   "París, luces y un hincha de rodillas con la mano en el corazón. Sirve para el que sigue al equipo y también para quien dejó allá un pedazo de su vida o a alguien que quiere.",
+   [
+    "De rodillas en el centro de la cancha",
+    "La videollamada con el que vive en París",
+    "La torre al fondo, si el viaje fue de verdad"
+   ]
+  ]
+ },
+ "colecciones": [
+  {
+   "slug": "papa-e-hijos",
+   "nav": "Papá, mamá e hijos",
+   "h1": "Cuadros de fútbol para papás, mamás e hijos hinchas",
+   "title": "Cuadro de papá e hijo hinchas de fútbol | CuadroFan",
+   "desc": "Cuadro de papá, mamá e hijos con la camiseta de su equipo, ilustrado con sus fotos. Regalo de cumpleaños, Día del Padre o primer partido. $79.000.",
+   "intro": "El equipo casi nunca se escoge: se hereda. Aquí están las escenas del que lo pegó y del que ya no tiene cura.",
+   "filtro": {
+    "destinatario": [
+     "papa",
+     "mama",
+     "hijos",
+     "abuelos"
+    ]
+   },
+   "bloques": [
+    [
+     "Para qué momento sirve",
+     [
+      "El primer partido, aunque se haya dormido en el segundo tiempo.",
+      "El Día del Padre del señor que dice que no quiere nada.",
+      "El cumpleaños del niño que pide la camiseta y después la torta."
+     ]
+    ],
+    [
+     "Qué fotos mandar",
+     [
+      "Una de cada uno. No tienen que estar juntos ni con la camiseta puesta.",
+      "Si el papá solo aparece en fotos viejas, manda dos o tres y dinos de qué año son.",
+      "Cuéntanos equipo y época: la camiseta de cuando él te llevaba a ti es otra historia."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "parejas",
+   "nav": "Parejas",
+   "h1": "Cuadros de fútbol para parejas hinchas",
+   "title": "Cuadros de fútbol para parejas, con sus fotos | CuadroFan",
+   "desc": "Regalo para tu novio o novia hincha: los dos ilustrados en la tribuna o en el sofá, con los colores de su equipo. Cuadro, hoja y stickers por $79.000.",
+   "intro": "Para los que se abrazan en el gol, para los que se pelean por un penal y para la que se hizo hincha por amor y ahora sabe más que él.",
+   "filtro": {
+    "destinatario": [
+     "pareja"
+    ]
+   },
+   "bloques": [
+    [
+     "¿Y si son de equipos distintos?",
+     [
+      "Cada uno sale con su color. No tomamos partido.",
+      "Podemos poner el sofá dividido, con el perro como árbitro.",
+      "Escriban la frase que firmaría la paz."
+     ]
+    ],
+    [
+     "Cuándo regalarlo",
+     [
+      "Aniversario, San Valentín o Amor y Amistad.",
+      "Después de un clásico perdido, como primeros auxilios.",
+      "Cuando estrenan apartamento y falta algo en la pared."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "con-mascota",
+   "nav": "Con perro o gato",
+   "h1": "Cuadros de fútbol con tu perro o tu gato",
+   "title": "Cuadro de tu perro o gato hincha de fútbol | CuadroFan",
+   "desc": "Tu perro o tu gato con los colores de tu equipo, solo o contigo, ilustrado desde sus fotos. Cuadro 20 × 25 + hoja para colorear + stickers. $79.000.",
+   "intro": "No entienden el fuera de lugar, pero saben perfectamente cuándo hay comida en la mesa. También son de la hinchada.",
+   "filtro": {
+    "mascota": [
+     "perro",
+     "gato"
+    ]
+   },
+   "bloques": [
+    [
+     "Lo que necesitamos de él",
+     [
+      "Una foto de la cara, de frente y con luz de día.",
+      "Otra de cuerpo entero para copiar manchas y tamaño.",
+      "El nombre, por si quieres que vaya en la pañoleta."
+     ]
+    ],
+    [
+     "Combinaciones que funcionan",
+     [
+      "El peludo solo, con cara de director técnico.",
+      "Tú y él en el sofá, en el puesto de siempre.",
+      "Perro y gato con el mismo color, así sea por un día."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "familia",
+   "nav": "Familia y abuelos",
+   "h1": "Cuadros de fútbol para la familia y los abuelos",
+   "title": "Cuadros de fútbol para la familia y abuelos hinchas | CuadroFan",
+   "desc": "Toda la familia con los colores de su equipo en una sola ilustración, aunque vivan lejos. Con fotos sueltas de cada uno. Desde Bogotá a todo el país.",
+   "intro": "Una foto por persona y los reunimos en la misma tribuna. Al que nunca se ríe también lo dibujamos riéndose, si nos autorizas.",
+   "filtro": {
+    "destinatario": [
+     "familia",
+     "abuelos"
+    ]
+   },
+   "bloques": [
+    [
+     "Para juntar a los que viven lejos",
+     [
+      "Fotos de distintos años y ciudades sirven.",
+      "Cuéntanos quién va al lado de quién, que eso en las familias importa.",
+      "Hasta cinco o seis personas se ven bien en este tamaño; si son más, lo revisamos antes."
+     ]
+    ],
+    [
+     "Detalles que emocionan",
+     [
+      "El sombrero del abuelo, sus gafas o su silla.",
+      "La radio donde oían los partidos.",
+      "La frase que siempre grita, si es publicable."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "en-casa",
+   "nav": "Partido en casa",
+   "h1": "Cuadros de hinchas viendo el partido en casa",
+   "title": "Cuadros de hinchas en casa: sofá, mascota y partido | CuadroFan",
+   "desc": "La sala en día de partido, ilustrada con tus fotos: sofá, crispetas, mascota y los colores de tu equipo. Regalo para hinchas. $79.000, envío aparte.",
+   "intro": "No todo hincha va al estadio. Algunos tienen puesto fijo en el sofá, y pobre del que se siente ahí.",
+   "filtro": {
+    "situacion": [
+     "hogar"
+    ]
+   },
+   "bloques": [
+    [
+     "Cuéntanos cómo es tu sala",
+     [
+      "Una foto del sofá ayuda más de lo que parece.",
+      "Qué hay en la mesa: crispetas, empanadas o uñas.",
+      "El objeto de la suerte que nadie puede mover."
+     ]
+    ],
+    [
+     "A quién regalarle esto",
+     [
+      "Al amigo que presta la casa para todos los partidos.",
+      "A la pareja que ya tiene el plan perfecto de domingo.",
+      "Al que se trasteó y necesita su esquina de hincha."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "con-figuras",
+   "nav": "Con figuras",
+   "h1": "El hincha al lado de sus figuras",
+   "title": "Cuadros de hinchas con figuras del fútbol | CuadroFan",
+   "desc": "Ideas de cuadros donde el hincha comparte la escena con las figuras de su equipo. Ilustraciones no oficiales, hechas a partir de tus fotos.",
+   "intro": "La foto que nunca se dio: en el túnel, con la copa o en la mitad de la cancha. Son ilustraciones, no fotos ni encuentros reales, y el protagonista es siempre el hincha.",
+   "figuras": true,
+   "bloques": [
+    [
+     "Antes de pedir uno de estos",
+     [
+      "Son ilustraciones de hincha, sin relación con los jugadores ni con los clubes.",
+      "Cuéntanos por qué esa figura importa en tu casa: esa es la historia que ilustramos.",
+      "Revisamos cada pedido por WhatsApp antes de producirlo y te proponemos la mejor versión."
+     ]
+    ]
+   ]
+  }
+ ],
+ "figuras": {
+  "H-arsenal-henry-saka-hincha": [
+   "Thierry Henry",
+   "Bukayo Saka"
+  ],
+  "H-barcelona-lamine-pedri-celebracion": [
+   "Lamine Yamal",
+   "Pedri"
+  ],
+  "H-barcelona-messi-ronaldinho-regalo": [
+   "Lionel Messi",
+   "Ronaldinho"
+  ],
+  "H-barcelona-raphinha-gavi-tunel": [
+   "Raphinha",
+   "Gavi"
+  ],
+  "H-bayern-munich-kane-muller-copa": [
+   "Harry Kane",
+   "Thomas Müller"
+  ],
+  "H-bayern-munich-kane-olise-hincha": [
+   "Harry Kane",
+   "Michael Olise"
+  ],
+  "H-bayern-munich-luis-diaz-jugada": [
+   "Luis Díaz"
+  ],
+  "H-chelsea-palmer-estevao-blue": [
+   "Cole Palmer",
+   "Estêvão"
+  ],
+  "H-inter-milan-lautaro-thuram": [
+   "Lautaro Martínez",
+   "Marcus Thuram"
+  ],
+  "H-liverpool-anfield-hincha-bufanda": [],
+  "H-manchester-city-haaland-chilena": [
+   "Erling Haaland"
+  ],
+  "H-manchester-united-bruno-gol": [
+   "Bruno Fernandes"
+  ],
+  "H-manchester-united-rooney-bruno-retrato": [
+   "Wayne Rooney",
+   "Bruno Fernandes"
+  ],
+  "H-psg-dembele-doue-paris": [
+   "Ousmane Dembélé",
+   "Désiré Doué"
+  ],
+  "H-real-madrid-bellingham-valverde-selfie": [
+   "Jude Bellingham",
+   "Federico Valverde"
+  ],
+  "H-real-madrid-cristiano-vinicius-champions": [
+   "Cristiano Ronaldo",
+   "Vinícius Júnior"
+  ]
+ },
+ "disenos": {
+  "H-hincha-millos-ella": "Ella llegó con cartel propio, letra bonita y una corona dibujada encima de la frase. Se cambia la cara por la de tu hincha y el letrero por lo que tú le escribirías. Buen regalo para la que no se pierde un partido ni enferma.",
+  "H-pareja-america": "Dos hinchas de rojo, un puño arriba y un cartel que sostienen entre los dos, porque así es la relación. Manda una foto de cada uno y la frase. Va bien para aniversario o para celebrar que ya son de la misma tribuna.",
+  "H-hincha-nacional": "Gorra al revés, bufanda de lana y un cartel que lo nombra el mejor hincha, título que él ya se había dado solo. Escríbenos su nombre o su apodo para ponerlo en el letrero.",
+  "H-hincha-millos": "El hincha en la tribuna, con la bandera azul detrás y su frase en letras grandes. La puedes cambiar por el grito que él repite cada domingo, siempre que lo pueda leer la abuela.",
+  "H-pareja-santafe": "El abrazo de después del gol, con papelitos en el aire y ella con los ojos cerrados. No hace falta foto del estadio: con una selfi de cada uno los llevamos a la tribuna.",
+  "H-hincha-junior": "Gafas en la cabeza, cara pintada y cartel para la hincha más alegre. Sirve para la amiga o la hermana que convierte cualquier partido en fiesta, aunque vayan perdiendo por tres.",
+  "H-papa-hija-santafe": "Papá e hija con la misma bufanda y el mismo grito. Pensado para el Día del Padre, para un cumpleaños o para el día en que ella ya lo lleva a él. Con una foto de cada uno alcanza.",
+  "H-santafe-celebracion": "Un hincha solo, puño al cielo y la bufanda colgada del brazo. Es la escena limpia, sin letreros, para quien prefiere que el cuadro no grite. De eso se encarga él.",
+  "H-bucaramanga-hincha": "La hincha de amarillo con el puño arriba y papelitos cayendo. Para la que estuvo en las buenas y sobre todo en las otras. Cambiamos pelo, gafas y accesorios según tu foto.",
+  "H-santafe-mejor-hincha": "Los dos puños arriba y la frase en el cielo, como si la hubiera puesto el estadio. Queda bien para el amigo que organiza la ida, compra las boletas y nunca cobra a tiempo.",
+  "H-santafe-hincha-celebracion": "Ella levanta la bufanda y la frase va tejida en la tela. Es el detalle fino de la colección: cambiamos el texto y parece que se la hubieran hecho a mano.",
+  "H-hincha-euforica-estadio": "Puño arriba, bandera roja al fondo y la voz ya entregada a la causa. Sin letrero, para que mande la expresión. Mándanos una foto donde se esté riendo de verdad.",
+  "H-nacional-hincha-celebrando": "Primer plano del grito, con la cara pintada y las luces del estadio encendidas. Para el hincha que no celebra los goles: los narra. Mejor con una foto de frente.",
+  "H-nacional-pasion-verdiblanca": "El cartel arriba con los dos brazos y la tribuna verde detrás. El letrero es tuyo: un nombre, una fecha o el motivo por el que nunca cambió de equipo.",
+  "H-millonarios-selfie": "La selfi azul de los dos antes de que empiece el partido, cuando todavía hay esperanza. Funciona para parejas, hermanos o amigos. Manda una foto de cada uno.",
+  "B-CF-065": "Papá e hijo de azul y blanco, gritando igual y con la misma cara. No lleva escudo, así que se adapta fácil a cualquier equipo de esos colores, incluido el del colegio.",
+  "B-CF-020": "Pareja verdiblanca al atardecer, abrazados y mirando la cancha. La camiseta puede ser la actual o la de la época en que se conocieron; cuéntanos el año.",
+  "B-CF-032": "La hincha escarlata con el puño al cielo y el estadio lleno detrás. Mándanos la foto donde salga más ella misma, así esté en la cocina y sin camiseta.",
+  "B-CF-033": "El hincha con bufanda, bandera y copa: el paquete completo. La copa puede ser la del campeonato de la cuadra, que también costó.",
+  "B-CF-034": "Manos en forma de corazón y bandera azul arriba. Para la hincha que lo dice sin gritar. Se puede agregar el nombre o la fecha de su primer partido.",
+  "B-CF-035": "La pareja cardenal pegada en la tribuna, con la cara pintada y cero afán de que se acabe. Dos fotos separadas bastan para sentarlos juntos.",
+  "B-CF-037": "El diez de la casa, con la bandera al viento y el balón debajo del brazo. Sirve para el que se fue a vivir lejos y llora con el himno, aunque diga que no.",
+  "B-CF-039": "Dos hinchas, un golden con pañoleta y un balde de crispetas que no va a llegar al segundo tiempo. Cambiamos al golden por tu perro, sea de la raza que sea.",
+  "B-CF-040": "El niño grita gol y el perro no sabe qué pasó, pero apoya. Buen regalo de cumpleaños para el que duerme con la camiseta puesta. Manda una foto de cada uno.",
+  "B-CF-042": "La pareja tiburona con las manos en corazón y el mar detrás. Si su historia fue en otra playa o en otra terraza, la cambiamos.",
+  "B-CF-043": "El hincha dormido, abrazado a un gato con camiseta que jamás aceptaría ponerse en la vida real. Aquí sí se deja. Mándanos la cara del gato con buena luz.",
+  "B-CF-055": "El primer partido de la vida, en hombros de papá y con papelitos en el pelo. Aunque la foto original sea en la sala, los llevamos al estadio.",
+  "B-CF-086": "Sala azul: consola, crispetas, perro en la mitad y cero planes de salir. Para la pareja que ya encontró su estadio. Dinos qué hay en sus paredes.",
+  "B-CF-087": "Dos cardenales y un gato con pañoleta que aceptó por el atún. Hay cobija roja, control y crispetas. El gato puede ser el tuyo, con sus manchas exactas.",
+  "B-CF-091": "Él grita, ella se acomoda en el hombro y la bandera cubre el fondo. Es el instante de antes del gol. Pueden cambiar de puesto según quién sea el gritón.",
+  "B-CF-092": "Perro y gato con pañoleta azul en el mismo sofá, por fin de acuerdo en algo. Manda una foto de cada uno; no intentes juntarlos para la selfi.",
+  "B-CF-098": "Papá, mamá y los dos niños con la cara pintada. Una foto por persona y listo: nadie tiene que quedarse quieto al mismo tiempo, que es lo imposible.",
+  "B-CF-094": "Un beso en la frente en el sofá, con la bandera de testigo. Para parejas que celebran bajito. Va bien para aniversario o Amor y Amistad.",
+  "B-CF-095": "Un niño con gorra al revés y su bulldog de pañoleta blanca, los dos convencidos de que van a debutar. Cambiamos el perro por el de tu casa.",
+  "B-CF-096": "La tribuna verde, él con el puño arriba y ella tranquila porque ya sabe el resultado. Dos fotos sueltas y los colores del equipo: con eso empezamos.",
+  "B-CF-097": "Un golden de amarillo con el balón entre las patas y cara de que lo van a convocar. Manda dos fotos de tu perro y te decimos si juega de nueve.",
+  "B-CF-099": "El gato con camiseta azul y la pata sobre el balón, dueño absoluto del partido. Necesitamos una foto de su cara y otra de sus manchas.",
+  "B-CF-100": "Un beso con Barcelona al fondo y la tarde cayendo. Si fueron, mándanos el lugar; si no han ido, esto va adelantando el viaje.",
+  "B-CF-101": "Perro y gato de blanco, abrazados y limpios, que es lo más fantástico de toda la ilustración. Una foto de cada uno es suficiente.",
+  "B-CF-102": "La casa verdolaga completa: dos hinchas, un golden sonriente y un gato que duerme durante el himno. Hasta cuatro protagonistas, con una foto por cabeza.",
+  "B-CF-103": "El grito a dúo con lluvia de papelitos rojos. Es de los más enérgicos: pídelo si en su casa los vecinos saben siempre cómo va el partido.",
+  "B-CF-104": "Papá, mamá e hijo con la misma camiseta y el mismo gol. Para la pared de la sala o para la casa de los abuelos, que van a querer uno igual.",
+  "B-CF-105": "Siesta de tres en el sofá: ellos dos y el gato con pañoleta. El partido sigue, pero ya a nadie le importa. Una foto por integrante.",
+  "B-CF-106": "Familia de amarillo con la bandera atrás. Sirve para juntar a los que están regados por el mundo: cada uno manda su foto desde donde viva.",
+  "B-CF-108": "El abuelo de sombrero vueltiao y el nieto con la cara pintada gritan el mismo gol con sesenta años de diferencia. Si solo hay fotos viejas del abuelo, también sirven.",
+  "B-CF-109": "Sala blanca con trofeos, control y un perrito de pañoleta que manda más que los dos. Cuéntanos quién gana en la consola para dibujar la cara correcta.",
+  "B-CF-115": "El niño celebra la final que se jugó en el patio y que él mismo narró. Una foto suya riéndose y su nombre, si quieres que vaya en la camiseta.",
+  "B-CF-117": "El neón verde, la ciudad de noche y el gato en medio del partido. Para la pareja que cambió la tribuna por el sofá y no se arrepiente.",
+  "B-CF-118": "El hincha y su golden en la tribuna, los dos con la misma emoción y uno sin entender las reglas. Funciona con perro de cualquier raza y tamaño.",
+  "B-CF-119": "Ella, el gato, un tinto y la ciudad encendida. La versión tranquila del fútbol: la noche antes del partido. Podemos cambiar la vista por la de tu ventana."
+ },
+ "guias": [
+  {
+   "slug": "regalos-para-hinchas-de-futbol",
+   "nav": "Regalos para hinchas",
+   "h1": "Qué regalarle a un hincha de fútbol (cuando ya tiene la camiseta)",
+   "title": "Qué regalarle a un hincha de fútbol en Colombia | CuadroFan",
+   "desc": "Ideas de regalo para hinchas según quién es: papá, pareja, niño, abuelo o amigo. Qué evitar, qué funciona y cómo hacerlo personal con dos fotos.",
+   "lead": "La camiseta ya la tiene. El pocillo también, y lo usa para lapiceros. Esto es lo que funciona según el tipo de hincha.",
+   "secs": [
+    [
+     "Al papá que dice que no quiere nada",
+     [
+      "Regálale una escena, no un objeto: el día que lo llevó al estadio, la radio en la cocina, el abrazo del título. No necesita tener la foto de ese día; con una de él y una tuya se puede ilustrar.",
+      "Si lo ves poco, pon a los dos en la misma tribuna."
+     ]
+    ],
+    [
+     "A la pareja que ve todos los partidos",
+     [
+      "Busca algo que los incluya a los dos. Un regalo del equipo es para el hincha; un regalo de los dos viendo el partido es para la relación.",
+      "Si son de equipos rivales, mejor: hay chiste para toda la vida."
+     ]
+    ],
+    [
+     "Al niño que duerme con la camiseta",
+     [
+      "Los niños quieren verse ahí adentro. Un cuadro donde el que juega es él dura más que el balón, y no rompe vidrios.",
+      "La hoja para colorear del mismo dibujo es el plan de la tarde."
+     ]
+    ],
+    [
+     "Al abuelo",
+     [
+      "Ve por la memoria: su sombrero, su silla, su radio. Las fotos viejas o borrosas sirven si mandas varias."
+     ]
+    ],
+    [
+     "Qué evitar",
+     [
+      "Adivinar el equipo por el color. El verde y el rojo tienen varios dueños y el error no se olvida.",
+      "Comprar algo que se anuncie como oficial sin comprobar quién lo vende."
+     ]
+    ]
+   ],
+   "cta": "Hola CuadroFan, busco un regalo para un hincha. Es para: "
+  },
+  {
+   "slug": "fotos-para-un-cuadro-de-hincha",
+   "nav": "Qué fotos mandar",
+   "h1": "Qué fotos mandar para un cuadro de fútbol",
+   "title": "Qué fotos sirven para un cuadro de hincha personalizado | CuadroFan",
+   "desc": "Guía corta para elegir fotos: cuántas, con qué luz, si hace falta la camiseta y qué hacer cuando solo hay fotos viejas o cada uno vive lejos.",
+   "lead": "No hace falta estar en el estadio ni salir juntos. Con esto basta.",
+   "secs": [
+    [
+     "Una por persona",
+     [
+      "De frente o casi, con la cara despejada y luz de ventana. La selfi del ascensor funciona mejor que la foto de lejos en la tribuna.",
+      "Sin gafas oscuras ni filtros: después toca adivinar los ojos."
+     ]
+    ],
+    [
+     "¿Con la camiseta puesta?",
+     [
+      "No es necesario. Dinos equipo, año y si la prefieres local o visitante. Si es una camiseta especial, manda una foto aparte."
+     ]
+    ],
+    [
+     "Si es para sorpresa",
+     [
+      "Pide la foto con una excusa cualquiera. 'Es para el grupo de la familia' no falla.",
+      "Las de WhatsApp sirven, pero mándalas como documento para que lleguen con mejor calidad."
+     ]
+    ],
+    [
+     "Si la persona vive lejos o ya no está",
+     [
+      "Manda varias, así sean pequeñas o viejas. Entre todas se recuperan los rasgos.",
+      "Cuéntanos un gesto suyo: cómo se paraba, cómo celebraba. Eso no sale en la foto."
+     ]
+    ],
+    [
+     "El perro y el gato",
+     [
+      "Una de la cara y otra del cuerpo, a su altura. Con premio en la mano mira a la cámara; sin premio, mira al infinito."
+     ]
+    ]
+   ],
+   "cta": "Hola CuadroFan, ya tengo fotos para un cuadro de hincha. Mi equipo es: "
+  },
+  {
+   "slug": "como-trabajamos-el-futbol",
+   "nav": "Fútbol y marcas",
+   "h1": "Cómo trabajamos los diseños de equipos",
+   "title": "Diseños de equipos: no oficiales y a la medida | CuadroFan",
+   "desc": "Qué significa que un cuadro de hincha sea no oficial, a quién pertenecen los escudos y las marcas, y cómo pedir el retiro o la revisión de un diseño.",
+   "lead": "Sin letra chiquita: esto es lo que hacemos y lo que no somos.",
+   "secs": [
+    [
+     "No somos una tienda oficial",
+     [
+      "CuadroFan ilustra hinchas. No tenemos afiliación, patrocinio ni licencia de clubes, federaciones, marcas deportivas o jugadores, y no vendemos productos oficiales.",
+      "Los nombres, escudos, uniformes e imágenes pertenecen a sus titulares."
+     ]
+    ],
+    [
+     "Lo que sí hacemos",
+     [
+      "Partimos de las fotos que nos mandas. El protagonista es el hincha.",
+      "También hacemos la versión con los colores de su equipo, sin escudo ni marcas. Pídela así y te la proponemos primero."
+     ]
+    ],
+    [
+     "Si eres titular de un derecho",
+     [
+      "Escríbenos por WhatsApp con la referencia del diseño y a quién representas. Retiramos la imagen mientras la revisamos.",
+      "Si te interesa trabajar con nosotros bajo licencia, usa el mismo canal."
+     ]
+    ]
+   ],
+   "cta": "Hola CuadroFan, quiero un cuadro con los colores de mi equipo. Mi equipo es: "
+  }
+ ],
+ "escenas": [
+  "En la tribuna",
+  "En la sala, viendo el partido",
+  "En la cancha",
+  "En el barrio o la tienda",
+  "Donde ustedes digan"
+ ],
+ "camisetas": [
+  "La actual",
+  "Una de otra época",
+  "Solo los colores, sin escudo",
+  "No sé, propónganme"
+ ]
+}

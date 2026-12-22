@@ -10,7 +10,8 @@ const DRAFT_KEY = 'cuadrofan-studio-v9';
 const FAVORITES_KEY = 'cuadrofan-favoritos-v9';
 const readStorage = (key, fallback) => {try {return JSON.parse(localStorage.getItem(key)) ?? fallback;} catch {return fallback;}};
 const saved = readStorage(DRAFT_KEY, {});
-const state = {category:'mascotas', designId:'globo-golden', occasion:'', phrase:'', idea:'', cropX:50, cropY:50, step:0, photos:[], activePhoto:0};
+const futbolFields = ['equipo','camiseta','lugar'];
+const state = {equipo:'', camiseta:'', lugar:'', category:'mascotas', designId:'globo-golden', occasion:'', phrase:'', idea:'', cropX:50, cropY:50, step:0, photos:[], activePhoto:0};
 let catalog = [], listings = [], filtered = [], pageNumber = 0, galleryCategory = 'todos', club = 'todos', onlyFavorites = false, scene = null, worldView = 'front', presentation = [], toastTimer;
 const favorites = new Set(Array.isArray(readStorage(FAVORITES_KEY, [])) ? readStorage(FAVORITES_KEY, []) : []);
 const dialog = $('#studio-modal');
@@ -21,9 +22,10 @@ const currentPhoto = () => state.photos[state.activePhoto] ?? state.photos[0];
 const event = (name, props = {}) => {const data = {event:name, ...props}; document.dispatchEvent(new CustomEvent('cuadrofan:event', {detail:data})); if(Array.isArray(window.dataLayer)) window.dataLayer.push(data);};
 
 function toast(message) {clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').hidden = false; toastTimer = setTimeout(() => $('#toast').hidden = true, 4500);}
-function persist() {try {localStorage.setItem(DRAFT_KEY, JSON.stringify({version:1, category:state.category, designId:state.designId, occasion:state.occasion, phrase:state.phrase, idea:state.idea, cropX:state.cropX, cropY:state.cropY}));} catch {} }
+function persist() {try {localStorage.setItem(DRAFT_KEY, JSON.stringify({version:1, category:state.category, designId:state.designId, occasion:state.occasion, phrase:state.phrase, idea:state.idea, equipo:state.equipo, camiseta:state.camiseta, lugar:state.lugar, cropX:state.cropX, cropY:state.cropY}));} catch {} }
 function saveFavorites() {try {localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));} catch {} $('#favorites-count').textContent = favorites.size;}
-function syncFields() {$('#studio-occasion').value = state.occasion; $('#studio-phrase').value = state.phrase; $('#studio-idea').value = state.idea; $('#crop-x').value = state.cropX; $('#crop-y').value = state.cropY;}
+function syncFutbol() {$('#studio-futbol').hidden = state.category !== 'futbol'; const club = currentDesign()?.clubName; $('#studio-equipo').placeholder = club ? `${club}, o el que prefieras` : 'El que sea, hasta el del barrio';}
+function syncFields() {futbolFields.forEach(key => $(`#studio-${key}`).value = state[key]); $('#studio-occasion').value = state.occasion; $('#studio-phrase').value = state.phrase; $('#studio-idea').value = state.idea; $('#crop-x').value = state.cropX; $('#crop-y').value = state.cropY;}
 
 function updatePreview() {
   const design = currentDesign(), photo = currentPhoto();
@@ -95,7 +97,7 @@ function openStudio(step = 0) {
 }
 
 function closeStudio() {dialog.close(); if(location.hash === '#crear') history.replaceState(null, '', location.pathname + location.search);}
-function showStep(number, move = true) {
+function showStep(number, move = true) {syncFutbol(); 
   state.step = Math.min(2, Math.max(0, number));
   $$('.studio-step').forEach(step => step.hidden = Number(step.dataset.step) !== state.step);
   const titles = ['¿Para quién es<br>este universo?', 'Esos detalles<br>que solo tú sabes.', 'Así empieza<br>tu CuadroFan.'];
@@ -111,12 +113,12 @@ function showStep(number, move = true) {
 
 function getSummaryText() {
   const design = currentDesign();
-  return ['¡Hola, CuadroFan! Quiero personalizar mi historia.', '', `Categoría: ${categories[state.category]}.`, `Referencia: ${design?.title ?? 'Mi propia idea'}${design ? ` (${design.id})` : ''}.`, state.occasion ? `Ocasión: ${state.occasion}.` : null, state.phrase.trim() ? `Frase: ${state.phrase.trim()}` : null, state.idea.trim() ? `Mi idea: ${state.idea.trim()}` : null, '', 'Formato: cuadro 20 × 25 cm, marco blanco.', 'Incluye hoja para colorear y stickers.', 'Precio de referencia: desde $79.000 COP. Envío aparte.', 'Quiero confirmar el diseño, el total y la fecha de entrega.', '', state.photos.length ? `Tengo ${state.photos.length} foto(s) de referencia para adjuntar en este chat.` : 'Comparto mis fotos de referencia en este chat.'].filter(line => line !== null).join('\n');
+  return ['¡Hola, CuadroFan! Quiero personalizar mi historia.', '', `Categoría: ${categories[state.category]}.`, ...(state.category === 'futbol' ? [`Equipo: ${state.equipo.trim() || design?.clubName || 'te cuento en el chat'}.`, state.camiseta ? `Camiseta: ${state.camiseta}.` : null, state.lugar ? `Lugar: ${state.lugar}.` : null] : []), `Referencia: ${design?.title ?? 'Mi propia idea'}${design ? ` (${design.id})` : ''}.`, state.occasion ? `Ocasión: ${state.occasion}.` : null, state.phrase.trim() ? `Frase: ${state.phrase.trim()}` : null, state.idea.trim() ? `Mi idea: ${state.idea.trim()}` : null, '', 'Formato: cuadro 20 × 25 cm, marco blanco.', 'Incluye hoja para colorear y stickers.', 'Precio de referencia: desde $79.000 COP. Envío aparte.', 'Quiero confirmar el diseño, el total y la fecha de entrega.', '', state.photos.length ? `Tengo ${state.photos.length} foto(s) de referencia para adjuntar en este chat.` : 'Comparto mis fotos de referencia en este chat.'].filter(line => line !== null).join('\n');
 }
 
 function renderSummary() {
   const design = currentDesign();
-  const entries = [['Historia', categories[state.category]],['Referencia',design?.title ?? 'Mi propia idea'],['Fotos',state.photos.length ? `${state.photos.length} para compartir en el chat` : 'Las comparto en el chat'],['Ocasión',state.occasion || 'Porque sí también cuenta'],['Frase',state.phrase.trim() || 'Sin frase'],['Mi idea',state.idea.trim() || 'La cuento en el chat'],['El kit','Cuadro 20 × 25 cm + hoja para colorear + stickers']];
+  const entries = [['Historia', categories[state.category]],['Referencia',design?.title ?? 'Mi propia idea'],['Fotos',state.photos.length ? `${state.photos.length} para compartir en el chat` : 'Las comparto en el chat'],...(state.category === 'futbol' ? [['Equipo',state.equipo.trim() || design?.clubName || 'Lo cuento en el chat'],['Camiseta',state.camiseta || 'Que me propongan'],['Lugar',state.lugar || 'Como en la referencia']] : []),['Ocasión',state.occasion || 'Porque sí también cuenta'],['Frase',state.phrase.trim() || 'Sin frase'],['Mi idea',state.idea.trim() || 'La cuento en el chat'],['El kit','Cuadro 20 × 25 cm + hoja para colorear + stickers']];
   $('#order-summary').innerHTML = entries.map(([label,value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('') + '<div class="summary-total"><dt>Precio desde</dt><dd>$79.000 COP<small>Envío aparte. Total confirmado por WhatsApp.</small></dd></div>';
   $('#attachment-reminder').textContent = state.photos.length ? `Al abrir WhatsApp, adjunta tus ${state.photos.length} foto(s) con el clip del chat. La web no las envía automáticamente.` : 'Puedes adjuntar tus fotos directamente en WhatsApp. Coordinamos contigo el diseño final.';
   $('#studio-whatsapp').href = 'https://wa.me/573023571724?text=' + encodeURIComponent(getSummaryText());
@@ -193,7 +195,7 @@ function bindEvents() {
   $('#studio-design').addEventListener('change', e => {state.designId = e.target.value || null; persist(); updatePreview(); updateWorld();});
   $('#own-idea-option').addEventListener('click', () => {state.designId = null; persist(); syncStudioOptions(); updatePreview(); showStep(1);});
   $('#studio-categories').addEventListener('click', e => {const button = e.target.closest('[data-studio-category]'); if(!button) return; state.category = button.dataset.studioCategory; state.designId = representatives[state.category]; syncStudioOptions(); persist(); updatePreview(); updateWorld();});
-  [['studio-occasion','occasion'],['studio-phrase','phrase'],['studio-idea','idea']].forEach(([id,key]) => $(`#${id}`).addEventListener('input', e => {state[key] = e.target.value; persist(); if(key === 'phrase') updatePreview();}));
+  [...futbolFields.map(key => [`studio-${key}`,key]),['studio-occasion','occasion'],['studio-phrase','phrase'],['studio-idea','idea']].forEach(([id,key]) => $(`#${id}`).addEventListener('input', e => {state[key] = e.target.value; persist(); if(key === 'phrase') updatePreview();}));
   [['crop-x','cropX'],['crop-y','cropY']].forEach(([id,key]) => $(`#${id}`).addEventListener('input', e => {state[key] = Number(e.target.value); persist(); updatePreview();}));
   $('#studio-photos').addEventListener('change', async e => {const files = [...e.target.files]; e.target.value = ''; await addPhotos(files);});
   const zone = $('.upload-zone');
@@ -201,7 +203,7 @@ function bindEvents() {
   zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
   zone.addEventListener('drop', async e => {e.preventDefault(); zone.classList.remove('is-over'); await addPhotos(e.dataTransfer.files);});
   $('#photo-thumbs').addEventListener('click', e => {const remove = e.target.closest('[data-photo-remove]'), preview = e.target.closest('[data-photo-preview]'); if(remove) {const index = Number(remove.dataset.photoRemove); URL.revokeObjectURL(state.photos[index].url); state.photos.splice(index,1); $('#photo-status').textContent = state.photos.length ? `${state.photos.length} de 4 fotos elegidas. Se comparten manualmente en el chat.` : 'Opcional. También puedes compartirlas directamente en el chat.'; renderPhotos();} else if(preview) {state.activePhoto = Number(preview.dataset.photoPreview); renderPhotos();}});
-  $('#clear-draft').addEventListener('click', () => {state.photos.forEach(photo => URL.revokeObjectURL(photo.url)); Object.assign(state,{category:'mascotas',designId:'globo-golden',occasion:'',phrase:'',idea:'',cropX:50,cropY:50,photos:[],activePhoto:0}); try {localStorage.removeItem(DRAFT_KEY);} catch {} syncFields(); syncStudioOptions(); renderPhotos(); updateWorld(); showStep(0); $('#photo-status').textContent = 'Opcional. También puedes compartirlas directamente en el chat.'; toast('Borrador borrado de este dispositivo.');});
+  $('#clear-draft').addEventListener('click', () => {state.photos.forEach(photo => URL.revokeObjectURL(photo.url)); Object.assign(state,{equipo:'',camiseta:'',lugar:'',category:'mascotas',designId:'globo-golden',occasion:'',phrase:'',idea:'',cropX:50,cropY:50,photos:[],activePhoto:0}); try {localStorage.removeItem(DRAFT_KEY);} catch {} syncFields(); syncStudioOptions(); renderPhotos(); updateWorld(); showStep(0); $('#photo-status').textContent = 'Opcional. También puedes compartirlas directamente en el chat.'; toast('Borrador borrado de este dispositivo.');});
   $('#copy-summary').addEventListener('click', async () => {try {await navigator.clipboard.writeText(getSummaryText()); toast('Resumen copiado.');} catch {const area = document.createElement('textarea'); area.value = getSummaryText(); dialog.append(area); area.select(); const copied = document.execCommand('copy'); area.remove(); toast(copied ? 'Resumen copiado.' : 'Selecciona el resumen del pedido y cópialo desde tu navegador.');}});
   $('#studio-whatsapp').addEventListener('click', () => event('whatsapp_open', {category:state.category, design:state.designId, photos:state.photos.length}));
   $('#share-photos').addEventListener('click', async () => {try {await navigator.share({title:'Mi solicitud CuadroFan',text:getSummaryText(),files:state.photos.map(photo => photo.file)});} catch(error) {if(error.name !== 'AbortError') toast('No se pudo compartir. Puedes adjuntar las fotos directamente en WhatsApp.');}});
@@ -235,12 +237,14 @@ async function start() {
       if(categories[saved.category]) state.category = saved.category;
       state.designId = findDesign(saved.designId)?.category === state.category ? saved.designId : representatives[state.category];
       if(saved.designId === null) state.designId = null;
-      for(const key of ['occasion','phrase','idea']) if(typeof saved[key] === 'string') state[key] = saved[key].slice(0,key === 'idea' ? 400 : 60);
+      for(const key of ['occasion','phrase','idea',...futbolFields]) if(typeof saved[key] === 'string') state[key] = saved[key].slice(0,key === 'idea' ? 400 : 60);
       for(const key of ['cropX','cropY']) if(Number.isFinite(saved[key])) state[key] = Math.min(100,Math.max(0,saved[key]));
     }
     const params = new URLSearchParams(location.search);
     if(categories[params.get('categoria')]) {state.category = params.get('categoria'); state.designId = representatives[state.category]; galleryCategory = state.category;}
     if(findDesign(params.get('diseno'))) {const design = findDesign(params.get('diseno')); state.category = design.category; state.designId = design.id; galleryCategory = state.category;}
+    if(params.get('equipo')) {state.equipo = params.get('equipo').slice(0,50); state.category = 'futbol'; state.designId = null; galleryCategory = 'futbol';}
+    $('#studio-equipos').innerHTML = [...new Set(catalog.map(design => design.clubName).filter(Boolean))].sort().map(name => `<option value="${escapeHTML(name)}">`).join('');
     const linked = (params.get('idea') ?? '').trim().slice(0,400);
     if(linked) {let previous = ''; try {previous = localStorage.getItem('cf-idea-enlace') ?? ''; localStorage.setItem('cf-idea-enlace', linked);} catch {}
       state.designId = null; if(!state.idea.trim() || state.idea === previous) state.idea = linked;}

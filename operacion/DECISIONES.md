@@ -67,3 +67,11 @@
 - **Aviso de marcas de terceros** en toda página que muestra alguno de los diseños de `data/marcas_visibles.json`, y canal de retiro en condiciones.
 - **Página `/privacidad/`** en borrador. Faltan nombre legal, documento y correo (`data/paginas.json` → `sitio.responsable` y `sitio.correo`), y revisión de un abogado: datos de menores, IA fuera del país y retracto en productos personalizados.
 - **Pendiente:** al publicar, dejar fuera `LEEME.txt`, `clasico/` y los originales del banco; medir con pedidos reales el despacho en menos de 24 h.
+
+## 2026-12-22 · Fútbol, pilar comercial de enero
+- **Decisión (Sebastián):** se conservan todos los diseños de clubes y futbolistas. No se eliminó ninguno: 66 de fútbol dentro de 112.
+- **Construido (vista previa local):** portada de fútbol con buscador por equipo, apodo, figura o escena y filtros combinables; 19 páginas de equipo con texto propio; 6 colecciones (papás e hijos, parejas, mascota, familia, en casa, con figuras); 50 fichas; 3 guías; "Arma tu escena"; y equipo, camiseta y lugar en el personalizador, que llegan al mensaje de WhatsApp. Fuente: `data/futbol.json` + `tools/futbol_paginas.py` + `web_preview/assets/futbol.js`.
+- **Siempre se ofrece** la versión con los colores del equipo, sin escudo.
+- **No se hizo:** datos de producto ni feed de Google Shopping para fútbol, ni ficha propia para los 16 diseños con figuras (sí están en catálogo, equipo y colección).
+- **Etiquetas corregidas** a mano en `data/catalogo.json` (equipo de la hincha eufórica, escenas en casa). `tools/build_catalogo.py` las pisaría si se vuelve a correr.
+- **Para retirar un diseño sin borrarlo:** `disponible_publicar: false` en `data/catalogo.json` y reconstruir.
