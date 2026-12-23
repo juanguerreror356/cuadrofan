@@ -13,16 +13,35 @@ def drama(c, t, col=((190, 30, 50), (90, 10, 40), (20, 4, 24))): grande(c, radia
 def i_de(S, t): i = max(k for k, a in enumerate(S[:-1]) if t >= a); return i, t - S[i]
 def base(nombre, fn, S, c0, mus, fx, arte=(), pre=()): M.L[nombre] = dict(fn=fn, dur=S[-1], c0=S[c0], arte=arte, pre=pre, tr=0, mus=mus, fx=fx)
 def martillo(c, x, y, s, rot): en(c, x, y, s, lambda: (caja(c, -16, -20, 16, 210, 12, degr((-16, 0), (16, 0), [(226, 160, 96), (160, 98, 54)]), 7, (80, 40, 20)), caja(c, -84, -74, 70, -10, 14, degr((0, -74), (0, -10), [(190, 196, 214), (110, 116, 140)]), 8, (40, 42, 60))), rot)
+def recorta(c, x0, y0, x1, y1, r): c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0, y0, x1, y1), r, r), True)
+def pedido(c, t, T, fotos, pide, listo, arte, col=1):
+    """así se pide: chat con CuadroFan. T = (mensaje, fotos, respuesta, cuadro)"""
+    fb(c, t, *COL[col]); z = 1.04 + .03 * sm(t, 0, 3); a, b, d, k = T
+    def bur(y, h, w, mio, f, v):
+        e = back(pr(v, 0, .2), 1.6)
+        if e <= .01: return
+        x0, x1 = (278 - w, 278) if mio else (-278, w - 278); en(c, (x1 if mio else x0), y + h, e, lambda: (caja(c, -w if mio else 0, -h, 0 if mio else w, 0, 26, rell((214, 250, 200) if mio else BLA), 4, (150, 190, 160)), f((-w if mio else 0), -h)))
+    def p():
+        c.drawRect(skia.Rect.MakeLTRB(-310, -620, 310, 620), rell((238, 230, 218))); c.drawRect(skia.Rect.MakeLTRB(-310, -620, 310, -470), rell((14, 128, 104))); sello_marca(c, -232, -540, 46); f = fte(42, 800); c.drawString('CuadroFan', -168, -540, f, rell(BLA)); f2 = fte(26, 600); c.drawString('en línea', -168, -502, f2, rell((206, 240, 226)))
+        n = len(fotos); lado = 250 if n > 1 else 360; w = n * lado + (n + 1) * 14
+        bur(-444, 104, 548, 1, lambda x, y: letra(c, pide, x + 274, y + 66, 42, TINTA, 800, maxw=512), t - a)
+        bur(-320, lado + 28, w, 1, lambda x, y: [(recorta(c, x + 14 + i * (lado + 14), y + 14, x + 14 + i * (lado + 14) + lado, y + 14 + lado, 16), c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.width()), skia.Rect.MakeXYWH(x + 14 + i * (lado + 14), y + 14, lado, lado), SAM, skia.Paint(), skia.Canvas.kFast_SrcRectConstraint), c.restore()) for i, im in enumerate(fotos)], t - b)
+        y2 = -320 + lado + 46; q = .56 if n > 1 else .44; bur(y2, 96 + int(960 * q), 470, 0, lambda x, y: (letra(c, listo, x + 235, y + 62, 40, TINTA, 800, maxw=436), en(c, x + 235, y + 84 + 470 * q, q, lambda: arte(9))), t - d)
+    if t < k: celular(c, 540, 1010, z * .98, p, 1.2 * math.sin(t * 2))
+    else: v = t - k; papelitos(c, t); e = back(v / .24, 1.6); en(c, 540, 960, .7 + .3 * e, lambda: arte(v), 1.5 * math.sin(t * 2)); flash(c, v, .2)
+def retrato(q, m, cols, extra=None):
+    def f(c): c.drawRect(skia.Rect.MakeWH(1000, 1000), degr((0, 0), (0, 1000), cols)); extra(c) if extra else en(c, 500, 1240, 1.45, lambda: persona(c, dict(dict(mano_i=(-96, -44), mano_d=(96, -44)), **m), q))
+    return img('rt_' + q + str(cols[0][0]), f, 1000, 1000)
 # ------------------------------------------------------------------ la suegra
 def vivo(c, x, y, an, rot=0, hab=0, mira=(0, 0), t=0, **k):
     """la suegra dentro de su cuadro, y todavía opina"""
     al = an * 1.25; b = an * .07
     def f():
         caja(c, -an / 2 + 10, -al / 2 + 18, an / 2 + 14, al / 2 + 22, 8, rell((0, 0, 0), 70), 0); caja(c, -an / 2, -al / 2, an / 2, al / 2, 6, rell((252, 250, 246)), 7, (150, 130, 126)); q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(-an / 2 + b, -al / 2 + b, an / 2 - b, al / 2 - b)); c.save(); c.clipPath(q, True); c.drawPath(q, degr((0, -al / 2), (0, al / 2), [(255, 214, 140), (250, 150, 130), (200, 90, 140)])); [c.drawCircle(((i * 97) % 100 - 50) / 50 * an * .5, -al * .4 + (i * 61) % 70 / 70 * al * .5, an * .03, rell(BLA, 70)) for i in range(12)]
-        s = an / 470; en(c, 0, al * .62, s, lambda: persona(c, {**dict(respira=resp(t), mira=mira, boca='recta' if not hab else 'media', habla=hab, ojo=parpadeo(t, 2.6, .9), mano_i=(-96, -44), mano_d=(96, -44)), **k}, 'suegra')); c.restore(); c.drawPath(q, trazo(5, (170, 150, 150)))
+        s = an / 520; en(c, 0, al * .60, s, lambda: persona(c, {**dict(respira=resp(t), mira=mira, boca='recta' if not hab else 'media', habla=hab, ojo=parpadeo(t, 2.6, .9), mano_i=(-96, -44), mano_d=(96, -44)), **k}, 'suegra')); c.restore(); c.drawPath(q, trazo(5, (170, 150, 150)))
         c.save(); c.clipPath(q, True); c.drawPath(curva([(-an * .5, -al * .1), (-an * .1, -al * .5), (an * .02, -al * .5), (-an * .5, al * .06)]), rell(BLA, 46)); c.restore()
     en(c, x, y, 1, f, rot)
-SU = [0, 2.0, 3.9, 6.8, 8.3, 10.1, 11.5, 13.5, 17.9]
+SU = [0, 2.0, 3.9, 8.1, 11.0, 12.5, 14.3, 15.7, 17.7, 22.1]
 def suegra(c, t):
     i, v = i_de(SU, t); h = abs(math.sin(t * 12))
     if i == 0:
@@ -31,17 +50,18 @@ def suegra(c, t):
     elif i == 1:
         sala(c); en(c, 560, 1760, 1.6, lambda: persona(c, dict(respira=resp(t), boca='grita' if v > .3 else 'o', ladea=8 * math.sin(t * 9), gira=(-.5, 0), mira=(-.7, 0), ceja=10, ceja_inc=16, mano_i=(-150, -560 + 20 * math.sin(t * 15), -10, 'abierta'), mano_d=(170, -540 - 20 * math.sin(t * 15), 10, 'abierta')), 'suegra')); vineta(c, 90)
         [c.drawRect(skia.Rect.MakeLTRB(*q), rell(BLA)) for l in (-1, 1) for m in (-1, 1) for q in ((min(540 + l * 440, 540 + l * 340), 960 + m * 560 - 7, max(540 + l * 440, 540 + l * 340), 960 + m * 560 + 7), (540 + l * 440 - 7, min(960 + m * 560, 960 + m * 460), 540 + l * 440 + 7, max(960 + m * 560, 960 + m * 460)))]; flash(c, v - .9, .2); titulo(c, 'Al principio|no se dejaba.', v, 330, 92)
-    elif i == 2:
+    elif i == 2: pedido(c, v, (.05, .7, 1.7, 2.3), (retrato('suegra', dict(boca='recta', ojo=.9, ceja=6, ceja_inc=12, ladea=4), [(170, 210, 236), (110, 150, 190)]),), 'Hola, este es el encargo', '¡Qué señora! Así quedó', lambda w: vivo(c, 0, 0, 700, 0, 0, (0, 0), t, boca='rie', ceja=8, ladea=-5), 1); titulo(c, 'Mandé su foto|a CuadroFan', v, 270, 74) if v < 2.3 else titulo(c, 'y me hicieron|su cuadro ilustrado', v - 2.3, 300, 84, AMA)
+    elif i == 3:
         sala(c); e = sm(v, 1.5, 2.3); vivo(c, 540, 960 - 90 * e, 620, -13 * (1 - e) + 2 * res(v - 2.3, 12, 4), h if v < 2.4 else 0, (0, -.5), t, ceja=6, ceja_inc=14 * (1 - e)); en(c, 960, 2050, 1.3, lambda: persona(c, dict(respira=resp(t), boca='tiembla', gira=(-.5, -.5), mira=(-.6, -.8), mano_i=(-230, -640 - 60 * e, -20, 'abierta'), mano_d=(96, -44)), 'el')); luz(c, False, t); globo(c, '¡Más arriba, mijo!|¡Eso está torcido!', 540, 370, v, 9, (540, 560), 62)
-    elif i == 3: fb(c, t, (255, 226, 130), (244, 140, 100), (130, 40, 110)); papelitos(c, t); vivo(c, 540, 960, 680, 1.5 * math.sin(t * 2), 0, (0, 0), t, boca='rie', ceja=8, ladea=-5); titulo(c, 'Quedó divina.', v, 350, 110, AMA); flash(c, v, .2)
-    elif i in (4, 5, 6):
-        w = t - SU[4]; sala(c); ha = h if i > 4 and v < (1.0 if i == 5 else 1.7) else 0; vivo(c, 700, 800, 520, 1.2 * math.sin(t), ha, (.1, .9), t, ceja=6, ceja_inc=12 * (i == 6)); m = dict(boca='recta', gira=(0, .3), mira=(0, .5)) if i == 4 else dict(boca='tiembla', gira=(0, -.2), mira=(.1, -.95), ojo=1.05, ceja=10) if i == 5 else dict(boca='recta', gira=(0, 0), mira=(0, 0), ojo=.5, ceja=-4)
-        en(c, 300, 1850, 1.25, lambda: persona(c, dict(respira=resp(t), mano_i=(-140, -190, 30), mano_d=(150, -200 - 30 * abs(math.sin(t * 5)) * (i == 4), -30), **m), 'el')); tabla(c, 1620, (206, 150, 120), (140, 90, 84)); elipse(c, 300, 1660, 200, 44, (250, 248, 244), 8, (120, 100, 110)); elipse(c, 300, 1646, 124, 29, (240, 190, 90), 6, (150, 90, 30)); luz(c, False, t); vineta(c, 90)
-        if i == 4: titulo(c, 'Lo malo es que|todavía opina.', v, 310, 84)
-        elif i == 5: globo(c, '¿Ya almorzó?', 540, 330, v, 9, (690, 560), 76)
+    elif i == 4: fb(c, t, (255, 226, 130), (244, 140, 100), (130, 40, 110)); papelitos(c, t); vivo(c, 540, 960, 680, 1.5 * math.sin(t * 2), 0, (0, 0), t, boca='rie', ceja=8, ladea=-5); titulo(c, 'Quedó divina.', v, 350, 110, AMA); flash(c, v, .2)
+    elif i in (5, 6, 7):
+        w = t - SU[5]; sala(c); ha = h if i > 5 and v < (1.0 if i == 6 else 1.7) else 0; vivo(c, 700, 800, 520, 1.2 * math.sin(t), ha, (.1, .9), t, ceja=6, ceja_inc=12 * (i == 7)); m = dict(boca='recta', gira=(0, .3), mira=(0, .5)) if i == 5 else dict(boca='tiembla', gira=(0, -.2), mira=(.1, -.95), ojo=1.05, ceja=10) if i == 6 else dict(boca='recta', gira=(0, 0), mira=(0, 0), ojo=.5, ceja=-4)
+        en(c, 300, 1850, 1.25, lambda: persona(c, dict(respira=resp(t), mano_i=(-140, -190, 30), mano_d=(150, -200 - 30 * abs(math.sin(t * 5)) * (i == 5), -30), **m), 'el')); tabla(c, 1620, (206, 150, 120), (140, 90, 84)); elipse(c, 300, 1660, 200, 44, (250, 248, 244), 8, (120, 100, 110)); elipse(c, 300, 1646, 124, 29, (240, 190, 90), 6, (150, 90, 30)); luz(c, False, t); vineta(c, 90)
+        if i == 5: titulo(c, 'Lo malo es que|todavía opina.', v, 310, 84)
+        elif i == 6: globo(c, '¿Ya almorzó?', 540, 330, v, 9, (690, 560), 76)
         else: globo(c, 'Esa mesa no va ahí.', 540, 330, v, 9, (690, 560), 70)
     else: fb(c, t, *COL[0]); kit(c, v, 'B-CF-122', ('papa-hijo-cumple', 'picnic-monserrate'), hojas='papa-hijo-cumple')
-base('suegra', suegra, SU, 7, [(0, 6.6, 'sigilo'), (6.8, 8.2, 'alegre'), (8.3, 13.3, 'sigilo'), (13.5, 99, 'alegre')], [(0, 'golpe'), (.55, 'golpe'), (1.1, 'golpe'), (2.9, 'foto'), (3.9, 'resorte'), (6.8, 'bien'), (8.3, 'triste'), (10.1, 'resorte'), (11.5, 'golpe')], ('B-CF-122',))
+base('suegra', suegra, SU, 8, [(0, 3.7, 'sigilo'), (3.9, 7.9, 'alegre'), (8.1, 10.8, 'sigilo'), (11.0, 12.4, 'alegre'), (12.5, 17.5, 'sigilo'), (17.7, 99, 'alegre')], [(0, 'golpe'), (.55, 'golpe'), (1.1, 'golpe'), (2.9, 'foto'), (3.95, 'pop'), (4.6, 'pop'), (5.6, 'pop'), (6.2, 'bien'), (8.1, 'resorte'), (11.0, 'bien'), (12.5, 'triste'), (14.3, 'resorte'), (15.7, 'golpe')], ('B-CF-122',))
 # ------------------------------------------------------------------ la otra
 def lazo(c, e): K.en_cabeza(c, e, lambda d: en(c, 40, -92, .8, lambda: ([forma(c, curva([(0, 0), (l * 70, -44), (l * 80, 30)]), rell((255, 120, 170)), 6, (130, 20, 70)) for l in (-1, 1)], elipse(c, 0, 0, 18, 18, (230, 70, 130), 6, (130, 20, 70)))))
 def noche_cama(c, t, z, luna_=0, cx=540, cy=1150):
@@ -55,7 +75,7 @@ def arte_luna():
         m = dict(ladea=-14, gira=(-.4, -.1), oreja=-6, cab=(-30, 6)); en(c, 560, 1990, 2.0, lambda: persona(c, dict(boca='rie', ojo=0, feliz=1, gira=(.35, 0), ladea=9, cab=(26, 0), mano_i=(-96, -44), mano_d=(250, -230, 70)), 'el')); en(c, 1090, 1960, 2.35, lambda: (teckel(c, m), ojitos(c, m, .4, 0), lazo(c, m)))
     return img('arte_luna', f, 1536, 1920)
 K.ARTE['arte_luna'] = arte_luna
-OT = [0, 2.0, 4.0, 5.4, 7.3, 9.3, 10.9, 15.3]
+OT = [0, 2.0, 4.0, 5.4, 7.3, 9.3, 15.9, 18.1, 22.5]
 def otra(c, t):
     i, v = i_de(OT, t)
     if i == 0: noche_cama(c, t, 1.05 + .08 * v); linterna(c, 560 + 60 * math.sin(t * 3), 1180, 620); gancho(c, 'MI ESPOSO DUERME', 'CON OTRA', v, 400, 98, 170, .5 if v < .5 else 0)
@@ -67,11 +87,16 @@ def otra(c, t):
     elif i == 4:
         sala(c); m = dict(respira=resp(t), gira=(-.4, 0), mira=(-.7, -.2), cola=20 * math.sin(t * 13)); en(c, 300, 1640, 1.28, lambda: persona(c, dict(respira=resp(t), boca='sonrie', ojo=.9, gira=(.6, .1), mira=(.85, .1), ladea=8, ceja=12, mano_i=(-96, -44), mano_d=(170, -300, 40)), 'el')); en(c, 690, 1640, 1.5, lambda: (teckel(c, m), ojitos(c, m, .5, t), lazo(c, m)))
         en(c, 960, 2020, 1.25, lambda: persona(c, dict(respira=resp(t), boca='recta', ojo=.45, gira=(-.5, 0), mira=(-.8, -.1), ceja=-4, ceja_inc=8, mano_i=(-60, -190, 30), mano_d=(60, -190, -30)), 'lectora')); luz(c, False, t); vineta(c, 90); titulo(c, 'A mí nunca me|ha mirado así.', v, 340, 88)
-    elif i == 5: fb(c, t, *COL[2]); papelitos(c, t); e = back(v / .24, 1.6); en(c, 540, 960, .7 + .3 * e, lambda: cuadro_de(c, 'arte_luna', 730, pr(v, .25, 1.0)), 1.5 * math.sin(t * 2)); flash(c, v, .2); titulo(c, 'Así que los enmarqué.', v, 340, 84, AMA)
+    elif i == 5:
+        def luna_f(c): m = dict(ladea=8, boca=.5, oreja=6); en(c, 500, 1180, 1.75, lambda: (teckel(c, m), lazo(c, m)))
+        pedido(c, v, (.1, 2.0, 3.3, 3.9), (retrato('el', dict(boca='sonrie', ladea=-4), [(236, 206, 160), (206, 160, 120)]), retrato('luna', {}, [(190, 226, 170), (120, 176, 130)], luna_f)), 'Hola, quiero un cuadro de los dos', '¡Qué par! Así quedó', lambda w: cuadro_de(c, 'arte_luna', 730, pr(w, .25, 1.0)), 2)
+        titulo(c, 'Le escribí|a CuadroFan', v, 270, 78) if v < 1.95 else titulo(c, 'Mandé una foto|de cada uno', v - 1.95, 270, 78) if v < 3.9 else titulo(c, 'y me hicieron|un cuadro ilustrado', v - 3.9, 300, 84, AMA)
+    elif i == 6:
+        sala(c); en(c, 500, 700, 1, lambda: cuadro_de(c, 'arte_luna', 430, pr(v, .2, .9))); en(c, 300, 1870, 1.2, lambda: persona(c, dict(respira=resp(t), boca='recta', ojo=.5, gira=(.4, -.1), mira=(.8, 0), ceja=-3, ceja_inc=8, mano_i=(-60, -190, 30), mano_d=(60, -190, -30)), 'lectora')); m = dict(respira=resp(t), gira=(-.3, 0), mira=(-.7, 0), ojo=parpadeo(t, 2.2, .8), cola=22 * math.sin(t * 13), oreja=5 * math.sin(t * 3)); en(c, 780, 1690, 1.6, lambda: (teckel(c, m), lazo(c, m))); luz(c, False, t); vineta(c, 80); titulo(c, 'Ahora la otra|vive en mi sala.', v, 310, 84, AMA)
     else: fb(c, t, *COL[2]); kit(c, v, 'globo-golden', ('yorkie-bici', 'gato-velero'))
-base('otra', otra, OT, 6, [(0, 5.2, 'sigilo'), (5.5, 9.1, 'tierno'), (9.3, 99, 'alegre')], [(0, 'golpe'), (2.0, 'aire'), (4.0, 'golpe'), (5.4, 'bien'), (6.6, 'resorte'), (7.6, 'pop'), (9.3, 'bien')], pre=(arte_luna,))
+base('otra', otra, OT, 7, [(0, 5.2, 'sigilo'), (5.5, 9.1, 'tierno'), (9.3, 15.7, 'alegre'), (15.9, 17.9, 'sigilo'), (18.1, 99, 'alegre')], [(0, 'golpe'), (2.0, 'aire'), (4.0, 'golpe'), (5.4, 'bien'), (6.6, 'resorte'), (7.6, 'pop'), (9.4, 'pop'), (11.3, 'pop'), (12.6, 'pop'), (13.2, 'bien'), (15.9, 'resorte')], pre=(arte_luna,))
 # ------------------------------------------------------------------ el clásico
-CL = [0, 1.9, 4.6, 6.2, 7.6, 9.7, 11.4, 13.6, 18.0]
+CL = [0, 1.9, 4.6, 6.2, 7.6, 9.7, 11.4, 15.8, 20.2]
 def dos(c, t, a, b, y=1700, s=1.35, x=(290, 790)): en(c, x[0], y, s, lambda: persona(c, dict(respira=resp(t), **AZU, **a), 'el_c')); en(c, x[1], y, s, lambda: persona(c, dict(respira=resp(t + 1), **VER, **b), 'ella_c'))
 def mitades(c, t): c.drawRect(skia.Rect.MakeLTRB(-400, -300, 540, 2300), radial((200, 900), 1300, [(90, 140, 255), (36, 70, 200), (14, 26, 100)])); c.drawRect(skia.Rect.MakeLTRB(540, -300, 1480, 2300), radial((880, 900), 1300, [(110, 220, 140), (30, 140, 76), (6, 64, 40)])); q = skia.Path(); P = [(540 + (46 if j % 2 else -46), -40 + j * 200) for j in range(11)]; q.moveTo(*P[0]); [q.lineTo(*p) for p in P[1:]]; c.drawPath(q, trazo(34, TINTA)); c.drawPath(q, trazo(16, AMA if int(t * 9) % 2 else BLA))
 def arte_clasico():
@@ -98,11 +123,13 @@ def clasico(c, t):
         if not k: p = skia.Paint(ColorFilter=skia.ColorFilters.Blend(skia.Color(50, 24, 70), skia.BlendMode.kSrcIn)); c.saveLayer(None, p); en(c, 540, y + 500 * (1 - e), 1.12, s); c.restore(); en(c, 540, 1330 + 500 * (1 - e), 1, lambda: letra(c, '?', 0, 60, 170, AMA, 900, (TINTA, 26)), 8 * math.sin(t * 5))
         else: en(c, 540, y, 1.12, s); papelitos(c, t)
         titulo(c, 'Y entonces|nació el niño.', v, 340, 100) if not k else titulo(c, 'Nos salió|del América.', v, 340, 118, AMA); flash(c, v, .25) if k else None; vineta(c, 100)
-    elif i == 6: fb(c, t, *COL[0]); papelitos(c, t); e = back(v / .24, 1.6); en(c, 540, 980, .7 + .3 * e, lambda: cuadro_de(c, 'arte_clasico', 740, pr(v, .3, 1.1)), 1.5 * math.sin(t * 2)); flash(c, v, .2); titulo(c, 'Pero en el cuadro|cabemos todos.', v, 310, 84, AMA)
+    elif i == 6:
+        F = (retrato('el_c', dict(AZU, boca='sonrie', ladea=-4), [(190, 206, 250), (120, 140, 210)]), retrato('ella_c', dict(VER, boca='sonrie', ladea=4), [(200, 236, 200), (130, 180, 140)]))
+        pedido(c, v, (.05, .6, 1.5, 2.1), F, 'Somos tres. Y no nos hablamos', 'Tranquilos. Así quedó', lambda w: cuadro_de(c, 'arte_clasico', 740, pr(w, .3, 1.1)), 0); titulo(c, 'Mandamos las fotos|a CuadroFan', v, 270, 74) if v < 2.1 else titulo(c, 'y en el cuadro|cabemos los tres', v - 2.1, 300, 88, AMA)
     else: fb(c, t, *COL[1]); kit(c, v, 'hincha-millos', ('hincha-nacional', 'pareja-america'))
-base('clasico', clasico, CL, 7, [(0, 1.7, 'sigilo'), (1.9, 7.4, 'alegre'), (7.6, 9.5, 'sigilo'), (9.8, 99, 'alegre')], [(0, 'golpe'), (.4, 'golpe'), (1.9, 'pop'), (3.15, 'pop'), (4.6, 'raya'), (6.2, 'bien'), (6.5, 'triste'), (7.7, 'sube'), (9.7, 'bien'), (9.75, 'golpe'), (11.4, 'pop')], pre=(arte_clasico,))
+base('clasico', clasico, CL, 7, [(0, 1.7, 'sigilo'), (1.9, 7.4, 'alegre'), (7.6, 9.5, 'sigilo'), (9.8, 99, 'alegre')], [(0, 'golpe'), (.4, 'golpe'), (1.9, 'pop'), (3.15, 'pop'), (4.6, 'raya'), (6.2, 'bien'), (6.5, 'triste'), (7.7, 'sube'), (9.7, 'bien'), (9.75, 'golpe'), (11.45, 'pop'), (12.0, 'pop'), (12.9, 'pop'), (13.5, 'bien')], pre=(arte_clasico,))
 # ------------------------------------------------------------------ el aniversario
-AV = [0, 1.7, 3.2, 5.4, 7.4, 9.4, 11.3, 12.5, 14.3, 18.7]
+AV = [0, 1.7, 3.2, 5.4, 7.4, 9.4, 15.3, 16.5, 18.3, 22.7]
 def carta(c, n, s, v): en(c, 540, 330, back(pr(v, 0, .22), 1.6) or .01, lambda: (caja(c, -470, -90, 470, 90, 30, rell((255, 252, 244)), 10, TINTA), elipse(c, -380, 0, 62, 62, AMA, 9, TINTA), letra(c, str(n), -380, 27, 78, TINTA, 900), letra(c, s, 60, 20, 60, TINTA, 900, maxw=700)), -1.5)
 def sudor(c, x, y, t): [gota(c, x + dx, y + 120 * ((t * .9 + j * .37) % 1), 2.0) for j, dx in enumerate((-190, 200, -150))]
 def puerta(c, a, luz_=1):
@@ -117,12 +144,14 @@ def aniversario(c, t):
     elif i == 2: sala(c); el(dict(boca='rie', ojo=.9, ceja=14, ladea=-6, mira=(0, 0), mano_i=(-230, -470, -10, 'abierta'), mano_d=(230, -470, 10, 'abierta'))); sudor(c, 540, 780, t); luz(c, False, t); vineta(c, 80); carta(c, 1, 'Decir que es sorpresa', v); K.sello(c, 'NO CREO', 540, 1450, v - 1.35, 120, -8)
     elif i == 3: sala(c); el(dict(boca='tiembla', llanto=1.2, lagrima=pr(v, .1, .8), ceja=12, ceja_inc=-24, ojo=.8, ladea=5 * math.sin(t * 8), mano_i=(-60, -330, 40), mano_d=(60, -330, -40))); luz(c, False, t); vineta(c, 80); carta(c, 2, 'Llorar primero', v); K.sello(c, 'YA EMPEZÓ', 540, 1450, v - 1.25, 110, 7) if v > 1.25 else None
     elif i == 4: sala(c); q = pr(v, .95, 1.4) ** 2; el(dict(boca='o', ojo=.2 if q > 0 else 1, ladea=-6, mano_i=(-60, -560, 20), mano_d=(200, -480, 20, 'abierta')), 540 - 460 * q, 1700 + 30 * q, 1.45, 88 * q); tabla(c, 1790, (170, 120, 96), (110, 70, 66)) if q > .2 else None; luz(c, False, t); vineta(c, 80); carta(c, 3, '¡Desmayarme!', v)
+    elif i == 5 and v > 1.9:
+        w = v - 1.9; pedido(c, w, (.05, .5, 1.5, 2.25), (retrato('el', dict(boca='rie', ladea=-5), [(236, 206, 160), (206, 160, 120)]), retrato('ella', dict(boca='rie', ladea=5), [(190, 220, 240), (130, 160, 200)])), 'Quiero sorprender a mi esposo', '¡Hecho! Así quedó', lambda q: cuadro_de(c, 'picnic-monserrate', 740, pr(q, .25, 1.0)), 2); titulo(c, 'Dos fotos nuestras|a CuadroFan', w, 270, 76) if w < 2.25 else titulo(c, '¡y mira el cuadro|que nos hicieron!', w - 2.25, 300, 84, AMA)
     elif i == 5:
         grande(c, degr((0, 0), (0, 1900), [(250, 214, 170), (232, 170, 130)])); puerta(c, sm(v, 0, .3)); c.save(); c.translate(540, 960); [c.drawPath(curva([(0, 0), (1400 * math.cos(a), 1400 * math.sin(a)), (1400 * math.cos(a + .16), 1400 * math.sin(a + .16))]), rell((255, 246, 200), 60)) for a in [j * .52 + t * .3 for j in range(12)]]; c.restore()
         en(c, 540, 1760, 1.32, lambda: persona(c, dict(respira=resp(t), boca='rie', habla=.35 + .5 * abs(math.sin(t * 11)), ojo=0, feliz=1, ceja=12, ladea=4 * math.sin(t * 6), mano_i=(-170, -250, 40), mano_d=(170, -250, -40)), 'ella')); en(c, 540, 1500, 1, lambda: cuadro_de(c, 'picnic-monserrate', 400, pr(v, .3, 1.0)), 2 * math.sin(t * 5)); globo(c, '¡Feliz aniversario,|mi amor!', 540, 380, v - .1, 9, (540, 700), 68); papelitos(c, t); flash(c, v, .2)
     elif i == 6: fb(c, t, (120, 130, 170), (60, 60, 110), (20, 16, 50)); tabla(c, 1500, (120, 110, 150), (60, 54, 90)); el(dict(boca='recta', ojo=(.1 if v < .35 else .95), mira=(0, 0), mano_i=(-96, -44), mano_d=(96, -44)), 90, 1420, 1.5, 88); titulo(c, 'Estoy muerto.', v, 420, 120, BLA); vineta(c, 150)
     elif i == 7: fb(c, t, *COL[2]); gancho(c, 'ETIQUETA AL QUE', 'SE LE OLVIDA', v, 460, 96, 136); en(c, 540, 2010, 1.55, lambda: persona(c, dict(respira=resp(t), boca='sonrie', ojo=.7, ceja=8, mira=(.7 * math.sin(t * 3), 0), mano_i=(-96, -44), mano_d=(210, -520 + 20 * math.sin(t * 10), 10, 'abierta')), 'ella'))
     else: fb(c, t, *COL[0]); kit(c, v, 'picnic-monserrate', ('B-CF-122', 'golden-aurora'))
-base('aniversario', aniversario, AV, 8, [(0, 9.2, 'sigilo'), (9.4, 11.2, 'alegre'), (12.5, 99, 'alegre')], [(0, 'golpe'), (1.75, 'pop'), (2.1, 'pop'), (2.45, 'pop'), (2.8, 'golpe'), (3.2, 'pop'), (4.55, 'golpe'), (5.4, 'pop'), (6.65, 'triste'), (7.4, 'pop'), (8.6, 'golpe'), (9.4, 'bien'), (11.4, 'triste'), (12.5, 'resorte')], ('B-CF-122',))
-SEGS = dict(suegra=('gparce', list(zip(SU, ('su0', 'su1', 'gsuegra:sg0', 'su2', 'su3', 'gsuegra:sg1', 'gsuegra:sg2', 'kit')))), otra=('glina', list(zip(OT, ('ot0', 'ot1', 'ot2', 'ot3', 'ot4', 'ot5', 'kit')))), clasico=('glina', list(zip(CL, ('cl0', 'cl1', 'cl2', 'cl3', 'cl4', 'cl5', 'cl6', 'kit')))),
- aniversario=('gparce', [(0, 'av0'), (AV[2], 'av1'), (AV[3], 'av2'), (AV[4], 'av3'), (AV[5], 'anoh:fa'), (AV[6], 'av4'), (AV[7], 'av5'), (AV[8], 'kit')]))
+base('aniversario', aniversario, AV, 8, [(0, 9.2, 'sigilo'), (9.4, 15.1, 'alegre'), (16.5, 99, 'alegre')], [(0, 'golpe'), (1.75, 'pop'), (2.1, 'pop'), (2.45, 'pop'), (2.8, 'golpe'), (3.2, 'pop'), (4.55, 'golpe'), (5.4, 'pop'), (6.65, 'triste'), (7.4, 'pop'), (8.6, 'golpe'), (9.4, 'bien'), (11.35, 'pop'), (11.8, 'pop'), (12.6, 'pop'), (13.2, 'bien'), (15.4, 'triste'), (16.5, 'resorte')], ('B-CF-122',))
+SEGS = dict(suegra=('gparce', [(0, 'su0'), (SU[1], 'su1'), (SU[2], 'gparce2:sp0'), (6.2, 'gparce2:sp1')] + list(zip(SU[3:], ('gsuegra:sg0', 'su2', 'su3', 'gsuegra:sg1', 'gsuegra:sg2', 'kit')))), otra=('glina', list(zip(OT[:5], ('ot0', 'ot1', 'ot2', 'ot3', 'ot4'))) + [(9.3, 'glina2:op0'), (11.25, 'glina2:op1'), (13.2, 'glina2:op2'), (OT[6], 'glina2:op3'), (OT[7], 'kit')]), clasico=('glina', list(zip(CL[:6], ('cl0', 'cl1', 'cl2', 'cl3', 'cl4', 'cl5'))) + [(CL[6], 'glina2:cp0'), (13.5, 'glina2:cp1'), (CL[7], 'kit')]),
+ aniversario=('gparce', [(0, 'av0'), (AV[2], 'av1'), (AV[3], 'av2'), (AV[4], 'av3'), (AV[5], 'anoh:fa'), (11.3, 'gmari2:ap0'), (AV[6], 'av4'), (AV[7], 'av5'), (AV[8], 'kit')]))

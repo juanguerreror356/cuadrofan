@@ -65,6 +65,16 @@ cl4 [proud] Y entonces nació el niño.
 cl5 [shocked] Nos salió del América.
 cl6 [warm] Pero en el cuadro cabemos todos.
 kit [friendly] Trae stickers y hoja para colorear. Escríbenos por WhatsApp: el link está en la descripción.''')),
+ glina2=('lina', _g('''op0 [determined] Así que le escribí a CuadroFan.
+op1 [casual] Les mandé una foto de cada uno,
+op2 [warm] y me hicieron un cuadro ilustrado de los dos.
+op3 [deadpan] Ahora la otra vive en mi sala.
+cp0 [casual] Le mandamos las fotos a CuadroFan,
+cp1 [warm] y nos hicieron un cuadro ilustrado con los tres.''')),
+ gparce2=('parce', _g('''sp0 [casual] Le mandé una foto de ella a CuadroFan,
+sp1 [proud] y me hicieron su cuadro ilustrado.''')),
+ gmari2=('mariana', _g('''ap0 [cheerful] Le mandé dos fotos nuestras a CuadroFan, ¡y mira el cuadro que nos hicieron!
+np0 [friendly] Tú nos mandas tus fotos, y te hacemos un cuadro ilustrado.''')),
  costeno=('costeno', _g('''pe0 [deadpan] Mis propósitos. Atentamente: el perro.
 pe1 No comerme otro zapato.
 pe2 [guilty] Fallé, mi llave.

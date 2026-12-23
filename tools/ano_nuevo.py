@@ -1,7 +1,8 @@
 """«Feliz año»: la presentación de CuadroFan del 1 de enero. Se arma con python3 tools/con_voz.py ano  ->  videos/salida/enero/voz_ano.mp4"""
 import historias_mudas as HM
+import ganchos_fuertes as GF
 from historias_mudas import *
-S = [0, 3.0, 5.0, 8.0, 9.8, 11.3, 13.3, 14.3, 16.5, 19.1, 24.3, 27.3, 30.8, 33.6]      # inicio de cada escena
+S = [0, 3.0, 5.0, 11.2, 13.0, 14.5, 16.5, 17.5, 19.7, 22.3, 27.5, 30.5, 34.0, 36.8]      # inicio de cada escena
 def cielo(c, t):
     grande(c, radial((540, 1500), 1900, [(120, 70, 190), (50, 30, 120), (16, 12, 50)])); [c.drawCircle((i * 197) % 1080, (i * 131) % 1100, 3 + i % 3, rell(BLA, 90 + int(80 * math.sin(t * 3 + i)))) for i in range(40)]
     for i, (x, y, col, d) in enumerate(((240, 560, AMA, 0), (850, 700, (90, 220, 230), .45), (560, 800, (255, 120, 150), .9), (180, 900, (150, 240, 150), 1.3), (880, 480, (255, 180, 90), 1.7))):
@@ -52,7 +53,8 @@ def ano(c, t):
     i = max(k for k, a in enumerate(S[:-1]) if t >= a); v = t - S[i]
     if i == 0: e_feliz(c, v)
     elif i == 1: e_logo(c, v)
-    elif i == 2: e_celu(c, v)
+    elif i == 2 and v < 3.0: e_celu(c, v)
+    elif i == 2: w = v - 3.0; GF.pedido(c, w, (.05, .5, 1.1, 1.6), (foto('playa'), sola('ella', dict(boca='media', ladea=5, ojo=.8), [(236, 206, 160), (206, 160, 120)])), 'Hola, aquí van mis fotos', '¡Listo! Así quedó', lambda q: cuadro_de(c, 'arte_fam', 730, pr(q, .25, 1.0)), 3); titulo(c, 'Nos mandas|tus fotos', w, 270, 84) if w < 1.6 else titulo(c, 'y te hacemos|un cuadro ilustrado', w - 1.6, 300, 86, AMA)
     elif i in (3, 4): e_perro(c, t - S[3], i == 4); titulo(c, 'Perros en juicio', t - S[3], 330, 96, AMA) if i == 3 else globo(c, 'Yo no fui, mi llave.', 610, 330, v, 9, (590, 560), 64)
     elif i in (5, 6): e_gato(c, t - S[5]); titulo(c, 'Gatos gerentes', t - S[5], 380, 100, AMA) if i == 5 else globo(c, 'Correcto.', 700, 520, v, 9, (610, 790), 74)
     elif i == 7: K.m_A(c, v + .6, {'serio': 1.1}); titulo(c, 'Mamás en cero fotos', v, 180, 84, AMA)
@@ -61,6 +63,6 @@ def ano(c, t):
     elif i == 10: e_like(c, v)
     elif i == 11: fb(c, t, *COL[0]); kit(c, v, 'globo-golden', ('gato-velero', 'papa-hijo-cumple'))
     else: e_fin(c, v)
-M.L['ano'] = dict(fn=ano, dur=S[-1], c0=S[11], arte=('B-CF-122', 'B-CF-060'), tr=0, mus=[(2.0, 7.9, 'alegre'), (8.0, 14.2, 'sigilo'), (14.3, 30.6, 'alegre'), (31, 33.4, 'sigilo')],
- fx=[(0, 'golpe'), (.9, 'triste'), (2.0, 'bien'), (3.0, 'pop'), (6.35, 'golpe'), (8.0, 'foto'), (11.3, 'golpe'), (14.3, 'pop'), (15.4, 'golpe'), (16.5, 'sube'), (19.1, 'aire'), (22.2, 'golpe'), (25.0, 'pop'), (26.5, 'bien'), (30.8, 'golpe')])
-SEG = [(S[0], 'anoh:ah0'), (S[1], 'an1'), (S[2], 'an2'), (S[3], 'an3'), (S[4], 'anod:dp0'), (S[5], 'an4'), (S[6], 'anog:dg0'), (S[7], 'an5'), (S[8], 'an6'), (S[9], 'an7'), (S[10], 'an8'), (S[11], 'kit'), (S[12], 'anog:dg1')]
+M.L['ano'] = dict(fn=ano, dur=S[-1], c0=S[11], arte=('B-CF-122', 'B-CF-060'), tr=0, mus=[(2.0, 11.1, 'alegre'), (11.2, 17.4, 'sigilo'), (17.5, 33.8, 'alegre'), (34.2, 36.6, 'sigilo')],
+ fx=[(0, 'golpe'), (.9, 'triste'), (2.0, 'bien'), (3.0, 'pop'), (6.35, 'golpe'), (8.05, 'pop'), (8.5, 'pop'), (9.1, 'pop'), (9.6, 'bien'), (11.2, 'foto'), (14.5, 'golpe'), (17.5, 'pop'), (18.6, 'golpe'), (19.7, 'sube'), (22.3, 'aire'), (25.4, 'golpe'), (28.2, 'pop'), (29.7, 'bien'), (34.0, 'golpe')])
+SEG = [(S[0], 'anoh:ah0'), (S[1], 'an1'), (S[2], 'an2'), (8.0, 'gmari2:np0'), (S[3], 'an3'), (S[4], 'anod:dp0'), (S[5], 'an4'), (S[6], 'anog:dg0'), (S[7], 'an5'), (S[8], 'an6'), (S[9], 'an7'), (S[10], 'an8'), (S[11], 'kit'), (S[12], 'anog:dg1')]

@@ -128,3 +128,6 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Marcos e impresora:** informe en `revision_privada/impresion/`. Impresora, todavía no; primero probar dos marcos con vidrio.
 - **Ganchos (Sebastián, 23 dic, noche):** los primeros tres segundos tienen que tramar: chisme, pelea o confesión, con letra enorme desde el primer fotograma, y el cuadro es la respuesta. Más ángulos: aniversarios, equipos colombianos grandes, Champions. La jerga, sin exagerar. Modelo: `tools/ganchos_fuertes.py` (`con_voz.py suegra|otra|clasico|aniversario`) y `tools/ano_nuevo.py` (`con_voz.py ano`). Banco de treinta ganchos para el año en el plan de enero.
 - **Equipos:** se pueden nombrar en un chiste sin insultar y sin pauta; nunca escudos, marcas de ropa ni jugadores.
+- **Que se entienda el servicio (Sebastián, 23 dic, noche):** el humor engancha, pero cada historia nueva tiene que contar cómo se hace: «le escribí a CuadroFan, mandé las fotos y me hicieron un cuadro ilustrado». Está listo en `pedido()` de `tools/ganchos_fuertes.py`: chat, fotos, diseño y cuadro.
+- **Créditos de ElevenLabs:** los de cada mes deben cubrir toda la producción de enero y dejar un poco. Van 7.628 de 33.851 (35 videos, con una segunda grabación completa por los acentos). Un video nuevo gasta entre 150 y 300. Grabar una sola toma por voz y no repetir sin necesidad.
+
