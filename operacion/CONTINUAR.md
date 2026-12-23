@@ -39,7 +39,7 @@ El repo es público, así que el material privado y los videos terminados no se 
 
 ## Mercado Libre (22 de diciembre)
 - La aplicación "CuadroFan Gestión" ya está en producción. Todavía no tiene usuarios: falta que la cuenta de vendedor la autorice.
-- Sebastián decidió no cambiar la clave secreta por ahora. Para sacar el permiso corre `tools/ml_permiso.sh` en su computador; dura unas 6 horas.
+- Sebastián decidió no cambiar la clave secreta por ahora. Para sacar el permiso abre `tools/conectar_mercado_libre.html` en su computador (no tiene Terminal); dura unas 6 horas. La primera autorización salió con todos los permisos, incluida publicidad: hay que recortarlos y volver a autorizar.
 - Antes de autorizar: revisar que los permisos no incluyan publicidad, promociones, facturación ni ventas y envíos.
 - La clave y el token nunca van en el chat ni en este repositorio. El token va en Network secrets del entorno `cuadrofan`.
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.

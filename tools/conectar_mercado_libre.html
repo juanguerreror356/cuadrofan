@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.mercadolibre.com; form-action 'none'; base-uri 'none'">
+<title>Conectar CuadroFan con Mercado Libre</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;background:#f3efe8;color:#22282d;margin:0;padding:32px 20px}
+main{max-width:620px;margin:auto}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:32px 0 6px}
+p{margin:0 0 12px}label{display:block;font-weight:600;margin:14px 0 4px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #7b858c;border-radius:6px;background:#fff;color:inherit}
+button,.b{display:inline-block;font:600 17px system-ui,sans-serif;padding:13px 20px;margin-top:16px;border:0;border-radius:6px;background:#22282d;color:#fff;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offset:2px}
+#mal{color:#a11717;font-weight:600;margin-top:16px}#bien{border-top:2px solid #22282d;margin-top:32px;padding-top:8px}code{overflow-wrap:anywhere;font-size:14px}
+</style>
+<main>
+<h1>Conectar CuadroFan con Mercado Libre</h1>
+<p>Lo que escribas aquí va directo a Mercado Libre. Esta página no guarda nada.</p>
+<h2>1. Autoriza</h2>
+<p>Entra con la cuenta principal de vendedor. Al terminar llegas a GitHub: copia la dirección completa de la barra.</p>
+<a class="b" target="_blank" rel="noreferrer" href="https://auth.mercadolibre.com.co/authorization?response_type=code&client_id=7862175718157976&redirect_uri=https://github.com/juanguerreror356/cuadrofan&state=cuadrofan">Autorizar en Mercado Libre</a>
+<h2>2. Saca el permiso</h2>
+<label for="d">Dirección de GitHub</label><input id="d" autocomplete="off" spellcheck="false">
+<label for="c">Client Secret</label><input id="c" type="password" autocomplete="new-password">
+<button id="ir">Sacar el permiso</button>
+<div id="mal" role="alert"></div>
+<div id="bien" hidden>
+<h2>3. Guárdalo en Network secrets</h2>
+<p>Host: <b>api.mercadolibre.com</b><br>Header: <b>Authorization</b></p>
+<button id="copiar">Copiar el valor</button>
+<p style="margin-top:20px">Permisos que quedaron activos:</p><code id="p"></code>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i);let valor='';
+$('ir').onclick=async()=>{
+  $('mal').textContent='';$('bien').hidden=true;valor='';
+  const t=$('d').value.trim(),code=(t.match(/[?&]code=([^&#\s]+)/)||[])[1]||(/^TG-[\w-]+$/.test(t)?t:''),clave=$('c').value.trim();
+  if(!code||!clave){$('mal').textContent=code?'Falta el Client Secret.':'Esa dirección no trae el código. Cópiala completa después de autorizar.';return}
+  $('ir').disabled=true;
+  try{
+    const r=await fetch('https://api.mercadolibre.com/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',client_id:'7862175718157976',client_secret:clave,code,redirect_uri:'https://github.com/juanguerreror356/cuadrofan'})});
+    const j=await r.json();
+    if(!j.access_token)$('mal').textContent=j.error==='invalid_client'?'El Client Secret no coincide. Cópialo otra vez.':j.error==='invalid_grant'?'El código venció o ya se usó. Autoriza de nuevo y pega la dirección nueva.':'Mercado Libre respondió: '+(j.message||j.error||r.status);
+    else{valor='Bearer '+j.access_token;$('p').textContent=j.scope||'Mercado Libre no los informó.';$('c').value=$('d').value='';$('bien').hidden=false;$('copiar').textContent='Copiar el valor';$('copiar').focus()}
+  }catch(e){$('mal').textContent='No pude hablar con Mercado Libre. Revisa el internet e intenta otra vez.'}
+  $('ir').disabled=false;
+};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(valor);$('copiar').textContent='Copiado'}catch(e){$('copiar').textContent='No se pudo copiar; intenta otra vez'}};
+</script></html>
