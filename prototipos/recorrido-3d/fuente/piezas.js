@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import letras from './letras.json';
 
 export const CALIDA = new THREE.Color(1, .74, .46);
-export const lamparas = {pos: [new THREE.Vector3(-9, 0, 0), new THREE.Vector3(0, 0, 0), new THREE.Vector3(9, 0, 0)], k: new THREE.Vector3(0, 0, 0)};
+export const lamparas = {pos: [new THREE.Vector3(-9, 0, 0), new THREE.Vector3(0, 0, 0), new THREE.Vector3(9, 0, 0), new THREE.Vector3(18, 0, 0)], k: new THREE.Vector4(0, 0, 0, 0)};
 const uLam = {uLp: {value: lamparas.pos}, uLk: {value: lamparas.k}};
 
 const carga = async url => { const dentro = globalThis.CF_IMG?.[url]; if (dentro) { const im = new Image(); im.src = dentro; await im.decode(); return im; } const r = await fetch(url); if (!r.ok) throw new Error(url); const b = await r.blob(), im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im; };
@@ -30,9 +30,9 @@ export function conLamparas(m, extra) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, uLam); extra?.(s);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo;').replace('#include <project_vertex>', '#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo; uniform vec3 uLp[3]; uniform vec3 uLk;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo; uniform vec3 uLp[4]; uniform vec4 uLk;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      { vec3 nW=inverseTransformDirection(normal,viewMatrix); float e=0.; for(int i=0;i<3;i++){ vec3 d=uLp[i]-vMundo; float r2=dot(d,d); e+=(i==0?uLk.x:i==1?uLk.y:uLk.z)*(max(dot(nW,d)/sqrt(r2),0.)*.85+.05)/(.25+r2); } totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.80,.58)*e; }`);
+      { vec3 nW=inverseTransformDirection(normal,viewMatrix); float e=0.; for(int i=0;i<4;i++){ vec3 d=uLp[i]-vMundo; float r2=dot(d,d); e+=uLk[i]*(max(dot(nW,d)/sqrt(r2),0.)*.85+.05)/(.25+r2); } totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.80,.58)*e; }`);
   }; m.customProgramCacheKey = () => 'lam' + (extra ? extra.toString().length : ''); return m;
 }
 

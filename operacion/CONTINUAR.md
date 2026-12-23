@@ -15,8 +15,8 @@ Sebastián vio la web publicada "muy colorinchuda y de IA". En la rama ya está 
 Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámara atraviesa la ventanilla (`Alísio`) y dos estilos de video (personajes animados con tarjetas, y tipografía de cine con recortes). El prototipo de portada está en `prototipos/entra-al-cuadro/`, con su propio LEEME. No está publicado en cuadrofan.com. Sebastián lo rechazó ("netamente scrollear, no hay animación", se veía hecho con IA). El segundo, con objetos 3D reales, está en `prototipos/recorrido-3d/`, con LEEME y el pedido de imágenes para ChatGPT. Idea: usarlo solo en la portada y dejar las páginas de Google rápidas y normales.
 
 ## Lo que sigue, en orden
-1. **Google**: enviar `https://cuadrofan.com/sitemap.xml` en Search Console y pedir indexación de portada, mascotas, parejas, regalos y fútbol. Lo hace Sebastián con su cuenta.
-2. **Ganancia por cuadro**: Sebastián dice que ya mandó el dato, pero no aparece en el repo, los archivos ni la conversación. Pedírselo en una línea: marco, impresión, hoja, stickers, empaque y tiempo.
+1. **Google**: el sitemap se envió el 23 de diciembre. Search Console mostró "No se ha podido obtener", pero Cloudflare registró tres lecturas de Google a `/sitemap.xml` ese día, todas con respuesta 200. Revisar a los dos o tres días; no reenviarlo muchas veces. Falta pedir indexación de las páginas principales.
+2. **Ganancia por cuadro**: Sebastián la entregó el 23 de diciembre. Está en el tablero privado, no aquí. Falta confirmar los costos estimados.
 3. **Tres fotos reales** de un cuadro terminado: frente, reverso y kit completo.
 4. **Pedido de prueba** completo por WhatsApp desde un celular.
 5. Enlace de la web en Instagram y TikTok.

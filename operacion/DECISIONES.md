@@ -111,3 +111,4 @@
 ## 23 de diciembre de 2026: recorrido 3D
 - Pedido de Sebastián: sin pantalla de espera, las cuatro categorías a la vista y un solo lápiz que pinta toda la hoja. Los ocho lápices por zonas quedaban a parches y se retiran.
 - Solo en el prototipo privado. No publicado.
+- Corrección de Sebastián el mismo día: las cuatro categorías van solo en la primera pantalla; la galería vuelve a un cuadro a la vez. Se quitan "112 diseños" y las líneas del final ("Prototipo…" y el enlace al catálogo). Queda el aviso "Fotos de ejemplo hechas con IA" junto a las fotos. Sebastián la da por primera versión buena.
