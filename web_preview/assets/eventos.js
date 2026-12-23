@@ -32,13 +32,18 @@
   }
   canal();
 
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest('a'); if (!a) return;
+  addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
     if (h.indexOf('wa.me/') > -1) {
       var ref = (decodeURIComponent(h).match(/(?:ref\. |\()([BH]-[\w-]+)/) || [])[1] || '';
       cfTrack('whatsapp_click', { ref: ref, origen: a.dataset.origen || (a.closest('.card') ? 'tarjeta' : a.closest('.mbar') ? 'barra_movil' : a.id === 'res-wa' ? 'buscador' : a.id === 'studio-whatsapp' ? 'personalizador' : 'general') });
       if (h.indexOf('text=') > -1 && h.indexOf('digo%20web') < 0) a.setAttribute('href', h + encodeURIComponent('\n(Código web: ' + canal() + ')'));
+      // Analytics lee la dirección de los enlaces: mientras dura el clic ve solo el número, no lo que la persona escribió
+      if (id && a.href.indexOf('?') > -1) {
+        var completa = a.getAttribute('href'); a.setAttribute('href', completa.split('?')[0]);
+        addEventListener('click', function () { a.setAttribute('href', completa); }, { once: true });
+      }
     } else if (h.indexOf('#crear') > -1 && h.charAt(0) === '/') cfTrack('customization_start', { desde: 'enlace' });
     else if (h.indexOf('/regalos/buscador/') > -1) cfTrack('buscador_click', {});
   }, true);
