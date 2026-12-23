@@ -44,8 +44,8 @@ def intro(wa):
         <div class="cf-caps">
           <article class="cf-cap is-on" data-cap="0">
             <h1 id="hero-title">Historias que sí puedes enmarcar.</h1>
-            <p class="cf-lead">Tu mascota, tu pareja, tu familia o tu equipo, ilustrados desde tus fotos y enmarcados, con hoja para colorear y stickers.</p>
-            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm. Envío aparte.</p>
+            <p class="cf-lead">Tu mascota, tu pareja, tu familia o tu equipo en una sola ilustración, aunque en las fotos salgan por separado.</p>
+            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm con marco, hoja para colorear y stickers. Envío aparte. Lo ves antes de imprimir.</p>
             <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="#disenos">Ver diseños</a></div>
             <p class="cf-down"><span aria-hidden="true">↓</span> Desliza para conocer el cuadro</p>
           </article>

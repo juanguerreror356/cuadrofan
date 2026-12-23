@@ -230,6 +230,20 @@ document.addEventListener('click', ev => {
 '''
 
 
+def juntar(wa):
+    """«La foto que nunca existió»: tres fotos sueltas al lado del cuadro que las junta."""
+    from urllib.parse import quote
+    f = lambda n, a, w, h: f'<img src="/assets/junta/{n}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+    msg = quote('Hola CuadroFan, quiero juntar en un cuadro a personas o mascotas que salen en fotos separadas.')
+    return f'''<section class="cf-junta" id="juntar" aria-labelledby="cf-junta-t">
+      <div class="cf-junta-txt"><h2 id="cf-junta-t">La foto que nunca existió</h2><p>El perro no se queda quieto. Tu mamá siempre toma la foto. Tu hermano vive lejos. Mándanos una foto de cada uno y los juntamos.</p>
+        <div class="cf-junta-cta"><a class="cf-btn cf-btn-dark" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" target="_blank" rel="noopener">Quiero juntar mis fotos</a><a class="cf-ver-todo" href="/juntar-fotos-en-un-cuadro/">Qué fotos sirven</a></div></div>
+      <div class="cf-junta-arte"><div class="cf-junta-fotos">{f('persona', 'Foto de una mujer con gafas', 784, 484)}{f('perro', 'Foto de un perro salchicha', 386, 484)}{f('gato', 'Foto de un gato naranja', 386, 484)}<p>Tres fotos sueltas</p></div>
+        <div class="cf-junta-cuadro">{f('cuadro', 'Ilustración de la misma mujer leyendo con su perro y su gato', 784, 980)}<p>Un solo cuadro</p></div></div>
+      <small>Ejemplo hecho con inteligencia artificial. No es un pedido entregado.</small>
+    </section>'''
+
+
 # ===================== Portada compacta v2 (21-dic): llamativa y corta =====================
 COLOR_CAT = {'mascotas': '#ff8a1f', 'parejas': '#ff4d7d', 'familia': '#2fd3c8', 'futbol': '#2bd46b'}
 

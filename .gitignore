@@ -17,3 +17,6 @@ web_preview/assets/escenas/
 prototipos/recorrido-3d/cortos/
 prototipos/recorrido-3d/img/t-*.webp
 prototipos/recorrido-3d/img/v-*.webp
+# Fotos de ejemplo de «La foto que nunca existió»: pendientes de aprobación (las arma tools/build_home.py)
+web_preview/assets/junta/
+web_preview/quienes-somos/

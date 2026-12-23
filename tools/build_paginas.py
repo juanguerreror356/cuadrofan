@@ -14,8 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web_preview'
 PROD = '--produccion' in sys.argv
 PEDIDO = not PROD or json.loads((Path(__file__).resolve().parents[1] / 'data/publicacion.json').read_text())['pedido_web']
+QUIENES = not PROD or json.loads((Path(__file__).resolve().parents[1] / 'data/publicacion.json').read_text())['quienes_somos']
 GUIA = not PROD or json.loads((Path(__file__).resolve().parents[1] / 'data/publicacion.json').read_text())['guia_precios']
 LI_GUIA = '<li><a href="/guias/cuanto-cuesta-un-cuadro-personalizado/">Cuánto cuesta</a></li>' if GUIA else ''
+LI_QUIENES = '<li><a href="/quienes-somos/">Quiénes somos</a></li>' if QUIENES else ''
 CAT = json.loads((ROOT / 'data/catalogo.json').read_text(encoding='utf-8'))
 CFG = json.loads((ROOT / 'data/paginas.json').read_text(encoding='utf-8'))
 S = CFG['sitio']
@@ -65,9 +67,9 @@ ORG = {'@type': 'Organization', '@id': S['url'] + '/#org', 'name': S['nombre'], 
        'contactPoint': {'@type': 'ContactPoint', 'telephone': '+' + S['whatsapp'], 'contactType': 'customer service',
                         'availableLanguage': 'es', 'areaServed': 'CO'}}
 
-NAV = [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-futbol/', 'Fútbol'),
-       ('/cuadros-personalizados-mascotas/', 'Mascotas'), ('/cuadros-personalizados-parejas/', 'Parejas'),
-       ('/cuadros-personalizados-familia/', 'Familia'), ('/regalos/', 'Regalos'), ('/como-funciona/', 'Cómo funciona')]
+NAV = [('/catalogo/', 'Catálogo'), ('/cuadros-personalizados-mascotas/', 'Mascotas'),
+       ('/cuadros-personalizados-parejas/', 'Parejas'), ('/cuadros-personalizados-familia/', 'Familia'),
+       ('/cuadros-personalizados-futbol/', 'Fútbol'), ('/regalos/', 'Regalos'), ('/como-funciona/', 'Cómo funciona')]
 
 
 # La pared es neutra y el cuadro se muestra dentro de un cuarto, a tamaño creíble (tools/escenas.py).
@@ -168,7 +170,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
 <p><a href="{WA_GENERAL}">WhatsApp</a> · <a href="{S['redes'][0]}" rel="me">Instagram</a> · <a href="{S['redes'][1]}" rel="me">TikTok</a></p>
 <p>Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
 <div><h3>Colecciones</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:6])}</ul></div>
-<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>{LI_GUIA}<li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
+<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>{LI_GUIA}<li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li>{LI_QUIENES}<li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 </div></footer>
 <div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{wa_barra}">Pedir por WhatsApp</a></div>
 <script src="/assets/filtros.js" defer></script>
@@ -444,7 +446,7 @@ def patch_home(links_equipos, links_ocasiones):
 FAQ = [
     ('¿Dónde comprar un cuadro personalizado en Colombia?', f'En CuadroFan ilustramos tus fotos y enviamos desde {S["ciudad"]} a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan {PRECIO} COP, más el envío. Se pide por WhatsApp al +57 302 357 1724.'),
     ('¿Pueden juntar personas de fotos diferentes?', 'Sí. Mándanos una foto clara de cada persona o mascota, aunque sean de días o años distintos, y las reunimos en una sola ilustración.'),
-    ('¿Qué incluye mi CuadroFan?', 'Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño: 1 cuadro, 3 regalos.'),
+    ('¿Qué incluye mi CuadroFan?', 'Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño: un cuadro y dos regalos.'),
     ('¿Cuánto cuesta?', f'{PRECIO} COP más el envío, que depende de tu ciudad y te confirmamos por WhatsApp antes de pagar.'),
     ('¿Cuánto se demora?', 'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad.'),
     ('¿Cómo pago?', 'Por WhatsApp con Nequi, Daviplata o transferencia bancaria, cuando apruebes tu propuesta.'),
@@ -452,6 +454,7 @@ FAQ = [
     ('¿Puedo ver el diseño antes de imprimir?', 'Sí. Te enviamos la propuesta por WhatsApp y puedes pedir hasta 2 ajustes sin costo.'),
     ('¿Y si llega roto?', 'Avísanos en las primeras 48 horas con fotos del cuadro y del empaque, y te enviamos uno nuevo sin costo.'),
     ('¿Qué fotos necesitan?', 'Fotos claras y bien iluminadas de cada persona o mascota, con la cara visible. Si quieres un equipo, una ocasión o una frase, cuéntanos.'),
+    ('¿Usan inteligencia artificial?', 'Sí. La usamos para ilustrar a partir de tus fotos. Nosotros escogemos y corregimos el resultado, y tú lo apruebas antes de que se imprima.'),
     ('¿Qué pasa con mis fotos?', 'Las usamos solo para crear tu cuadro, no las publicamos sin tu permiso y las borramos 30 días después de la entrega.'),
     ('¿Hacen cuadros de cualquier equipo?', 'Sí, ilustramos al hincha con el equipo de su preferencia. Es una ilustración personalizada no oficial, sin afiliación con los clubes.'),
     ('¿Las imágenes de la web son fotos reales?', 'Los mockups son simulaciones digitales del cuadro terminado y las ilustraciones son ejemplos de estilo, no fotos de clientes.'),
@@ -499,6 +502,20 @@ INFO = [
     ('/envios-y-condiciones/', 'Envíos y condiciones | CuadroFan',
      'Envíos desde Bogotá a todo Colombia, despacho en menos de 24 h, hasta 2 ajustes, reposición si llega dañado y privacidad de tus fotos.', 'Envíos y condiciones', ENVIOS_HTML),
 ]
+
+# Historia contada por los fundadores (23-dic-2026). No nombra a quienes recibieron cuadros: falta su permiso.
+QUIENES_HTML = (hero('Quiénes somos', 'Somos Juan y Sofi', 'Hacemos cuadros con las fotos que ya tienes en el celular. Somos dos, en Bogotá, y estamos empezando.', 'Hola Juan y Sofi, quiero un cuadro.') +
+    '<section class="blk prose"><h2>Empezó con unos regalos</h2>'
+    '<p>Juan lleva años jugando con la inteligencia artificial para hacer imágenes. Un día empezó a enmarcarlas y a regalarlas. La gente se emocionaba y nos preguntaba cómo hacer uno para alguien más.</p>'
+    '<p>De eso nos enamoramos. Una foto en el celular se pierde entre miles. La misma historia en un cuadro se queda en la mesa de noche.</p>'
+    '<h2>Qué hacemos nosotros y qué hace la inteligencia artificial</h2>'
+    '<p>La inteligencia artificial nos ayuda a ilustrar. Nosotros escogemos, corregimos, imprimimos y armamos el cuadro. Tú decides si se parece: no imprimimos nada que no hayas aprobado.</p>'
+    '<h2>Somos una marca nueva</h2>'
+    '<p>Por eso todavía no ves opiniones de clientes en esta página. Cuando las haya, serán de personas reales y con su permiso. Mientras tanto, esto es lo que te damos:</p>'
+    '<ul><li>Ves tu ilustración antes de pagar.</li><li>Puedes pedir hasta 2 ajustes sin costo.</li><li>Si el cuadro llega dañado, te enviamos otro.</li><li>Nos escribes a nosotros, no a un robot.</li></ul></section>' +
+    '<section><h2>Tres historias para empezar</h2>' + galeria([next(i for i in ITEMS if i['id'] == k) for k in ('H-gato-velero', 'H-pareja-brindis', 'H-mama-grado')]) + '</section>')
+if QUIENES:
+    INFO.insert(0, ('/quienes-somos/', 'Quiénes somos: Juan y Sofi | CuadroFan', 'Juan y Sofi hacen cuadros personalizados en Bogotá a partir de tus fotos. Conoce cómo empezó CuadroFan y qué parte hacen ellos.', 'Quiénes somos', QUIENES_HTML))
 
 if __name__ == '__main__':
     main()

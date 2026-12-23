@@ -162,3 +162,14 @@ main :is(.button,.cf-btn,.cf-b,.category-tabs button,.transformation-tabs button
 .cf-intro h1{max-width:8.4em}
 .cf-explora{background:var(--yeso)!important}.cf-explora a{color:var(--gris-t)!important}.cf-explora h2{color:var(--ink)!important}.cf-explora a:hover{color:var(--ink)!important}
 @media(max-width:759px){.cf-casa{width:150%;max-width:none;right:-19%;-webkit-mask-image:linear-gradient(#0000,#000 22%);mask-image:linear-gradient(#0000,#000 22%)}}
+/* La foto que nunca existió */
+.cf-junta{background:var(--yeso);color:var(--ink);padding:88px var(--page);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px 7%;align-items:center}
+.cf-junta h2{font-size:clamp(32px,4.2vw,56px);margin:0 0 18px}.cf-junta-txt p{font-size:18px;line-height:1.55;color:#45413b;max-width:36ch;margin:0 0 26px}
+.cf-junta-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}.cf-junta-cta .cf-btn-dark{background:var(--ink);color:#fff}.cf-junta-cta .cf-ver-todo{font-size:16px;padding:12px 0}
+.cf-junta-arte{display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center}.cf-junta img{display:block;width:100%;height:auto}
+.cf-junta-fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cf-junta-fotos img:first-child{grid-column:1/-1}.cf-junta-fotos p{grid-column:1/-1}
+.cf-junta-arte p{margin:14px 0 0;font-size:16px;font-weight:700}
+.cf-junta-cuadro img{border:clamp(12px,1.5vw,20px) solid #fbfaf7;box-shadow:0 0 0 1px #d3cec5,0 18px 34px #3b342a38}
+.cf-junta small{grid-column:1/-1;font-size:14px;color:var(--gris-t)}
+@media(max-width:800px){.cf-junta{grid-template-columns:1fr;padding-block:56px;gap:30px}.cf-junta-arte{gap:16px}.cf-junta-arte p{font-size:15px}}
+@media(min-width:801px){.cf-intro .cf-meta{max-width:42ch}}

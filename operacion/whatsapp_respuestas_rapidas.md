@@ -5,7 +5,7 @@ Configúralas en WhatsApp Business → Herramientas para la empresa → Respuest
 ¡Hola! 💜 Gracias por escribirle a CuadroFan, *historias que sí puedes enmarcar.* Cuéntame: ¿para quién es el cuadro y qué historia quieres contar? Si viste un diseño en la web, mándame su código (ej. B-CF-034).
 
 **(/incluye) Qué incluye y precio**
-Tu CuadroFan trae *1 cuadro, 3 regalos*: cuadro de 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers del mismo diseño. Vale *$79.000*; el envío depende de tu ciudad. ¿A qué ciudad lo enviamos?
+Tu CuadroFan trae *un cuadro y dos regalos*: el cuadro de 20 × 25 cm con marco blanco y vidrio, una hoja para colorear y stickers del mismo diseño. Vale *$79.000*; el envío depende de tu ciudad. ¿A qué ciudad lo enviamos?
 
 **(/fotos) Pedir fotos**
 ¡Perfecto! Envíame por aquí:

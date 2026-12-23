@@ -71,6 +71,19 @@ def catalogo_prototipo():
     return out
 
 
+CONF = json.loads((ROOT / 'data/publicacion.json').read_text(encoding='utf-8'))
+
+
+def fotos_juntar():
+    """Tres fotos sueltas y su ilustración, desde el ejemplo del recorrido 3D (pendiente de aprobación)."""
+    from PIL import Image
+    D = WEB / 'assets/junta'; D.mkdir(exist_ok=True); O = ROOT / 'prototipos/recorrido-3d/img'
+    im = Image.open(O / 't-fotos.webp').convert('RGB')
+    for n, c in (('persona', (0, 0, 784, 484)), ('perro', (0, 496, 386, 980)), ('gato', (398, 496, 784, 980))):
+        im.crop(c).save(D / f'{n}.webp', quality=84, method=6)
+    Image.open(O / 't-cuadro.webp').convert('RGB').save(D / 'cuadro.webp', quality=86, method=6)
+
+
 def main():
     for sub in ('css', 'js', 'fonts'):
         shutil.rmtree(WEB / sub, ignore_errors=True)
@@ -174,7 +187,7 @@ def main():
               ('Por equipo', [(f"/cuadros-personalizados-futbol/{t['slug']}/", t['equipo']) for t in equipos] + [('/cuadros-personalizados-futbol/todos-los-equipos/', 'Todos los equipos')]),
               ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']] + [(f"/{s['slug']}/", s['nav']) for s in SEO['situaciones']]),
               ('Por raza', [(f"/cuadros-personalizados-mascotas/{r['slug']}/", r['nombre'][0].upper() + r['nombre'][1:]) for r in SEO['razas']]),
-              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'),
+              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), *([('/quienes-somos/', 'Quiénes somos')] if CONF['quienes_somos'] or not PROD else []), ('/como-funciona/', 'Cómo funciona'),
                          ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones'), ('/privacidad/', 'Fotos y privacidad')])]
     import home_secciones as HS
     ga4 = json.loads((Path(__file__).resolve().parent.parent / 'data/medicion.json').read_text(encoding='utf-8'))['ga4']
@@ -211,6 +224,8 @@ def main():
     h, k = re.subn(r'<section class="finish section-pad" id="crear">.*?</section>\s*', HS.pasos(S['whatsapp']), h, count=1, flags=re.S); assert k == 1
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
                   '<script type="module" src="js/cuadrofan-studio.js"></script>\n  <script type="module" src="js/cuadrofan-portada.js"></script>', 1)
+    if CONF['ejemplo_juntar'] or not PROD:
+        fotos_juntar(); h, k = re.subn(r'(<section class="collection section-pad")', lambda m: HS.juntar(S['whatsapp']) + '\n\n    ' + m[1], h, count=1); assert k == 1
     # intro por capítulos (modelo 16-nov) en lugar del hero estático
     import home_intro as HI
     h, k = re.subn(r'<section class="hero" id="inicio".*?</section>\s*', HI.intro(S['whatsapp']) + '\n    ', h, count=1, flags=re.S); assert k == 1

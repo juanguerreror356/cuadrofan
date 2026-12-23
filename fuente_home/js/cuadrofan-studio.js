@@ -232,7 +232,7 @@ async function start() {
     const responses = await Promise.all([fetch('data/catalogo.json'),fetch('data/publicaciones.json')]);
     if(responses.some(response => !response.ok)) throw new Error('No se pudo cargar el catálogo.');
     [catalog,listings] = await Promise.all(responses.map(response => response.json()));
-    const first = ['globo-golden','pareja-brindis','mama-grado','hincha-millos','gato-submarino','picnic-monserrate'];
+    const first = ['H-globo-golden','H-gato-submarino','H-pareja-brindis','H-yorkie-bici','H-papa-hijo-cumple','H-hincha-millos','H-picnic-monserrate','H-hincha-nacional'];
     catalog.sort((a,b) => {const ai = first.indexOf(a.id), bi = first.indexOf(b.id); return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);});
     if(saved && typeof saved === 'object') {
       if(categories[saved.category]) state.category = saved.category;
