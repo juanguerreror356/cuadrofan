@@ -20,10 +20,10 @@ Q = {
 }
 
 
-def bloque(cat, precio):
+def bloque(cat, precio, guia=True):
     comun = ('¿Cuánto cuesta y qué incluye?', f'Cuesta {precio} e incluye el cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers. El envío se paga aparte, según tu ciudad.', ('/guias/cuanto-cuesta-un-cuadro-personalizado/', 'Cuánto cuesta un cuadro personalizado en Colombia'))
     return '<section class="blk prose"><h2>Preguntas antes de pedir</h2>' + ''.join(
-        f'<h3>{x(q[0])}</h3><p>{x(q[1])}' + (f' <a href="{q[2][0]}">{x(q[2][1])}</a>.' if len(q) > 2 else '') + '</p>' for q in [comun, *Q[cat]]) + '</section>'
+        f'<h3>{x(q[0])}</h3><p>{x(q[1])}' + (f' <a href="{q[2][0]}">{x(q[2][1])}</a>.' if len(q) > 2 and (guia or '/cuanto-cuesta' not in q[2][0]) else '') + '</p>' for q in [comun, *Q[cat]]) + '</section>'
 
 
 def guia_precio(B, paginas):

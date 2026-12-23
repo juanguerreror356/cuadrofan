@@ -13,6 +13,8 @@ from datetime import date
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web_preview'
 PROD = '--produccion' in sys.argv
+GUIA = not PROD or json.loads((Path(__file__).resolve().parents[1] / 'data/publicacion.json').read_text())['guia_precios']
+LI_GUIA = '<li><a href="/guias/cuanto-cuesta-un-cuadro-personalizado/">Cuánto cuesta</a></li>' if GUIA else ''
 CAT = json.loads((ROOT / 'data/catalogo.json').read_text(encoding='utf-8'))
 CFG = json.loads((ROOT / 'data/paginas.json').read_text(encoding='utf-8'))
 S = CFG['sitio']
@@ -165,7 +167,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
 <p><a href="{WA_GENERAL}">WhatsApp</a> · <a href="{S['redes'][0]}" rel="me">Instagram</a> · <a href="{S['redes'][1]}" rel="me">TikTok</a></p>
 <p>Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
 <div><h3>Colecciones</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:6])}</ul></div>
-<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/guias/cuanto-cuesta-un-cuadro-personalizado/">Cuánto cuesta</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
+<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>{LI_GUIA}<li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 </div></footer>
 <div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{wa_barra}">Pedir por WhatsApp</a></div>
 <script src="/assets/filtros.js" defer></script>
@@ -250,14 +252,15 @@ def main():
     links_ocasiones = [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]
 
     futbol_paginas.generar(sys.modules[__name__], paginas, links_ocasiones)
-    respuestas.guia_precio(sys.modules[__name__], paginas)
+    if GUIA: respuestas.guia_precio(sys.modules[__name__], paginas)
+    else: (WEB / 'guias/cuanto-cuesta-un-cuadro-personalizado/index.html').unlink(missing_ok=True)
     for c in CFG['categorias']:
         if c['categoria'] == 'futbol':
             continue  # la construye futbol_paginas.py
         items = [i for i in ITEMS if i['categoria'] == c['categoria']]
         path = f"/{c['slug']}/"
         cuerpo = hero('Regalos personalizados · Colombia', c['h1'], c['intro'], f"Hola CuadroFan, quiero un cuadro de {c['nav'].lower()}.")
-        cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS + respuestas.bloque(c['categoria'], PRECIO)
+        cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS + respuestas.bloque(c['categoria'], PRECIO, GUIA)
         if c['categoria'] == 'mascotas':
             cuerpo += enlaces('Por raza', l_razas)
         cuerpo += enlaces('Situaciones especiales', l_sit)
@@ -420,7 +423,7 @@ def patch_home(links_equipos, links_ocasiones):
             f'<meta property="og:image" content="{S["url"]}{S["logo"]}">\n')
     h = h.replace('<meta name="theme-color"', '<!--cf-meta-->' + meta + '<!--/cf-meta-->\n<meta name="theme-color"', 1)
     grupos = [('Colecciones', [(a, b) for a, b in NAV[:5]]), ('Por equipo', links_equipos), ('Por ocasión', links_ocasiones),
-              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'), ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/guias/cuanto-cuesta-un-cuadro-personalizado/', 'Cuánto cuesta'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
+              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'), ('/preguntas-frecuentes/', 'Preguntas frecuentes'), *([('/guias/cuanto-cuesta-un-cuadro-personalizado/', 'Cuánto cuesta')] if GUIA else []), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
     css = ('<style>.cf-explora{background:#0b1020;color:#aeb9d0;padding:28px 0 110px;font:14px/1.6 Inter,system-ui,sans-serif;border-top:1px solid #2a3657}'
            '.cf-explora .in{width:min(1180px,100% - 32px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}'
            '.cf-explora h2{color:#fff;font-size:14px;margin:0 0 6px}.cf-explora a{color:#dce6f5;text-decoration:none;display:block;padding:3px 0}'
