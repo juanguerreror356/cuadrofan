@@ -16,8 +16,8 @@ button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offs
 <h1>Conectar CuadroFan con Mercado Libre</h1>
 <p>Lo que escribas aquí va directo a Mercado Libre. Esta página no guarda nada.</p>
 <h2>1. Autoriza</h2>
-<p>Entra con la cuenta principal de vendedor. Al terminar llegas a GitHub: copia la dirección completa de la barra.</p>
-<a class="b" target="_blank" rel="noreferrer" href="https://auth.mercadolibre.com.co/authorization?response_type=code&client_id=7862175718157976&redirect_uri=https://github.com/juanguerreror356/cuadrofan&state=cuadrofan">Autorizar en Mercado Libre</a>
+<p>Entra con la cuenta principal de la tienda, sin importar con qué correo la abriste. Pide permiso de <b>solo lectura</b>. Al terminar llegas a GitHub: copia la dirección completa de la barra.</p>
+<a class="b" target="_blank" rel="noreferrer" href="https://auth.mercadolibre.com.co/authorization?response_type=code&client_id=7862175718157976&redirect_uri=https://github.com/juanguerreror356/cuadrofan&state=cuadrofan&scope=read">Autorizar en Mercado Libre</a>
 <h2>2. Saca el permiso</h2>
 <label for="d">Dirección de GitHub</label><input id="d" autocomplete="off" spellcheck="false">
 <label for="c">Client Secret</label><input id="c" type="password" autocomplete="new-password">
@@ -41,7 +41,7 @@ $('ir').onclick=async()=>{
     const r=await fetch('https://api.mercadolibre.com/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',client_id:'7862175718157976',client_secret:clave,code,redirect_uri:'https://github.com/juanguerreror356/cuadrofan'})});
     const j=await r.json();
     if(!j.access_token)$('mal').textContent=j.error==='invalid_client'?'El Client Secret no coincide. Cópialo otra vez.':j.error==='invalid_grant'?'El código venció o ya se usó. Autoriza de nuevo y pega la dirección nueva.':'Mercado Libre respondió: '+(j.message||j.error||r.status);
-    else{valor='Bearer '+j.access_token;$('p').textContent=j.scope||'Mercado Libre no los informó.';$('c').value=$('d').value='';$('bien').hidden=false;$('copiar').textContent='Copiar el valor';$('copiar').focus()}
+    else{valor='Bearer '+j.access_token;$('p').textContent=(j.scope||'Mercado Libre no los informó.')+(/write/.test(j.scope||'')?' · Ojo: quedó con permiso de escritura. No lo guardes y avísale a Claude.':'');$('c').value=$('d').value='';$('bien').hidden=false;$('copiar').textContent='Copiar el valor';$('copiar').focus()}
   }catch(e){$('mal').textContent='No pude hablar con Mercado Libre. Revisa el internet e intenta otra vez.'}
   $('ir').disabled=false;
 };

@@ -60,8 +60,14 @@ El repo es público, así que el material privado y los videos terminados no se 
 - La aplicación "CuadroFan Gestión" ya está en producción. Todavía no tiene usuarios: falta que la cuenta de vendedor la autorice.
 - Sebastián decidió no cambiar la clave secreta por ahora. Para sacar el permiso abre `tools/conectar_mercado_libre.html` en su computador (no tiene Terminal); dura unas 6 horas. La primera autorización salió con todos los permisos, incluida publicidad: hay que recortarlos y volver a autorizar.
 - Antes de autorizar: revisar que los permisos no incluyan publicidad, promociones, facturación ni ventas y envíos.
+- 23 dic: el conector "MercadoLibre" de Claude ya está en la sesión, pero **solo consulta la documentación para desarrolladores**; no ve la tienda. Para la tienda sigue siendo necesaria la aplicación propia. Da igual el correo de la cuenta de Claude: manda la cuenta con la que se inicia sesión al autorizar.
+- `tools/conectar_mercado_libre.html` ahora pide `scope=read` (solo lectura), según la guía oficial de autorización. Falta probarlo con la cuenta real.
 - La clave y el token nunca van en el chat ni en este repositorio. El token va en Network secrets del entorno `cuadrofan`.
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
 
 ## Recorrido 3D
 - A Sebastián le encantó el boceto. Sigue privado; las 8 imágenes de ChatGPT ya están montadas como cuatro mundos y el 23 de diciembre entraron los escenarios nuevos, las fotos que se juntan y los cortos en marcos; faltan las fotos reales de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.
+
+## ElevenLabs (23 de diciembre)
+- Conectado y con voces en español colombiano. Plan gratis: 10.000 créditos al mes, sin uso. **El plan gratis no permite uso comercial**, ni siquiera pagando después: lo que se vaya a publicar se genera de nuevo con plan pago. Este conector no hace imagen, video ni música.
+- No generar audio sin el sí de Sebastián.
