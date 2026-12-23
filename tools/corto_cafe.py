@@ -166,6 +166,19 @@ def s1(c, t):          # 0–3,75 gancho
     rotulo(c, T('Llevan *52 años*|casados'), t - (1.85 if VOZ else 2.15), 330, 80)
 
 
+def s1b(c, t):         # otro comienzo: se arregla para una desconocida
+    if t < 2.0:
+        z = 1.2 + .05 * t; c.save(); camara(c, 540, 1080, z); c.drawImage(cocina('tarde'), -FX, -FY); reloj(c, 862, 598, 80, G['real'], 5, 0); q = sm(t, .55, .95); a = 6 * math.sin(t * 20) * (t < .55)
+        m = dict(corbatin=1, sombrero=1 if t > .75 else 0, boca='sonrie', gira=(.1 * math.sin(t * 3), -.05), mira=(.2 * math.sin(t * 2), 0), ceja=8, ladea=3 * math.sin(t * 4), respira=resp(t), ojo=parpadeo(t, 2.7, 1.1), mano_i=(mez(-40, -170, q) + a, mez(-330, -560, q), 20), mano_d=(206, -330, 20))
+        c.save(); c.translate(540, 1720); c.scale(1.2, 1.2); persona(c, m, 'abuelo', fase='cuerpo'); c.restore(); c.save(); c.translate(540, 1720); c.scale(1.2, 1.2); persona(c, m, 'abuelo', fase='brazos'); c.restore(); girasol(c, 846, 1010, 1.35, 6 + 3 * math.sin(t * 5), 190); mesa(c); c.restore(); luz(c, False, t); vineta(c, 90); rotulo(c, T('Se arregla para|*una desconocida*'), t + .4, 330, 80)
+    else:
+        v = t - 2.0; cam = (SHE[0] - 14, 1118, 1.5 + .05 * v); h = dict(boca='recta', ojo=.6 if v > .5 else .95, gira=(-.5 * (v < .5), .05), mira=(-.8 * (v < .5), 0), ceja=-3 + 12 * sm(v, .5, .7), respira=resp(t), mano_d=(96, -44)); duo(c, G['real'], {}, h, cam=cam, sin_el=True, tm=False); rotulo(c, T('Llevan *52 años*|casados'), v - .05, 330, 80)
+def s1c(c, t):         # otro comienzo: le va a preguntar si es soltera
+    if t < 2.0:
+        cam = (HE[0] + 40, 1120, 1.5 + .05 * t); m = dict(corbatin=1, boca='sonrie' if t < 1.2 else 'o', gira=(.6 * sm(t, .3, .6), 0), mira=(.8 * sm(t, .3, .6), 0), ceja=8 + 6 * sm(t, 1.1, 1.3), ceja_inc=2, ladea=6 * math.sin(t * 3), hombros=10 * sm(t, 1.1, 1.3), respira=resp(t * 1.6), ojo=parpadeo(t, 1.3, .6), mano_i=(-20 + 8 * math.sin(t * 16), -330, 20), mano_d=(96, -44))
+        duo(c, G['real'], m, {}, cam=cam); rotulo(c, T('Hoy le pregunta|*si es soltera*'), t + .4, 330, 80); [corazon(c, 640 + 70 * math.sin(i * 2 + t), 900 - ((t * 260 + i * 120) % 380), 20 + 6 * i, 10 * math.sin(t * 4 + i), 220) for i in range(3)]
+    else:
+        v = t - 2.0; cam = (SHE[0] - 14, 1118, 1.5 + .05 * v); h = dict(boca='recta', ojo=.5 if v > .4 else .8, gira=(0, .05), mira=(0, 0), ceja=-3 + 12 * sm(v, .4, .6), respira=resp(t), mano_i=(-214, -392, -8, 'anillo', .66)); duo(c, G['real'], {}, h, cam=cam, sin_el=True, tm=False); rotulo(c, T('Es *su esposa*'), v - .05, 350, 96); chispas(c, t, 540 + (SHE[0] - 214 * ES - cam[0]) * cam[2], 960 + (1650 - 430 * ES - cam[1]) * cam[2], 6, 60)
 def s2(c, t):          # 3,75–16,875 cada tarde la conquista de nuevo
     if t < 3.75:
         m = dict(boca='media', habla=hab(t, (.35, .9)), gira=(.6, 0), mira=(.75, 0), ceja=6 + 14 * sm(t, .9, 1.1) * (1 - sm(t, 1.6, 1.8)), ladea=kf(t, [(0, 0), (.5, 7), (3, 5)]), cab=(kf(t, [(0, 0), (.5, 22), (2, 16)]), 0), respira=resp(t), ojo=parpadeo(t, 2.4, .2), mano_d=(kf(t, [(0, 96), (.45, 178)]), -52))
@@ -298,6 +311,8 @@ def s8(c, t):          # 54,375–59 cierre
 
 
 ESC = [(0, 3.75, s1), (3.75, 16.875, s2), (16.875, 24.375, s3), (24.375, 31.875, s4), (31.875, 39.375, s5), (39.375, 50.625, s6), (50.625, 54.375, s7), (54.375, 99, s8)]
+GAN = sys.argv[sys.argv.index('--gancho') + 1] if '--gancho' in sys.argv else 'A'
+if GAN != 'A': ESC[0] = (0, 3.75, dict(B=s1b, C=s1c)[GAN])
 def cuadro(t):
     G['real'] = G['t'] = t
     if VOZ: t = G['t'] = voces_cafe.historia(t)
@@ -323,7 +338,7 @@ if __name__ == '__main__':
             for k, a in enumerate(p.imap(_mini, ts)): h.paste(a, (k % col * 300, k // col * 533))
         h.save(sys.argv[i + 2]); sys.exit()
     import banda_cafe
-    d = R / ('videos/salida/corto_cafe' + '_voz' * VOZ); d.mkdir(parents=True, exist_ok=True); b, m_ = d / 'banda_sonora.wav', d / 'master.wav'; banda_cafe.hacer(b, DUR, *((LIN, voces_cafe.real) if VOZ else ()))
+    d = R / ('videos/salida/corto_cafe' + '_voz' * VOZ + ('_' + GAN) * (GAN != 'A')); d.mkdir(parents=True, exist_ok=True); b, m_ = d / 'banda_sonora.wav', d / 'master.wav'; banda_cafe.hacer(b, DUR, *((LIN, voces_cafe.real) if VOZ else ()), **(dict(gancho=False) if GAN != 'A' else {}))
     for k in range(3):   # máster: -14 LUFS, pico real ≤ -1,5 dB
         x = subprocess.run(['ffmpeg', '-nostats', '-i', str(m_ if k else b), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; g = (g if k else 0) - 14 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', x)[-1])
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(b), '-af', f'volume={g:.2f}dB,aresample=176400,alimiter=limit=0.80:attack=3:release=60:level=false,aresample=44100', str(m_)], check=True)

@@ -41,6 +41,7 @@ VOZ = {
 
 def linea(F):
     """tiempos de cada frase en su tramo: inicio, fin, palabras y duración total"""
+    if not isinstance(F, list): return {}, {}, [], round(F * FPS) / FPS      # comienzo sin voz: solo su duración
     T, FIN, PAL, t = {}, {}, [], INI
     for k, a, b, g, w in F:
         T[k], FIN[k] = t, t + (b - a) / RIT; PAL.append((k, [(x.rsplit(' ', 1)[0], t + max(0, float(x.rsplit(' ', 1)[1]) - a) / RIT) for x in w.split('|')])); t = FIN[k] + g
@@ -92,7 +93,7 @@ def oferta(c, t, y0=1290, nota='Ilustraciones de ejemplo'):
     letra(c, 'Cuadro + hoja para colorear + stickers', 540, y0, 34, (255, 236, 180), 700)
     en(c, 540, y0 + 90, u, lambda: (caja(c, -330, -58, 330, 58, 58, rell(AMA), 8, TINTA), letra(c, '$79.000 + envío', 0, 19, 54, TINTA, 900))); pildora(c, y0 + 220, u * (1 + .02 * math.sin(t * 7))); letra(c, nota, 540, y0 + 318, 26, (250, 240, 255), 600)
 def hoja(k): return CACHE.setdefault('h_' + k, skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-kit-art-{k}.webp').convert('RGBA')), colorType=RGBA))
-def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Ilustraciones de ejemplo'):
+def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Ilustraciones de ejemplo', hojas=None):
     """Cierre: referencias reales del catálogo y las dos hojas que vienen con el cuadro."""
     letra(c, titulo, 540, 340, 62, BLA, 900, (TINTA, 20), 980)
     for i, k in enumerate(otros):
@@ -102,7 +103,7 @@ def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Il
     for i, (h, x, s, g) in enumerate((('stickers', 292, 'stickers', -5), ('colorear', 788, 'para colorear', 5))):
         v = t - .45 - .3 * i; u = back(pr(v, 0, .25), 1.7)
         if v <= 0: continue
-        en(c, x, 1010, u, lambda: (caja(c, -178, -178, 178, 178, 12, rell(BLA), 6, (120, 96, 90)), c.drawImageRect(hoja(f'{base}-{h}'), skia.Rect.MakeLTRB(-164, -164, 164, 164), SAM)), g + 1.5 * math.sin(t * 2.4 + i))
+        en(c, x, 1010, u, lambda: (caja(c, -178, -178, 178, 178, 12, rell(BLA), 6, (120, 96, 90)), c.drawImageRect(hoja(f'{hojas or base}-{h}'), skia.Rect.MakeLTRB(-164, -164, 164, 164), SAM)), g + 1.5 * math.sin(t * 2.4 + i))
         en(c, x, 1206, u, lambda: (caja(c, -186, -38, 186, 38, 38, rell(AMA), 6, TINTA), letra(c, s, 0, 14, 40, TINTA, 900, maxw=320)))
     oferta(c, 9 + t, nota=nota)
 def pildora(c, y, u=1): en(c, 540, y, u, lambda: (caja(c, -400, -56, 400, 56, 56, degr((0, -56), (0, 56), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Pídelo en cuadrofan.com', 0, 14, 42, BLA, 800)))
@@ -348,7 +349,19 @@ def m4(c, t, T):
         x = sm(v, 1.8, 2.05); en(c, 540 + 1100 * x, 900, 1.5 - .5 * e, f, -5 + 20 * x) if x < 1 else None
 
 
-HIST = {'acusado': dict(op=dict(A=a_A, B=a_B, C=a_C), esc=[('crema', a1), ('testigo', a2), ('fiscal', a3), ('entonces', a4), ('caso', a5), ('once', a6), ('cuadro', a7), ('gato', a8)], arriba=('manda',), sin=()),
+def a_D(c, t, T):
+    """cámara de seguridad: lo pillan en la mitad de la torta (sin voz)"""
+    k = 1.35; g = t > k; z = 1.0 + (.34 * sm(t, k + .1, k + .5)); c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Matrix([.16, .34, .08, 0, .01, .30, .74, .16, 0, .05, .18, .40, .12, 0, .03, 0, 0, 0, 1, 0]))); c.save(); camara(c, 540, mez(1040, 985, sm(t, k, k + .5)), z); fondo(c)
+    b = abs(math.sin(t * 13)) * (not g); m = dict(respira=resp(t), mira=(-.7 * (not g), .5 * (not g)), gira=(-.5 * (not g), .3 * b), cab=(-26 * (not g), 34 * b), ojo=1, boca=.5 * b, oreja=8 * b, cola=30 * math.sin(t * 20) * (not g)); en(c, 650, 1590, 1.95, lambda: (teckel(c, m), crema(c, m))); caja(c, -300, 1400, 1400, 2300, 0, degr((0, 1400), (0, 1800), [(222, 148, 92), (150, 86, 54)]), 9, (70, 32, 26)); en(c, 300, 1424, 1.05, lambda: torta(c, t, t > .45)); [huella(c, 640 + i * 92, 1500 + (i % 2) * 60, 1.2, 80, BLA) for i in range(4)]
+    if g: en_cabeza(c, m, lambda d: [elipse(c, l * 44, -14, 30, 30, blur(rell(BLA, 200), 9)) for l in (-1, 1)])
+    c.restore(); c.restore()
+    for y in range(int(-(t * 60) % 12), H, 12): c.drawRect(skia.Rect.MakeXYWH(0, y, W, 4), rell((0, 20, 8), 60))
+    vineta(c, 190); f = fte(44, 800); c.drawString('CÁMARA 2', 80, 330, f, rell(BLA)); c.drawString('3:14 a. m.', 80, 390, f, rell(BLA)); elipse(c, 850, 316, 15, 15, ROJ) if t % .8 < .5 else None; c.drawString('REC', 880, 332, f, rell(BLA))
+    for x, y, a, b_ in ((70, 440, 1, 1), (1010, 440, -1, 1), (70, 1620, 1, -1), (1010, 1620, -1, -1)): q = skia.Path(); q.moveTo(x + a * 90, y); q.lineTo(x, y); q.lineTo(x, y + b_ * 90); c.drawPath(q, trazo(8, BLA, 220))
+    if g: en(c, 540, 500, back((t - k - .15) / .2, 1.8) if t > k + .15 else .01, lambda: letra(c, 'Lo pillaron.', 0, 0, 116, AMA, 900, (TINTA, 30)))
+    flash(c, t - k, .14)
+VOZ['acusado']['op']['D'] = 2.7
+HIST = {'acusado': dict(op=dict(A=a_A, B=a_B, C=a_C, D=a_D), esc=[('crema', a1), ('testigo', a2), ('fiscal', a3), ('entonces', a4), ('caso', a5), ('once', a6), ('cuadro', a7), ('gato', a8)], arriba=('manda',), sin=()),
         'mama': dict(op=dict(A=m_A, B=m_B, C=m_C), esc=[('cumple', m1), ('dicem', m2), ('juntamos', m3), ('mandanos', m4)], arriba=('mandanos', 'encuentres', 'cedula'), sin=('junten',))}
 def tramo(h, p): return linea(VOZ[h]['cu'] if p == 'cuerpo' else VOZ[h]['op'][p])
 def cuadro(h, p, t):
@@ -371,11 +384,12 @@ def main():
     import banda_enero
     tmp = DIR / 'tramos'; tmp.mkdir(parents=True, exist_ok=True)
     with Pool(4) as q:
-        for p in ('A', 'B', 'C', 'cuerpo'):
+        P = sys.argv[sys.argv.index('--solo') + 1] if '--solo' in sys.argv else ''.join(VOZ[h]['op'])      # --solo D: rehace ese comienzo y usa el cuerpo ya hecho
+        for p in (*P, *(() if '--solo' in sys.argv else ('cuerpo',))):
             D = tramo(h, p)[3]; ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', *X264, str(tmp / f'{h}_{p}.mp4')], stdin=subprocess.PIPE)
             for b in q.imap(_trab, [(h, p, i) for i in range(round(D * FPS))], chunksize=4): ff.stdin.write(b)
             ff.stdin.close(); assert ff.wait() == 0
-    for p in 'ABC':
+    for p in P:
         m = tmp / f'{h}_{p}.wav'; banda_enero.hacer(m, h, p); l = tmp / f'{h}_{p}.txt'; l.write_text(f"file '{h}_{p}.mp4'\nfile '{h}_cuerpo.mp4'\n")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(l), '-i', str(m), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', str(DIR / f'{h}_comienzo_{p}.mp4')], check=True)
     print('ok', h)

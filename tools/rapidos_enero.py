@@ -68,7 +68,7 @@ def daselo(c, t):
     else: fb(c, t, *COL[0]); kit(c, t - fin - DF, 'picnic-monserrate', ('golden-aurora', 'papa-hijo-cumple'), nota=NOF)
 def dur(h): return D0 + DP * len(DA) + DF + CIE if h == 'daselo' else LIS + 3 * PASO + RES + CIE
 def cuadro_r(h, t):
-    s = CACHE.get('sup') or skia.Surface(W, H); CACHE['sup'] = s; [f() for f in (arte_perro,)] if h == 'perro' else None
+    s = CACHE.get('sup') or skia.Surface(W, H); CACHE['sup'] = s; g = G.get(h) or {}; [f() for f in ((arte_perro,) if h == 'perro' else ()) + tuple(g.get('pre', ()))]; [carga(k) for k in g.get('arte', ())]
     with s as c:
         c.resetMatrix(); c.clear(C((0, 0, 0))); n = c.save(); g = G.get(h); a = t - LIS; i = int(a // PASO)
         if not g: daselo(c, t)
@@ -78,7 +78,7 @@ def cuadro_r(h, t):
             v = a - i * PASO; s_, r_, f = g['it'][i]; f(c, v); c.restoreToCount(n); n = c.save(); tarjeta(c, v, i + 1, s_); sello(c, r_, 520, 1500, v - REM, 118 if len(r_) < 12 else 96, -7, VER if i in g['ok'] else ROJ); flash(c, v, .1)
         elif t < LIS + 3 * PASO + RES:
             v = a - 3 * PASO; g['res'](c, v); c.restoreToCount(n); n = c.save(); en(c, 540, 330, back(pr(v, .05, .25), 1.6) or .01, lambda: letra(c, g['frase'], 0, 0, 74, BLA, 900, (TINTA, 24), 920))
-        else: v = a - 3 * PASO - RES; fb(c, t, *COL[{'persona': 0, 'perro': 3, 'hincha': 1}[h]]); kit(c, v, *g['kit'], nota=g.get('nota', 'Ilustraciones de ejemplo'))
+        else: v = a - 3 * PASO - RES; fb(c, t, *COL[g.get('col', {'persona': 0, 'perro': 3, 'hincha': 1}.get(h, 0))]); kit(c, v, *g['kit'], nota=g.get('nota', 'Ilustraciones de ejemplo'), hojas=g.get('hojas'))
         c.restoreToCount(n); c.resetMatrix()
     return s.makeImageSnapshot().toarray(colorType=RGBA)[:, :, :3]
 def _t(a): return np.ascontiguousarray(cuadro_r(a[0], a[1] / FPS)).tobytes()
@@ -89,7 +89,7 @@ def banda(h, ruta):
     from banda_juan import silbato
     D = dur(h); n = int((D + 2) * SR); x = np.zeros((n, 2)); b = .25
     def pon(t, y, g=1, pan=0): a = int(max(0, t) * SR); y = y[:max(0, n - a)] * g; x[a:a + len(y), 0] += y * np.cos((pan + 1) * np.pi / 4) * 1.41; x[a:a + len(y), 1] += y * np.sin((pan + 1) * np.pi / 4) * 1.41
-    AC = {'persona': [(48, (60, 64, 67)), (57, (60, 64, 69)), (53, (60, 65, 69)), (55, (59, 62, 67))], 'perro': [(50, (62, 66, 69)), (47, (59, 62, 66)), (55, (59, 62, 67)), (57, (61, 64, 69))], 'hincha': [(45, (57, 60, 64)), (53, (57, 60, 65)), (48, (55, 60, 64)), (55, (59, 62, 67))], 'daselo': [(53, (60, 65, 69)), (55, (59, 62, 67)), (52, (59, 64, 67)), (57, (60, 64, 69))]}[h]
+    AC = {'persona': [(48, (60, 64, 67)), (57, (60, 64, 69)), (53, (60, 65, 69)), (55, (59, 62, 67))], 'perro': [(50, (62, 66, 69)), (47, (59, 62, 66)), (55, (59, 62, 67)), (57, (61, 64, 69))], 'hincha': [(45, (57, 60, 64)), (53, (57, 60, 65)), (48, (55, 60, 64)), (55, (59, 62, 67))], 'daselo': [(53, (60, 65, 69)), (55, (59, 62, 67)), (52, (59, 64, 67)), (57, (60, 64, 69))]}[h if h in ('persona', 'perro', 'hincha', 'daselo') else G[h].get('ac', 'persona')]
     ME = [4, None, 7, 4, None, 2, 0, None, 4, 5, None, 4, 2, None, 0, None]; fin = D - .5; rem = [] if h == 'daselo' else [LIS + i * PASO + REM for i in range(3)]
     for i in range(int(fin / b)):
         t = i * b; r, ac = AC[(i // 8) % 4]

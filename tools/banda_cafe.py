@@ -29,7 +29,7 @@ def _voces(m, voces):
     return m * (1 - .80 * np.clip(e, 0, 1))[:, None] + v + .07 * np.stack([fftconvolve(v[:, c], ir)[:n] for c in (0, 1)], 1)
 
 
-def hacer(ruta, dur, voces=None, real=lambda t: t):
+def hacer(ruta, dur, voces=None, real=lambda t: t, gancho=True):
     """voces: frases grabadas (ver voces_cafe.py); reemplazan al instrumento de ese diálogo. Sin voces, la banda es la original."""
     con = {(v['q'], v['hist']) for v in voces or ()}
     n = int((dur + 4) * SR); mus, fx = np.zeros((n, 2)), np.zeros((n, 2))
@@ -74,14 +74,14 @@ def hacer(ruta, dur, voces=None, real=lambda t: t):
     D = [(0, 6, 'el', (55, 59, 57, 62, 59, 64)), (1.42, 4, 'ella', (74, 71, 74, 67)), (3.98, 6, 'el', (55, 57, 59, 57, 59, 64)), (5.52, 3, 'ella', (74, 71, 67)), (7.75, 5, 'el', (57, 59, 62, 60, 66)), (9.12, 3, 'ella', (71, 74, 67)), (10.55, 7, 'el', (59, 57, 55, 57, 54, 52, 50)), (13.5, 4, 'el', (57, 60, 64, 62)), (15.5, 5, 'ella', (72, 71, 72, 69, 66)),
          (18.3, 3, 'el', (55, 53, 50)), (19.6, 5, 'el', (50, 53, 55, 51, 50)), (21.9, 7, 'ella', (67, 70, 69, 67, 65, 63, 62)), (41.1, 6, 'el', (55, 59, 62, 60, 59, 62)), (43.3, 7, 'el', (52, 55, 59, 57, 55, 57, 59)), (45.3, 5, 'ella', (67, 71, 74, 72, 71)), (47.5, 4, 'el', (54, 57, 60, 66)), (48.95, 5, 'ella', (71, 74, 79, 78, 79))]
     for a, k, q, N in D:
-        if (q, a) in con: continue
+        if (q, a) in con or (not gancho and a < 3.7): continue          # otro comienzo: sin el primer diálogo
         a = real(a)
         triste = 18 < a < 23
         for i in range(k): pon(fx, a + i * (.17 if triste else .125), habla(N[i % len(N)], .15 if triste else .11, q), .20 if triste else (.30 if q == 'el' else .24), -.3 if q == 'el' else .3)
     # efectos
     for i in range(24): pon(fx, i + .0, fil(chasq(), 'high', 2400), .10 if i < 17 else .2, .4)                         # tic-tac
     for a in (3.8, 7.55, 13.2, 16.95, 39.45): pon(fx, a, marimba(88, .5), .16); pon(fx, a, soplo(.18), .22)
-    pon(fx, real(1.05), golpe(), .16, .4); pon(fx, 9.1, brillo((91, 96, 100), .05), .26, .1); pon(fx, 13.35, soplo(.25), .3); [pon(fx, 11.8 + i * .2, marimba(84 + 2 * i, .4), .14) for i in range(3)]
+    pon(fx, real(1.05), golpe(), .16, .4) if gancho else (pon(fx, .7, soplo(.2), .35), pon(fx, 2.0, golpe(), .5), pon(fx, 2.05, brillo((91, 96, 100), .05), .3)); pon(fx, 9.1, brillo((91, 96, 100), .05), .26, .1); pon(fx, 13.35, soplo(.25), .3); [pon(fx, 11.8 + i * .2, marimba(84 + 2 * i, .4), .14) for i in range(3)]
     t = tt(8); ll = fil(rng.standard_normal(len(t)), 'band', [700, 6500]) * np.minimum(1, t / .7) * np.minimum(1, (8 - t) / 1.2); pon(fx, 16.7, ll, .05, -.5); pon(fx, 16.7, np.roll(ll, 9000), .05, .5)
     pon(fx, 27.86, marimba(79, .5), .12); pon(fx, 28.95, soplo(.3), .35); pon(fx, 29.74, obtur(), .7); pon(fx, 30.1, soplo(.2), .4); pon(fx, 30.14, marimba(86, .4), .3); pon(fx, 30.26, marimba(91, .5), .3)
     t = tt(1.3); pon(fx, 32.5, fil(rng.standard_normal(len(t)), 'high', 3200) * (t / 1.3) ** 3, .2); pon(fx, 32.8, brillo((67, 71, 74, 79, 83, 86, 91, 95), .1), .4); pon(fx, 33.75, golpe(), .5); pon(fx, 33.95, brillo((91, 95, 98, 103)), .5); pon(fx, 38.0, brillo((91, 95, 98), .07), .25); pon(fx, 52.4, brillo((86, 91, 95, 98), .08), .3)
