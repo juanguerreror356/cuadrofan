@@ -324,7 +324,7 @@ def cuadro(t):
                 for x, d in ((16.875, .3), (24.375, .4), (39.375, .35), (50.625, .3)):      # fundidos suaves entre bloques
                     k = abs(t - x) / d
                     if k < 1: todo(c, rell((24, 10, 30) if x < 30 else (255, 232, 190), int(255 * (1 - k) ** 1.4)))
-                if f is s8: g = fte(24, 600); x = 'Ilustraciones de ejemplo'; [c.drawString(x, 540 - g.measureText(x) / 2, 1696, g, p) for p in (trazo(6, (30, 12, 46), 170), rell((255, 255, 255), 235))]; g = fte(46, 900); x = 'Link en la descripción'; [c.drawString(x, 540 - g.measureText(x) / 2, 1645, g, p) for p in (trazo(16, (30, 12, 46)), rell((255, 206, 64)))]
+                if f is s8: g = fte(46, 900); x = 'Link en la descripción'; [c.drawString(x, 540 - g.measureText(x) / 2, 1645, g, p) for p in (trazo(16, (30, 12, 46)), rell((255, 206, 64)))]
             break
     return s.makeImageSnapshot().toarray(colorType=RGBA)[:, :, :3]
 def _trab(i): return np.ascontiguousarray(cuadro(i / FPS)).tobytes()

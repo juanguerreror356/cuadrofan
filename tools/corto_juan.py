@@ -324,7 +324,7 @@ def e_cuadros(c, t):
         if Z < .5:
             o = 1 - min(1, Z * 6); u = back(pr(v, .35, .6), 2)
             if u > .01 and o > .02:
-                c.saveLayerAlpha(None, int(255 * o)); letra(c, 'Ilustraciones de ejemplo', 540, 1616, 25, (240, 230, 255), 600); letra(c, 'Producto no oficial, sin afiliación con los clubes', 540, 1650, 25, (240, 230, 255), 600); oferta(c, 9 + v, 1262, nota=''); c.restore()
+                c.saveLayerAlpha(None, int(255 * o)); oferta(c, 9 + v, 1262); c.restore()
     c.restore()
 
 

@@ -22,6 +22,49 @@ KIT = 'kit [friendly] Trae stickers y hoja para colorear. Escríbenos por WhatsA
 def _g(s): return [tuple(l.strip().split(' ', 1)) for l in s.strip().splitlines() if l.strip()]
 # toma: (voz, frases). Cada línea: clave, [tono] y texto
 G = dict(
+ anon=('mariana', _g('''an0 [excited] ¡Feliz año te desea CuadroFan!
+an1 [warm] Nacimos con un propósito para este dos mil veintisiete:
+an2 sacar a tu gente del celular, y ponerla en la pared.
+an3 [playful] Aquí vas a ver perros en juicio.
+an4 [playful] Gatos que mandan más que el jefe.
+an5 [deadpan] Y mamás que no salen ni en una foto.
+an6 [proud] Todo eso lo hacemos con inteligencia artificial.
+an7 [laughs] Y desde la otra semana salimos nosotros dos: despeinados, y con cero ventas.
+an8 [excited] ¿Quieres saber quiénes somos? ¡Dale like y síguenos!
+kit [friendly] Escríbenos por WhatsApp: el link está en la descripción.''')),
+ anod=('costeno', _g('''dp0 [guilty] Yo no fui, mi llave.''')),
+ anog=('grave', _g('''dg0 [cold] Correcto.
+dg1 [bored] Vendan algo, pues. Que el concentrado está carísimo.''')),
+ anoh=('mariana', _g('''ah0 [deadpan] Una marca con cero ventas te desea… ¡feliz año!
+fa [cheerful] ¡Feliz aniversario, mi amor!''')),
+ gparce=('parce', _g('''su0 [deadpan] Colgué a mi suegra en la sala.
+su1 [deadpan] Al principio no se dejaba.
+su2 [proud] Quedó divina.
+su3 [deadpan] Lo malo es que todavía opina.
+av0 [whispering, panicked] Se me olvidó el aniversario. Y ella ya viene subiendo.
+av1 [thinking] Opción uno: decir que es sorpresa.
+av2 [nervous] Opción dos: llorar primero.
+av3 [desperate] Opción tres: ¡desmayarme!
+av4 [deadpan] Estoy muerto.
+av5 [friendly] Etiqueta al que se le va a olvidar.
+kit [friendly] Trae stickers y hoja para colorear. Escríbenos por WhatsApp: el link está en la descripción.''')),
+ gsuegra=('mamacosta', _g('''sg0 [bossy] ¡Más arriba, mijo! ¡Eso está torcido!
+sg1 [sweet] ¿Ya almorzó?
+sg2 [bossy] Esa mesa no va ahí.''')),
+ glina=('lina', _g('''ot0 [serious, dramatic] Mi esposo duerme con otra.
+ot1 [hurt] Anoche los encontré abrazados.
+ot2 [angry] Y con mi cobija.
+ot3 [deadpan] Se llama Luna. Ronca.
+ot4 [jealous] A mí nunca me ha mirado así.
+ot5 [amused] Así que los enmarqué.
+cl0 [serious, dramatic] Me casé con el enemigo.
+cl1 [deadpan] Él es de Millonarios. Yo soy de Nacional.
+cl2 [deadpan] El sofá tiene frontera.
+cl3 [teasing] Llora, mi amor.
+cl4 [proud] Y entonces nació el niño.
+cl5 [shocked] Nos salió del América.
+cl6 [warm] Pero en el cuadro cabemos todos.
+kit [friendly] Trae stickers y hoja para colorear. Escríbenos por WhatsApp: el link está en la descripción.''')),
  costeno=('costeno', _g('''pe0 [deadpan] Mis propósitos. Atentamente: el perro.
 pe1 No comerme otro zapato.
 pe2 [guilty] Fallé, mi llave.

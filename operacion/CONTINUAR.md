@@ -82,7 +82,7 @@ El repo es público, así que el material privado y los videos terminados no se 
 - La voz con licencia ya está (ver «Voces con licencia»). Para publicarlo falta el sí de Sebastián. Para anuncios, versión de cierre solo con colores.
 - Fecha ideal: del 18 al 21 de enero de 2027; la Liga arranca el 22.
 
-**Versión de salida (23 dic, segunda ronda):** 39,8 s, sin el aviso de prueba privada, a pedido de Sebastián. Abre con «22 de enero · ¡Arranca la liga!» (`LIGA` en `tools/corto_juan.py`, se cambia cada semestre). La tabla quedó en cuatro filas, el gol tiene repetición, el cierre muestra foto y cuadro, y remata con «antes de que renuncie». Lleva «Ilustraciones de ejemplo» y «Producto no oficial, sin afiliación con los clubes». No nombra BetPlay: es una casa de apuestas.
+**Versión de salida (23 dic, segunda ronda):** 39,8 s, sin el aviso de prueba privada, a pedido de Sebastián. Abre con «22 de enero · ¡Arranca la liga!» (`LIGA` en `tools/corto_juan.py`, se cambia cada semestre). La tabla quedó en cuatro filas, el gol tiene repetición, el cierre muestra foto y cuadro, y remata con «antes de que renuncie». No lleva notas ni aclaraciones. No nombra BetPlay: es una casa de apuestas.
 **Voz escogida:** Edwin Orozco (`TOMA` y tiempos en `tools/voz_juan.py`); 41,1 s.
 **Ciclo de publicar y medir:** `operacion/MAQUINA_VIDEOS.md`.
 **Falta para publicarlo:** el sí de Sebastián.
@@ -107,7 +107,7 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Más rápidos (23 dic, noche):** `python3 tools/rapidos_mas.py trae|gato|tres|mama|escena|pared|escucha|borrosa|regalos|quincena|persona2`. Con `--cuadros t1,t2 hoja.png` saca fotogramas sin renderizar todo.
 - **Dos historias sin voz, con globos:** `python3 tools/historias_mudas.py jefe_A|jefe_B|perro_A|perro_B` («Tu gato es el jefe» y «En esta casa no entra un perro»). El cuerpo es el mismo y cambia el comienzo.
 - **Comienzos nuevos:** `python3 tools/cortos_enero.py acusado --solo D` (cámara de seguridad; usa el cuerpo ya hecho) y `python3 tools/corto_cafe.py --gancho B|C` (abuelitos).
-- **Hechos: 30 videos animados** (27 con fecha en enero y 3 en reserva). Faltan 35 animados; los más urgentes son las historias del 6 al 14 de enero. Nada se publica sin el sí de Sebastián.
+- **Hechos: 35 videos animados** (30 con fecha en enero y 5 en reserva). Faltan 32 animados; están completos los del 1 al 9 de enero. Nada se publica sin el sí de Sebastián.
 - **Reparto (Sebastián, 23 dic):** Claude hace la mayoría de los videos; Juan y Sofi graban máximo 3 reels por semana; los carruseles se piden a ChatGPT. En enero quedan 62 animados, 15 reels y 16 carruseles. Los textos de los seis primeros carruseles están en el plan de enero.
 - **Los videos viven en el repositorio privado `cuadrofan-videos`** (decisión de Sebastián, 23 dic): carpeta por mes, nombre con fecha y título, e `indice.json` con descripción, texto para publicar y estado (listo, aprobado, publicado). También guarda las voces con licencia y los programas privados de enero. Cuando pida «dame los videos de hoy»: seleccionar los dos repositorios, buscar la fecha en el índice, entregar los archivos y su texto, y no publicar sin su sí. Para sumar videos: `programas/enero/repo_videos.py`. Abrir otro repositorio antes de llegar a 5 GB. **Nunca hacerlo público ni copiar sus videos aquí.**
 - **Google Drive:** el conector solo recibe archivos de hasta unos 7 MB (`base64Content` = `sha256:HUELLA:/ruta`). Ahí está la copia de las voces, no los videos.
@@ -118,11 +118,13 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Falta de Sebastián:** foto de la hoja de medir en el marco, cinco cuadros cronometrados, tres fotos reales y permiso de quienes recibieron un cuadro para contar su historia.
 
 ## Reglas y estrategia de los videos (23 de diciembre, cierre del día)
-- **No negociable (Sebastián):** todo video termina con el logo, «Escríbenos por WhatsApp» y debajo «Link en la descripción». Está en `oferta()` y `pildora()` de `tools/cortos_enero.py`. Nada de «Historia de ficción», «Demostración» ni etiquetas de prueba. Las voces son colombianas y según el personaje.
+- **No negociable (Sebastián):** todo video termina con el logo, «Escríbenos por WhatsApp» y debajo «Link en la descripción». Está en `oferta()` y `pildora()` de `tools/cortos_enero.py`. Ninguna nota ni aclaración en pantalla: ni «ficción», ni «ilustraciones de ejemplo», ni «producto no oficial». Las voces son colombianas y según el personaje.
 - **Precio:** no va en los que emocionan ni en los de humor; sí en los que explican el producto (`precio=True`: «Qué trae la caja» y «Quincena»), siempre «$79.000 + envío».
 - **Fútbol:** en los videos los diseños salen sin escudos ni marcas de ropa. `python3 tools/sin_escudos.py` hace esas copias; los originales del catálogo no se tocan. Correrlo antes de armar `corto_juan.py` o `con_voz.py hincha`.
 - **Agente nuevo:** `.claude/agents/deadpool.md`, dirección creativa. El nombre es interno. Su estrategia (diez ángulos, cuarenta ganchos, seis historias nuevas, metas de seis y doce meses) está en `revision_privada/enero/estrategia_deadpool.md`, con copia en el repositorio privado.
 - **Orden de enero:** ninguna historia se repite en las dos primeras semanas; el segundo comienzo sale mínimo 14 días después. Lo mandan `DIA` en `armar.py` y `FECHA` en `banco.py`.
-- **Graban Juan y Sofi:** 29 de diciembre (los del 1, 2 y 3), 2 de enero (4 y 7) y 8 de enero (9, 12 y 13). Los guiones plano por plano están en el plan de enero.
+- **Graban Juan y Sofi:** vuelven a Bogotá el 5 de enero, así que del 1 al 6 no hay reels suyos. Sesiones: 6, 10 y 17 de enero. «Semana uno» es una serie de los jueves: muestran el número real de ventas, empezando en cero. En enero son 12 reels, 19 carruseles y 62 animados.
 - **Etiqueta de IA:** activarla al publicar todos los animados, en TikTok e Instagram: llevan voz hecha con IA.
 - **Marcos e impresora:** informe en `revision_privada/impresion/`. Impresora, todavía no; primero probar dos marcos con vidrio.
+- **Ganchos (Sebastián, 23 dic, noche):** los primeros tres segundos tienen que tramar: chisme, pelea o confesión, con letra enorme desde el primer fotograma, y el cuadro es la respuesta. Más ángulos: aniversarios, equipos colombianos grandes, Champions. La jerga, sin exagerar. Modelo: `tools/ganchos_fuertes.py` (`con_voz.py suegra|otra|clasico|aniversario`) y `tools/ano_nuevo.py` (`con_voz.py ano`). Banco de treinta ganchos para el año en el plan de enero.
+- **Equipos:** se pueden nombrar en un chiste sin insultar y sin pauta; nunca escudos, marcas de ropa ni jugadores.

@@ -3,7 +3,6 @@ Uso: python3 tools/rapidos_mas.py NOMBRE [--cuadros t1,t2,… hoja.png]
 Nombres: gato, mama, persona2, escucha, regalos (listas) · trae, tres, escena, pared, borrosa, quincena"""
 import rapidos_enero as Q
 from rapidos_enero import *
-HOT = 'Hojas: ejemplo de otro diseño · Ilustraciones de ejemplo'
 MES = ((222, 148, 92), (150, 86, 54))
 def tabla(c, y=1400, a=MES[0], b=MES[1], l=(70, 32, 26)): caja(c, -200, y, 1300, 2300, 0, degr((0, y), (0, y + 400), [a, b]), 9, l)
 def alto(c, a, b=None, y=400, t=9, ta=104, tb=118):
@@ -97,11 +96,11 @@ def k3(c, t):
     en(c, 270, 2060, 1.1, lambda: elenco.espalda(c, dict(respira=resp(t), ladea=8 * sm(t, .9, 1.3)), 'el')); en(c, 810, 2060, 1.1, lambda: elenco.espalda(c, dict(respira=resp(t + 1), ladea=-8 * sm(t, .9, 1.3)), 'ella')); vineta(c, 90)
 def rk(c, t): fb(c, t, *COL[1]); papelitos(c, t); e = back(t / .24, 1.6); en(c, 540, 900, .7 + .3 * e, lambda: cuadro_de(c, 'B-CF-122', 720, pr(t, .2, .9)), 1.5 * math.sin(t * 2)); flash(c, t, .2)
 Q.G.update(
- gato=dict(tit=('PROPÓSITOS', 'DE MI GATO'), it=[('No tumbar el vaso', 'LO TUMBÓ', g1), ('Saludar a la visita', 'NI MIRÓ', g2), ('Dejarse abrazar', 'DURÓ POCO', g3)], hook=g0, res=rg, frase='Cumplió cero. Reinó igual.', kit=('B-CF-060', ('gato-velero', 'B-CF-110')), hojas='globo-golden', arte=('B-CF-060', 'B-CF-110'), ok=(), nota=HOT, col=0, ac='perro'),
- mama=dict(tit=('PROPÓSITOS', 'DE MAMÁ'), it=[('Salir en la foto', 'SALIÓ EL DEDO', ma1), ('Tomar una sola foto', 'TOMÓ 84', ma2), ('Dejarse tomar una', '¡POR FIN!', ma3)], hook=ma0, res=rma, frase='Este año, mamá sí sale', kit=('papa-hijo-cumple', ('mama-hijo-cumple', 'grado-familia')), pre=(arte_fam,), ok=(2,), nota=NOF, col=0, ac='daselo'),
+ gato=dict(tit=('PROPÓSITOS', 'DE MI GATO'), it=[('No tumbar el vaso', 'LO TUMBÓ', g1), ('Saludar a la visita', 'NI MIRÓ', g2), ('Dejarse abrazar', 'DURÓ POCO', g3)], hook=g0, res=rg, frase='Cumplió cero. Reinó igual.', kit=('B-CF-060', ('gato-velero', 'globo-golden')), hojas='globo-golden', arte=('B-CF-060', 'B-CF-110'), ok=(), col=0, ac='perro'),
+ mama=dict(tit=('PROPÓSITOS', 'DE MAMÁ'), it=[('Salir en la foto', 'SALIÓ EL DEDO', ma1), ('Tomar una sola foto', 'TOMÓ 84', ma2), ('Dejarse tomar una', '¡POR FIN!', ma3)], hook=ma0, res=rma, frase='Este año, mamá sí sale', kit=('papa-hijo-cumple', ('mama-hijo-cumple', 'grado-familia')), pre=(arte_fam,), ok=(2,), col=0, ac='daselo'),
  persona2=dict(tit=('MIS PROPÓSITOS,', 'AHORA SÍ EN SERIO'), it=[('Dormir ocho horas', 'DORMÍ DOS', q1), ('No pedir más domicilios', 'YA LLEGÓ', q2), ('Dar un regalo inolvidable', '¡ESTE SÍ!', q3)], hook=q0, res=rq, frase='Empieza por el tercero', kit=('picnic-monserrate', ('B-CF-070', 'golden-aurora')), arte=('B-CF-070',), ok=(2,), col=3, ac='daselo'),
  escucha=dict(tit=('¿A QUIÉN LE CUENTAS', 'TUS COSAS?'), it=[('A tu jefe', 'NI OYÓ', s1), ('Al grupo de la familia', 'EN VISTO', s2), ('A tu perro', 'TODO OÍDOS', s3)], hook=s0, res=rs, frase='Dáselo a él, que sí te escucha', kit=('globo-golden', ('B-CF-013', 'yorkie-bici')), arte=('B-CF-013',), ok=(2,), col=0, ac='persona'),
- regalos=dict(tit=('REGALOS QUE', 'NADIE RECUERDA'), it=[('Las medias', 'PERDIÓ UNA', k1), ('Otra taza', 'YA VAN 14', k2), ('Su historia, en un cuadro', '¡EN LA SALA!', k3)], hook=k0, res=rk, frase='Regala el que sí se queda', kit=('papa-hijo-cumple', ('B-CF-122', 'golden-aurora')), arte=('B-CF-122',), ok=(2,), nota=NOF, col=1, ac='hincha'))
+ regalos=dict(tit=('REGALOS QUE', 'NADIE RECUERDA'), it=[('Las medias', 'PERDIÓ UNA', k1), ('Otra taza', 'YA VAN 14', k2), ('Su historia, en un cuadro', '¡EN LA SALA!', k3)], hook=k0, res=rk, frase='Regala el que sí se queda', kit=('papa-hijo-cumple', ('B-CF-122', 'golden-aurora')), arte=('B-CF-122',), ok=(2,), col=1, ac='hincha'))
 # ================================================================== formatos propios
 def chip(c, s, y, t, x=540, col=BLA, tam=44):
     u = back(pr(t, 0, .22), 1.7); f = fte(tam, 800); w = f.measureText(s) / 2 + 40
@@ -127,7 +126,7 @@ def trae(c, t):
             c.restore()
             if 0 < u < 1: en(c, *fin, 1, lambda: (forma(c, curva([(0, 0), (30, -60), (-30, -60)]), rell(cl), 6, TINTA), caja(c, -32, -330, 32, -56, 10, degr((-32, 0), (32, 0), [cl, tuple(int(k * .75) for k in cl)]), 7, TINTA)), 28)
         en(c, 540, y, .4 + .6 * e, f, 1.5); tarjeta(c, v, 3, 'Hoja para colorear'); chip(c, 'Para los niños', 1500, v - .6); chip(c, '…o para ti, sin pena', 1606, v - 1.3, col=AMA)
-    else: kit(c, t - 9.9, 'picnic-monserrate', ('B-CF-060', 'papa-hijo-cumple'), titulo='Todo cuenta la misma historia', nota=NOF, precio=True)
+    else: kit(c, t - 9.9, 'picnic-monserrate', ('B-CF-060', 'papa-hijo-cumple'), titulo='Todo cuenta la misma historia', precio=True)
 def fotos3(): return [(sola('el', dict(boca='sonrie', ladea=-3), [(150, 200, 236), (90, 140, 200)]), 'papá, en la oficina'), (sola('ella', dict(boca='media', ladea=5, ojo=.8), [(236, 206, 160), (206, 160, 120)]), 'mamá, una selfie'), (foto('kids'), 'los niños, en la playa')]
 def tres(c, t):
     F = fotos3()
@@ -151,7 +150,7 @@ def tres(c, t):
         v = (t - 6.9) / .8; fb(c, t, *COL[1]); [en(c, 540 + 330 * (1 - v ** 2) * math.cos(i * 2.09 + v * 9), 900 + 330 * (1 - v ** 2) * math.sin(i * 2.09 + v * 9), .9 - .5 * v, lambda im=im: papel(c, im, 430), v * 500) for i, (im, _) in enumerate(F)]
     elif t < 10.3:
         v = t - 7.7; fb(c, t, *COL[0]); papelitos(c, t); e = back(v / .24, 1.6); en(c, 540, 920, .7 + .3 * e, lambda: cuadro_de(c, 'arte_fam', 760, pr(v, .3, 1.1)), 1.5 * math.sin(t * 2)); flash(c, v, .24); alto(c, 'UN SOLO', 'CUADRO', y=310, t=v, ta=84, tb=100)
-    else: fb(c, t, *COL[0]); kit(c, t - 10.3, 'papa-hijo-cumple', ('B-CF-122', 'B-CF-114'), nota=NOF)
+    else: fb(c, t, *COL[0]); kit(c, t - 10.3, 'papa-hijo-cumple', ('B-CF-122', 'B-CF-114'))
 ES3 = [('globo-golden', 'A', 'En globo', 'Para el que no se baja|de la nube'), ('gato-submarino', 'B', 'En submarino', 'Para el que odia|mojarse'), ('B-CF-110', 'C', 'En el espacio', 'Para el que ya vivía|en la luna')]
 def obra(k): return CACHE[k] if k in CACHE else CACHE.setdefault(k, skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-cuadros-art-{k}.webp').convert('RGBA')), colorType=RGBA))
 def telon(c, k, t): c.save(); p = skia.Paint(ImageFilter=skia.ImageFilters.Blur(26, 26)); im = obra(k); s = 2300 / im.height(); w = im.width() * s; c.drawImageRect(im, skia.Rect.MakeXYWH(540 - w / 2 + 30 * math.sin(t), -190, w, 2300), SAM, p); c.drawRect(skia.Rect.MakeWH(W, H), rell((20, 10, 40), 90)); c.restore()
@@ -169,7 +168,7 @@ def escena(c, t):
     else: fb(c, t, *COL[3]); kit(c, t - 10.4, 'globo-golden', ('gato-submarino', 'B-CF-110'))
 PAR = [(2.0, 4.1, 'Tres años|con este clavo.'), (4.1, 6.4, 'Me pusieron|un calendario. De 2022.'), (6.4, 8.6, '«Mañana imprimo|la foto».'), (9.7, 12.2, 'Ahora sí|soy alguien.')]
 def pared(c, t):
-    if t >= 12.2: fb(c, t, *COL[1]); kit(c, t - 12.2, 'papa-hijo-cumple', ('B-CF-070', 'golden-aurora'), nota=NOF); return
+    if t >= 12.2: fb(c, t, *COL[1]); kit(c, t - 12.2, 'papa-hijo-cumple', ('B-CF-070', 'golden-aurora')); return
     grande(c, degr((0, 0), (700, 1900), [(236, 214, 190), (222, 186, 160), (196, 146, 130)])); [c.drawLine(x, -100, x, 1560, trazo(5, (255, 244, 226), 90)) for x in range(0, 1100, 90)]
     fel = t > 9.5; cal = 4.1 < t < 6.4; sus = 8.6 < t < 9.5; ab = 1.15 if sus else (.45 if cal else (.62 if not fel else 1)) * (parpadeo(t, 2.3, .5) if not sus else 1); fel and (ab := .8 * parpadeo(t, 2.3, .5)); mx = mez(0, 0, 1) if t < 2 else (.5 * math.sin(t * 1.4) if not (cal or sus or fel) else (0 if fel else .0)); my = .75 if cal else (-.9 if sus else 0)
     for l in (-1, 1):
@@ -231,7 +230,7 @@ def quincena(c, t):
         u = v * 1.1; x, y = 540 + 190 * math.sin(u * 4), 880 - 200 * u; en(c, x, y, 1.6, lambda: ([forma(c, curva([(0, 0), (l * 70 * abs(math.sin(t * 22)), -50), (l * 84 * abs(math.sin(t * 22)), 10), (l * 20, 26)]), rell((206, 190, 170)), 5, TINTA) for l in (-1, 1)], elipse(c, 0, 0, 10, 26, (120, 100, 90), 4, TINTA)), 14 * math.sin(u * 5)); lema(c, 'Quedó|una polilla.', v - .1, 440, 96)
     elif t < 12.1:
         v = t - 9.7; fb(c, t, *COL[0]); papelitos(c, t); e = back(v / .24, 1.6); en(c, 540, 930, .7 + .3 * e, lambda: cuadro_de(c, 'B-CF-122', 740, pr(v, .3, 1.1)), 1.5 * math.sin(t * 2)); flash(c, v, .2); alto(c, 'QUE ESTA QUINCENA', 'ALGO SE QUEDE', y=310, t=v, ta=74, tb=96)
-    else: fb(c, t, *COL[0]); kit(c, t - 12.1, 'papa-hijo-cumple', ('B-CF-122', 'gato-velero'), nota=NOF, precio=True)
+    else: fb(c, t, *COL[0]); kit(c, t - 12.1, 'papa-hijo-cumple', ('B-CF-122', 'gato-velero'), precio=True)
 # fn, duración, cierre, fotos y arte que carga, tramos de música (inicio, fin, estilo) y efectos (instante, cuál)
 L = dict(
  trae=dict(fn=trae, c0=9.9, arte=('B-CF-060',), mus=[(0, 1.5, 'sigilo'), (1.7, 99, 'alegre')], fx=[(.35, 'resorte'), (1.15, 'resorte'), (1.55, 'bien'), (4.5, 'pop'), (7.1, 'pop'), (7.7, 'raya'), (8.5, 'raya')]),

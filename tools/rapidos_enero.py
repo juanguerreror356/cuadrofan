@@ -7,7 +7,6 @@ from cortos_enero import *
 from corto_lucas import telefono
 VER = (30, 150, 84); LIS = 2.0; PASO = 2.25; REM = 1.25; RES = 1.5; CIE = 4.25
 ESTILO['hin'] = dict(pelo='corto', cab=((96, 64, 50), (60, 38, 34), (36, 22, 24), (18, 10, 14)), ropa=((255, 170, 90), (240, 116, 60), (190, 76, 50), (96, 32, 24)), corta=1, cejas=(40, 26, 26))
-NOF = 'Ilustraciones de ejemplo'; NOFUT = 'Ilustraciones de ejemplo · Producto no oficial'      # NOFUT solo cuando salen diseños de fútbol
 def fb(c, t, a, b, d): grande(c, radial((540, 860), 1500, [a, b, d])); rayos(c, 540, 860, t)
 def papelitos(c, t, n=26):
     for i in range(n): c.save(); c.translate((i * 197) % 1080 + 20 * math.sin(t * 3 + i), ((i * 271) % 1920 + t * 420) % 1960 - 20); c.rotate(i * 40 + t * 200); c.drawRect(skia.Rect.MakeWH(28, 15), rell([AMA, (255, 130, 150), BLA, (120, 230, 180)][i % 4])); c.restore()
@@ -51,9 +50,9 @@ def h3(c, t):
     g = t > REM; fb(c, t, *(((255, 214, 120), (244, 110, 70), (120, 30, 60)) if g else ((120, 130, 160), (60, 66, 100), (24, 24, 50)))); q = abs(math.sin(t * 8)) if g else 0; e = dict(respira=resp(t), mano_i=(-200, -590, -20, 'puno') if g else (-96, -44), mano_d=(200, -590, 20, 'puno') if g else (60, -470, -20)); e.update(dict(habla=1, ceja=12) if g else dict(boca='recta', mira=(.5, -.8), ceja=4)); papelitos(c, t) if g else None; en(c, 540, 1700 - 60 * q, 1.5, lambda: persona(c, e, 'hin')); flash(c, t - REM, .16)
 EQ = ['hincha-millos', 'hincha-nacional', 'hincha-junior', 'pareja-america', 'papa-hija-santafe']
 def r_h(c, t): fb(c, t, (150, 236, 170), (40, 150, 100), (16, 60, 70)); papelitos(c, t); i = min(4, int(t / .3)); v = t - i * .3; en(c, 540, 900, .9 + .1 * back(v / .16, 2), lambda: cuadro_de(c, EQ[i], 720), (-3, 3)[i % 2])
-G = {'persona': dict(tit=('MIS PROPÓSITOS', '2027'), it=[('Ir al gym', 'EL LUNES', p1), ('Ahorrar', 'EN FEBRERO', p2), ('Sacar las fotos del celular', '¡ESE SÍ!', p3)], hook=p0, res=r_p, frase='El único que vas a cumplir', kit=('papa-hijo-cumple', ('mama-hijo-cumple', 'picnic-monserrate')), ok=(2,), nota=NOF),
+G = {'persona': dict(tit=('MIS PROPÓSITOS', '2027'), it=[('Ir al gym', 'EL LUNES', p1), ('Ahorrar', 'EN FEBRERO', p2), ('Sacar las fotos del celular', '¡ESE SÍ!', p3)], hook=p0, res=r_p, frase='El único que vas a cumplir', kit=('papa-hijo-cumple', ('mama-hijo-cumple', 'picnic-monserrate')), ok=(2,)),
      'perro': dict(tit=('PROPÓSITOS', 'DE MI PERRO'), it=[('No comerme otro zapato', 'FALLÓ', d1), ('Respetar la comida ajena', 'FALLÓ', d2), ('Dormir en mi propia cama', 'NI DE RIESGOS', d3)], hook=d0, res=r_d, frase='Cumplió 0 de 3. Igual merece su cuadro.', kit=('globo-golden', ('gato-velero', 'yorkie-bici')), ok=()),
-     'hincha': dict(tit=('ARRANCA LA LIGA:', 'PROPÓSITOS DE UN HINCHA'), it=[('No gritarle al televisor', 'MINUTO 2', h1), ('No sufrir por un partido', 'MINUTO 3', h2), ('Cambiar de equipo', '¡JAMÁS!', h3)], hook=h0, res=r_h, frase='Hay cosas que no se cambian', kit=('hincha-millos', ('hincha-nacional', 'papa-hija-santafe')), ok=(2,), nota=NOFUT)}
+     'hincha': dict(tit=('ARRANCA LA LIGA:', 'PROPÓSITOS DE UN HINCHA'), it=[('No gritarle al televisor', 'MINUTO 2', h1), ('No sufrir por un partido', 'MINUTO 3', h2), ('Cambiar de equipo', '¡JAMÁS!', h3)], hook=h0, res=r_h, frase='Hay cosas que no se cambian', kit=('hincha-millos', ('hincha-nacional', 'papa-hija-santafe')), ok=(2,))}
 DA = [('B-CF-052', 'tu mamá'), ('B-CF-121', 'tu novio o tu novia'), ('B-CF-070', 'tus abuelos'), ('B-CF-116', 'tu perro'), ('B-CF-060', 'tu gato, aunque te ignore'), ('B-CF-073', 'tu mejor amiga'), ('B-CF-055', 'tu papá'), ('B-CF-054', 'tu casa nueva'), ('B-CF-122', 'tu familia completa')]
 D0, DP, DF = 1.0, 1.0, 1.5
 def carga(k):
@@ -63,9 +62,9 @@ def daselo(c, t):
     fin = D0 + DP * len(DA)
     if t < fin:
         i = max(0, int((t - D0) / DP)) if t > D0 else 0; v = t - D0 - i * DP if t > D0 else t; fb(c, t, *COL[i % 4]); k, s = DA[i]; carga(k); letra(c, 'Este 2027, dáselo a…', 540, 320, 72, BLA, 900, (TINTA, 22), 960)
-        e = back(pr(v, 0, .18), 1.8); en(c, 540, 850, (.86 + .14 * e) * (1 + .03 * v), lambda: cuadro_de(c, k, 700, pr(v, .15, .7)), (-2.5, 2.5)[i % 2]); en(c, 540, 1440, back(pr(v, .04, .22), 2) or .01, lambda: letra(c, s, 0, 0, 92, AMA, 900, (TINTA, 28), 960)); flash(c, v, .1) if t > D0 else None; letra(c, NOF, 540, 1608, 26, (250, 240, 255), 600)
+        e = back(pr(v, 0, .18), 1.8); en(c, 540, 850, (.86 + .14 * e) * (1 + .03 * v), lambda: cuadro_de(c, k, 700, pr(v, .15, .7)), (-2.5, 2.5)[i % 2]); en(c, 540, 1440, back(pr(v, .04, .22), 2) or .01, lambda: letra(c, s, 0, 0, 92, AMA, 900, (TINTA, 28), 960)); flash(c, v, .1) if t > D0 else None
     elif t < fin + DF: v = t - fin; fb(c, t, *COL[1]); papelitos(c, t); en(c, 540, 800, back(v / .2, 1.8), lambda: (letra(c, 'O a ti.', 0, 0, 190, BLA, 900, (TINTA, 40)), letra(c, 'También cuenta.', 0, 150, 96, AMA, 900, (TINTA, 28))))
-    else: fb(c, t, *COL[0]); kit(c, t - fin - DF, 'picnic-monserrate', ('golden-aurora', 'papa-hijo-cumple'), nota=NOF)
+    else: fb(c, t, *COL[0]); kit(c, t - fin - DF, 'picnic-monserrate', ('golden-aurora', 'papa-hijo-cumple'))
 def dur(h): return D0 + DP * len(DA) + DF + CIE if h == 'daselo' else LIS + 3 * PASO + RES + CIE
 def cuadro_r(h, t):
     s = CACHE.get('sup') or skia.Surface(W, H); CACHE['sup'] = s; g = G.get(h) or {}; [f() for f in ((arte_perro,) if h == 'perro' else ()) + tuple(g.get('pre', ()))]; [carga(k) for k in g.get('arte', ())]
@@ -78,7 +77,7 @@ def cuadro_r(h, t):
             v = a - i * PASO; s_, r_, f = g['it'][i]; f(c, v); c.restoreToCount(n); n = c.save(); tarjeta(c, v, i + 1, s_); sello(c, r_, 520, 1500, v - REM, 118 if len(r_) < 12 else 96, -7, VER if i in g['ok'] else ROJ); flash(c, v, .1)
         elif t < LIS + 3 * PASO + RES:
             v = a - 3 * PASO; g['res'](c, v); c.restoreToCount(n); n = c.save(); en(c, 540, 330, back(pr(v, .05, .25), 1.6) or .01, lambda: letra(c, g['frase'], 0, 0, 74, BLA, 900, (TINTA, 24), 920))
-        else: v = a - 3 * PASO - RES; fb(c, t, *COL[g.get('col', {'persona': 0, 'perro': 3, 'hincha': 1}.get(h, 0))]); kit(c, v, *g['kit'], nota=g.get('nota', 'Ilustraciones de ejemplo'), hojas=g.get('hojas'))
+        else: v = a - 3 * PASO - RES; fb(c, t, *COL[g.get('col', {'persona': 0, 'perro': 3, 'hincha': 1}.get(h, 0))]); kit(c, v, *g['kit'], hojas=g.get('hojas'))
         c.restoreToCount(n); c.resetMatrix()
     return s.makeImageSnapshot().toarray(colorType=RGBA)[:, :, :3]
 def _t(a): return np.ascontiguousarray(cuadro_r(a[0], a[1] / FPS)).tobytes()

@@ -97,16 +97,15 @@ def sello_marca(c, x, y, r, u=1):
     im = CACHE.setdefault('logo_disco', skia.Image.fromarray(np.array(Image.open(R / 'web_preview/assets/images-cuadrofan-logo-disc.webp').convert('RGBA')), colorType=RGBA))
     def f(): elipse(c, 0, 0, r + 9, r + 9, BLA, 7, TINTA); q = skia.Path(); q.addCircle(0, 0, r); c.save(); c.clipPath(q, True); c.drawImageRect(im, skia.Rect.MakeLTRB(-r, -r, r, r), SAM); c.restore()
     en(c, x, y, u, f)
-def oferta(c, t, y0=1290, nota='Ilustraciones de ejemplo', precio=False):
-    """Cierre obligatorio: logo, «Escríbenos por WhatsApp» y «Link en la descripción»."""
+def oferta(c, t, y0=1290, precio=False):
+    """Cierre obligatorio: logo, «Escríbenos por WhatsApp» y «Link en la descripción». Sin notas ni aclaraciones (Sebastián, 23 dic)."""
     u = back(pr(t, 0, .25), 1.8)
     if u <= .01: return
-    y = y0 + 100; sello_marca(c, 200, y + 34, 116, u); en(c, 668, y, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -324, -64, 324, 64, 64, degr((0, -64), (0, 64), [(64, 224, 124), (28, 178, 88)]), 8, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, 15, 44, BLA, 900, maxw=580)))
-    en(c, 668, y + 118 + 5 * math.sin(t * 6), u, lambda: (letra(c, 'Link en la descripción', 0, 0, 46, AMA, 900, (TINTA, 16)), forma(c, curva([(-26, 22), (26, 22), (0, 52)]), rell(AMA), 6, TINTA)))
-    if precio: en(c, 540, y + 232, u, lambda: (caja(c, -250, -40, 250, 40, 40, rell(AMA), 7, TINTA), letra(c, PRECIO, 0, 15, 42, TINTA, 900)))
-    letra(c, nota, 540, y0 + (404 if precio else 330), 24, (250, 240, 255), 600)
+    y = y0 + (110 if precio else 134); sello_marca(c, 182, y + 40, 120, u); en(c, 668, y, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -324, -64, 324, 64, 64, degr((0, -64), (0, 64), [(64, 224, 124), (28, 178, 88)]), 8, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, 15, 44, BLA, 900, maxw=580)))
+    en(c, 668, y + 126 + 5 * math.sin(t * 6), u, lambda: (letra(c, 'Link en la descripción', 0, 0, 46, AMA, 900, (TINTA, 16)), forma(c, curva([(-26, 22), (26, 22), (0, 52)]), rell(AMA), 6, TINTA)))
+    if precio: en(c, 540, y + 236, u, lambda: (caja(c, -250, -40, 250, 40, 40, rell(AMA), 7, TINTA), letra(c, PRECIO, 0, 15, 42, TINTA, 900)))
 def hoja(k): return CACHE.setdefault('h_' + k, skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-kit-art-{k}.webp').convert('RGBA')), colorType=RGBA))
-def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Ilustraciones de ejemplo', hojas=None, precio=False):
+def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', hojas=None, precio=False):
     """Cierre: referencias reales del catálogo y las dos hojas que vienen con el cuadro."""
     letra(c, titulo, 540, 340, 62, BLA, 900, (TINTA, 20), 980)
     for i, k in enumerate(otros):
@@ -118,7 +117,7 @@ def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Il
         if v <= 0: continue
         en(c, x, 1010, u, lambda: (caja(c, -178, -178, 178, 178, 12, rell(BLA), 6, (120, 96, 90)), c.drawImageRect(hoja(f'{hojas or base}-{h}'), skia.Rect.MakeLTRB(-164, -164, 164, 164), SAM)), g + 1.5 * math.sin(t * 2.4 + i))
         en(c, x, 1206, u, lambda: (caja(c, -186, -38, 186, 38, 38, rell(AMA), 6, TINTA), letra(c, s, 0, 14, 40, TINTA, 900, maxw=320)))
-    oferta(c, 9 + t, nota=nota, precio=precio)
+    oferta(c, 9 + t, precio=precio)
 def pildora(c, y, u=1):
     """el mismo cierre en una sola pieza, para los planos del chiste final"""
     sello_marca(c, 165, y, 80, u); en(c, 612, y, u, lambda: (caja(c, -340, -76, 340, 76, 60, degr((0, -76), (0, 76), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, -8, 45, BLA, 900, maxw=600), letra(c, 'Link en la descripción', 0, 46, 37, (255, 240, 130), 900, maxw=520)))
