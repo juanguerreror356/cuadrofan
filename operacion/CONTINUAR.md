@@ -86,3 +86,9 @@ El repo es público, así que el material privado y los videos terminados no se 
 **Voz escogida:** Edwin Orozco (`TOMA` y tiempos en `tools/voz_juan.py`); 41,1 s.
 **Ciclo de publicar y medir:** `operacion/MAQUINA_VIDEOS.md`.
 **Falta para publicarlo:** grabar la voz otra vez con plan pago de ElevenLabs (la actual es del plan gratis y no permite uso comercial) y el sí de Sebastián. Guion nuevo: «Él es Juan. ¡Arranca la liga! Y Juan ya hizo cuentas…», y al final «Mándaselo a tu Juan. Antes de que renuncie.». Al subirlo, marcar contenido hecho con IA.
+
+## Impresión y calendario (23 de diciembre, tarde)
+- **Problema visto en los cuadros reales:** franjas blancas a los lados y textos cortados. `tools/plantilla_impresion.py medir` genera la hoja con reglas para saber cuánto tapa el marco; `preparar` llena todo el papel y marca en rojo lo que no se verá. Falta la foto de la hoja puesta en el marco para fijar `--tapa`.
+- **Nitidez:** los diseños de la web dan unos 92 ppi a 20 × 25 cm. Para imprimir hacen falta los originales grandes (mínimo 200 ppi).
+- **Calendario 2027:** página privada, copia local en `revision_privada/calendario/` (no se sube). Regla: manda el último día de pago antes del cierre de pedidos. Cierres de envío por confirmar con tres envíos reales.
+- **Enero:** primero «Cero ventas» (los fundadores), luego unboxing, «El acusado», reto de 20 cuadros, «Él es Juan», «Mamá no sale en ninguna» y «No quiero nada».
