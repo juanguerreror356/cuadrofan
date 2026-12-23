@@ -11,7 +11,7 @@ Lee esto primero, luego `CLAUDE.md`, `AGENTS.md` y el final de `operacion/DECISI
 ## Versión calmada: publicada el 23 de diciembre de 2026
 Con el sí de Sebastián. Blanco, yeso (`#edebe8`) y tinta, letra Familjen Grotesk, verde solo para WhatsApp y el cuadro puesto en cuartos (`tools/escenas.py`). Incluye las respuestas para compradores y los eventos de medición. No incluye el 3D, los videos ni la guía de precios (`data/publicacion.json`, `guia_precios`: se prende al confirmar los precios de otras tiendas).
 
-**Respaldo "versión 404"**: así llamó Sebastián a la web anterior. Etiqueta de git `version-404` (commit `de38c3c`) y deployment `6c80443a` en Cloudflare. Para volver: Rollback a ese deployment. El camino visual sigue siendo el recorrido 3D (etiqueta `recorrido-3d-v1`).
+**Respaldo "versión 404"**: así llamó Sebastián a la web anterior. Commit `de38c3c` y deployment `6c80443a` en Cloudflare. Para volver: Rollback a ese deployment. El camino visual sigue siendo el recorrido 3D (primera versión: commit `7d2f1a5`).
 
 ## Prototipo "entra al cuadro" (23 de diciembre)
 Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámara atraviesa la ventanilla (`Alísio`) y dos estilos de video (personajes animados con tarjetas, y tipografía de cine con recortes). El prototipo de portada está en `prototipos/entra-al-cuadro/`, con su propio LEEME. No está publicado en cuadrofan.com. Sebastián lo rechazó ("netamente scrollear, no hay animación", se veía hecho con IA). El segundo, con objetos 3D reales, está en `prototipos/recorrido-3d/`, con LEEME y el pedido de imágenes para ChatGPT. Idea: usarlo solo en la portada y dejar las páginas de Google rápidas y normales.
