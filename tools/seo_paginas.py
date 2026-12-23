@@ -17,7 +17,7 @@ def lista(titulo, puntos):
 
 
 def titulo_corto(t):
-    for fin in (': cuadro personalizado con tus fotos | CuadroFan', ': cuadro personalizado | CuadroFan', ' | Cuadro personalizado'):
+    for fin in (': cuadro personalizado con tus fotos | CuadroFan', ': cuadro personalizado | CuadroFan', ' | Cuadro personalizado', ' | CuadroFan'):
         if len(t + fin) <= 65:
             break
     return t + fin
@@ -56,7 +56,7 @@ def generar(B, paginas):
         c += f'<section><h2>{x(titulo_g)}</h2>{nota}' + B.galeria(its) + '</section>'
         c += lista('Tres escenas para empezar', r['escenas']) + B.PASOS
         c += B.enlaces('Otras razas', [p for p in l_razas if p[0] != path]) + B.enlaces('También te puede servir', l_sit)
-        B.escribir(path, B.layout(path, f"Cuadro personalizado de {n} con tus fotos | CuadroFan",
+        B.escribir(path, B.layout(path, next(t for t in (f"Cuadro personalizado de {n} con tus fotos | CuadroFan", f"Cuadro personalizado de {n} | CuadroFan") if len(t) <= 65),
                                   f"Tu {n} ilustrado desde tus fotos, solo o contigo. Cuadro 20 × 25 con marco blanco + hoja para colorear + stickers. {B.PRECIO}, envío aparte.",
                                   [('Inicio', '/'), ('Mascotas', mas), (n[0].upper() + n[1:], None)], c, ld=[lista_ld(B, its, f"Cuadros personalizados de {r['plural']}")]), paginas)
 
@@ -84,7 +84,7 @@ def generar(B, paginas):
     c += '<section class="blk"><h2>Clubes del mundo</h2><ul class="clubes">' + ''.join(fila(a, 'Para el que madruga a verlos desde Colombia') for a in D['clubes_mundo']) + '</ul></section>'
     c += lista('Qué contarnos del hincha', ['El equipo y cuál camiseta: la de este año o la del título que nunca superó.', 'Con quién va: solo, en pareja, con sus hijos o con el perro de pañoleta.',
                                             'Dónde lo ponemos: la tribuna, la sala de la casa o la tienda de la esquina.', 'También sirve para el equipo del colegio, de la empresa o de los domingos.']) + B.PASOS
-    B.escribir(path, B.layout(path, 'Cuadros de fútbol de todos los equipos, personalizados | CuadroFan',
+    B.escribir(path, B.layout(path, 'Cuadros de fútbol de todos los equipos | CuadroFan',
                               f'Cuadro del hincha con sus fotos y los colores de su equipo: clubes de Colombia, del mundo o el de su barrio. No oficial. {B.PRECIO}, envío aparte.',
                               [('Inicio', '/'), ('Fútbol', fp), ('Todos los equipos', None)], c), paginas)
 

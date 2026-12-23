@@ -177,6 +177,9 @@ def main():
               ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'),
                          ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones'), ('/privacidad/', 'Fotos y privacidad')])]
     import home_secciones as HS
+    ga4 = json.loads((Path(__file__).resolve().parent.parent / 'data/medicion.json').read_text(encoding='utf-8'))['ga4']
+    if ga4:
+        h = h.replace('</head>', f'  <meta name="cf-ga4" content="{ga4}">\n</head>', 1)
     PUBS = json.loads((SRC / 'data' / 'publicaciones.json').read_text(encoding='utf-8'))
     explora = ('<nav class="cf-explora" aria-label="Explora CuadroFan"><div class="in">' + ''.join(
         f'<div><h2>{t}</h2>' + ''.join(f'<a href="{a}">{e(b)}</a>' for a, b in ls) + '</div>' for t, ls in grupos)

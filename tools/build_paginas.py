@@ -19,6 +19,8 @@ S = CFG['sitio']
 ITEMS = [i for i in CAT['items'] if i['disponible_publicar']]
 SEO = json.loads((ROOT / 'data/seo.json').read_text(encoding='utf-8'))
 FICHA_FUTBOL = set(json.loads((ROOT / 'data/futbol.json').read_text(encoding='utf-8'))['disenos'])
+GA4 = json.loads((ROOT / 'data/medicion.json').read_text(encoding='utf-8'))['ga4']
+META_GA4 = f'\n<meta name="cf-ga4" content="{GA4}">' if GA4 else ''
 PRECIO = f"${CAT['precio_cop']:,}".replace(',', '.')
 AVISO_FUTBOL = ('Ilustración personalizada de hincha. Producto no oficial, sin afiliación, patrocinio ni licencia de los '
                 'clubes, federaciones o jugadores mencionados. Los nombres y escudos pertenecen a sus titulares.')
@@ -134,7 +136,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
 <meta name="description" content="{e(desc)}">
 {robots}
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff">{META_GA4}
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="CuadroFan">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(h1)}: cuadros personalizados colgados en una pared">
@@ -163,7 +165,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
 <p><a href="{WA_GENERAL}">WhatsApp</a> · <a href="{S['redes'][0]}" rel="me">Instagram</a> · <a href="{S['redes'][1]}" rel="me">TikTok</a></p>
 <p>Los mockups son simulaciones digitales del cuadro terminado. Las ilustraciones son ejemplos de estilo.</p></div>
 <div><h3>Colecciones</h3><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:6])}</ul></div>
-<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
+<div><h3>Ayuda</h3><ul><li><a href="/regalos/buscador/">Buscador de regalos</a></li><li><a href="/como-funciona/">Cómo funciona</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/guias/cuanto-cuesta-un-cuadro-personalizado/">Cuánto cuesta</a></li><li><a href="/envios-y-condiciones/">Envíos y condiciones</a></li><li><a href="/privacidad/">Fotos y privacidad</a></li><li><a href="/catalogo/">Catálogo completo</a></li></ul></div>
 </div></footer>
 <div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{wa_barra}">Pedir por WhatsApp</a></div>
 <script src="/assets/filtros.js" defer></script>
@@ -239,7 +241,7 @@ def escribir(path, contenido, paginas):
 
 
 def main():
-    import futbol_paginas, seo_paginas
+    import futbol_paginas, respuestas, seo_paginas
     paginas = []
     seo = []
     l_razas, l_sit = seo_paginas.generar(sys.modules[__name__], seo)
@@ -248,13 +250,14 @@ def main():
     links_ocasiones = [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']]
 
     futbol_paginas.generar(sys.modules[__name__], paginas, links_ocasiones)
+    respuestas.guia_precio(sys.modules[__name__], paginas)
     for c in CFG['categorias']:
         if c['categoria'] == 'futbol':
             continue  # la construye futbol_paginas.py
         items = [i for i in ITEMS if i['categoria'] == c['categoria']]
         path = f"/{c['slug']}/"
         cuerpo = hero('Regalos personalizados · Colombia', c['h1'], c['intro'], f"Hola CuadroFan, quiero un cuadro de {c['nav'].lower()}.")
-        cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS
+        cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS + respuestas.bloque(c['categoria'], PRECIO)
         if c['categoria'] == 'mascotas':
             cuerpo += enlaces('Por raza', l_razas)
         cuerpo += enlaces('Situaciones especiales', l_sit)
@@ -417,7 +420,7 @@ def patch_home(links_equipos, links_ocasiones):
             f'<meta property="og:image" content="{S["url"]}{S["logo"]}">\n')
     h = h.replace('<meta name="theme-color"', '<!--cf-meta-->' + meta + '<!--/cf-meta-->\n<meta name="theme-color"', 1)
     grupos = [('Colecciones', [(a, b) for a, b in NAV[:5]]), ('Por equipo', links_equipos), ('Por ocasión', links_ocasiones),
-              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'), ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
+              ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), ('/como-funciona/', 'Cómo funciona'), ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/guias/cuanto-cuesta-un-cuadro-personalizado/', 'Cuánto cuesta'), ('/envios-y-condiciones/', 'Envíos y condiciones')])]
     css = ('<style>.cf-explora{background:#0b1020;color:#aeb9d0;padding:28px 0 110px;font:14px/1.6 Inter,system-ui,sans-serif;border-top:1px solid #2a3657}'
            '.cf-explora .in{width:min(1180px,100% - 32px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}'
            '.cf-explora h2{color:#fff;font-size:14px;margin:0 0 6px}.cf-explora a{color:#dce6f5;text-decoration:none;display:block;padding:3px 0}'
@@ -473,6 +476,8 @@ CORREO = f""" o al correo <!--email_off--><a href="mailto:{S['correo']}">{S['cor
 PRIVACIDAD_HTML = ('<section class="hero"><h1>Fotos y privacidad</h1><p class="lead">Qué hacemos con lo que nos mandas, en palabras normales.</p></section>'
     f'<section class="blk prose"><h2>Quién responde</h2><p>{QUIEN}CuadroFan, {S["ciudad"]}, Colombia. Nos escribes por WhatsApp al +57 302 357 1724{CORREO}.</p>'
     '<h2>Lo que pasa en esta web</h2><p>Si pruebas una foto en el personalizador, solo se ve en tu pantalla: la web no la sube ni la guarda. Tu referencia y tus textos quedan en tu propio dispositivo y los puedes borrar ahí mismo.</p><p>La web está alojada en Cloudflare, que registra datos técnicos de cada visita, como la dirección IP, para mostrar la página y protegerla. También usamos sus estadísticas de visitas, que no ponen cookies.</p>'
+    + ('<p>Usamos Google Analytics para contar qué partes de la web se usan, sin publicidad personalizada y sin enviarle tus fotos, textos ni teléfono. Pone una cookie de medición que puedes bloquear en tu navegador.</p>' if GA4 else '') +
+    '<p>Cuando abres WhatsApp desde la web, el mensaje termina con un código que dice por dónde llegaste, por ejemplo Google o Instagram. Puedes borrarlo antes de enviar.</p>'
     '<h2>Lo que nos mandas por WhatsApp</h2><ul><li><b>Fotos e historia:</b> para crear la ilustración de tu cuadro.</li><li><b>Nombre, celular y dirección:</b> para confirmar el pedido y entregárselo a la transportadora.</li><li><b>Pago:</b> lo haces desde Nequi, Daviplata o tu banco. No te pedimos claves ni códigos.</li></ul>'
     '<h2>Herramientas que usamos</h2><p>Ilustramos con ayuda de inteligencia artificial y otras herramientas digitales de terceros, que pueden procesar las fotos fuera de Colombia. Si prefieres que no usemos alguna foto así, dínoslo antes de empezar.</p>'
     '<h2>Niños y otras personas</h2><p>Manda fotos de menores solo si eres su mamá, su papá o su acudiente. Si en la foto sale alguien más, cuéntale antes.</p>'

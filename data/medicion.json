@@ -1,0 +1,4 @@
+{
+ "ga4": "",
+ "nota": "Pega aquí el ID de medición de GA4 (G-XXXXXXXXXX). Vacío: no se carga nada de Google y la página de privacidad no lo menciona."
+}
