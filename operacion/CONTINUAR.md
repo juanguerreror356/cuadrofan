@@ -34,8 +34,12 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 - **Respuestas y guía de precios**: `tools/respuestas.py`. Los precios de otras tiendas salieron de resultados de búsqueda: confirmarlos antes de publicar y cada tres meses.
 - **Tablero privado** con los 10 indicadores, competidores y registro semanal: es un artefacto de la cuenta de Sebastián ("CuadroFan: tablero de crecimiento 2027"). No va en este repo.
 
-## Pago en la web (en decisión)
-Propuesta: dos caminos, WhatsApp como hoy o pagar de una con Wompi (sin contraentrega). Tarifa publicada por Wompi: 2,65 % + $700 + IVA; a persona natural el primer abono le llega 30 días después de la primera venta. Falta de Sebastián: precio del envío a Bogotá y al resto del país, cuenta de Wompi y decidir si devuelve el dinero antes de imprimir cuando el diseño no gusta. Con eso se arma la página de pedido en vista previa.
+## Pago en la web (página lista en vista previa, sin publicar)
+- `/pedir/` se arma con `tools/pedido.py` + `web_preview/assets/pedir.js`. No cobra ni guarda nada. `data/publicacion.json` → `pedido_web: false` la deja fuera de producción; ahí mismo están los precios de envío propuestos (Bogotá $15.000, nacional $20.000), sin confirmar con cotización.
+- `python3 tools/pedido_vista.py CARPETA` hace la copia suelta (`uno.html`) para el artefacto privado.
+- Regla del dinero: Sebastián prefiere dejarlo como saldo. La página propone que el cliente escoja entre saldo completo o devolución mientras no se haya impreso, porque imponer solo el saldo es riesgoso (ver DECISIONES). Falta su sí a ese texto.
+- Antes de cobrar: cuenta de Wompi, nombre legal + documento/NIT + dirección de notificación (no la casa) en la web, correo con el resumen del pedido, y revisión de un abogado.
+- "48 horas" para avisar daños, en portada, preguntas y condiciones: propuesto suavizarlo porque no puede recortar la garantía legal. Falta autorización.
 
 ## Cómo publicar (solo con el sí explícito de Sebastián)
 1. Copia limpia: `git archive HEAD | tar -x -C CARPETA`. Ahí, `python3 tools/build_paginas.py --produccion` y luego `python3 tools/build_home.py --produccion`.

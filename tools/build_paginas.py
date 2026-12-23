@@ -13,6 +13,7 @@ from datetime import date
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web_preview'
 PROD = '--produccion' in sys.argv
+PEDIDO = not PROD or json.loads((Path(__file__).resolve().parents[1] / 'data/publicacion.json').read_text())['pedido_web']
 GUIA = not PROD or json.loads((Path(__file__).resolve().parents[1] / 'data/publicacion.json').read_text())['guia_precios']
 LI_GUIA = '<li><a href="/guias/cuanto-cuesta-un-cuadro-personalizado/">Cuánto cuesta</a></li>' if GUIA else ''
 CAT = json.loads((ROOT / 'data/catalogo.json').read_text(encoding='utf-8'))
@@ -107,7 +108,7 @@ def colgar(cuerpo, path, muestra=()):
     return f'<div class="pared{" con-escena" if 'class="escena"' in foto_ else ""}"><div class="w">{{MIGAS}}{top}</div></div>', resto
 
 
-SIN_INDICE = {'/regalos/buscador/'}  # repite el catálogo completo: útil para la gente, no para Google
+SIN_INDICE = {'/regalos/buscador/', '/pedir/'}  # repite el catálogo completo: útil para la gente, no para Google
 
 
 def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
@@ -300,7 +301,7 @@ def main():
                                   [('Inicio', '/'), ('Catálogo', None)], cuerpo), paginas)
 
     # Buscador de regalos v1: reglas sobre etiquetas del catálogo (sin IA, sin datos personales)
-    equipos = sorted({i['equipo'] for i in ITEMS if i['equipo']}, key=lambda t: -sum(1 for i in ITEMS if i['equipo'] == t))
+    equipos = sorted({i['equipo'] for i in ITEMS if i['equipo']}, key=lambda t: (-sum(1 for i in ITEMS if i['equipo'] == t), t))
     def pregunta(n, nombre, titulo, opciones):
         return (f'<fieldset class="q" data-q="{nombre}"><legend><span>{n}</span>{e(titulo)}</legend><div class="opts">' +
                 ''.join(f'<label class="opt"><input type="radio" name="{nombre}" value="{v}"><span>{e(t)}</span></label>' for v, t in opciones) +
@@ -333,6 +334,9 @@ def main():
     for path, title, desc, nombre, html_ in INFO:
         escribir(path, layout(path, title, desc, [('Inicio', '/'), (nombre, None)], html_), paginas)
 
+    import pedido
+    if PEDIDO: pedido.pagina(sys.modules[__name__], paginas)
+    else: (WEB / 'pedir/index.html').unlink(missing_ok=True); (WEB / 'assets/pedir.js').unlink(missing_ok=True) if PROD else None
     paginas += seo
     # página de error: sin ella Cloudflare Pages responde la portada en cualquier dirección inexistente
     err = ('<section class="hero"><h1>Esta página se movió justo cuando íbamos a tomar la foto</h1><p class="lead">Pasa mucho con perros y gatos. Vuelve al catálogo o cuéntanos qué buscabas.</p>'

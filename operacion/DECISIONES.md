@@ -115,3 +115,10 @@
 - **Publicada la versión calmada en cuadrofan.com el 2026-12-23** con autorización de Sebastián. Deployment `39c34206`. La web anterior queda guardada como "versión 404" (commit `de38c3c`, deployment `6c80443a`). La guía de precios no salió: faltan confirmar los precios de otras tiendas. El recorrido 3D sigue siendo el camino visual y sigue privado.
 - **Google Shopping en espera (2026-12-23)**: la lista está armada, pero vender solo por WhatsApp no cumple la regla de compra en línea de Google y puede llevar a suspender la cuenta. Se decide con Sebastián si se agrega pago en la web.
 - **Google Analytics encendido en cuadrofan.com el 2026-12-23** con autorización de Sebastián. Deployment `e136a4e1`. La página de privacidad ya lo explica.
+
+## Condiciones para pagar antes de ver el diseño (23 dic 2026, propuesta)
+- Fuentes: Ley 1480 de 2011 (Estatuto del Consumidor) y Ley 2439 de 2024, leídas en resúmenes de buscador; el texto oficial no se pudo abrir desde aquí. No es asesoría legal.
+- Art. 47: los productos personalizados no tienen derecho de retracto. Protege desde que se hace el cuadro para la persona.
+- Art. 43: es ineficaz la cláusula que permite no devolver lo pagado cuando el contrato no se ejecutó en todo o en parte. Por eso "solo saldo" antes de imprimir no blinda; saldo **a elección del cliente** sí se puede ofrecer.
+- Art. 50: identidad completa del vendedor, total con envío antes de pagar, resumen del pedido y enlace a la SIC.
+- Art. 51: con pago electrónico, el cliente puede pedir la reversión del pago en los casos de ley.
