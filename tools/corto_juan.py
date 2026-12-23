@@ -100,6 +100,12 @@ def e_calle(c, t):
     def dib():
         bandera(c, -272, -650, 330, t, AZUL, 1, -16 + 10 * math.sin(t * 8.4)); persona(c, m, 'juan')
     en(c, 540, 1860 - s, 1.42, dib); confeti(c, t + .4); c.restore()
+    if t > .14: aviso_liga(c, t - .14)
+def aviso_liga(c, t):
+    """El gancho de la fecha. No entra en t=0 para que el empalme con el cuadro del cierre siga limpio."""
+    u = back(t / .22, 2.2); c.save(); c.translate(540, 372); c.scale(u, u); c.rotate(-2.5 + .8 * math.sin(t * 9))
+    caja(c, -452, -70, 452, 92, 30, rell(TINTA), 10, BLA); letra(c, '¡ARRANCA LA LIGA!', 0, 50, 84, BLA, 900, maxw=820)
+    f = fte(44, 900); w = f.measureText(LIGA) + 64; caja(c, -w / 2, -116, w / 2, -42, 37, rell(AMA), 8, TINTA); letra(c, LIGA, 0, -63, 44, TINTA, 900); c.restore()
 
 
 # ------------------------------------------------------------ enero
@@ -187,14 +193,15 @@ def e_abril(c, t):
     if uy: onoma(c, '¡UUUY!', 540, 440, g - FIN['radio'], -6, 140)
 def e_junio(c, t):
     g = t + ESC[5][0]; grande(c, radial((540, 860), 1300, [(74, 50, 126), (40, 24, 84), (18, 10, 44)])); q = T['eliminados']; k = 22 * math.exp(-7 * (g - q - .08)) if g > q + .08 else 0; c.translate(k * math.sin(t * 95), k * math.cos(t * 83)); c.save(); camara(c, 540, 960, 1 + .03 * t)
-    caja(c, 110, 440, 970, 1330, 34, rell((250, 246, 255)), 9, TINTA); caja(c, 110, 440, 970, 540, 34, rell((104, 70, 214)), 9, TINTA); letra(c, 'CLASIFICAN 8', 540, 508, 48, BLA, 900)
-    for i in range(9):
-        y = 562 + i * 82; ult = i == 8
-        if ult: y += 14; c.drawLine(130, y - 5, 950, y - 5, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8, Color=C((226, 48, 52)), PathEffect=skia.DashPathEffect.Make([26, 14], 0)))
-        caja(c, 140, y + 4, 940, y + 74, 16, rell((255, 226, 120) if ult else [(236, 230, 250), (226, 218, 246)][i % 2]), 6 if ult else 0, TINTA); letra(c, str(i + 1), 186, y + 54, 40, TINTA, 900)
-        elipse(c, 262, y + 39, 24, 24, (lambda q: q['franja'] or q['ropa'][1])(EQS[int(t * 6) % 8 if ult else (i + 1) % 8]), 5, TINTA); letra(c, 'El de Juan' if ult else ['Uno', 'Otro', 'El del vecino', 'Otro más', 'El de la suegra', 'Uno ahí', 'El del jefe', 'El de la ex'][i], 312, y + 53, 38, TINTA, 900 if ult else 600, cen=False); letra(c, str([41, 38, 36, 35, 33, 32, 31, 30, 29][i]), 880, y + 54, 40, TINTA, 900)
+    caja(c, 110, 440, 970, 1146, 34, rell((250, 246, 255)), 9, TINTA); caja(c, 110, 440, 970, 540, 34, rell((104, 70, 214)), 9, TINTA); letra(c, 'CLASIFICAN 8', 540, 508, 48, BLA, 900)
+    for i, (n, e, p) in enumerate((('1', 'El del vecino', '41'), ('2', 'El de la suegra', '38'), ('8', 'El de la ex', '30'), ('9', 'El de Juan', '29'))):
+        y = (572, 690, 868, 1010)[i]; ult = i == 3
+        if ult: c.drawLine(130, y - 14, 950, y - 14, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=C((226, 48, 52)), PathEffect=skia.DashPathEffect.Make([26, 14], 0)))
+        caja(c, 140, y + 4, 940, y + 106, 20, rell((255, 226, 120) if ult else [(236, 230, 250), (226, 218, 246)][i % 2]), 7 if ult else 0, TINTA); letra(c, n, 190, y + 74, 54, TINTA, 900)
+        elipse(c, 272, y + 55, 30, 30, (lambda q: q['franja'] or q['ropa'][1])(EQS[int(t * 6) % 8 if ult else (4, 5, 7)[i]]), 6, TINTA); letra(c, e, 326, y + 73, 52, TINTA, 900 if ult else 700, cen=False, maxw=470); letra(c, p, 872, y + 74, 54, TINTA, 900)
+    for i in range(3): elipse(c, 540 + (i - 1) * 46, 832, 9, 9, (150, 130, 190))
     c.restore(); mes(c, 'JUNIO', t + .1)
-    if g > q: u = 1 + 1.6 * (1 - s01_((g - q) / .11)); c.save(); c.translate(540, 900); c.rotate(-11); c.scale(u, u); caja(c, -450, -104, 450, 104, 24, rell((226, 40, 48), 238), 14, BLA); letra(c, 'ELIMINADOS', 0, 40, 112, BLA, 900, maxw=820); c.restore()
+    if g > q: u = 1 + 1.6 * (1 - s01_((g - q) / .11)); c.save(); c.translate(540, 1262); c.rotate(-7); c.scale(u, u); caja(c, -450, -104, 450, 104, 24, rell((226, 40, 48), 238), 14, BLA); letra(c, 'ELIMINADOS', 0, 40, 112, BLA, 900, maxw=820); c.restore()
 def s01_(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def e_jamas(c, t):
     g = t + ESC[6][0]; h = boca(g, 'jamas'); fin = g > FIN['jamas']; k = 13 * h; grande(c, radial((540, 900), 1200, [(255, 120, 70), (206, 36, 54), (84, 8, 40)] if not fin else [(112, 88, 150), (66, 48, 104), (30, 18, 58)]))
@@ -250,7 +257,8 @@ def monito(c, k, t, z=1, rot=0):
     for l in (-1, 1): salchicha(c, [(l * 26, 40), (l * 34, 120), (l * 30, 190)], [26, 20, 17], degr((0, 40), (0, 190), PM), 5, LH, 10); caja(c, l * 32 - 26, 180, l * 32 + 26, 208, 13, rell((30, 24, 44)), 0); salchicha(c, [(l * 58, -70), (l * 96, -20), (l * 104, 40)], [20, 17, 14], degr((0, -70), (0, 40), PM), 5, LH, 10)
     forma(c, curva([(-58, -100), (58, -100), (66, 20), (-66, 20)]), degr((-60, 0), (60, 0), k['ropa'][:3]), 6, k['ropa'][3]); caja(c, -64, 10, 64, 84, 24, rell(BLA), 6, TINTA); elipse(c, 0, -142, 40, 44, (60, 38, 32), 6, (26, 12, 12)); c.restore()
 def e_gol(c, t):
-    g = t + ESC[10][0]; tb, tn = T['rebote'] + .12, T['rebote'] + .36
+    g = real = t + ESC[10][0]; tb, tn = T['rebote'] + .12, T['rebote'] + .36; tr = tn + .42; rep = g > tr
+    if rep: g = tb - .16 + (g - tr) * .55
     grande(c, radial((540, 880), 1150, [(96, 120, 214), (48, 44, 110), (18, 12, 40)])); c.save(); camara(c, 540, 900, 1 + .05 * t); caja(c, 20, 470, 1060, 1290, 40, rell((36, 32, 52)), 10, (8, 6, 16)); c.save(); c.clipRect(skia.Rect.MakeLTRB(52, 502, 1028, 1258)); c.drawRect(skia.Rect.MakeLTRB(0, 480, 1080, 1300), degr((0, 480), (0, 760), [(70, 60, 120), (110, 96, 160)]))
     for i in range(150): elipse(c, 40 + i * 71 % 1010, 510 + i * 37 % 170, 12, 13, [(255, 206, 64), (240, 110, 100), (120, 190, 240), (230, 226, 244)][i % 4])
     for i in range(6): c.drawRect(skia.Rect.MakeLTRB(0, 720 + i * 92, 1080, 812 + i * 92), rell([(84, 178, 92), (70, 160, 80)][i % 2]))
@@ -262,8 +270,9 @@ def e_gol(c, t):
     en(c, 452, 940, 1.22, lambda: monito(c, VINO, t, 1, 10 * res(g - tb, 20, 5) if go else 2 * math.sin(t * 6)))
     en(c, x, y, 1, lambda: (c.rotate(t * 700), elipse(c, 0, 0, 34, 34, BLA, 7, TINTA), [elipse(c, 20 * math.cos(k * 2.09), 20 * math.sin(k * 2.09), 9, 9, TINTA) for k in range(3)]))
     if 0 < g - tb < .5: onoma(c, '¡POC!', 300, 900, g - tb, -10, 74)
-    c.restore(); c.drawRect(skia.Rect.MakeLTRB(52, 502, 1028, 1258), trazo(5, (120, 110, 160))); c.restore(); letra(c, 'DE NALGA, PERO GOL' if g > tn else 'EN VIVO', 540, 1408 if g > tn else 400, 54, AMA if g > tn else BLA, 900, (TINTA, 16)); vineta(c, 90)
-    if g > tn: marcador(c, '1', '0', 'MINUTO 3', g - tn, 326)
+    c.restore(); c.drawRect(skia.Rect.MakeLTRB(52, 502, 1028, 1258), trazo(5, (120, 110, 160))); c.restore(); vineta(c, 90)
+    if real <= tn: letra(c, 'EN VIVO', 540, 400, 54, BLA, 900, (TINTA, 16)); return
+    u = back((real - tn) / .2, 2.2); marcador(c, '1', '0', 'REPETICIÓN' if rep else 'MINUTO 3', real - tn, 326); en(c, 540, 1450, max(u, .01), lambda: letra(c, 'DE NALGA, PERO GOL', 0, 0, 72, AMA, 900, (TINTA, 20), maxw=960))
 def e_vuelve(c, t):
     g = t + ESC[11][0]; S_, G_ = T['susurro'], T['gritan']; puesta = g > S_ - .12
     if g < G_ - .03:
@@ -282,6 +291,9 @@ def e_vuelve(c, t):
 
 
 # ------------------------------------------------------------ los cuadros y el empalme
+def foto_juan():
+    def f(c): c.translate(228, 150); sofa(c, .4, dict(boca='recta', ojo=.8, mira=(0, 0), ceja=2, ceja_inc=6, ladea=-4, mano_i=(66, -196, 80), mano_d=(-66, -170, -80), **AZUL), 1.3, cam=(540, 950, 1.06))
+    return img('foto_juan', f, 1536, 1920)
 CUA = ['hincha-millos', 'hincha-nacional', 'pareja-america', 'papa-hija-santafe', 'hincha-junior']
 def arte_juan():
     def f(c): c.translate(228, 0); e_calle(c, 0)
@@ -296,9 +308,14 @@ def e_cuadros(c, t):
     for i in range(12): c.save(); c.translate(540, 840); c.rotate(i * 30 + t * 6); q = skia.Path(); q.moveTo(0, 0); q.lineTo(-130, -1900); q.lineTo(130, -1900); q.close(); c.drawPath(q, rell(BLA, 13)); c.restore()
     ini, paso = ESC[12][0], (T['cuadro'] - .05 - ESC[12][0]) / 5
     if g < T['cuadro'] - .05:
-        for i, k in enumerate(CUA):
-            v = g - ini - i * paso
-            if v >= 0 and v < paso + .12: e = back(v / .2, 1.8); c.save(); c.translate(540 + (1 - e) * 500 * (-1) ** i, 860); c.rotate((-1) ** i * (3 + 9 * (1 - e))); cuadro_de(c, k, 740 * (.8 + .2 * e), pr(v, .08, paso)); c.restore()
+        v = g - ini; a, b_ = 2.1 * paso, 3.7 * paso       # la foto de siempre, su cuadro y dos del catálogo
+        if v < a + .1:
+            e = back(v / .2, 1.8); c.save(); c.translate(540, 850); c.rotate(-4 - 9 * (1 - e)); c.scale(.8 + .2 * e, .8 + .2 * e); A = foto_juan(); caja(c, -350, -400, 350, 470, 10, rell((252, 248, 240)), 6, (150, 130, 126))
+            c.drawImageRect(A, skia.Rect.MakeXYWH(308, 560, 920, 920 * 700 / 640), skia.Rect.MakeLTRB(-320, -370, 320, 330), SAM, skia.Paint(), skia.Canvas.kFast_SrcRectConstraint); letra(c, 'una foto cualquiera', 0, 420, 50, TINTA, 800); c.restore()
+        if v >= a: 
+            i = 0 if v < b_ else 1 + int((v - b_) / ((5 * paso - b_) / 2)); i = min(i, 2); w = v - (a, b_, b_ + (5 * paso - b_) / 2)[i]; e = back(w / .18, 1.8); c.save(); c.translate(540 + (1 - e) * 500 * (i > 0) * (-1) ** i, 860); c.rotate((-1) ** i * (3 + 9 * (1 - e))); cuadro_de(c, ('juan', CUA[1], CUA[3])[i], 740 * (.8 + .2 * e), pr(w, .08, .6)); c.restore()
+            if i == 0 and w < .2: grande(c, rell(BLA, int(230 * (1 - w / .2))))
+            if i == 0 and w > .1: letra(c, 'su cuadro', 540, 1440, 60, AMA, 900, (TINTA, 18))
     else:
         v = g - T['cuadro'] + .05
         for i, k in enumerate(['juan'] + CUA):
@@ -306,26 +323,31 @@ def e_cuadros(c, t):
         if Z < .5:
             o = 1 - min(1, Z * 6); u = back(pr(v, .35, .6), 2)
             if u > .01 and o > .02:
-                c.saveLayerAlpha(None, int(255 * o)); letra(c, 'Cuadro + hoja para colorear + stickers', 540, 1300, 33, (255, 226, 140), 700); en(c, 540, 1390, u, lambda: (caja(c, -330, -58, 330, 58, 58, rell(AMA), 8, TINTA), letra(c, '$79.000 + envío', 0, 19, 54, TINTA, 900)))
-                en(c, 540, 1520, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -400, -56, 400, 56, 56, degr((0, -56), (0, 56), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, 14, 40, BLA, 800))); r = 58; q = skia.Path(); c.save(); c.translate(920, 1390); q.addCircle(0, 0, r); c.clipPath(q, True); pinta(c, logo(), -r, -r, 2 * r, 2 * r); c.restore(); c.restore()
+                c.saveLayerAlpha(None, int(255 * o)); letra(c, 'Cuadro + hoja para colorear + stickers', 540, 1300, 33, (255, 226, 140), 700); letra(c, 'Ilustraciones de ejemplo', 540, 1616, 25, (240, 230, 255), 600); letra(c, 'Producto no oficial, sin afiliación con los clubes', 540, 1650, 25, (240, 230, 255), 600); en(c, 540, 1390, u, lambda: (caja(c, -330, -58, 330, 58, 58, rell(AMA), 8, TINTA), letra(c, '$79.000 + envío', 0, 19, 54, TINTA, 900)))
+                en(c, 540, 1520, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -400, -56, 400, 56, 56, degr((0, -56), (0, 56), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Pídelo en cuadrofan.com', 0, 14, 42, BLA, 800))); r = 58; q = skia.Path(); c.save(); c.translate(920, 1390); q.addCircle(0, 0, r); c.clipPath(q, True); pinta(c, logo(), -r, -r, 2 * r, 2 * r); c.restore(); c.restore()
     c.restore()
 
 
+LIGA = '22 DE ENERO'      # fecha del arranque; cambiarla cada semestre
 D = .1
 ESC = [(0, e_calle), (T['cuentas'] - D, e_cuentas), (T['van'] - D, e_primera), (T['febrero'] - D, e_febrero), (T['abril'] - D, e_abril), (T['junio'] - D, e_junio), (T['jamas'] - .07, e_jamas), (T['catorce'] - D, e_catorce),
-       (T['casa'] - .06, e_casa), (T['julio'] - D, e_julio), (T['gol'] - .07, e_gol), (T['rebote'] + .78, e_vuelve), (T['eres'] - D, e_cuadros)]
+       (T['casa'] - .06, e_casa), (T['julio'] - D, e_julio), (T['gol'] - .07, e_gol), (T['rebote'] + 1.72, e_vuelve), (T['eres'] - D, e_cuadros)]
 # subtítulos: grupos cortos, la palabra que suena va en amarillo
 def subs(c, t):
     for i, (k, L) in enumerate(PAL):
-        if T[k] - .03 <= t < min(FIN[k] + .16, T[PAL[i + 1][0]] - .03 if i + 1 < len(PAL) else 99):
+        if T[k] - .03 <= t < min(FIN[k] + (.16 if k != 'mandaselo' else 9), T[PAL[i + 1][0]] - .03 if i + 1 < len(PAL) else 99):
             G, a = [], []
             for w in L:
                 a.append(w)
                 if len(' '.join(x[0] for x in a)) >= 15 or len(a) == 4: G.append(a); a = []
             if a: G.append(a) if len(G) == 0 or len(a) > 1 or len(a[0][0]) > 7 else G[-1].extend(a)
             g = next(q for q in reversed(G) if t >= q[0][1] - .06 or q is G[0]); act = max((j for j, w in enumerate(g) if t >= w[1] - .04), default=0)
+            if k == 'rebote' and t > T['rebote'] + .36: return      # deja leer el chiste
             y = 330 if k in ('eres', 'conoces', 'cuadro', 'mandaselo') else 1500; tam = 84 if y == 330 else 78; f = fte(tam, 900); esp = tam * .28; an = sum(f.measureText(w[0]) for w in g) + esp * (len(g) - 1); q = min(1, 900 / an); u = back((t - g[0][1] + .1) / .16, 2)
             if k == 'mandaselo' and t > DUR - .62: return
+            if k == 'mandaselo':
+                y = 282; v = back((t - FIN[k] - .12) / .2, 2.4)
+                if v > .02: en(c, 540, 400, v, lambda: letra(c, 'antes de que renuncie', 0, 0, 60, AMA, 900, (TINTA, 18)), -2)
             c.save(); c.translate(540, y); c.scale(q * u, q * u); x = -an / 2
             for paso in (0, 1):
                 x = -an / 2
@@ -336,10 +358,9 @@ def subs(c, t):
             c.restore(); return
 def cuadro(t):
     s = CACHE.get('sup') or skia.Surface(W, H); CACHE['sup'] = s; a, f = next(q for q in reversed(ESC) if t + 1e-6 >= q[0])
-    if f is e_cuadros: arte_juan()
+    if f is e_cuadros: arte_juan(); foto_juan()
     with s as c:
         c.resetMatrix(); c.clear(C((0, 0, 0))); n = c.save(); f(c, max(0, t - a)); c.restoreToCount(n); c.resetMatrix(); subs(c, t)
-        g = fte(20, 600); x = 'Prueba privada · Historia de ficción · imágenes de ejemplo hechas con IA'; [c.drawString(x, 540 - g.measureText(x) / 2, 1592, g, p) for p in (trazo(6, (30, 12, 46), 170), rell(BLA, 235))]
     return s.makeImageSnapshot().toarray(colorType=RGBA)[:, :, :3]
 def _trab(i): return np.ascontiguousarray(cuadro(i / FPS)).tobytes()
 def _mini(t): return Image.fromarray(cuadro(t)).resize((300, 533), Image.LANCZOS)
