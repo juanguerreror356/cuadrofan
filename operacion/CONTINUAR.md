@@ -81,3 +81,6 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Se arma con `python3 tools/corto_juan.py` → `videos/salida/juan/el_es_juan.mp4`. Sonido en `tools/banda_juan.py`.
 - Es prueba privada. Para publicarlo falta: el sí de Sebastián, voz generada con un plan de pago, quitar "Prueba privada" del rótulo y decidir los cuadros del cierre. Para anuncios, versión de cierre solo con colores.
 - Fecha ideal: del 18 al 21 de enero de 2027; la Liga arranca el 22.
+
+**Versión de salida (23 dic, segunda ronda):** 39,8 s, sin el aviso de prueba privada, a pedido de Sebastián. Abre con «22 de enero · ¡Arranca la liga!» (`LIGA` en `tools/corto_juan.py`, se cambia cada semestre). La tabla quedó en cuatro filas, el gol tiene repetición, el cierre muestra foto y cuadro, y remata con «antes de que renuncie». Lleva «Ilustraciones de ejemplo» y «Producto no oficial, sin afiliación con los clubes». No nombra BetPlay: es una casa de apuestas.
+**Falta para publicarlo:** escoger la voz, grabarla con plan pago de ElevenLabs (la actual es del plan gratis y no permite uso comercial) y el sí de Sebastián. Guion nuevo: «Él es Juan. ¡Arranca la liga! Y Juan ya hizo cuentas…», y al final «Mándaselo a tu Juan. Antes de que renuncie.». Al subirlo, marcar contenido hecho con IA.
