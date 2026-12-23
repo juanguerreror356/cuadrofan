@@ -23,6 +23,14 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Nombre de la persona o empresa que responde en `/privacidad/`: hoy dice CuadroFan, que es la marca. Confirmar con un contador o abogado si basta.
 7. Después: dos videos piloto, Merchant Center (sin fútbol), importar el sitio a Bing.
 
+## Medición, SEO y tablero (23 de diciembre)
+- **Eventos**: `web_preview/assets/eventos.js`, con los nombres del plan 2027. La experiencia 3D avisa con `cf:medir`; si se monta en la web, ese archivo los recoge. `purchase` no sale de la web: se anota en el registro de ventas.
+- **Canal en WhatsApp**: el mensaje termina con `(Código web: GOOGLE)`, `CHATGPT`, etc. Sirve para saber qué canal vende.
+- **GA4**: apagado. Para prenderlo, poner el ID en `data/medicion.json` y reconstruir; `/privacidad/` cambia sola.
+- **Auditoría**: `python3 tools/auditar_seo.py CARPETA/web_preview` después de construir con `--produccion`. Última: 164 páginas, 162 indexables, sin fallas.
+- **Respuestas y guía de precios**: `tools/respuestas.py`. Los precios de otras tiendas salieron de resultados de búsqueda: confirmarlos antes de publicar y cada tres meses.
+- **Tablero privado** con los 10 indicadores, competidores y registro semanal: es un artefacto de la cuenta de Sebastián ("CuadroFan: tablero de crecimiento 2027"). No va en este repo.
+
 ## Cómo publicar (solo con el sí explícito de Sebastián)
 1. Copia limpia: `git archive HEAD | tar -x -C CARPETA`. Ahí, `python3 tools/build_paginas.py --produccion` y luego `python3 tools/build_home.py --produccion`.
 2. En `web_preview/` de esa copia, quita `LEEME.txt`, `clasico`, `assets/banco/disenos` y `assets/banco/mockups`. Deja `arte`, `marcos`, `thumbs`, `assets/og` y `assets/escenas`.
@@ -45,4 +53,4 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
 
 ## Recorrido 3D
-- A Sebastián le encantó el boceto. Sigue privado; las 8 imágenes de ChatGPT ya están montadas como cuatro mundos; faltan las fotos reales de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.
+- A Sebastián le encantó el boceto. Sigue privado; las 8 imágenes de ChatGPT ya están montadas como cuatro mundos y el 23 de diciembre entraron los escenarios nuevos, las fotos que se juntan y los cortos en marcos; faltan las fotos reales de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.

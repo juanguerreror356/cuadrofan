@@ -101,3 +101,9 @@
 - Las escenas de cuarto usan el marco a unos 24 cm por fuera frente a muebles estimados; el montaje anterior de sala lo mostraba más grande de lo creíble.
 - Páginas de equipos que solo tienen láminas con jugadores: sin imagen grande arriba; los diseños siguen en su galería.
 - En vista previa local. No publicado.
+
+## 23 de diciembre de 2026: medición y buscadores
+- Medir con pedidos pagados, no con clics. GA4 queda listo y apagado hasta que Sebastián entregue el ID.
+- No se crean archivos ni marcas especiales para IA: Google dice que su guía de siempre aplica también a sus respuestas generativas. Se responden preguntas reales de compra con datos confirmados.
+- La portada 3D no reemplaza la web: se probará contra la portada ligera cuando haya medición.
+- En vista previa local. No publicado.
