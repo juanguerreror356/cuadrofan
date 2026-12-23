@@ -87,16 +87,26 @@ def subs(c, t, PAL, T, FIN, arriba=(), sin=()):
                     else: c.drawString(w, x, tam * .36, f, rell(AMA if j == act else BLA))
                     x += f.measureText(w) + esp
             c.restore(); return
+def obra_limpia(k): q = R / f'videos/salida/sin_escudos/{k}.webp'; return q if q.exists() else R / f'web_preview/assets/images-cuadros-art-{k}.webp'      # fútbol: ver sin_escudos.py
 def cuadro_de(c, k, an, brillo=-1):
-    if k not in CACHE: CACHE[k] = ARTE[k]() if k in ARTE else skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-cuadros-art-{k}.webp').convert('RGBA')), colorType=RGBA)
+    if k not in CACHE: CACHE[k] = ARTE[k]() if k in ARTE else skia.Image.fromarray(np.array(Image.open(obra_limpia(k)).convert('RGBA')), colorType=RGBA)
     CACHE['arte'] = CACHE[k]; marco(c, an, brillo)
-def oferta(c, t, y0=1290, nota='Ilustraciones de ejemplo'):
+PRECIO = '$79.000 + envío'      # solo sale en los videos de producto (precio=True)
+def sello_marca(c, x, y, r, u=1):
+    """logo original dentro de su círculo, sin tocarlo"""
+    im = CACHE.setdefault('logo_disco', skia.Image.fromarray(np.array(Image.open(R / 'web_preview/assets/images-cuadrofan-logo-disc.webp').convert('RGBA')), colorType=RGBA))
+    def f(): elipse(c, 0, 0, r + 9, r + 9, BLA, 7, TINTA); q = skia.Path(); q.addCircle(0, 0, r); c.save(); c.clipPath(q, True); c.drawImageRect(im, skia.Rect.MakeLTRB(-r, -r, r, r), SAM); c.restore()
+    en(c, x, y, u, f)
+def oferta(c, t, y0=1290, nota='Ilustraciones de ejemplo', precio=False):
+    """Cierre obligatorio: logo, «Escríbenos por WhatsApp» y «Link en la descripción»."""
     u = back(pr(t, 0, .25), 1.8)
     if u <= .01: return
-    letra(c, 'Cuadro + hoja para colorear + stickers', 540, y0, 34, (255, 236, 180), 700)
-    en(c, 540, y0 + 90, u, lambda: (caja(c, -330, -58, 330, 58, 58, rell(AMA), 8, TINTA), letra(c, '$79.000 + envío', 0, 19, 54, TINTA, 900))); pildora(c, y0 + 220, u * (1 + .02 * math.sin(t * 7))); letra(c, nota, 540, y0 + 318, 26, (250, 240, 255), 600)
+    y = y0 + 100; sello_marca(c, 200, y + 34, 116, u); en(c, 668, y, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -324, -64, 324, 64, 64, degr((0, -64), (0, 64), [(64, 224, 124), (28, 178, 88)]), 8, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, 15, 44, BLA, 900, maxw=580)))
+    en(c, 668, y + 118 + 5 * math.sin(t * 6), u, lambda: (letra(c, 'Link en la descripción', 0, 0, 46, AMA, 900, (TINTA, 16)), forma(c, curva([(-26, 22), (26, 22), (0, 52)]), rell(AMA), 6, TINTA)))
+    if precio: en(c, 540, y + 232, u, lambda: (caja(c, -250, -40, 250, 40, 40, rell(AMA), 7, TINTA), letra(c, PRECIO, 0, 15, 42, TINTA, 900)))
+    letra(c, nota, 540, y0 + (404 if precio else 330), 24, (250, 240, 255), 600)
 def hoja(k): return CACHE.setdefault('h_' + k, skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-kit-art-{k}.webp').convert('RGBA')), colorType=RGBA))
-def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Ilustraciones de ejemplo', hojas=None):
+def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Ilustraciones de ejemplo', hojas=None, precio=False):
     """Cierre: referencias reales del catálogo y las dos hojas que vienen con el cuadro."""
     letra(c, titulo, 540, 340, 62, BLA, 900, (TINTA, 20), 980)
     for i, k in enumerate(otros):
@@ -108,8 +118,10 @@ def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', nota='Il
         if v <= 0: continue
         en(c, x, 1010, u, lambda: (caja(c, -178, -178, 178, 178, 12, rell(BLA), 6, (120, 96, 90)), c.drawImageRect(hoja(f'{hojas or base}-{h}'), skia.Rect.MakeLTRB(-164, -164, 164, 164), SAM)), g + 1.5 * math.sin(t * 2.4 + i))
         en(c, x, 1206, u, lambda: (caja(c, -186, -38, 186, 38, 38, rell(AMA), 6, TINTA), letra(c, s, 0, 14, 40, TINTA, 900, maxw=320)))
-    oferta(c, 9 + t, nota=nota)
-def pildora(c, y, u=1): en(c, 540, y, u, lambda: (caja(c, -400, -56, 400, 56, 56, degr((0, -56), (0, 56), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Pídelo en cuadrofan.com', 0, 14, 42, BLA, 800)))
+    oferta(c, 9 + t, nota=nota, precio=precio)
+def pildora(c, y, u=1):
+    """el mismo cierre en una sola pieza, para los planos del chiste final"""
+    sello_marca(c, 165, y, 80, u); en(c, 612, y, u, lambda: (caja(c, -340, -76, 340, 76, 60, degr((0, -76), (0, 76), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, -8, 45, BLA, 900, maxw=600), letra(c, 'Link en la descripción', 0, 46, 37, (255, 240, 130), 900, maxw=520)))
 
 
 # ================================================================ EL ACUSADO
@@ -226,7 +238,7 @@ def a8(c, t, T):
     k = .35; u = sm(t, k, k + .16); c.save(); camara(c, 540, 1000, 1.05 + .5 * sm(t, k + .1, 1.9)); juzgado(c, t)
     if t < k: en(c, 540, 1500, 1.7, lambda: michi_espalda(c, dict(cola=12 * math.sin(t * 3))))
     else: m = dict(respira=resp(t), mira=(mez(0, -1, sm(t, 1.1, 1.2)) + 2 * sm(t, 1.5, 1.6) - sm(t, 1.95, 2.05), 0), gira=(0, 0), ojo=.75 if t < 2.0 else parpadeo(t, 9, 6.8), rendija=.16, oreja=6 * res(t - k, 16, 6), cola=10 * math.sin(t * 2)); en(c, 540, 1500, 1.7 * (1 + .05 * res(t - k, 20, 8)), lambda: (michi(c, m), crema(c, m, True)))
-    estrado(c, '', 1330); c.restore(); vineta(c, 190); pildora(c, 330)
+    estrado(c, '', 1330); c.restore(); vineta(c, 190); pildora(c, 336)
 
 
 # ================================================================ MAMÁ NO SALE EN NINGUNA
@@ -343,7 +355,7 @@ def esc_kids(c, t, k=1): c.drawRect(skia.Rect.MakeWH(1000, 1000), degr((0, 0), (
 FOT['kids'] = esc_kids
 def m4(c, t, T):
     k = T['cedula'] - T['mandanos']; fondo_m(c, t)
-    if t > k + 2.0: kit(c, t - k - 2.0, 'papa-hijo-cumple', ('mama-hijo-cumple', 'grado-familia'), nota='Ilustraciones de ejemplo · Producto no oficial'); return
+    if t > k + 2.0: kit(c, t - k - 2.0, 'papa-hijo-cumple', ('mama-hijo-cumple', 'grado-familia')); return
     w = sm(t, 0, .25); en(c, 540, mez(860, 760, w), 1, lambda: cuadro_de(c, 'arte_fam', mez(800, 620, w)), 1.2 * math.sin(t)); oferta(c, t - .12)
     if t > k:       # la foto que nadie quiere mostrar
         v = t - k; e = back(v / .22, 1.5); im = sola('ella', dict(boca='recta', ojo_i=.34, ojo_d=.72, ceja=6, ladea=-4, mira=(0, -.5), hombros=-10), [(232, 238, 242), (206, 216, 226)])

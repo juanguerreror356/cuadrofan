@@ -7,69 +7,161 @@ import difflib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 import numpy as np
 LIC = Path(os.environ.get('CF_LICENCIA') or Path(__file__).resolve().parent.parent / 'videos/salida/licencia')      # la variable sirve para ensayar con otras tomas
-ID = dict(edwin='eenbp9bQ68w4OociIBtA', dan='9F4C8ztpNUmXkdDDbz3J', sofia='qIvdA6Hd1V5csJbzlVbN', lina='yfUfwZTRubVrsUZWqzwp', alejandro='sDSHR4NP2A6Ol4x03K76', mario='crXOIS13NaTVLeuWd3Dp', aurora='aYQAm4rWuigkeuRA5i92')
-KIT = 'kit [friendly] Trae stickers y hoja para colorear. Pídelo en cuadrofan punto com.'
+ID = dict(edwin='eenbp9bQ68w4OociIBtA', alejandro='sDSHR4NP2A6Ol4x03K76', lina='yfUfwZTRubVrsUZWqzwp',
+ costeno='S30zMKZteY4DJB1gbjHH',      # Carlos Cruz, joven costeño: el perro
+ grave='JmwppWx5vSX4FtbIik4Z',        # Juan Pablo, grave y misterioso: el gato
+ paisa='0lrnhCh3VMZMQQIGD701',        # Andrés Orozco, paisa: el hincha
+ parce='bnes5tb6xZ5GxqUjhUSq',        # Sebastián, paisa relajado: quincena, propósitos y foto borrosa
+ ronco='6t3wJGWLsBMocN8p1sNW',        # Héctor, voz ronca: la pared
+ mamacosta='lwdhRScZZDhJwqDafsVP',    # Nubia, mamá costeña: propósitos de mamá
+ mariana='YyzMdrXIPdg4iUnQfJ1D',      # Mariana, la amiga paisa: narradora
+ julieta='TEevG4Ehpd4VIaH8XaAu',      # Julieta, joven y animada: producto
+ abuelo='Zqy1Jiy7U3hjIFJMvfa7',       # Mauricio, cálido y algo ronco: el abuelo
+ abuela='di2AjyaQlFXcHuj1KArK')       # mamá paisa rural de unos sesenta años: la abuela
+KIT = 'kit [friendly] Trae stickers y hoja para colorear. Escríbenos por WhatsApp: el link está en la descripción.'
 def _g(s): return [tuple(l.strip().split(' ', 1)) for l in s.strip().splitlines() if l.strip()]
 # toma: (voz, frases). Cada línea: clave, [tono] y texto
 G = dict(
- dan=('dan', _g('''pe0 [deadpan] Propósitos de mi perro.
-  pe1 No comerme otro zapato.
-  pe2 Falló.
-  pe3 Respetar la comida ajena.
-  pe4 Falló.
-  pe5 Dormir en mi propia cama.
-  pe6 Ni de riesgos.
-  pe7 Cumplió cero de tres. Igual merece su cuadro.
-  ga0 [deadpan] Propósitos de mi gato.
-  ga1 No tumbar el vaso.
-  ga2 Lo tumbó.
-  ga3 Saludar a la visita.
-  ga4 Ni miró.
-  ga5 Dejarse abrazar.
-  ga6 Duró poco.
-  ga7 Cumplió cero. Reinó igual.
-  hi0 [excited] ¡Arranca la liga! Propósitos de un hincha.
-  hi1 No gritarle al televisor.
-  hi2 Minuto dos.
-  hi3 No sufrir por un partido.
-  hi4 Minuto tres.
-  hi5 Cambiar de equipo.
-  hi6 [shouting] ¡Jamás!
-  hi7 Hay cosas que no se cambian.
-  qu0 [excited] ¡Llegó la quincena!
-  qu1 [deadpan] Yo me voy pal arriendo.
-  qu2 Yo, pal mercado. Dos bolsas.
-  qu3 Yo, pa' una suscripción que no usas.
-  qu4 [sad] Quedó una polilla.
-  qu5 [warm] Que esta quincena, algo se quede.
-  je1 [bored] El desayuno era a las siete en punto.
-  je2 Cerraste el baño. Sin mí.
-  je3 Lo tuve que tumbar yo.
-  je4 No es personal.
-  je5 En estudio.
-  ''' + KIT)),
- edwin=('edwin', _g('''pr0 [excited] Mis propósitos, dos mil veintisiete.
-  pr1 Ir al gym.
-  pr2 [deadpan] El lunes.
-  pr3 Ahorrar.
-  pr4 [deadpan] En febrero.
-  pr5 Sacar las fotos del celular.
-  pr6 [excited] ¡Ese sí!
-  pr7 El único que vas a cumplir.
-  bo0 [sad] Esta era la foto. La única que hay.
-  bo1 Movida.
-  bo2 Oscura.
-  bo3 Y con dedo.
-  bo4 ¿Y así sirve?
-  bo5 [proud] Así quedaría.
-  bo6 Si se le reconoce la cara, sirve. Y si mandas varias, mejor.
-  pa0 [grumpy] Lo que dice tu pared vacía.
-  pa1 Tres años con este clavo.
-  pa2 Me pusieron un calendario. De dos mil veintidós.
-  pa3 [mocking] Mañana imprimo la foto.
-  pa4 [curious] ¿Qué es eso?
-  pa5 [proud] Ahora sí soy alguien.
-  pp0 [stern] En esta casa no entra un perro.
+ costeno=('costeno', _g('''pe0 [deadpan] Mis propósitos. Atentamente: el perro.
+pe1 No comerme otro zapato.
+pe2 [guilty] Fallé, mi llave.
+pe3 Respetar la comida ajena.
+pe4 [laughs] Fallé otra vez.
+pe5 Dormir en mi propia cama.
+pe6 [excited] ¡Ni de riesgos!
+pe7 [charming] Cumplí cero de tres. Pero mi cuadro me lo merezco, ¿sí o qué?
+kit [friendly] Trae stickers y hoja pa' colorear. Escríbenos por WhatsApp, mi llave: el link está en la descripción.''' + '')),
+ grave=('grave', _g('''ga0 [bored] Propósitos de mi gato.
+ga1 No tumbar el vaso.
+ga2 [deadpan] Lo tumbé.
+ga3 Saludar a la visita.
+ga4 [deadpan] Ni la miré.
+ga5 Dejarme abrazar.
+ga6 [annoyed] Duró poco.
+ga7 [proud] Cumplí cero. Reiné igual.
+je1 [cold] El desayuno era a las siete, sumercé.
+je2 [offended] Cerró el baño. Sin mí.
+je3 [bored] Lo tuve que tumbar yo.
+je4 [cold] No es personal.
+je5 [deadpan] En estudio.
+kit [bored] Trae stickers y hoja para colorear. Escríbanos por WhatsApp. El link está en la descripción. Yo no me voy a parar.''' + '')),
+ paisa=('paisa', _g('''hi0 [excited] ¡Arranca la liga, parce! Propósitos de un hincha.
+hi1 No gritarle al televisor.
+hi2 [deadpan] Minuto dos.
+hi3 No sufrir por un partido.
+hi4 [deadpan] Minuto tres.
+hi5 Cambiar de equipo.
+hi6 [shouting] ¡Jamás, papá!
+hi7 [warm] Hay cosas que no se cambian.
+''' + KIT)),
+ parce=('parce', _g('''qu0 [excited] ¡Llegó la quincena, parce!
+qu1 [deadpan] Yo me voy pal arriendo.
+qu2 Yo, pal mercado. Dos bolsas.
+qu3 Yo, pa' una suscripción que no usas.
+qu4 [sad] Quedó una polilla.
+qu5 [warm] Que esta quincena, algo se quede.
+pr0 [excited] Mis propósitos dos mil veintisiete, pues.
+pr1 Ir al gym.
+pr2 [deadpan] El lunes.
+pr3 Ahorrar.
+pr4 [deadpan] En febrero.
+pr5 Sacar las fotos del celular.
+pr6 [excited] ¡Ese sí!
+pr7 El único que vas a cumplir.
+bo0 [sad] Vea pues, esta era la foto. La única que hay.
+bo1 Movida.
+bo2 Oscura.
+bo3 Y con dedo.
+bo4 [curious] ¿Y así sirve?
+bo5 [proud] Así quedaría.
+bo6 Si se le reconoce la cara, sirve. Y si mandas varias, mejor.
+''' + KIT)),
+ ronco=('ronco', _g('''pa0 [grumpy] Lo que dice tu pared vacía.
+pa1 [grumpy] Tres años con este clavo.
+pa2 Me pusieron un calendario. De dos mil veintidós.
+pa3 [mocking] Mañana imprimo la foto.
+pa4 [surprised] ¿Qué es eso?
+pa5 [proud, moved] Ahora sí soy alguien.
+''' + KIT)),
+ mamacosta=('mamacosta', _g('''ma0 [playful] Propósitos de mamá.
+ma1 Salir en la foto.
+ma2 [annoyed] Ajá, salió el dedo.
+ma3 Tomar una sola foto.
+ma4 [deadpan] Tomé ochenta y cuatro.
+ma5 Dejarme tomar una.
+ma6 [excited] ¡Por fin, mijo!
+ma7 [warm] Este año, mamá sí sale.
+kit [warm] Trae stickers y hoja para colorear. Escríbenos por WhatsApp, mi amor: el link está en la descripción.''' + '')),
+ mariana=('mariana', _g('''re0 [deadpan] Regalos que nadie recuerda.
+re1 Las medias.
+re2 [deadpan] Perdió una.
+re3 Otra taza.
+re4 [laughs] Ya van catorce.
+re5 [warm] Su historia, en un cuadro.
+re6 [excited] ¡En la sala!
+re7 Regala el que sí se queda.
+es0 [curious] ¿A quién le cuentas tus cosas?
+es1 A tu jefe.
+es2 [deadpan] Ni oyó.
+es3 Al grupo de la familia.
+es4 [deadpan] En visto.
+es5 A tu perro.
+es6 [warm] Todo oídos.
+es7 Dáselo a él, que sí te escucha.
+tr0 Tres fotos sueltas.
+tr1 Nunca salen en la misma foto.
+tr2 Las mandas así, por WhatsApp.
+tr3 [excited] Y quedan en un solo cuadro.
+pn0 [serious] Las tres reglas de papá.
+pn1 [laughs] No duró ni una.
+pn2 [soft] Y cuando cree que nadie lo ve…
+pn3 [soft] Él sí se queda oyéndolo.
+pn4 [warm] Dale ese cuadro a tu papá.
+ab0 [soft] Se arregla para una desconocida.
+ab1 Llevan cincuenta y dos años casados.
+ab2 Hoy le pregunta si es soltera.
+ab3 [warm] Es su esposa.
+''' + KIT)),
+ julieta=('julieta', _g('''da0 [warm] Este dos mil veintisiete, dáselo a…
+da1 Tu mamá.
+da2 Tu novio, o tu novia.
+da3 Tus abuelos.
+da4 Tu perro.
+da5 [deadpan] Tu gato, aunque te ignore.
+da6 Tu mejor amiga.
+da7 Tu papá.
+da8 Tu casa nueva.
+da9 Tu familia completa.
+da10 [playful] O a ti. También cuenta.
+tb0 [curious] ¿Qué trae la caja?
+tb1 El cuadro, con marco blanco y vidrio.
+tb2 Stickers. Para el termo, la nevera, y el computador del trabajo.
+tb3 Y una hoja para colorear. Para los niños… o para ti, sin pena.
+ec0 [excited] Escoge tu escena.
+ec1 En globo, para el que no se baja de la nube.
+ec2 En submarino, para el que odia mojarse.
+ec3 En el espacio, para el que ya vivía en la luna.
+ec4 ¿Cuál es la tuya?
+''' + KIT)),
+ lina=('lina', _g('''pd0 [excited] Mis propósitos, ahora sí en serio.
+pd1 Dormir ocho horas.
+pd2 [tired] Dormí dos.
+pd3 No pedir más domicilios.
+pd4 [deadpan] Ya llegó.
+pd5 Dar un regalo inolvidable.
+pd6 [happy] ¡Este sí!
+pd7 Empieza por el tercero.
+jn0 [serious] Reunión urgente.
+jn1 Llegó el jefe.
+jn2 [proud] Yo pago el arriendo.
+jn3 [deadpan] Pero el que manda es otro.
+jn4 [nervous] Hoy evalúa mi desempeño.
+jn5 [sad] Esa noche llegué triste.
+jn6 [warm] El jefe canceló sus reuniones.
+jn7 [happy] Hazle su cuadro al jefe. Sirve la foto donde te mira feo.
+jn8 [shy] ¿Y mi aumento?
+''' + KIT)),
+ edwin=('edwin', _g('''pp0 [stern] En esta casa no entra un perro.
   pp1 Bueno. Pero duerme en el patio.
   pp2 En la sala, pero en el piso.
   pp3 En el sofá. Pero una sola vez.
@@ -77,84 +169,7 @@ G = dict(
   pp5 [baby talk] ¿Quién es el rey de papi?
   pp6 [stern] Usted, saque la basura.
   pp7 [sad] Hoy me fue mal en el trabajo, mijo.
-  pp8 [stern] En esta casa no entra un gato.
-  ''' + KIT)),
- sofia=('sofia', _g('''ma0 [playful] Propósitos de mamá.
-  ma1 Salir en la foto.
-  ma2 [deadpan] Salió el dedo.
-  ma3 Tomar una sola foto.
-  ma4 [deadpan] Tomó ochenta y cuatro.
-  ma5 Dejarse tomar una.
-  ma6 [happy] ¡Por fin!
-  ma7 [warm] Este año, mamá sí sale.
-  re0 [deadpan] Regalos que nadie recuerda.
-  re1 Las medias.
-  re2 Perdió una.
-  re3 Otra taza.
-  re4 Ya van catorce.
-  re5 [warm] Su historia, en un cuadro.
-  re6 [happy] ¡En la sala!
-  re7 Regala el que sí se queda.
-  es0 [curious] ¿A quién le cuentas tus cosas?
-  es1 A tu jefe.
-  es2 [deadpan] No oyó.
-  es3 Al grupo de la familia.
-  es4 [deadpan] En visto.
-  es5 A tu perro.
-  es6 [warm] Todo oídos.
-  es7 Dáselo a él, que sí te escucha.
-  tr0 Tres fotos sueltas.
-  tr1 Nunca salen en la misma foto.
-  tr2 Las mandas así, por WhatsApp.
-  tr3 [happy] Y quedan en un solo cuadro.
-  pn0 [serious] Las tres reglas de papá.
-  pn1 [laughs] No duró ni una.
-  pn2 [soft] Y cuando cree que nadie lo ve…
-  pn3 [soft] Él sí se queda oyéndolo.
-  pn4 [warm] Dale ese cuadro a tu papá.
-  ab0 [soft] Se arregla para una desconocida.
-  ab1 Llevan cincuenta y dos años casados.
-  ab2 Hoy le pregunta si es soltera.
-  ab3 [warm] Es su esposa.
-  ''' + KIT)),
- lina=('lina', _g('''pd0 [excited] Mis propósitos, ahora sí en serio.
-  pd1 Dormir ocho horas.
-  pd2 [tired] Dormí dos.
-  pd3 No pedir más domicilios.
-  pd4 [deadpan] Ya llegó.
-  pd5 Dar un regalo inolvidable.
-  pd6 [happy] ¡Este sí!
-  pd7 Empieza por el tercero.
-  da0 [warm] Este dos mil veintisiete, dáselo a…
-  da1 Tu mamá.
-  da2 Tu novio, o tu novia.
-  da3 Tus abuelos.
-  da4 Tu perro.
-  da5 [deadpan] Tu gato, aunque te ignore.
-  da6 Tu mejor amiga.
-  da7 Tu papá.
-  da8 Tu casa nueva.
-  da9 Tu familia completa.
-  da10 [playful] O a ti. También cuenta.
-  tb0 [curious] ¿Qué trae la caja?
-  tb1 El cuadro, con marco blanco y vidrio.
-  tb2 Stickers. Para el termo, la nevera, y el computador del trabajo.
-  tb3 Y una hoja para colorear. Para los niños… o para ti, sin pena.
-  ec0 [excited] Escoge tu escena.
-  ec1 En globo, para el que no se baja de la nube.
-  ec2 En submarino, para el que odia mojarse.
-  ec3 En el espacio, para el que ya vivía en la luna.
-  ec4 ¿Cuál es la tuya?
-  jn0 [serious] Reunión urgente.
-  jn1 Llegó el jefe.
-  jn2 [proud] Yo pago el arriendo.
-  jn3 [deadpan] Pero el que manda es otro.
-  jn4 [nervous] Hoy evalúa mi desempeño.
-  jn5 [sad] Esa noche llegué triste.
-  jn6 [warm] El jefe canceló sus reuniones.
-  jn7 [happy] Hazle su cuadro al jefe. Sirve la foto donde te mira feo.
-  jn8 [shy] ¿Y mi aumento?
-  ''' + KIT)),
+  pp8 [stern] En esta casa no entra un gato.''')),
  juan=('edwin', _g('''juan [excited] Él es Juan.
   arranca ¡Arranca la liga!
   cuentas Y Juan ya hizo cuentas:
@@ -205,7 +220,7 @@ G = dict(
   manda Mándaselo al abogado de la casa.
   trae Trae stickers y hoja para colorear.
   gato [whispering, suspicious] El gato sigue sin declarar.''')),
- mama=('sofia', _g('''busca [challenging, playful] Busca una foto de tu mamá en el último paseo.
+ mama=('mariana', _g('''busca [challenging, playful] Busca una foto de tu mamá en el último paseo.
   serio En serio, búscala.
   milfotos [deadpan] En esta casa hay dos mil fotos.
   cero Mamá sale en cero.
@@ -226,7 +241,7 @@ G = dict(
   encuentres La que encuentres.
   cedula [deadpan] Aunque sea la de la cédula.
   trae [warm, cheerful] Trae stickers y hoja para colorear.''')),
- el=('mario', _g('''0 [curious] Disculpe… ¿nos conocemos?
+ el=('abuelo', _g('''0 [curious] Disculpe… ¿nos conocemos?
   1 ¿Viene mucho por acá?
   2 [mischievously] ¿Y es soltera?
   3 [sad] Qué tipo tan suertudo.
@@ -236,7 +251,7 @@ G = dict(
   7 [softly] Qué muchacha tan linda.
   8 Yo me casaría con ella.
   9 ¿Y dijo que sí?''')),
- ella=('aurora', _g('''0 [deadpan] Un poquito.
+ ella=('abuela', _g('''0 [deadpan] Un poquito.
   1 Vivo acá.
   2 Casada.
   3 Era de mi florero.

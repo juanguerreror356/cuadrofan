@@ -12,6 +12,7 @@ from elenco import *
 from corto_lucas import (R, W, H, FPS, RGBA, CACHE, SAM, fte, pr, sm, back, res, mez, kf, parpadeo, rotulo, T as txt, img, pinta, caja, luz, vineta, marco,
                          corazon, camara, logo, fondo, lluvia, onoma)
 from corto_cafe import blur, todo, suma, resp
+from cortos_enero import oferta, obra_limpia
 import voz_juan
 from voz_juan import T, FIN, PAL, DUR
 
@@ -299,7 +300,7 @@ def arte_juan():
     def f(c): c.translate(228, 0); e_calle(c, 0)
     return img('arte_juan', f, 1536, 1920)
 def cuadro_de(c, k, an, brillo=-1):
-    if k not in CACHE: CACHE[k] = arte_juan() if k == 'juan' else skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-cuadros-art-{k}.webp').convert('RGBA')), colorType=RGBA)
+    if k not in CACHE: CACHE[k] = arte_juan() if k == 'juan' else skia.Image.fromarray(np.array(Image.open(obra_limpia(k)).convert('RGBA')), colorType=RGBA)
     CACHE['arte'] = CACHE[k]; marco(c, an, brillo)
 def e_cuadros(c, t):
     g = t + ESC[12][0]; zi = DUR - .62; Z = s01_((g - zi) / .62) ** 1.25; an = 292; P = [(540, 640), (206, 640), (874, 640), (206, 1050), (540, 1050), (874, 1050)]
@@ -323,8 +324,7 @@ def e_cuadros(c, t):
         if Z < .5:
             o = 1 - min(1, Z * 6); u = back(pr(v, .35, .6), 2)
             if u > .01 and o > .02:
-                c.saveLayerAlpha(None, int(255 * o)); letra(c, 'Cuadro + hoja para colorear + stickers', 540, 1300, 33, (255, 226, 140), 700); letra(c, 'Ilustraciones de ejemplo', 540, 1616, 25, (240, 230, 255), 600); letra(c, 'Producto no oficial, sin afiliación con los clubes', 540, 1650, 25, (240, 230, 255), 600); en(c, 540, 1390, u, lambda: (caja(c, -330, -58, 330, 58, 58, rell(AMA), 8, TINTA), letra(c, '$79.000 + envío', 0, 19, 54, TINTA, 900)))
-                en(c, 540, 1520, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -400, -56, 400, 56, 56, degr((0, -56), (0, 56), [(64, 224, 124), (28, 178, 88)]), 7, (12, 70, 44)), letra(c, 'Pídelo en cuadrofan.com', 0, 14, 42, BLA, 800))); r = 58; q = skia.Path(); c.save(); c.translate(920, 1390); q.addCircle(0, 0, r); c.clipPath(q, True); pinta(c, logo(), -r, -r, 2 * r, 2 * r); c.restore(); c.restore()
+                c.saveLayerAlpha(None, int(255 * o)); letra(c, 'Ilustraciones de ejemplo', 540, 1616, 25, (240, 230, 255), 600); letra(c, 'Producto no oficial, sin afiliación con los clubes', 540, 1650, 25, (240, 230, 255), 600); oferta(c, 9 + v, 1262, nota=''); c.restore()
     c.restore()
 
 

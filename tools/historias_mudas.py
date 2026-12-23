@@ -4,7 +4,6 @@ Uso: python3 tools/historias_mudas.py jefe_A|jefe_B|perro_A|perro_B [--cuadros t
 import rapidos_mas as M
 from rapidos_mas import *
 ESTILO['papa'] = dict(pelo='corto', cab=((132, 120, 122), (92, 82, 88), (60, 52, 60), (32, 26, 34)), ropa=((120, 190, 150), (60, 140, 104), (34, 96, 76), (12, 48, 40)), corta=1, bigote=1, arrugas=1, cejas=(70, 60, 66))
-def nota(c, t, s='Historia de ficción'): letra(c, s, 540, 1690, 24, (255, 250, 244), 600, ((30, 12, 46), 6))
 def titulo(c, s, t, y=360, tam=84, col=BLA, fin=99): lema(c, s, t, y, tam, col) if 0 <= t < fin else None
 def dia(c, s, t): u = back(pr(t, 0, .22), 1.7); f = fte(46, 900); w = f.measureText(s) / 2 + 44; en(c, 540, 300, u or .01, lambda: (caja(c, -w, -46, w, 46, 46, rell(AMA), 8, TINTA), letra(c, s, 0, 16, 46, TINTA, 900)))
 def noche(c): grande(c, skia.Paint(Color=C((158, 156, 220)), BlendMode=skia.BlendMode.kMultiply))
@@ -41,12 +40,12 @@ def j_cuerpo(c, t):
     if i == 0:
         oficina(c, t); jefe(c, t, dict(mira=(0, .6), gira=(0, .1)), y=1430, s=1.35, x=760); en(c, 270, 1560, 1.12, lambda: persona(c, dict(respira=resp(t), boca='tiembla', gira=(.6, 0), mira=(.85, 0), ceja=8, ceja_inc=-10, ojo=parpadeo(t, 2.6, .5), hombros=16, mano_i=(-60, -90), mano_d=(60, -90)), 'lectora')); escritorio(c, '', 1390); vineta(c, 120); titulo(c, 'Hoy evalúa|mi desempeño.', v, 370, 88)
     elif i == 1:
-        fondo(c); reloj_p(c, 850, 640, 120, 7, 1); en(c, 430, 1560, 1.85, lambda: michi(c, dict(respira=resp(t), ojo=.55 * parpadeo(v, 9, 7.2), rendija=.14, cola=22 * math.sin(t * 7), mira=(.5 * (v < .7), -.4 * (v < .7))))); tabla(c, 1500); comedero(c, 840, 1580, 1.25); luz(c, False, t); vineta(c, 90); boleta(c, v, 'Puntualidad', 1); globo(c, 'El desayuno era|a las siete en punto.', 390, 590, v - .5, 9, (430, 860), 50)
+        fondo(c); reloj_p(c, 850, 640, 120, 7, 1); en(c, 430, 1560, 1.85, lambda: michi(c, dict(respira=resp(t), ojo=.55 * parpadeo(v, 9, 7.2), rendija=.14, cola=22 * math.sin(t * 7), mira=(.5 * (v < .7), -.4 * (v < .7))))); tabla(c, 1500); comedero(c, 840, 1580, 1.25); luz(c, False, t); vineta(c, 90); boleta(c, v, 'Puntualidad', 1); globo(c, 'El desayuno era|a las siete, sumercé.', 390, 590, v - .5, 9, (430, 860), 50)
     elif i == 2:
         grande(c, degr((0, 0), (0, 1900), [(190, 226, 226), (130, 180, 190)])); caja(c, 230, 560, 850, 1640, 12, degr((230, 0), (850, 0), [(236, 200, 150), (200, 150, 104)]), 12, (100, 60, 40)); [caja(c, 300, y, 780, y + 400, 10, rell((224, 180, 128)), 7, (130, 84, 54)) for y in (640, 1110)]; elipse(c, 780, 1120, 30, 30, AMA, 7, (110, 70, 10)); caja(c, 440, 720, 640, 800, 12, rell(BLA), 6, TINTA); letra(c, 'BAÑO', 540, 780, 52, TINTA, 900); grande(c, rell((0, 0, 0), 0)); c.drawRect(skia.Rect.MakeLTRB(-10, 1640, 1100, 1950), degr((0, 1640), (0, 1920), [(120, 150, 170), (80, 104, 130)]))
         A, B, D, L_ = elenco.NJ
         for k, x in enumerate((420, 620)): y = 1640 - 60 * abs(math.sin(t * 6 + k * 1.6)); salchicha(c, [(x, 1700), (x, y + 70), (x + 6 * math.sin(t * 6), y)], [40, 36, 36], degr((x - 40, 0), (x + 40, 0), [A, B, D]), 7, L_); elipse(c, x, y - 6, 42, 32, degr((0, y - 40), (0, y + 20), elenco.BL), 6, L_)
-        en(c, 540, 1960, 1.4, lambda: michi_espalda(c, dict(cola=20 * math.sin(t * 5)))); vineta(c, 90); boleta(c, v, 'Trabajo en equipo', 0); globo(c, 'Cerraste el baño.|Sin mí.', 540, 1010, v - .5, 9, (540, 1300), 62)
+        en(c, 540, 1960, 1.4, lambda: michi_espalda(c, dict(cola=20 * math.sin(t * 5)))); vineta(c, 90); boleta(c, v, 'Trabajo en equipo', 0); globo(c, 'Cerró el baño.|Sin mí.', 540, 1010, v - .5, 9, (540, 1300), 62)
     elif i == 3: c.save(); g1(c, min(v, 1.8) if v < 1.8 else v); c.restore(); boleta(c, v, 'Iniciativa', 1); globo(c, 'Lo tuve que|tumbar yo.', 760, 640, v - 1.35, 9, (560, 860), 60)
     elif i == 4:
         oficina(c, t); c.save(); camara(c, 540, 1000, 1.02 + .1 * sm(v, .8, 2.4)); jefe(c, t, dict(ojo=.5, mira=(-.5, 0)), y=1430, s=1.35, x=760); en(c, 270, 1560, 1.12, lambda: persona(c, dict(respira=resp(t), boca='o' if v > .5 else 'tiembla', gira=(.6, 0), mira=(.85, 0), ceja=14, ceja_inc=-16, llanto=sm(v, .8, 1.2), ojo=1, hombros=20, mano_i=(-60, -90), mano_d=(60, -90)), 'lectora')); escritorio(c, '', 1390); c.restore(); vineta(c, 140); sello(c, 'DESPEDIDA', 540, 400, v - .5, 130, -7); globo(c, 'No es personal.', 700, 640, v - 1.3, 9, (760, 760), 56)
@@ -58,7 +57,7 @@ def j_cuerpo(c, t):
     elif i == 6: fb(c, t, *COL[0]); papelitos(c, t); e = back(v / .24, 1.6); en(c, 540, 930, .7 + .3 * e, lambda: cuadro_de(c, 'B-CF-060', 720, pr(v, .3, 1.1)), 1.5 * math.sin(t * 2)); flash(c, v, .2); titulo(c, 'Hazle su cuadro|al jefe.', v, 340, 84); titulo(c, 'Sirve la foto donde te mira feo.', v - .8, 1560, 50, AMA)
     elif i == 7: fb(c, t, *COL[0]); kit(c, v, 'B-CF-060', ('gato-velero', 'B-CF-110'), nota=HOT, hojas='globo-golden')
     else: oficina(c, t); jefe(c, t, dict(ojo=.55 * parpadeo(v, 9, 7.6), mira=(-.6 * (v < 1), 0)), y=1430, s=1.35, x=760); en(c, 270, 1560, 1.12, lambda: persona(c, dict(respira=resp(t), boca='sonrie', gira=(.6, 0), mira=(.85, 0), ceja=8, ojo=parpadeo(t, 2.6, .5), mano_i=(-60, -90), mano_d=(200, -300, 50, 'abierta')), 'lectora')); escritorio(c, '', 1390); vineta(c, 130); globo(c, '¿Y mi aumento?', 330, 560, v - .1, 9, (290, 690), 60); globo(c, 'En estudio.', 760, 700, v - 1.2, 9, (760, 850), 60)
-    if i not in (6, 7): nota(c, t)
+    if i == 8: pildora(c, 1570)
 # ================================================================ EN ESTA CASA NO ENTRA UN PERRO
 def papa(c, t, e, x=320, y=1660, s=1.3): en(c, x, y, s, lambda: persona(c, {**dict(respira=resp(t), ojo=parpadeo(t, 2.7, .6), mano_i=(-96, -44), mano_d=(96, -44)), **e}, 'papa'))
 def cachorro(c, t, m, x=780, y=1660, s=1.5, tierno=0): e = {**dict(respira=resp(t), oreja=5 * math.sin(t * 3), cola=22 * math.sin(t * 13)), **m}; en(c, x, y, s, lambda: (teckel(c, e), ojitos(c, e, tierno, t) if tierno else None))
@@ -106,9 +105,9 @@ def p_cuerpo(c, t):
     elif i == 7: fb(c, t, *COL[0]); kit(c, v, 'globo-golden', ('B-CF-013', 'yorkie-bici'))
     else:
         fondo(c); papa(c, t, dict(habla=abs(math.sin(t * 11)) if v < 1.2 else 0, boca='recta', ceja=-12, ceja_inc=18, mano_d=(230, -560 + 8 * math.sin(t * 26) * (v < 1.2), 8), mira=(.9 * (v > 1.6), .4 * (v > 1.6))), x=360, s=1.3); en(c, mez(1300, 810, sm(v, 1.2, 1.5)), 1650, 1.6, lambda: michi(c, dict(respira=resp(t), ojo=.5 * parpadeo(v, 9, 6.9), rendija=.14, cola=14 * math.sin(t * 2)))) if v > 1.2 else None; tabla(c, 1640, (206, 150, 120), (140, 90, 84)); luz(c, False, t); vineta(c, 90); dia(c, 'SÁBADO', v); globo(c, 'En esta casa|no entra un gato.', 540, 510, v, 9, (390, 700), 70)
-    if i not in (6, 7): nota(c, t)
+    if i == 8: pildora(c, 1570)
 def une(op, D, cu):
-    def f(c, t): (op(c, t), nota(c, t)) if t < D else cu(c, t - D)
+    def f(c, t): op(c, t) if t < D else cu(c, t - D)
     return f
 def pista(op, D, B, mus, fx, c0): return dict(c0=D + c0, dur=D + B[-1][1], mus=[(D + a, D + z, e) for a, z, e in mus], fx=[(D + a, k) for a, k in fx])
 def junta(op, D, B, cu, mo, fo, mus, fx, c0, **k): d = pista(op, D, B, mus, fx, c0); d['mus'] = mo + d['mus']; d['fx'] = fo + d['fx']; return dict(fn=une(op, D, cu), **d, **k)

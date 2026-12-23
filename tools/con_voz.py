@@ -21,16 +21,16 @@ def lista(q, k, tr=0, mu='alegre', hoy=()):
     a = [(0, k + '0')] + [x for i in range(3) for x in ((2 + 2.25 * i, f'{k}{2 * i + 1}'), (3.22 + 2.25 * i, f'{k}{2 * i + 2}'))] + [(8.75, k + '7'), (10.25, 'kit')]; rem = [3.25 + 2.25 * i for i in range(3)]
     return dict(q=q, seg=a, c0=10.25, dur=14.5, tr=tr, mus=[(0, rem[0] - .25, mu), (rem[0] + .3, rem[1] - .25, mu), (rem[1] + .3, rem[2] - .25, mu), (rem[2] + .3, 99, 'alegre')], fx=[(0, 'bien')] + [(2 + 2.25 * i, 'pop') for i in range(3)] + [(r, 'golpe') for r in rem] + [(8.75, 'bien')])
 def suelto(q, seg, **k): g = M.L[k.pop('de')]; return dict(q=q, seg=seg, c0=g['c0'], dur=g['dur'], tr=k.get('tr', 0), mus=g['mus'], fx=[e for e in g['fx'] if e[1] not in ('habla', 'miau')])
-_p = lambda D: [(D, 'pp1'), (D + 2.2, 'pp2'), (D + 4.4, 'pp3'), (D + 6.6, None), (D + 6.95, 'pp4'), (D + 9.2, 'pp5'), (D + 10.62, 'pp6'), (D + 11.8, 'sofia:pn2'), (D + 13.25, 'pp7'), (D + 15.35, 'sofia:pn3'), (D + 17.2, 'sofia:pn4'), (D + 19.7, 'sofia:kit'), (D + 24.0, 'pp8')]
-V = dict(perro=lista('dan', 'pe', 2), gato=lista('dan', 'ga', -2, 'sigilo'), hincha=lista('dan', 'hi'), persona=lista('edwin', 'pr'), mama=lista('sofia', 'ma', 3), regalos=lista('sofia', 're', -1, 'sigilo'), escucha=lista('sofia', 'es', 1),
- quincena=suelto('dan', [(0, 'qu0'), (2.0, None), (2.3, 'qu1'), (3.5, None), (4.3, 'qu2'), (5.5, None), (6.3, 'qu3'), (7.5, None), (8.05, 'qu4'), (9.7, 'qu5'), (12.1, 'kit')], de='quincena'),
- borrosa=suelto('edwin', [(0, 'bo0'), (1.75, 'bo1'), (2.45, 'bo2'), (3.15, 'bo3'), (4.1, 'bo4'), (5.3, 'bo5'), (8.2, 'bo6'), (10.4, 'kit')], de='borrosa'),
- pared=suelto('edwin', [(0, 'pa0'), (2.0, 'pa1'), (4.1, 'pa2'), (6.4, 'pa3'), (8.6, 'pa4'), (9.65, 'pa5'), (12.2, 'kit')], de='pared'),
- tres=suelto('sofia', [(0, 'tr0'), (1.8, 'tr1'), (3.5, 'tr2'), (7.4, 'tr3'), (10.3, 'kit')], de='tres'),
- perro_A=suelto('edwin', [(0, 'pp0')] + _p(3.1), de='perro_A'), perro_B=suelto('edwin', [(0, 'sofia:pn0'), (2.0, 'sofia:pn1')] + _p(3.3), de='perro_B'))
-_j = lambda D: [(D, 'jn4'), (D + 2.3, None), (D + 2.75, 'dan:je1'), (D + 5.0, None), (D + 5.45, 'dan:je2'), (D + 7.7, None), (D + 9.0, 'dan:je3'), (D + 10.3, None), (D + 11.55, 'dan:je4'), (D + 12.9, 'jn5'), (D + 15.65, 'jn6'), (D + 18.6, 'jn7'), (D + 21.1, 'kit'), (D + 25.4, 'jn8'), (D + 26.55, 'dan:je5')]
-V.update(persona2=lista('lina', 'pd', 2), daselo=dict(q='lina', seg=[(i, f'da{i}') for i in range(11)] + [(11.5, 'kit')], c0=11.5, dur=15.75, tr=0, mus=[(0, 99, 'alegre')], fx=[(i, 'pop') for i in range(1, 10)] + [(10, 'bien')]),
- trae=suelto('lina', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'tb3'), (9.9, 'pide')], de='trae'), escena=suelto('lina', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
+_p = lambda D: [(D, 'pp1'), (D + 2.2, 'pp2'), (D + 4.4, 'pp3'), (D + 6.6, None), (D + 6.95, 'pp4'), (D + 9.2, 'pp5'), (D + 10.62, 'pp6'), (D + 11.8, 'mariana:pn2'), (D + 13.25, 'pp7'), (D + 15.35, 'mariana:pn3'), (D + 17.2, 'mariana:pn4'), (D + 19.7, 'mariana:kit'), (D + 24.0, 'pp8')]
+V = dict(perro=lista('costeno', 'pe', 2), gato=lista('grave', 'ga', -2, 'sigilo'), hincha=lista('paisa', 'hi'), persona=lista('parce', 'pr'), mama=lista('mamacosta', 'ma', 3), regalos=lista('mariana', 're', -1, 'sigilo'), escucha=lista('mariana', 'es', 1),
+ quincena=suelto('parce', [(0, 'qu0'), (2.0, None), (2.3, 'qu1'), (3.5, None), (4.3, 'qu2'), (5.5, None), (6.3, 'qu3'), (7.5, None), (8.05, 'qu4'), (9.7, 'qu5'), (12.1, 'kit')], de='quincena'),
+ borrosa=suelto('parce', [(0, 'bo0'), (1.75, 'bo1'), (2.45, 'bo2'), (3.15, 'bo3'), (4.1, 'bo4'), (5.3, 'bo5'), (8.2, 'bo6'), (10.4, 'kit')], de='borrosa'),
+ pared=suelto('ronco', [(0, 'pa0'), (2.0, 'pa1'), (4.1, 'pa2'), (6.4, 'pa3'), (8.6, 'pa4'), (9.65, 'pa5'), (12.2, 'kit')], de='pared'),
+ tres=suelto('mariana', [(0, 'tr0'), (1.8, 'tr1'), (3.5, 'tr2'), (7.4, 'tr3'), (10.3, 'kit')], de='tres'),
+ perro_A=suelto('edwin', [(0, 'pp0')] + _p(3.1), de='perro_A'), perro_B=suelto('edwin', [(0, 'mariana:pn0'), (2.0, 'mariana:pn1')] + _p(3.3), de='perro_B'))
+_j = lambda D: [(D, 'jn4'), (D + 2.3, None), (D + 2.75, 'grave:je1'), (D + 5.0, None), (D + 5.45, 'grave:je2'), (D + 7.7, None), (D + 9.0, 'grave:je3'), (D + 10.3, None), (D + 11.55, 'grave:je4'), (D + 12.9, 'jn5'), (D + 15.65, 'jn6'), (D + 18.6, 'jn7'), (D + 21.1, 'kit'), (D + 25.4, 'jn8'), (D + 26.55, 'grave:je5')]
+V.update(persona2=lista('lina', 'pd', 2), daselo=dict(q='julieta', seg=[(i, f'da{i}') for i in range(11)] + [(11.5, 'kit')], c0=11.5, dur=15.75, tr=0, mus=[(0, 99, 'alegre')], fx=[(i, 'pop') for i in range(1, 10)] + [(10, 'bien')]),
+ trae=suelto('julieta', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'tb3'), (9.9, 'pide')], de='trae'), escena=suelto('julieta', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
  jefe_A=suelto('lina', [(0, 'jn0'), (1.7, 'jn1')] + _j(3.0), de='jefe_A'), jefe_B=suelto('lina', [(0, 'jn2'), (1.5, 'jn3')] + _j(3.3), de='jefe_B'))      # falta la toma de Lina: r_lina.mp3 y sus CORTES
 def _pcm(f, filtro='anull', x=None):
     a = ['ffmpeg', '-v', 'error'] + (['-i', str(f)] if x is None else ['-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-']) + ['-af', filtro, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-']
@@ -42,7 +42,7 @@ def frase(q, k):
     if q not in TOMA:
         n = guiones_voz.licencia(q)
         if n: CORTES[q] = {c: (d['a'], d['b']) for c, d in n[1].items()}
-        PIDELO[q] = next((t for w, t in n[1]['kit']['w'] if w.startswith('Pídelo')), None) if n and 'kit' in n[1] else None
+        PIDELO[q] = next((t for w, t in n[1]['kit']['w'] if w.startswith('Escríb')), None) if n and 'kit' in n[1] else None
         TOMA[q] = _pcm(n[0] if n else DIR / f'voz/r_{q}.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110')
     solo = k == 'pide' and PIDELO[q]; k = 'kit' if k == 'pide' else k      # «pide»: el cierre sin repetir stickers y hoja
     o = sorted(CORTES[q].values()); a, b = CORTES[q][k]; i = o.index((a, b)); a1 = max(a - .10, (o[i - 1][1] + a) / 2 if i else 0); b1 = min(b + .14, (o[i + 1][0] + b) / 2 if i + 1 < len(o) else 1e9); a1 = solo - .03 if solo else a1; y = TOMA[q][int(a1 * SR):int(b1 * SR)].copy()

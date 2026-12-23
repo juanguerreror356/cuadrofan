@@ -7,7 +7,7 @@ from cortos_enero import *
 from corto_lucas import telefono
 VER = (30, 150, 84); LIS = 2.0; PASO = 2.25; REM = 1.25; RES = 1.5; CIE = 4.25
 ESTILO['hin'] = dict(pelo='corto', cab=((96, 64, 50), (60, 38, 34), (36, 22, 24), (18, 10, 14)), ropa=((255, 170, 90), (240, 116, 60), (190, 76, 50), (96, 32, 24)), corta=1, cejas=(40, 26, 26))
-NOF = 'Ilustraciones de ejemplo · Producto no oficial'
+NOF = 'Ilustraciones de ejemplo'; NOFUT = 'Ilustraciones de ejemplo · Producto no oficial'      # NOFUT solo cuando salen diseños de fútbol
 def fb(c, t, a, b, d): grande(c, radial((540, 860), 1500, [a, b, d])); rayos(c, 540, 860, t)
 def papelitos(c, t, n=26):
     for i in range(n): c.save(); c.translate((i * 197) % 1080 + 20 * math.sin(t * 3 + i), ((i * 271) % 1920 + t * 420) % 1960 - 20); c.rotate(i * 40 + t * 200); c.drawRect(skia.Rect.MakeWH(28, 15), rell([AMA, (255, 130, 150), BLA, (120, 230, 180)][i % 4])); c.restore()
@@ -49,11 +49,11 @@ def h2(c, t):
     g = sm(t, REM - .2, REM + .1); cuarto(c, t); e = dict(respira=resp(t), gira=(.4 - .3 * g, .25 * g), mira=(.8 - .6 * g, .3 * g), boca='tiembla' if g > .5 else 'sonrie', llanto=g, lagrima=pr(t, REM, REM + .8), ceja=8 * g, ceja_inc=-20 * g, ojo=parpadeo(t, 2.6, .3), mano_i=(-60 * g - 96 * (1 - g), -44 - 420 * g, 20), mano_d=(60 * g + 96 * (1 - g), -44 - 420 * g, -20)); en(c, 380, 1660, 1.35, lambda: persona(c, e, 'hin')); luz(c, False, t); vineta(c, int(90 + 70 * g))
 def h3(c, t):
     g = t > REM; fb(c, t, *(((255, 214, 120), (244, 110, 70), (120, 30, 60)) if g else ((120, 130, 160), (60, 66, 100), (24, 24, 50)))); q = abs(math.sin(t * 8)) if g else 0; e = dict(respira=resp(t), mano_i=(-200, -590, -20, 'puno') if g else (-96, -44), mano_d=(200, -590, 20, 'puno') if g else (60, -470, -20)); e.update(dict(habla=1, ceja=12) if g else dict(boca='recta', mira=(.5, -.8), ceja=4)); papelitos(c, t) if g else None; en(c, 540, 1700 - 60 * q, 1.5, lambda: persona(c, e, 'hin')); flash(c, t - REM, .16)
-EQ = ['hincha-millos', 'hincha-nacional', 'hincha-junior', 'pareja-america', 'pareja-santafe']
+EQ = ['hincha-millos', 'hincha-nacional', 'hincha-junior', 'pareja-america', 'papa-hija-santafe']
 def r_h(c, t): fb(c, t, (150, 236, 170), (40, 150, 100), (16, 60, 70)); papelitos(c, t); i = min(4, int(t / .3)); v = t - i * .3; en(c, 540, 900, .9 + .1 * back(v / .16, 2), lambda: cuadro_de(c, EQ[i], 720), (-3, 3)[i % 2])
 G = {'persona': dict(tit=('MIS PROPÓSITOS', '2027'), it=[('Ir al gym', 'EL LUNES', p1), ('Ahorrar', 'EN FEBRERO', p2), ('Sacar las fotos del celular', '¡ESE SÍ!', p3)], hook=p0, res=r_p, frase='El único que vas a cumplir', kit=('papa-hijo-cumple', ('mama-hijo-cumple', 'picnic-monserrate')), ok=(2,), nota=NOF),
      'perro': dict(tit=('PROPÓSITOS', 'DE MI PERRO'), it=[('No comerme otro zapato', 'FALLÓ', d1), ('Respetar la comida ajena', 'FALLÓ', d2), ('Dormir en mi propia cama', 'NI DE RIESGOS', d3)], hook=d0, res=r_d, frase='Cumplió 0 de 3. Igual merece su cuadro.', kit=('globo-golden', ('gato-velero', 'yorkie-bici')), ok=()),
-     'hincha': dict(tit=('ARRANCA LA LIGA:', 'PROPÓSITOS DE UN HINCHA'), it=[('No gritarle al televisor', 'MINUTO 2', h1), ('No sufrir por un partido', 'MINUTO 3', h2), ('Cambiar de equipo', '¡JAMÁS!', h3)], hook=h0, res=r_h, frase='Hay cosas que no se cambian', kit=('hincha-millos', ('hincha-nacional', 'papa-hija-santafe')), ok=(2,), nota=NOF)}
+     'hincha': dict(tit=('ARRANCA LA LIGA:', 'PROPÓSITOS DE UN HINCHA'), it=[('No gritarle al televisor', 'MINUTO 2', h1), ('No sufrir por un partido', 'MINUTO 3', h2), ('Cambiar de equipo', '¡JAMÁS!', h3)], hook=h0, res=r_h, frase='Hay cosas que no se cambian', kit=('hincha-millos', ('hincha-nacional', 'papa-hija-santafe')), ok=(2,), nota=NOFUT)}
 DA = [('B-CF-052', 'tu mamá'), ('B-CF-121', 'tu novio o tu novia'), ('B-CF-070', 'tus abuelos'), ('B-CF-116', 'tu perro'), ('B-CF-060', 'tu gato, aunque te ignore'), ('B-CF-073', 'tu mejor amiga'), ('B-CF-055', 'tu papá'), ('B-CF-054', 'tu casa nueva'), ('B-CF-122', 'tu familia completa')]
 D0, DP, DF = 1.0, 1.0, 1.5
 def carga(k):
