@@ -1,5 +1,6 @@
 """Corto animado sin voz: "¿Nos conocemos?". Historia de ficción independiente; antes y después de una foto.
-Uso: python3 tools/corto_cafe.py [--cuadros t1,t2,… hoja.png]   |   sin argumentos: render completo"""
+Uso: python3 tools/corto_cafe.py [--cuadros t1,t2,… hoja.png]   |   sin argumentos: render completo
+     python3 tools/corto_cafe.py --voz      prueba privada con voces grabadas (voces_cafe.py), en videos/salida/corto_cafe_voz"""
 import math, re, subprocess, sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -12,6 +13,9 @@ from corto_lucas import (R, W, H, FPS, RGBA, CACHE, SAM, fte, s01, pr, sm, back,
                          luz, vineta, lluvia, marco, corazon, camara, destello, chispas, logo, FX, FY)
 
 DUR = 59.0
+VOZ = '--voz' in sys.argv
+G = dict(t=0.0, real=0.0)      # instante de la historia e instante del video: solo difieren en el gancho con voz
+if VOZ: import voces_cafe; LIN = voces_cafe.cargar()
 def _webp(n): return skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/{n}.webp').convert('RGBA')), colorType=RGBA)
 CACHE['arte'] = _webp('images-cuadros-art-picnic-monserrate')
 def recurso(k, n):
@@ -110,6 +114,12 @@ def globo(c, s, x, y, t, dur, cola, tam=50, col=(255, 255, 255)):
     c.restore()
 def hab(t, *R_):
     for a, d in R_:
+        if VOZ:      # la boca sigue el volumen de la voz
+            l = next((l for l in LIN if abs(l['hist'] - (G['t'] - t + a)) < .2), None)
+            if l:
+                k = int((G['real'] - l['t']) * 100)
+                if 0 <= k < len(l['boca']): return float(l['boca'][k])
+                continue
         if a <= t < a + d: return abs(math.sin((t - a) * 15)) * .9 + .1
     return 0
 def dia(c, s, t):
@@ -151,9 +161,9 @@ def s1(c, t):          # 0–3,75 gancho
     m = dict(boca='media', habla=hab(t, (0, .8)), gira=(.62, -.05), mira=(.75, 0), ceja=8 + 8 * abs(math.sin(t * 5)) * (t < 1), ceja_inc=2, ladea=4 + 2 * math.sin(t * 2), respira=resp(t), ojo=parpadeo(t, 2.7, 1), cab=(10, 0))
     be = sm(t, .0, .4) * (1 - sm(t, .85, 1.2)); mx, my = mez(120, -34, be), mez(-44, -372, be)
     h = dict(boca='recta' if t < 2.3 else 'media', habla=hab(t, (1.4, .5)), ojo=kf(t, [(0, .62), (1.2, .62), (1.35, .95), (2.2, .6)]), gira=(kf(t, [(0, .05), (1.1, .05), (1.35, -.6), (2.2, -.6), (2.45, 0)]), .05), mira=(kf(t, [(0, 0), (1.1, -.2), (1.35, -.8), (2.2, -.8), (2.4, 0)]), 0), ceja=-3 + 12 * sm(t, 2.3, 2.5), respira=resp(t + 1), mano_d=(mx + 40, my))
-    cam = (540, 1120 - 8 * t, 1.04 + .018 * t); duo(c, t, m, h, cam=cam, th=(SHE[0] + (mx - 34) * ES, SHE[1] + (my + 50) * ES) if be > .02 or t < 1.2 else None)
+    cam = (540, 1120 - 8 * t, 1.04 + .018 * t); duo(c, G['real'] if VOZ else t, m, h, cam=cam, th=(SHE[0] + (mx - 34) * ES, SHE[1] + (my + 50) * ES) if be > .02 or t < 1.2 else None)
     dice(c, 'Disculpe…|¿nos conocemos?', 'el', t + .3, 1.65, cam); dice(c, 'Un poquito.', 'ella', t - 1.4, 2.35, cam, 56)
-    rotulo(c, T('Llevan *52 años*|casados'), t - 2.15, 330, 80)
+    rotulo(c, T('Llevan *52 años*|casados'), t - (1.85 if VOZ else 2.15), 330, 80)
 
 
 def s2(c, t):          # 3,75–16,875 cada tarde la conquista de nuevo
@@ -289,6 +299,8 @@ def s8(c, t):          # 54,375–59 cierre
 
 ESC = [(0, 3.75, s1), (3.75, 16.875, s2), (16.875, 24.375, s3), (24.375, 31.875, s4), (31.875, 39.375, s5), (39.375, 50.625, s6), (50.625, 54.375, s7), (54.375, 99, s8)]
 def cuadro(t):
+    G['real'] = G['t'] = t
+    if VOZ: t = G['t'] = voces_cafe.historia(t)
     s = CACHE.get('sup') or skia.Surface(W, H); CACHE['sup'] = s
     for a, b, f in ESC:
         if a <= t + 1e-6 < b:
@@ -297,7 +309,7 @@ def cuadro(t):
                 for x, d in ((16.875, .3), (24.375, .4), (39.375, .35), (50.625, .3)):      # fundidos suaves entre bloques
                     k = abs(t - x) / d
                     if k < 1: todo(c, rell((24, 10, 30) if x < 30 else (255, 232, 190), int(255 * (1 - k) ** 1.4)))
-                g = fte(24, 600); x = 'Historia de ficción · cuadro de ejemplo'; [c.drawString(x, 540 - g.measureText(x) / 2, 1640 if f in (s7, s8) else 246, g, p) for p in (trazo(6, (30, 12, 46), 170), rell((255, 255, 255), 235))]
+                g = fte(24, 600); x = ('Prueba privada · ' if VOZ else '') + 'Historia de ficción · cuadro de ejemplo'; [c.drawString(x, 540 - g.measureText(x) / 2, 1640 if f in (s7, s8) else 246, g, p) for p in (trazo(6, (30, 12, 46), 170), rell((255, 255, 255), 235))]
             break
     return s.makeImageSnapshot().toarray(colorType=RGBA)[:, :, :3]
 def _trab(i): return np.ascontiguousarray(cuadro(i / FPS)).tobytes()
@@ -311,12 +323,12 @@ if __name__ == '__main__':
             for k, a in enumerate(p.imap(_mini, ts)): h.paste(a, (k % col * 300, k // col * 533))
         h.save(sys.argv[i + 2]); sys.exit()
     import banda_cafe
-    d = R / 'videos/salida/corto_cafe'; d.mkdir(parents=True, exist_ok=True); b, m_ = d / 'banda_sonora.wav', d / 'master.wav'; banda_cafe.hacer(b, DUR)
+    d = R / ('videos/salida/corto_cafe' + '_voz' * VOZ); d.mkdir(parents=True, exist_ok=True); b, m_ = d / 'banda_sonora.wav', d / 'master.wav'; banda_cafe.hacer(b, DUR, *((LIN, voces_cafe.real) if VOZ else ()))
     for k in range(3):   # máster: -14 LUFS, pico real ≤ -1,5 dB
         x = subprocess.run(['ffmpeg', '-nostats', '-i', str(m_ if k else b), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; g = (g if k else 0) - 14 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', x)[-1])
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(b), '-af', f'volume={g:.2f}dB,aresample=176400,alimiter=limit=0.80:attack=3:release=60:level=false,aresample=44100', str(m_)], check=True)
     if '--audio' in sys.argv: sys.exit()
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(m_), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', str(d / 'corto_cafe.mp4')], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(m_), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', str(d / ('corto_cafe' + '_voz' * VOZ + '.mp4'))], stdin=subprocess.PIPE)
     with Pool(4) as p:
         for b in p.imap(_trab, range(int(DUR * FPS)), chunksize=4): ff.stdin.write(b)
     ff.stdin.close(); print('ok', ff.wait())

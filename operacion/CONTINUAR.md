@@ -71,3 +71,6 @@ El repo es público, así que el material privado y los videos terminados no se 
 ## ElevenLabs (23 de diciembre)
 - Conectado y con voces en español colombiano. Plan gratis: 10.000 créditos al mes, sin uso. **El plan gratis no permite uso comercial**, ni siquiera pagando después: lo que se vaya a publicar se genera de nuevo con plan pago. Este conector no hace imagen, video ni música.
 - No generar audio sin el sí de Sebastián.
+- **Prueba con "¿Nos conocemos?" (autorizada, tope 450 créditos):** él, voz "Mario C." (`crXOIS13NaTVLeuWd3Dp`), lista: 267 créditos. Ella, "Grandma Aurora" (`aYQAm4rWuigkeuRA5i92`), pendiente: 143 créditos; el 23 dic el cupo gratis estaba ocupado y no arrancó ni cobró.
+- Para terminarla: generar la toma de ella con `eleven_v4`, guardarla como `videos/salida/corto_cafe_voz/voces/ella.mp3`, agregar sus 7 cortes en `cortes.json` y correr `python3 tools/corto_cafe.py --voz`. Texto exacto: `[deadpan] Un poquito. / Vivo acá. / Casada. / Era de mi florero. / [softly] Ya estás en casa, mi amor. / [warmly] Se casó con ella. / Todos los días.` (una frase por párrafo).
+- Audios y video de prueba son privados y no están en el repositorio. El original sin voces no cambió.
