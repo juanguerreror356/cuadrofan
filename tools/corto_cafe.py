@@ -15,7 +15,7 @@ from corto_lucas import (R, W, H, FPS, RGBA, CACHE, SAM, fte, s01, pr, sm, back,
 DUR = 59.0
 VOZ = '--voz' in sys.argv
 G = dict(t=0.0, real=0.0)      # instante de la historia e instante del video: solo difieren en el gancho con voz
-if VOZ: import voces_cafe; LIN = voces_cafe.cargar()
+if VOZ: import voces_cafe; LIN = voces_cafe.cargar(sys.argv[sys.argv.index('--gancho') + 1] if '--gancho' in sys.argv else 'A')
 def _webp(n): return skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/{n}.webp').convert('RGBA')), colorType=RGBA)
 CACHE['arte'] = _webp('images-cuadros-art-picnic-monserrate')
 def recurso(k, n):
@@ -324,7 +324,7 @@ def cuadro(t):
                 for x, d in ((16.875, .3), (24.375, .4), (39.375, .35), (50.625, .3)):      # fundidos suaves entre bloques
                     k = abs(t - x) / d
                     if k < 1: todo(c, rell((24, 10, 30) if x < 30 else (255, 232, 190), int(255 * (1 - k) ** 1.4)))
-                g = fte(24, 600); x = ('Prueba privada · ' if VOZ else '') + 'Historia de ficción · cuadro de ejemplo'; [c.drawString(x, 540 - g.measureText(x) / 2, 1640 if f in (s7, s8) else 246, g, p) for p in (trazo(6, (30, 12, 46), 170), rell((255, 255, 255), 235))]
+                g = fte(24, 600); x = 'Historia de ficción · cuadro de ejemplo'; [c.drawString(x, 540 - g.measureText(x) / 2, 1640 if f in (s7, s8) else 246, g, p) for p in (trazo(6, (30, 12, 46), 170), rell((255, 255, 255), 235))]
             break
     return s.makeImageSnapshot().toarray(colorType=RGBA)[:, :, :3]
 def _trab(i): return np.ascontiguousarray(cuadro(i / FPS)).tobytes()

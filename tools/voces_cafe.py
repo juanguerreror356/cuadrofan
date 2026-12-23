@@ -29,7 +29,10 @@ def _junta(x, hueco=.11):
     return x[~fuera]
 
 
-def cargar():
+def cargar(gan='A'):
+    """gan B o C: otro comienzo. Se quita el primer diálogo y lo cuenta Sofía (toma r_sofia.mp3 de con_voz.py)."""
+    global HIST
+    if gan != 'A': HIST = REAL
     C = json.loads((DIR / 'voces/cortes.json').read_text()); L = []
     for q, T in TIEMPOS.items():
         f = DIR / f'voces/{q}.mp3'
@@ -44,4 +47,7 @@ def cargar():
             n = int(.012 * SR); y[:n] *= np.linspace(0, 1, n); n = int(.05 * SR); y[-n:] *= np.linspace(1, 0, n)
             e = np.sqrt(np.convolve(y ** 2, np.ones(1764) / 1764, 'same'))[::441]
             L.append(dict(q=q, i=i, hist=t, t=real(t), x=y, dur=len(y) / SR, boca=np.clip(e / np.percentile(e, 90), 0, 1) ** .75))
+    if gan != 'A':
+        import con_voz; L = [l for l in L if l['i']]
+        for t, k in dict(B=((.02, 'ab0'), (1.86, 'ab1')), C=((.05, 'ab2'), (2.05, 'ab3')))[gan]: y = con_voz.frase('sofia', k); L.append(dict(q='narra', i=k, hist=t, t=t, x=y, dur=len(y) / SR, boca=np.zeros(1)))
     return sorted(L, key=lambda l: l['t'])
