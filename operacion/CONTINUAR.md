@@ -28,7 +28,8 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 ## Medición, SEO y tablero (23 de diciembre)
 - **Eventos**: `web_preview/assets/eventos.js`, con los nombres del plan 2027. La experiencia 3D avisa con `cf:medir`; si se monta en la web, ese archivo los recoge. `purchase` no sale de la web: se anota en el registro de ventas.
 - **Canal en WhatsApp**: el mensaje termina con `(Código web: GOOGLE)`, `CHATGPT`, etc. Sirve para saber qué canal vende.
-- **GA4**: apagado. Para prenderlo, poner el ID en `data/medicion.json` y reconstruir; `/privacidad/` cambia sola.
+- **GA4**: apagado, probado el 23 de diciembre en una copia local con un código falso: carga en todas las páginas y manda `whatsapp_click` con página, diseño y canal. Falta que Sebastián cree la propiedad. Para prenderlo, poner el ID en `data/medicion.json` y reconstruir; `/privacidad/` cambia sola.
+- **Google Shopping**: `tools/compras_google.py CARPETA` arma 42 productos (17 mascotas, 18 parejas, 7 familia) con sus imágenes; sin fútbol ni los 4 diseños con marcas visibles. **No subirla todavía**: Google exige que la compra se pueda terminar en la web y no admite sitios que solo cotizan (ayuda de Merchant Center, "Checkout incomplete"). Primero hace falta pedido y pago en la web. También falta la tarifa de envío.
 - **Auditoría**: `python3 tools/auditar_seo.py CARPETA/web_preview` después de construir con `--produccion`. Última: 163 páginas, 161 indexables, sin fallas.
 - **Respuestas y guía de precios**: `tools/respuestas.py`. Los precios de otras tiendas salieron de resultados de búsqueda: confirmarlos antes de publicar y cada tres meses.
 - **Tablero privado** con los 10 indicadores, competidores y registro semanal: es un artefacto de la cuenta de Sebastián ("CuadroFan: tablero de crecimiento 2027"). No va en este repo.
