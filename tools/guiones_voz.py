@@ -1,0 +1,294 @@
+"""Guion de cada toma de voz y cortes automáticos de sus frases.
+  python3 tools/guiones_voz.py texto TOMA      → texto exacto para ElevenLabs (eleven_v4, una sola toma)
+  python3 tools/guiones_voz.py cortes TOMA [archivo.mp3]  → escucha la toma, ubica cada frase y guarda TOMA.json junto al audio
+  python3 tools/guiones_voz.py lista           → tomas, voz, caracteres y si ya están
+Las tomas con licencia viven en videos/salida/licencia/ (privado). Si existe ahí, los programas usan esa y no la de prueba."""
+import difflib, json, os, re, subprocess, sys, unicodedata
+from pathlib import Path
+import numpy as np
+LIC = Path(os.environ.get('CF_LICENCIA') or Path(__file__).resolve().parent.parent / 'videos/salida/licencia')      # la variable sirve para ensayar con otras tomas
+ID = dict(edwin='eenbp9bQ68w4OociIBtA', dan='9F4C8ztpNUmXkdDDbz3J', sofia='qIvdA6Hd1V5csJbzlVbN', lina='yfUfwZTRubVrsUZWqzwp', alejandro='sDSHR4NP2A6Ol4x03K76', mario='crXOIS13NaTVLeuWd3Dp', aurora='aYQAm4rWuigkeuRA5i92')
+KIT = 'kit [friendly] Trae stickers y hoja para colorear. Pídelo en cuadrofan punto com.'
+def _g(s): return [tuple(l.strip().split(' ', 1)) for l in s.strip().splitlines() if l.strip()]
+# toma: (voz, frases). Cada línea: clave, [tono] y texto
+G = dict(
+ dan=('dan', _g('''pe0 [deadpan] Propósitos de mi perro.
+  pe1 No comerme otro zapato.
+  pe2 Falló.
+  pe3 Respetar la comida ajena.
+  pe4 Falló.
+  pe5 Dormir en mi propia cama.
+  pe6 Ni de riesgos.
+  pe7 Cumplió cero de tres. Igual merece su cuadro.
+  ga0 [deadpan] Propósitos de mi gato.
+  ga1 No tumbar el vaso.
+  ga2 Lo tumbó.
+  ga3 Saludar a la visita.
+  ga4 Ni miró.
+  ga5 Dejarse abrazar.
+  ga6 Duró poco.
+  ga7 Cumplió cero. Reinó igual.
+  hi0 [excited] ¡Arranca la liga! Propósitos de un hincha.
+  hi1 No gritarle al televisor.
+  hi2 Minuto dos.
+  hi3 No sufrir por un partido.
+  hi4 Minuto tres.
+  hi5 Cambiar de equipo.
+  hi6 [shouting] ¡Jamás!
+  hi7 Hay cosas que no se cambian.
+  qu0 [excited] ¡Llegó la quincena!
+  qu1 [deadpan] Yo me voy pal arriendo.
+  qu2 Yo, pal mercado. Dos bolsas.
+  qu3 Yo, pa' una suscripción que no usas.
+  qu4 [sad] Quedó una polilla.
+  qu5 [warm] Que esta quincena, algo se quede.
+  je1 [bored] El desayuno era a las siete en punto.
+  je2 Cerraste el baño. Sin mí.
+  je3 Lo tuve que tumbar yo.
+  je4 No es personal.
+  je5 En estudio.
+  ''' + KIT)),
+ edwin=('edwin', _g('''pr0 [excited] Mis propósitos, dos mil veintisiete.
+  pr1 Ir al gym.
+  pr2 [deadpan] El lunes.
+  pr3 Ahorrar.
+  pr4 [deadpan] En febrero.
+  pr5 Sacar las fotos del celular.
+  pr6 [excited] ¡Ese sí!
+  pr7 El único que vas a cumplir.
+  bo0 [sad] Esta era la foto. La única que hay.
+  bo1 Movida.
+  bo2 Oscura.
+  bo3 Y con dedo.
+  bo4 ¿Y así sirve?
+  bo5 [proud] Así quedaría.
+  bo6 Si se le reconoce la cara, sirve. Y si mandas varias, mejor.
+  pa0 [grumpy] Lo que dice tu pared vacía.
+  pa1 Tres años con este clavo.
+  pa2 Me pusieron un calendario. De dos mil veintidós.
+  pa3 [mocking] Mañana imprimo la foto.
+  pa4 [curious] ¿Qué es eso?
+  pa5 [proud] Ahora sí soy alguien.
+  pp0 [stern] En esta casa no entra un perro.
+  pp1 Bueno. Pero duerme en el patio.
+  pp2 En la sala, pero en el piso.
+  pp3 En el sofá. Pero una sola vez.
+  pp4 [whispers] Shhh. No me lo despierten.
+  pp5 [baby talk] ¿Quién es el rey de papi?
+  pp6 [stern] Usted, saque la basura.
+  pp7 [sad] Hoy me fue mal en el trabajo, mijo.
+  pp8 [stern] En esta casa no entra un gato.
+  ''' + KIT)),
+ sofia=('sofia', _g('''ma0 [playful] Propósitos de mamá.
+  ma1 Salir en la foto.
+  ma2 [deadpan] Salió el dedo.
+  ma3 Tomar una sola foto.
+  ma4 [deadpan] Tomó ochenta y cuatro.
+  ma5 Dejarse tomar una.
+  ma6 [happy] ¡Por fin!
+  ma7 [warm] Este año, mamá sí sale.
+  re0 [deadpan] Regalos que nadie recuerda.
+  re1 Las medias.
+  re2 Perdió una.
+  re3 Otra taza.
+  re4 Ya van catorce.
+  re5 [warm] Su historia, en un cuadro.
+  re6 [happy] ¡En la sala!
+  re7 Regala el que sí se queda.
+  es0 [curious] ¿A quién le cuentas tus cosas?
+  es1 A tu jefe.
+  es2 [deadpan] No oyó.
+  es3 Al grupo de la familia.
+  es4 [deadpan] En visto.
+  es5 A tu perro.
+  es6 [warm] Todo oídos.
+  es7 Dáselo a él, que sí te escucha.
+  tr0 Tres fotos sueltas.
+  tr1 Nunca salen en la misma foto.
+  tr2 Las mandas así, por WhatsApp.
+  tr3 [happy] Y quedan en un solo cuadro.
+  pn0 [serious] Las tres reglas de papá.
+  pn1 [laughs] No duró ni una.
+  pn2 [soft] Y cuando cree que nadie lo ve…
+  pn3 [soft] Él sí se queda oyéndolo.
+  pn4 [warm] Dale ese cuadro a tu papá.
+  ab0 [soft] Se arregla para una desconocida.
+  ab1 Llevan cincuenta y dos años casados.
+  ab2 Hoy le pregunta si es soltera.
+  ab3 [warm] Es su esposa.
+  ''' + KIT)),
+ lina=('lina', _g('''pd0 [excited] Mis propósitos, ahora sí en serio.
+  pd1 Dormir ocho horas.
+  pd2 [tired] Dormí dos.
+  pd3 No pedir más domicilios.
+  pd4 [deadpan] Ya llegó.
+  pd5 Dar un regalo inolvidable.
+  pd6 [happy] ¡Este sí!
+  pd7 Empieza por el tercero.
+  da0 [warm] Este dos mil veintisiete, dáselo a…
+  da1 Tu mamá.
+  da2 Tu novio, o tu novia.
+  da3 Tus abuelos.
+  da4 Tu perro.
+  da5 [deadpan] Tu gato, aunque te ignore.
+  da6 Tu mejor amiga.
+  da7 Tu papá.
+  da8 Tu casa nueva.
+  da9 Tu familia completa.
+  da10 [playful] O a ti. También cuenta.
+  tb0 [curious] ¿Qué trae la caja?
+  tb1 El cuadro, con marco blanco y vidrio.
+  tb2 Stickers. Para el termo, la nevera, y el computador del trabajo.
+  tb3 Y una hoja para colorear. Para los niños… o para ti, sin pena.
+  ec0 [excited] Escoge tu escena.
+  ec1 En globo, para el que no se baja de la nube.
+  ec2 En submarino, para el que odia mojarse.
+  ec3 En el espacio, para el que ya vivía en la luna.
+  ec4 ¿Cuál es la tuya?
+  jn0 [serious] Reunión urgente.
+  jn1 Llegó el jefe.
+  jn2 [proud] Yo pago el arriendo.
+  jn3 [deadpan] Pero el que manda es otro.
+  jn4 [nervous] Hoy evalúa mi desempeño.
+  jn5 [sad] Esa noche llegué triste.
+  jn6 [warm] El jefe canceló sus reuniones.
+  jn7 [happy] Hazle su cuadro al jefe. Sirve la foto donde te mira feo.
+  jn8 [shy] ¿Y mi aumento?
+  ''' + KIT)),
+ juan=('edwin', _g('''juan [excited] Él es Juan.
+  arranca ¡Arranca la liga!
+  cuentas Y Juan ya hizo cuentas:
+  campeones ¡este semestre somos campeones!
+  van [deadpan] Van uno a cero.
+  fecha Es la primera fecha.
+  febrero Febrero.
+  perdieron Perdieron.
+  proceso Juan dice que es parte del proceso.
+  abril Abril.
+  otra Perdieron otra vez.
+  nove Juan ya no ve los partidos…
+  radio los sufre por radio.
+  junio Junio.
+  eliminados Eliminados.
+  jamas [shouting] ¡Jamás vuelvo a apoyar a este equipo!
+  catorce [deadpan] Juan ha renunciado catorce veces.
+  casa La camiseta nunca ha salido de la casa.
+  julio Julio.
+  primer Primer partido.
+  gol Un gol.
+  rebote De rebote.
+  susurro [whispers] Este semestre…
+  gritan [shouting] ¡somos campeones!
+  eres [warmly] Si eres Juan,
+  conoces o conoces a un Juan,
+  cuadro en CuadroFan le hacemos el cuadro de su equipo.
+  mandaselo Mándaselo a tu Juan.
+  renuncie [deadpan] Antes de que renuncie.''')),
+ acusado=('alejandro', _g('''atencion [serious, crime news anchor] Atención.
+  torta ¡Alguien se comió la torta de cumpleaños!
+  inocente [deadpan] Este perro es inocente.
+  segun Según él.
+  casa [warm, complicit] Si en tu casa vive un culpable de cuatro patas,
+  ver tienes que ver esto.
+  crema [serious] Tiene crema en el hocico.
+  dice Dice que no es de él.
+  testigo El único testigo…
+  hablar no quiere hablar.
+  fiscal La fiscal pide diez años sin galletas.
+  entonces [dramatic, slow] Entonces, el acusado usa su última defensa:
+  ojitos los ojitos.
+  caso [defeated] Caso cerrado.
+  once [tender, slow] En once años, nunca ha ganado un juicio.
+  solo Pero tampoco ha dormido solo.
+  cuadro [warm, cheerful] En CuadroFan le hacemos su cuadro.
+  cara Con esa misma cara de inocente.
+  manda Mándaselo al abogado de la casa.
+  trae Trae stickers y hoja para colorear.
+  gato [whispering, suspicious] El gato sigue sin declarar.''')),
+ mama=('sofia', _g('''busca [challenging, playful] Busca una foto de tu mamá en el último paseo.
+  serio En serio, búscala.
+  milfotos [deadpan] En esta casa hay dos mil fotos.
+  cero Mamá sale en cero.
+  sifue [deadpan] Mamá sí fue al paseo.
+  pruebas Pero no hay pruebas.
+  cumple [amused, storytelling] En el cumpleaños, salió su dedo.
+  playa En la playa, salió su sombra.
+  navidad Y en Navidad… salió la cartera.
+  dicem Porque mamá siempre es la que dice:
+  junten [excited] ¡júntense, júntense!
+  estuviera [tender, slow] No es que no estuviera.
+  mirando Es que los estaba mirando.
+  juntamos [warm, cheerful] En CuadroFan juntamos las fotos,
+  aunque aunque cada uno salga por su lado.
+  ahora Y ahora sí…
+  todos están todos.
+  mandanos Mándanos una de ella.
+  encuentres La que encuentres.
+  cedula [deadpan] Aunque sea la de la cédula.
+  trae [warm, cheerful] Trae stickers y hoja para colorear.''')),
+ el=('mario', _g('''0 [curious] Disculpe… ¿nos conocemos?
+  1 ¿Viene mucho por acá?
+  2 [mischievously] ¿Y es soltera?
+  3 [sad] Qué tipo tan suertudo.
+  4 [warmly] Para usted.
+  5 [trembling voice] Señora…
+  6 ¿Me lleva a mi casa?
+  7 [softly] Qué muchacha tan linda.
+  8 Yo me casaría con ella.
+  9 ¿Y dijo que sí?''')),
+ ella=('aurora', _g('''0 [deadpan] Un poquito.
+  1 Vivo acá.
+  2 Casada.
+  3 Era de mi florero.
+  4 [softly] Ya estás en casa, mi amor.
+  5 [warmly] Se casó con ella.
+  6 Todos los días.''')))
+def dice(x): return re.sub(r'\[[^\]]*\]\s*', '', x)
+def texto(k): return '\n\n'.join(x for _, x in G[k][1])
+U = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(); DE = {30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta', 90: 'noventa'}
+def num(n):
+    if n <= 20: return U[n]
+    if n < 30: return 'veinti' + U[n - 20]
+    if n < 100: return DE[n // 10 * 10] + ('y' + U[n % 10] if n % 10 else '')
+    if n >= 1000: return ('' if n < 2000 else U[n // 1000]) + 'mil' + (num(n % 1000) if n % 1000 else '')
+    return str(n)
+def plano(s): s = re.sub(r'\d+', lambda m: num(int(m[0])), s.lower().replace('.com', 'puntocom').replace('gym', 'jim')); return re.sub('[^a-z]', '', unicodedata.normalize('NFD', s))
+def cortes(k, f):
+    """{clave: dict(a, b, w=[[palabra, inicio]…])}: empareja el guion con lo que se oye y ajusta los bordes al silencio."""
+    from faster_whisper import WhisperModel
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')
+    P = [w for s in WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4).transcribe(x, language='es', word_timestamps=True)[0] for w in s.words]; O, A = '', []
+    for w in P: q = plano(w.word); n = max(1, len(q)); O += q; A += [(w.start + (w.end - w.start) * i / n, w.start + (w.end - w.start) * (i + 1) / n) for i in range(len(q))]
+    L = [(c, p, plano(p)) for c, s in G[k][1] for p in dice(s).split()]; R = ''.join(q for *_, q in L); M = {}
+    for a, b, n in difflib.SequenceMatcher(None, R, O, autojunk=False).get_matching_blocks(): M.update({a + i: b + i for i in range(n)})
+    v = sorted(M); at = lambda i: M[min(v, key=lambda j: abs(j - i))] if i not in M else M[i]; C, i = {}, 0
+    for c, p, q in L:
+        d = C.setdefault(c, dict(w=[], n=0, hit=0)); d['w'].append([p, A[at(i)][0]]); d['b'] = A[at(i + max(0, len(q) - 1))][1]; d['n'] += len(q); d['hit'] += sum(j in M for j in range(i, i + len(q))); i += len(q)
+    e = np.sqrt(np.convolve(x ** 2, np.ones(240) / 240, 'same'))[::80]; s = e < max(.004, np.percentile(e, 95) * .045); t = lambda i: i * .005; K = list(C)
+    def hueco(i, j):      # el silencio más largo entre dos muestras
+        m, z, n = (0, (i, i)), i, i
+        while n <= j:
+            if n == j or not s[n]: m = max(m, (n - z, (z, n)), key=lambda v: v[0]); z = n + 1
+            n += 1
+        return m
+    N = len(s) - 1; fin1 = {c: d['b'] for c, d in C.items()}; E = [(int(C[K[0]]['w'][0][1] / .005), None)]
+    for c, n in zip(K, K[1:]):      # entre dos frases: del centro de la última palabra de una al centro de la primera de la otra
+        w = C[n]['w']; u = min(int((C[c]['w'][-1][1] * .5 + fin1[c] * .5) / .005), N); v = min(N, int(((w[1][1] if len(w) > 1 else fin1[n]) * .5 + w[0][1] * .5) / .005) + 6); g, (z, y) = hueco(u, max(v, u + 1)) if v > u else (0, (0, 0))
+        if g < 8: z = y = int((fin1[c] + w[0][1]) / 2 / .005)
+        E.append((y, z))
+    E.append((None, N))
+    for j, c in enumerate(K):
+        d = C[c]; a, b = t(E[j][0]), t(E[j + 1][1]); d.update(a=round(max(0, a), 3), b=round(b, 3), w=[[p, round(min(max(a, r), b), 3)] for p, r in d['w']], ok=round(d['hit'] / max(1, d['n']), 2)); del d['n'], d['hit']
+    return C
+def licencia(k):
+    """(archivo, cortes) de la toma con licencia, o None"""
+    f, j = LIC / f'{k}.mp3', LIC / f'{k}.json'; return (f, json.loads(j.read_text())) if f.exists() and j.exists() else None
+def frases(k, viejas):
+    """mismas pausas de siempre con los tiempos de la toma nueva: [(clave, inicio, fin, pausa, 'palabra t|…')]"""
+    C = licencia(k)[1]; return [(c, C[c]['a'], C[c]['b'], g, '|'.join(f'{p} {t}' for p, t in C[c]['w'])) for c, _, _, g, _ in viejas]
+if __name__ == '__main__':
+    o = sys.argv[1]
+    if o == 'lista': [print(f'{k:8} {v:10} {ID[v]} {len(texto(k)):5} {"lista" if licencia(k) else "falta"}') for k, (v, _) in G.items()]; print('total', sum(len(texto(k)) for k in G))
+    if o == 'texto': print(texto(sys.argv[2]))
+    if o == 'cortes':
+        k = sys.argv[2]; f = Path(sys.argv[3]) if len(sys.argv) > 3 else LIC / f'{k}.mp3'; C = cortes(k, f); f.with_suffix('.json').write_text(json.dumps(C, ensure_ascii=False)); mal = [c for c in C if C[c]['ok'] < .7 or C[c]['b'] - C[c]['a'] < .15]; print(k, len(C), 'frases; revisar:', mal or 'ninguna')

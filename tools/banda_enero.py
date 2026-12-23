@@ -1,6 +1,7 @@
 """Música y efectos originales de los cortos de enero (100 % síntesis) más la voz. Cada comienzo empalma con el mismo cuerpo."""
 import re, subprocess, wave
 import numpy as np
+import guiones_voz
 from scipy.signal import fftconvolve
 from cortos_enero import VOZ, DIR, RIT, HIST, linea
 from banda_lucas import SR, rng, tt, fil, cuerda, marimba, piano, cuerdas, bajo, palma, chasq, soplo, golpe, resorte, obtur
@@ -57,9 +58,11 @@ def hacer(ruta, h, p):
         tierno(T['estuviera'] - .15, E['juntamos'], 1.15); pon(fx, T['mirando'] + .1, brillo((76, 79, 84, 88)), .22); alegre(E['juntamos'], E['ahora'] if 'ahora' in E else T['ahora'] - .1, .25, .8); [pon(fx, E['juntamos'] + i * .42, soplo(.16), .4) for i in range(3)]
         d = T['todos'] - T['ahora']; [pon(mus, T['ahora'] - .1 + i * .08, redo(.1 + .5 * i * .08 / d), .4) for i in range(int((d + .05) / .08))]; pon(fx, T['ahora'] + .1, soplo(d, 300, 6000), .6); pon(fx, T['todos'] - .1, plato(), .5); pon(fx, T['todos'] - .1, brillo(), .5); alegre(T['todos'] - .1, T['cedula'] - .04, .25, 1.05)
         pon(fx, T['cedula'], golpe(), .7); pon(fx, T['cedula'] + .05, resorte(), .4); sigilo(T['cedula'] + .3, FIN['cedula'], .26, .6); [pon(mus, FIN['cedula'] + .1 + i * .16, marimba(m, .5), .4) for i, m in enumerate((72, 76, 79, 84))]; alegre(T['cedula'] + 1.9, DUR - .5, .25, .9); pon(fx, T['cedula'] + 1.95, plato(), .4); [pon(fx, T['cedula'] + 2.45 + i * .3, marimba(84 + 3 * i, .4), .4) for i in (0, 1)]; [pon(mus, DUR - .5, metal(m, .4, .7), .2) for m in (60, 64, 67, 72)]
-    x = _pcm(DIR / f'voz/{h}.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110')
+    lic = guiones_voz.licencia(h); x = _pcm(lic[0] if lic else DIR / f'voz/{h}.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110')
     for k, a, b, g, w in (VOZ[h]['op'][p] if isinstance(VOZ[h]['op'][p], list) else []) + VOZ[h]['cu']:
         y = _pcm(None, f'atempo={RIT}', x[int(a * SR):int(b * SR)]); y = y * {'gato': .11, 'solo': .13, 'mirando': .13, 'estuviera': .13}.get(k, .155) / np.sqrt(np.mean(y ** 2)); y = .85 * np.tanh(y / .85); q = int(.01 * SR); y[:q] *= np.linspace(0, 1, q); q = int(.03 * SR); y[-q:] *= np.linspace(1, 0, q); pon(vz, T[k], y, 1 / 1.41)
+    if lic:      # «Trae stickers y hoja para colorear», dentro de la pausa del cierre
+        y = x[int(lic[1]['trae']['a'] * SR):int(lic[1]['trae']['b'] * SR)]; y = np.tanh(y * .155 / np.sqrt(np.mean(y ** 2)) / .85) * .85; q = int(.02 * SR); y[:q] *= np.linspace(0, 1, q); y[-q:] *= np.linspace(1, 0, q); pon(vz, FIN['manda' if h == 'acusado' else 'cedula'] + (.45 if h == 'acusado' else .9), y, 1 / 1.41)
     t = tt(1.0); ir = np.stack([fil(rng.standard_normal(len(t)), 'low', 5200) * np.exp(-7 * t) for _ in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0)); rev = lambda x, g: x + g * np.stack([fftconvolve(x[:, k], ir[:, k])[:n] for k in (0, 1)], 1)
     ev = fftconvolve(np.abs(vz).max(1), np.ones(5000) / 5000, 'same'); q = np.clip(ev * 14, 0, 1); duck = fftconvolve(1 - .62 * q, np.ones(3000) / 3000, 'same')
     m = rev(mus, .16) * .36 + rev(fx, .12) * .42; m = np.stack([fil(m[:, k], 'high', 36) for k in (0, 1)], 1); m = np.tanh(m * 1.1) / 1.1 * duck[:, None]; m -= q[:, None] * .45 * np.stack([fil(m[:, k], 'band', [1400, 4200]) for k in (0, 1)], 1); m += rev(vz, .05); m = m[:round(DUR * SR)]; f = int(.06 * SR); m[-f:] *= np.linspace(1, 0, f)[:, None]

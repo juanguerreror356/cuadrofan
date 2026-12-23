@@ -1,6 +1,7 @@
 """Voces de "¿Nos conocemos?". Lee videos/salida/corto_cafe_voz/voces/{el,ella}.mp3 y cortes.json (inicio y fin de cada frase).
 Si falta una voz, ese personaje sigue hablando con su instrumento. Los audios son privados: no van al repositorio."""
 import json, subprocess
+import guiones_voz
 from pathlib import Path
 import numpy as np
 SR = 44100
@@ -35,7 +36,8 @@ def cargar(gan='A'):
     if gan != 'A': HIST = REAL
     C = json.loads((DIR / 'voces/cortes.json').read_text()); L = []
     for q, T in TIEMPOS.items():
-        f = DIR / f'voces/{q}.mp3'
+        f = DIR / f'voces/{q}.mp3'; n = guiones_voz.licencia(q)
+        if n: f = n[0]; C[q] = [[d['a'], d['b']] for d in n[1].values()]
         if not f.exists() or q not in C: continue
         assert len(C[q]) == len(T), f'{q}: {len(C[q])} cortes y {len(T)} frases'
         x = _lee(f, 'highpass=f=85,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=8:release=120'); g = np.sqrt(np.mean(np.concatenate([x[int(a * SR):int(b * SR)] for a, b in C[q]]) ** 2))

@@ -1,10 +1,11 @@
 """Pone voz a los rápidos y a las historias sin voz. Cada escena dura lo que necesita su frase y la música baja mientras hablan.
 Uso: python3 tools/con_voz.py NOMBRE [--audio] [--cuadros t1,t2,… hoja.png]
-Voces: videos/salida/enero/voz/r_{dan,edwin,sofia,lina}.mp3 (privadas). CORTES tiene el inicio y el fin de cada frase en su toma."""
+Voces: videos/salida/enero/voz/r_{dan,edwin,sofia}.mp3 (prueba) o las de guiones_voz.py (con licencia). CORTES tiene el inicio y el fin de cada frase en su toma."""
 import subprocess, sys, wave
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
+import guiones_voz
 import historias_mudas as HM
 import rapidos_enero as Q
 import rapidos_mas as M
@@ -38,7 +39,10 @@ TOMA = {}
 def frase(q, k):
     """una frase limpia: sin silencio a los lados y con volumen parejo"""
     if ':' in k: q, k = k.split(':')
-    if q not in TOMA: TOMA[q] = _pcm(DIR / f'voz/r_{q}.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110')
+    if q not in TOMA:
+        n = guiones_voz.licencia(q)
+        if n: CORTES[q] = {c: (d['a'], d['b']) for c, d in n[1].items()}
+        TOMA[q] = _pcm(n[0] if n else DIR / f'voz/r_{q}.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110')
     o = sorted(CORTES[q].values()); a, b = CORTES[q][k]; i = o.index((a, b)); a1 = max(a - .10, (o[i - 1][1] + a) / 2 if i else 0); b1 = min(b + .14, (o[i + 1][0] + b) / 2 if i + 1 < len(o) else 1e9); y = TOMA[q][int(a1 * SR):int(b1 * SR)].copy()
     e = np.sqrt(np.convolve(y ** 2, np.ones(661) / 661, 'same')); z = np.where(e > e.max() * .035)[0]; y = y[max(0, z[0] - 700):z[-1] + 1800]; y *= .155 / np.sqrt(np.mean(y[np.abs(y) > .004] ** 2)); y = .85 * np.tanh(y / .85); n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); n = int(.03 * SR); y[-n:] *= np.linspace(1, 0, n); return y
 def plan(h):

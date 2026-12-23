@@ -17,6 +17,9 @@ F = [('juan', .04, .82, .14, 'Él .08|es .24|Juan. .48'), ('arranca', .88, 2.0, 
      ('julio', 26.12, 26.58, .10, 'Julio. 26.16'), ('primer', 26.76, 27.66, .16, 'Primer 26.8|partido. 27.12'), ('gol', 27.82, 28.34, .20, 'Un 27.86|gol. 28.0'), ('rebote', 28.50, 29.17, 1.90, 'De 28.54|rebote. 28.68'),
      ('susurro', 29.55, 30.84, .02, 'Este 29.6|semestre… 29.9'), ('gritan', 30.84, 32.17, .34, '¡somos 30.9|campeones! 31.42'), ('eres', 32.42, 33.32, .06, 'Si 32.46|eres 32.68|Juan, 32.92'), ('conoces', 33.34, 34.58, .24, 'o 33.38|conoces 33.5|a 33.94|un 34.02|Juan, 34.16'),
      ('cuadro', 34.58, 37.03, .20, 'en 34.62|CuadroFan 34.8|le 35.32|hacemos 35.4|el 35.92|cuadro 36.06|de 36.42|su 36.52|equipo. 36.62'), ('mandaselo', 37.18, 38.27, .30, 'Mándaselo 37.22|a 37.7|tu 37.8|Juan. 37.94'), ('renuncie', 38.44, 39.63, 1.0, 'antes 38.48|de 38.8|que 38.9|renuncie 39.06')]
+import guiones_voz
+LICENCIA = guiones_voz.licencia('juan')      # toma con licencia: reemplaza a la de prueba
+if LICENCIA: DIR, TOMA = LICENCIA[0].parent, LICENCIA[0].name; F = guiones_voz.frases('juan', F)
 INI = .10
 T, FIN, PAL = {}, {}, []      # inicio y fin de cada frase en el video; palabras [(clave, texto, inicio)]
 _t = INI

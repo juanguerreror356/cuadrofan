@@ -39,6 +39,9 @@ VOZ = {
    ('todos', 29.33, 30.35, .66, 'están 29.34|todos. 29.6'), ('mandanos', 30.60, 31.74, .10, 'Mándanos 30.64|una 31.0|de 31.2|ella. 31.42'), ('encuentres', 31.86, 32.77, .20, 'La 31.88|que 32.02|encuentres. 32.14'), ('cedula', 32.95, 34.50, 3.90, 'Aunque 32.97|sea 33.16|la 33.5|de 33.7|la 33.82|cédula. 33.94')])}
 
 
+import guiones_voz
+for _h, _v in VOZ.items():      # tomas con licencia, si ya están
+    if guiones_voz.licencia(_h): _v['cu'] = guiones_voz.frases(_h, _v['cu']); _v['op'] = {p: guiones_voz.frases(_h, q) if isinstance(q, list) else q for p, q in _v['op'].items()}
 def linea(F):
     """tiempos de cada frase en su tramo: inicio, fin, palabras y duración total"""
     if not isinstance(F, list): return {}, {}, [], round(F * FPS) / FPS      # comienzo sin voz: solo su duración
