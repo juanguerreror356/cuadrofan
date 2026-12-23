@@ -50,6 +50,7 @@ def cargar(gan='A'):
             e = np.sqrt(np.convolve(y ** 2, np.ones(1764) / 1764, 'same'))[::441]
             L.append(dict(q=q, i=i, hist=t, t=real(t), x=y, dur=len(y) / SR, boca=np.clip(e / np.percentile(e, 90), 0, 1) ** .75))
     if gan != 'A':
-        import con_voz; L = [l for l in L if l['i']]
-        for t, k in dict(B=((.02, 'ab0'), (1.86, 'ab1')), C=((.05, 'ab2'), (2.05, 'ab3')))[gan]: y = con_voz.frase('sofia', k); L.append(dict(q='narra', i=k, hist=t, t=t, x=y, dur=len(y) / SR, boca=np.zeros(1)))
+        L = [l for l in L if l['i']]; f, N = guiones_voz.licencia('sofia'); x = _lee(f, 'highpass=f=85,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=8:release=120')
+        for t, k in dict(B=((.02, 'ab0'), (1.86, 'ab1')), C=((.05, 'ab2'), (2.05, 'ab3')))[gan]:
+            y = x[max(0, int((N[k]['a'] - .03) * SR)):int((N[k]['b'] + .06) * SR)].copy(); y *= .17 / np.sqrt(np.mean(y ** 2)); y = .8 * np.tanh(y / .8); n = int(.012 * SR); y[:n] *= np.linspace(0, 1, n); n = int(.05 * SR); y[-n:] *= np.linspace(1, 0, n); L.append(dict(q='narra', i=k, hist=t, t=t, x=y, dur=len(y) / SR, boca=np.zeros(1)))
     return sorted(L, key=lambda l: l['t'])

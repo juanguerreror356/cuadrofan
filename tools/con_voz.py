@@ -30,20 +30,22 @@ V = dict(perro=lista('dan', 'pe', 2), gato=lista('dan', 'ga', -2, 'sigilo'), hin
  perro_A=suelto('edwin', [(0, 'pp0')] + _p(3.1), de='perro_A'), perro_B=suelto('edwin', [(0, 'sofia:pn0'), (2.0, 'sofia:pn1')] + _p(3.3), de='perro_B'))
 _j = lambda D: [(D, 'jn4'), (D + 2.3, None), (D + 2.75, 'dan:je1'), (D + 5.0, None), (D + 5.45, 'dan:je2'), (D + 7.7, None), (D + 9.0, 'dan:je3'), (D + 10.3, None), (D + 11.55, 'dan:je4'), (D + 12.9, 'jn5'), (D + 15.65, 'jn6'), (D + 18.6, 'jn7'), (D + 21.1, 'kit'), (D + 25.4, 'jn8'), (D + 26.55, 'dan:je5')]
 V.update(persona2=lista('lina', 'pd', 2), daselo=dict(q='lina', seg=[(i, f'da{i}') for i in range(11)] + [(11.5, 'kit')], c0=11.5, dur=15.75, tr=0, mus=[(0, 99, 'alegre')], fx=[(i, 'pop') for i in range(1, 10)] + [(10, 'bien')]),
- trae=suelto('lina', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'tb3'), (9.9, 'kit')], de='trae'), escena=suelto('lina', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
+ trae=suelto('lina', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'tb3'), (9.9, 'pide')], de='trae'), escena=suelto('lina', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
  jefe_A=suelto('lina', [(0, 'jn0'), (1.7, 'jn1')] + _j(3.0), de='jefe_A'), jefe_B=suelto('lina', [(0, 'jn2'), (1.5, 'jn3')] + _j(3.3), de='jefe_B'))      # falta la toma de Lina: r_lina.mp3 y sus CORTES
 def _pcm(f, filtro='anull', x=None):
     a = ['ffmpeg', '-v', 'error'] + (['-i', str(f)] if x is None else ['-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-']) + ['-af', filtro, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-']
     return np.frombuffer(subprocess.run(a, input=None if x is None else x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').astype(float)
-TOMA = {}
+TOMA, PIDELO = {}, {}      # tomas ya leídas y dónde empieza «Pídelo…» en el cierre
 def frase(q, k):
     """una frase limpia: sin silencio a los lados y con volumen parejo"""
     if ':' in k: q, k = k.split(':')
     if q not in TOMA:
         n = guiones_voz.licencia(q)
         if n: CORTES[q] = {c: (d['a'], d['b']) for c, d in n[1].items()}
+        PIDELO[q] = next((t for w, t in n[1]['kit']['w'] if w.startswith('Pídelo')), None) if n and 'kit' in n[1] else None
         TOMA[q] = _pcm(n[0] if n else DIR / f'voz/r_{q}.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110')
-    o = sorted(CORTES[q].values()); a, b = CORTES[q][k]; i = o.index((a, b)); a1 = max(a - .10, (o[i - 1][1] + a) / 2 if i else 0); b1 = min(b + .14, (o[i + 1][0] + b) / 2 if i + 1 < len(o) else 1e9); y = TOMA[q][int(a1 * SR):int(b1 * SR)].copy()
+    solo = k == 'pide' and PIDELO[q]; k = 'kit' if k == 'pide' else k      # «pide»: el cierre sin repetir stickers y hoja
+    o = sorted(CORTES[q].values()); a, b = CORTES[q][k]; i = o.index((a, b)); a1 = max(a - .10, (o[i - 1][1] + a) / 2 if i else 0); b1 = min(b + .14, (o[i + 1][0] + b) / 2 if i + 1 < len(o) else 1e9); a1 = solo - .03 if solo else a1; y = TOMA[q][int(a1 * SR):int(b1 * SR)].copy()
     e = np.sqrt(np.convolve(y ** 2, np.ones(661) / 661, 'same')); z = np.where(e > e.max() * .035)[0]; y = y[max(0, z[0] - 700):z[-1] + 1800]; y *= .155 / np.sqrt(np.mean(y[np.abs(y) > .004] ** 2)); y = .85 * np.tanh(y / .85); n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); n = int(.03 * SR); y[-n:] *= np.linspace(1, 0, n); return y
 def plan(h):
     """tramos (historia → video) y voces con su instante"""
