@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>CuadroFan: entra al cuadro</title>
+<meta name="claude:search" content="Prototipo de portada para una tienda de cuadros personalizados. Al bajar, tres dibujos a lápiz se colorean, la cámara entra al cuadro, recorre cuatro escenas con profundidad 3D y sale a un cuarto donde se ve el producto con su precio. Incluye una hoja para colorear con el dedo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="hd"><a class="marca" href="https://cuadrofan.com/"><img src="logo-128.webp" alt="" width="40" height="40">CUADROFAN</a>
+<nav aria-label="Principal"><a href="#pinta">El kit</a><a href="#pedir">Cómo se pide</a><a href="#disenos">Diseños</a></nav><a class="b b-t" href="https://wa.me/573023571724?text=Hola%20CuadroFan%2C%20quiero%20mi%20cuadro%20personalizado.">Pedir el mío</a></header>
+<main>
+<section class="viaje" id="viaje" aria-label="Recorrido por el cuadro">
+ <div class="fijo">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="t t0"><h1>Historias que sí puedes enmarcar.</h1></div>
+  <p class="t baja">Baja para entrar al cuadro</p>
+  <div class="t m" data-m="0"><h2>Tu perro, a bordo</h2><p>Una foto de él y una tuya, así sean de días distintos. Los subimos al globo.</p><a href="https://cuadrofan.com/cuadros-personalizados-mascotas/">Ver mascotas</a></div>
+  <div class="t m" data-m="1"><h2>Los dos, con vista a Monserrate</h2><p>La primera cita, el aniversario o un domingo cualquiera.</p><a href="https://cuadrofan.com/cuadros-personalizados-parejas/">Ver parejas</a></div>
+  <div class="t m" data-m="2"><h2>Hincha hasta en la pared</h2><p>Con su tribuna, su camiseta y la frase que escojas.</p><a href="https://cuadrofan.com/cuadros-personalizados-futbol/">Ver fútbol</a></div>
+  <div class="t m" data-m="3"><h2>El cumpleaños que no se olvida</h2><p>La torta, las velas y el abrazo, todo en la misma escena.</p><a href="https://cuadrofan.com/cuadros-personalizados-familia/">Ver familia</a></div>
+  <div class="t fin"><h2>Y te llega así.</h2><p class="pr">$79.000</p><p>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers. Envío aparte.</p><p class="ac"><a class="b b-w" href="https://wa.me/573023571724?text=Hola%20CuadroFan%2C%20quiero%20mi%20cuadro%20personalizado.">Pedir por WhatsApp</a><a class="b b-l" href="#disenos">Ver diseños</a></p></div>
+  <a class="t salta" href="#pinta">Saltar el recorrido</a>
+  <i class="av" aria-hidden="true"></i>
+ </div>
+</section>
+
+<section class="pinta" id="pinta"><div class="w">
+ <div class="hoja"><canvas id="hoja" width="960" height="1200" role="img" aria-label="Hoja para colorear: al pasar el dedo aparece el color"></canvas></div>
+ <div><h2>Píntala con el dedo</h2><p>Con el cuadro va una hoja para colorear con la misma escena en líneas. Esta es una muestra. Pasa el dedo o el mouse por el dibujo.</p>
+ <p><button class="b b-l" id="borrar" type="button">Empezar de nuevo</button></p>
+ <img class="stk" src="img/stickers.webp" alt="Stickers con los personajes del cuadro" loading="lazy"><p class="n">Y los stickers, para el termo, el portátil o el cuaderno.</p></div>
+</div></section>
+
+<section class="pedir" id="pedir"><div class="w"><h2>De tu celular a tu pared</h2>
+ <div class="guia"><div class="g1"><ol>
+  <li><b>Mandas tus fotos</b>Por WhatsApp. Sirven las normales del celular.</li>
+  <li><b>Ves la propuesta</b>La apruebas antes de imprimir, con hasta 2 ajustes sin costo.</li>
+  <li><b>Pagas</b>Nequi, Daviplata o transferencia.</li>
+  <li><b>Sale para tu casa</b>En menos de 24 horas desde que está aprobado. El viaje depende de tu ciudad.</li></ol></div>
+  <div class="g2"><span>Contenido</span><b>1 cuadro</b><b>1 hoja para colorear</b><b>Stickers</b><span>Valor</span><strong>$79.000</strong><span>Envío aparte</span></div></div>
+</div></section>
+
+<section class="dis" id="disenos"><div class="w"><h2>Escoge por dónde empezar</h2></div>
+ <div class="tira" id="tira" tabindex="0" aria-label="Diseños"></div>
+ <div class="w"><p class="fl"><button class="b b-l" type="button" data-d="-1">Anterior</button><button class="b b-l" type="button" data-d="1">Siguiente</button><a href="https://cuadrofan.com/catalogo/">Ver los 112 diseños</a></p></div></section>
+
+<section class="cierre"><div class="w"><h2>¿Y la tuya?</h2><p>Cuéntanos la idea. Si no sabes cuál escoger, te ayudamos.</p><a class="b b-w" href="https://wa.me/573023571724?text=Hola%20CuadroFan%2C%20quiero%20contarles%20mi%20idea.">Escribir por WhatsApp</a>
+<p class="n">Prototipo. Ilustraciones de ejemplo hechas con IA y montaje digital del cuadro; no son fotos de pedidos.</p></div></section>
+</main>
+<script src="viaje.js"></script>
+</body>
+</html>
