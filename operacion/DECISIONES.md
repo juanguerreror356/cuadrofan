@@ -116,7 +116,8 @@
 - **Google Shopping en espera (2026-12-23)**: la lista está armada, pero vender solo por WhatsApp no cumple la regla de compra en línea de Google y puede llevar a suspender la cuenta. Se decide con Sebastián si se agrega pago en la web.
 - **Google Analytics encendido en cuadrofan.com el 2026-12-23** con autorización de Sebastián. Deployment `e136a4e1`. La página de privacidad ya lo explica.
 
-## Condiciones para pagar antes de ver el diseño (23 dic 2026, propuesta)
+## Condiciones para pagar antes de ver el diseño (23 dic 2026)
+- **Aprobado por Sebastián:** si no le gusta y no se ha impreso, el cliente escoge entre saldo completo o devolución.
 - Fuentes: Ley 1480 de 2011 (Estatuto del Consumidor) y Ley 2439 de 2024, leídas en resúmenes de buscador; el texto oficial no se pudo abrir desde aquí. No es asesoría legal.
 - Art. 47: los productos personalizados no tienen derecho de retracto. Protege desde que se hace el cuadro para la persona.
 - Art. 43: es ineficaz la cláusula que permite no devolver lo pagado cuando el contrato no se ejecutó en todo o en parte. Por eso "solo saldo" antes de imprimir no blinda; saldo **a elección del cliente** sí se puede ofrecer.

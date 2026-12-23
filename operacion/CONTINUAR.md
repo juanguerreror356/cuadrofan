@@ -37,7 +37,8 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 ## Pago en la web (página lista en vista previa, sin publicar)
 - `/pedir/` se arma con `tools/pedido.py` + `web_preview/assets/pedir.js`. No cobra ni guarda nada. `data/publicacion.json` → `pedido_web: false` la deja fuera de producción; ahí mismo están los precios de envío propuestos (Bogotá $15.000, nacional $20.000), sin confirmar con cotización.
 - `python3 tools/pedido_vista.py CARPETA` hace la copia suelta (`uno.html`) para el artefacto privado.
-- Regla del dinero: Sebastián prefiere dejarlo como saldo. La página propone que el cliente escoja entre saldo completo o devolución mientras no se haya impreso, porque imponer solo el saldo es riesgoso (ver DECISIONES). Falta su sí a ese texto.
+- Regla del dinero: Sebastián prefiere dejarlo como saldo. La página propone que el cliente escoja entre saldo completo o devolución mientras no se haya impreso, porque imponer solo el saldo es riesgoso (ver DECISIONES). **Aprobada por Sebastián el 23 dic 2026** (no autoriza publicar la página todavía).
+- Sebastián no tiene NIT: a una persona natural se lo da el RUT, gratis en la DIAN. Wompi lo pide y no pide Cámara de Comercio a personas naturales.
 - Antes de cobrar: cuenta de Wompi, nombre legal + documento/NIT + dirección de notificación (no la casa) en la web, correo con el resumen del pedido, y revisión de un abogado.
 - "48 horas" para avisar daños, en portada, preguntas y condiciones: propuesto suavizarlo porque no puede recortar la garantía legal. Falta autorización.
 
