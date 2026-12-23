@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CuadroFan: entra al cuadro</title>
-<meta name="claude:search" content="Prototipo 3D de portada para una tienda de cuadros personalizados. La cámara entra a un cuadro colgado, vuela por un mundo de papel recortado, pasa por una fila de cuadros que caen, desarma el kit, colorea una hoja con un lápiz 3D, cierra la caja y deja poner tu propia foto en el marco.">
+<meta name="claude:search" content="Prototipo 3D de portada para una tienda de cuadros personalizados. La cámara entra a un cuadro colgado, recorre cuatro mundos de papel recortado (mascotas, parejas, fútbol y familia), pasa por una fila de cuadros que caen, desarma el kit, colorea una hoja con un lápiz 3D, cierra la caja y deja poner tu propia foto en el marco.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="estilo.css">
@@ -14,7 +14,7 @@
 <div id="espera" role="status"><i></i>Colgando los cuadros</div>
 <main>
 <section data-k="0"><div class="q"><h1 class="oc">Historias que sí puedes enmarcar.</h1><div class="t pie on"><p>Cuadros personalizados con tus fotos.<br>20 × 25 cm, $79.000 y envío aparte.</p><p class="ind">Baja y entra</p></div></div></section>
-<section data-k="1"><div class="q"><div class="t abajo"><h2><span>Tú mandas la foto.</span> <span>Nosotros, el mundo.</span></h2><p>Tú, tu perro y un globo sobre los Andes. Así la foto sea en la sala.</p></div></div></section>
+<section data-k="1"><div class="q"><div class="t abajo"><h2><span>Tú mandas la foto.</span> <span>Nosotros, el mundo.</span></h2><p id="frase" aria-live="polite">Tú y tu perro, en globo sobre los Andes.</p><div id="mundos" role="group" aria-label="Cambiar de mundo"><button type="button" aria-current="true">Mascotas</button><button type="button">Parejas</button><button type="button">Fútbol</button><button type="button">Familia</button></div></div></div></section>
 <section data-k="2"><div class="q"><div class="t pie fila"><p id="nombre" aria-live="polite"></p><a id="ver" href="https://cuadrofan.com/catalogo/">Ver mascotas</a></div></div></section>
 <section data-k="3"><div class="q"><div class="t pie"><h2 class="oc">El kit completo por $79.000</h2><p>El kit cuesta $79.000: marco blanco con vidrio, tu ilustración, hoja para colorear y stickers. El envío va aparte.</p></div><div id="rot" aria-hidden="true"><b>Marco blanco</b><b>Vidrio</b><b>Tu ilustración</b><b>Hoja para colorear</b><b>Stickers</b></div></div></section>
 <section data-k="4"><div class="q"><div class="t arriba"><h2><span>Píntala</span> <span>con el dedo</span></h2><p>La misma escena de tu cuadro, en hoja para colorear.</p></div></div></section>

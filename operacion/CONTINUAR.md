@@ -45,4 +45,4 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
 
 ## Recorrido 3D
-- A Sebastián le encantó el boceto. Sigue privado; faltan las fotos reales y las imágenes de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.
+- A Sebastián le encantó el boceto. Sigue privado; las 8 imágenes de ChatGPT ya están montadas como cuatro mundos; faltan las fotos reales de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.

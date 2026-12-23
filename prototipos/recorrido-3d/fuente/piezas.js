@@ -69,7 +69,7 @@ export function lampara() {
 }
 
 // ---------- mundo de papel recortado ----------
-export const aire = {uN: {value: new THREE.Color('#dfe6ea')}, uB: {value: 1}, uG: {value: null}};
+export const aire = {uN: {value: new THREE.Color('#dfe6ea')}, uB: {value: 1}, uG: {value: null}, uS0: {value: new THREE.Color('#efda9c')}, uS1: {value: new THREE.Color('#ccdee8')}, uS2: {value: new THREE.Color('#6591b2')}};
 export function papel({color = '#fff', pie = null, map = null, sombra = false, lejos = 26, opac = 1} = {}) {
   return new THREE.ShaderMaterial({transparent: !!map || sombra, depthWrite: !sombra && !map, side: THREE.DoubleSide, vertexColors: false,
     uniforms: {...aire, map: {value: map}, uC: {value: new THREE.Color(color)}, uL: {value: lejos}, uO: {value: opac}, uF: {value: new THREE.Color(pie ?? color)}},

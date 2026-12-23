@@ -27,7 +27,7 @@ async function empezar() {
     E.environment = new THREE.PMREMGenerator(R).fromScene(s, .03).texture; }
 
   const I = n => `img/${n}.webp`, artes = {};
-  const [luz, estuco, carton, frente, lineas, stk, logo] = await Promise.all([P.textura(I('luz'), {color: false}), P.textura(I('estuco'), {color: false, repite: .8}), P.textura(I('carton'), {color: false, repite: 1}), P.textura(I('cap-frente')), P.textura(I('lineas')), P.textura(I('stickers')), P.textura(I('logo')),
+  const [luz, estuco, carton, lineas, stk, logo, tAtras, tMasc, tCan] = await Promise.all([P.textura(I('luz'), {color: false}), P.textura(I('estuco'), {color: false, repite: .8}), P.textura(I('carton'), {color: false, repite: 1}), P.textura(I('lineas')), P.textura(I('stickers')), P.textura(I('logo')), P.textura(I('m-canasto-atras')), P.textura(I('m-mascotas')), P.textura(I('m-canasto')),
     ...[...FILA.map(f => f[0]), 'H-gato-submarino'].map(async n => artes[n] = await P.textura(I(n))), document.fonts.load('700 100px Familjen'), document.fonts.load('700 40px Manrope')]);
   P.aire.uG.value = carton; const gris = carton.clone(); gris.colorSpace = THREE.SRGBColorSpace;
 
@@ -53,10 +53,10 @@ async function empezar() {
 
   // ===== 2. MUNDO DE PAPEL =====
   const mundo = new THREE.Group(); E.add(mundo); const nubes = [], globos = [];
-  { const cielo = new THREE.Mesh(new THREE.PlaneGeometry(150, 80), new THREE.ShaderMaterial({uniforms: P.aire, depthWrite: false, vertexShader: 'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uB; varying float y;void main(){vec3 a=vec3(.86,.70,.50),b=vec3(.62,.74,.82),c=vec3(.13,.29,.45);float t=y/14.;vec3 k=mix(a,b,smoothstep(-.16,.12,t));k=mix(k,c,smoothstep(.05,1.,t));gl_FragColor=vec4(k*uB,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'})); cielo.position.set(0, 0, -34); cielo.renderOrder = -10; mundo.add(cielo);
+  { const cielo = new THREE.Mesh(new THREE.PlaneGeometry(150, 80), new THREE.ShaderMaterial({uniforms: P.aire, depthWrite: false, vertexShader: 'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uB; uniform vec3 uS0,uS1,uS2; varying float y;void main(){vec3 a=uS0,b=uS1,c=uS2;float t=y/14.;vec3 k=mix(a,b,smoothstep(-.16,.12,t));k=mix(k,c,smoothstep(.05,1.,t));gl_FragColor=vec4(k*uB,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'})); cielo.position.set(0, 0, -34); cielo.renderOrder = -10; mundo.add(cielo);
     const sol = new THREE.Mesh(new THREE.CircleGeometry(1.7, 48), P.papel({color: '#fbe3b4', lejos: 400})); sol.position.set(-6.5, 3.4, -33); mundo.add(sol);
     [['#8fa9ba', -30, 1.1, 2.3, 60], ['#6f8fa0', -25, .5, 2.0, 50], ['#54767f', -20, -.1, 1.7, 42], ['#3f6260', -15.5, -.9, 1.5, 36], ['#2f4d43', -11.5, -1.75, 1.2, 30]].forEach(([c, z, y, a, an_], i) => { const m = new THREE.Mesh(P.cordillera(i + 2, an_, a, 2.2 + i * .3), P.papel({color: c, lejos: 60})); m.position.set(i * 1.3 - 2, y, z); mundo.add(m); });
-    const g = [1, 2, 3, 4].map(k => P.nube(k)), bl = P.papel({color: '#fff6e6', pie: '#c3d0dc', lejos: 60}), az = P.papel({color: '#c9d7e2', pie: '#93a9bb', lejos: 60}), DZ = -1.4;
+    const g = [1, 2, 3, 4].map(k => P.nube(k)), bl = P.papel({color: '#fff6e6', pie: '#c3d0dc', lejos: 60}), az = P.papel({color: '#c9d7e2', pie: '#93a9bb', lejos: 60}), DZ = -2.1;
     const pon = (x, y, z, e, v = .1, m = bl) => { const n = new THREE.Mesh(g[nubes.length % 4], m); z += DZ; n.position.set(x, y, z); n.scale.set(e, e, 1); n.userData = {x, y, v, f: Math.random() * 6}; nubes.push(n); mundo.add(n); };
     pon(-1.12, -1.1, -1.85, 1.15, .015); pon(-1.25, -.6, -1.9, .95, .015); pon(-2.1, -.8, -2.1, 1.1, .02, az); pon(1.05, -1.16, -1.75, 1.2, .015); pon(-.05, -1.42, -1.6, 1.7, .015); pon(-1.7, -.62, -2.5, 1.2, .03, az); pon(1.85, -.55, -3.2, 1.3, .03, az);
     pon(-1.7, .55, -4, .9, .09); pon(1.9, .2, -4.6, 1.1, .08); pon(3, 1.7, -6, 1.3, .07); pon(-2.6, 1.6, -7, 1.5, .07); pon(2.4, -.6, -7.5, 1.7, .06); pon(-3.4, -.7, -8.5, 2, .06); pon(.8, 2.6, -9.5, 1.6, .06); pon(5, .6, -11, 2.4, .05); pon(-5.5, .9, -12, 2.4, .05);
@@ -64,8 +64,21 @@ async function empezar() {
     for (let i = 0; i < 15; i++) { pon((i % 5 - 2) * 1.7 + (i % 3) * .3, .3 + Math.floor(i / 5) * .85, -13.6 - (i % 4) * .22, 2.1, .03, i % 3 ? bl : az); nubes.at(-1).userData.banco = i % 5 < 2 || i % 5 === 2 && i % 2 ? -1 : 1; }
     const col = [['#c2542f', '#f1e4c7', '#d99b36'], ['#2f5d6e', '#f1e4c7'], ['#7a2f3c', '#e8b48a', '#f1e4c7'], ['#d99b36', '#f1e4c7', '#54767f']];
     [[2.5, 1.05, -6.2, .62], [-2.3, 1.5, -8.2, .8], [1.3, 2.2, -10.6, .7], [-4.6, 2.5, -13, .9]].forEach(([x, y, z, e], i) => { const b = P.globo(col[i]); b.position.set(x, y, z + DZ); b.scale.setScalar(e); b.userData = {y, f: i * 1.7, v: .1 + i * .03}; globos.push(b); mundo.add(b); }); }
-  const capa = (t, z, orden) => { const g = new THREE.Group(), s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.25), P.papel({map: t, sombra: true, opac: .4})), m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.25), P.papel({map: t, lejos: 90})); s.position.set(.03, -.035, -.09); s.renderOrder = orden; m.renderOrder = orden + 1; g.add(s, m); g.userData.z = z; mundo.add(g); return g; };
-  const FZ = -3.4, cFrente = capa(frente, FZ, 3), gran = P.globo(['#b8432c', '#e0912f', '#6b2745', '#d9662b'], false); mundo.add(gran); const cuerdas = [-1, 1].map(l => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.017, .017, 1, 8), P.papel({color: '#d8b98a', lejos: 90})); mundo.add(m); m.userData.l = l; return m; });
+  // cuatro mundos en el mismo sitio: cada uno entra y sale a su manera. Medidas: el vidrio del cuadro mide 1 × 1,25
+  const FZ = -4.1, esc = new THREE.Group(); mundo.add(esc); const M = [];
+  const pieza = (t, w, h, orden, sombra = 0) => { const g = new THREE.Group(), geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0); if (sombra) { const s = new THREE.Mesh(geo, P.papel({map: t, sombra: true, opac: .36})); s.position.set(sombra * .5, -sombra * .55, -sombra); s.renderOrder = orden; g.add(s); } const m = new THREE.Mesh(geo, P.papel({map: t, lejos: 90})); m.renderOrder = orden + 1; g.add(m); g.userData.t = t; return g; };
+  const nuevo = i => { const g = new THREE.Group(); g.visible = false; esc.add(g); return M[i] = {g, z: {}}; };
+  { const m = nuevo(0), W = 1.03, y0 = -.645, a = pieza(tAtras, W, W, 2), p = pieza(tMasc, W, W, 4, .03), c = pieza(tCan, W, W, 6, .04), gran = P.globo(['#b8432c', '#e0912f', '#6b2745', '#d9662b'], false); a.position.set(0, y0, -.06); p.position.set(0, y0, 0); c.position.set(0, y0, .06); gran.scale.setScalar(1.24); gran.position.set(0, 1.56, -.12); m.g.add(a, p, c, gran); m.z = {p, gran}; }
+  // los otros tres llegan después de abrir la página
+  const resto = Promise.all(['parejas', 'picnic', 'futbol', 'tribuna', 'familia', 'torta'].map(n => P.textura(I('m-' + n)))).then(([par, pic, fut, tri, fam, tor]) => {
+    [par, pic, fut, tri, fam, tor].forEach(t => R.initTexture(t)); const papelN = P.papel({color: '#fff6e6', pie: '#c3d0dc', lejos: 60});
+    { const m = nuevo(1), p = pieza(par, .8, .998, 2, .03), c = pieza(pic, .46, .396, 4, .05), n = new THREE.Mesh(P.nube(6), papelN); n.scale.set(.86, .62, 1); n.position.set(0, -.5, -.05); p.position.set(0, -.44, 0); c.position.set(.13, -.53, .13); m.g.add(n, p, c); m.z = {p, c}; }
+    { const m = nuevo(2), t = pieza(tri, 1.62, 1.394, 2), p = pieza(fut, .514, 1.05, 4, .16); t.position.set(0, -.6, -.32); p.position.set(0, -.47, .02); m.g.add(t, p); m.z = {t, p}; }
+    { const m = nuevo(3), p = pieza(fam, .379, 1.1, 2), c = pieza(tor, .42, .499, 4, .05); p.position.set(-.14, -.5, 0); c.position.set(.13, -.53, .14); m.g.add(p, c); m.z = {p, c}; }
+    const ve = M.map(m => m.g.visible); M.forEach(m => m.g.visible = true); R.compile(E, cam); M.forEach((m, i) => m.g.visible = ve[i]); });
+  const NP = 64, papelitos = new THREE.InstancedMesh(new THREE.PlaneGeometry(.028, .044), new THREE.MeshBasicMaterial({side: 2, fog: false}), NP), dP = [...Array(NP)].map((_, i) => ({x: (Math.random() - .5) * 1.7, f: Math.random(), z: -.5 + Math.random() * .9, v: .16 + Math.random() * .16, g: 1 + Math.random() * 3})), oP = new THREE.Object3D(); papelitos.frustumCulled = false; papelitos.visible = false; esc.add(papelitos);
+  const COLP = {2: ['#1f3f9c', '#f7f3ea', '#3f63c4'], 3: ['#e0912f', '#c2442c', '#2f5d8e', '#f7f3ea']}; { const c = new THREE.Color('#fff'); for (let i = 0; i < NP; i++) papelitos.setColorAt(i, c); }
+  const CIELO = [['#efda9c', '#ccdee8', '#6591b2', '#dfe6ea'], ['#f6c79a', '#efd9c6', '#8796b4', '#f2e0d2'], ['#e6ecef', '#b3d3ec', '#4a83bd', '#dbe7f2'], ['#f6dfa6', '#dfe6dc', '#7fb0bb', '#f3ead6']].map(l => l.map(c => new THREE.Color(c)));
 
   // ===== 3. TALLER: fila, kit, hoja y caja =====
   const taller = new THREE.Group(); taller.visible = false; E.add(taller);
@@ -100,10 +113,9 @@ async function empezar() {
     else { const t = Math.min(.33, Hp * asp * .9 / 14.42); tit = P.letrero(['Historias que sí puedes enmarcar.'], t); tit.position.set(0, 1.27, .004); tit2 = P.letrero(['¿Y la tuya?'], .4); tit2.position.set(0, 1.24, .004); }
     pared.add(tit, tit2);
     // las capas del cuadro calzan con el marco vistas desde la entrada
-    for (const c of [cFrente]) { const z = c.userData.z, s = (D - z) / D; c.scale.set(s, s, 1); c.position.set(0, cy + (0 - cy) * s, z); }
-    { const s = cFrente.scale.x, y = cFrente.position.y; gran.scale.setScalar(s * 1.02); gran.position.set(0, y + s * 1.52, FZ - .75); gran.userData.y = gran.position.y; for (const m of cuerdas) { const a = new V3(m.userData.l * .34 * s, y + s * .62, FZ - .5), b = new V3(m.userData.l * .43 * s, y - s * .35, FZ - .12); m.position.lerpVectors(a, b, .5); m.scale.y = a.distanceTo(b); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), a.sub(b).normalize()); } }
-    const zin = FZ + (cel ? 3.35 : 3.0), yf = cFrente.position.y; K.D = D; K.cy = cy;
-    K.a = [[0, 0, cy, D, 0, cy, 0], [.42, 0, cy, D * .97, 0, cy, 0], [.93, 0, yf * .5, .95, 0, yf * .7, FZ], [1.12, (cel ? 0 : -.75) - .42, yf + .06, zin, cel ? .02 : -.75, yf + .1, FZ], [1.45, (cel ? 0 : -.6) + .45, yf + .2, zin - .12, cel ? 0 : -.75, yf + .16, FZ], [1.62, 1.75, yf + .7, -2.7, .9, .7, -7.5], [1.8, .8, 1.15, -7.8, 0, 1.2, -15], [2, .2, 1.3, -14.3, 0, 1.3, -17]];
+    { const s = (D - FZ) / D; esc.scale.setScalar(s); esc.position.set(0, cy * (1 - s), FZ); }
+    const zin = FZ + (cel ? 3.95 : 3.7), yf = esc.position.y; K.D = D; K.cy = cy;
+    K.a = [[0, 0, cy, D, 0, cy, 0], [.42, 0, cy, D * .97, 0, cy, 0], [.93, 0, yf * .5, .95, 0, yf * .7, FZ], [1.07, (cel ? 0 : -.85) - .34, yf + .1, zin, cel ? 0 : -.85, yf + .02, FZ], [1.63, (cel ? 0 : -.7) + .36, yf + .14, zin - .1, cel ? 0 : -.85, yf + .04, FZ], [1.75, 1.75, yf + .7, -2.7, .9, .7, -7.5], [1.87, .8, 1.15, -7.8, 0, 1.2, -15], [2, .2, 1.3, -15, 0, 1.3, -17.7]];
     const hq = cel ? Math.max(3.3, 1.62 / asp) : 2.5, dq = dist(hq), qy = cel ? 1.5 : 1.2, ql = cel ? .2 : .12, hs = cel ? Math.max(3.45, 1.5 / asp) : 2.25, ds = dist(hs), hb = cel ? Math.max(3.5, 1.62 / asp) : 2.5, db = dist(hb); K.hq = hq;
     K.sx = cel ? 0 : .72; K.cz = 4.2; K.hz = cel ? -.12 : 0;
     const mz = cel ? .04 : 0;
@@ -123,17 +135,19 @@ async function empezar() {
   const mueve = (x, y) => { dedo.x = x / innerWidth * 2 - 1; dedo.y = 1 - y / innerHeight * 2; dedo.t = ahora; };
   gl.addEventListener('touchstart', e => { const t = e.touches[0]; mueve(t.clientX, t.clientY); Object.assign(dedo, {toca: true, x0: t.clientX, y0: t.clientY, ax: t.clientX, li: e.timeStamp}); }, {passive: true});
   gl.addEventListener('touchmove', e => { const t = e.touches[0]; dedo.vg += (t.clientX - dedo.ax) * .012; dedo.ax = t.clientX; mueve(t.clientX, t.clientY); }, {passive: true});
-  gl.addEventListener('touchend', e => { dedo.toca = false; const t = e.changedTouches[0], dx = t.clientX - dedo.x0, dy = t.clientY - dedo.y0; if (T > 2 && T < 3 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) irA(actual + (dx < 0 ? 1 : -1)); }, {passive: true});
+  gl.addEventListener('touchend', e => { dedo.toca = false; const t = e.changedTouches[0], dx = t.clientX - dedo.x0, dy = t.clientY - dedo.y0; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { const d = dx < 0 ? 1 : -1; if (T > 2 && T < 3) irA(actual + d); else if (T > 1 && T < 1.66) irMundo(mu + d); } }, {passive: true});
   addEventListener('mousemove', e => { if (e.buttons && dedo.toca) dedo.vg += (e.clientX - dedo.ax) * .009; dedo.ax = e.clientX; mueve(e.clientX, e.clientY); });
   gl.addEventListener('mousedown', e => { dedo.toca = true; dedo.x0 = dedo.ax = e.clientX; }); addEventListener('mouseup', e => { if (dedo.toca && T > 2 && T < 3 && Math.abs(e.clientX - dedo.x0) > 60) irA(actual + (e.clientX < dedo.x0 ? 1 : -1)); dedo.toca = false; });
-  gl.addEventListener('click', () => { if (T > 6.1) $('#foto').click(); else if (T > 4 && T < 5) extra++; else if (T > 2 && T < 3) irA(actual + 1); });
-  addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d && T > 2 && T < 3) irA(actual + d); });
+  gl.addEventListener('click', () => { if (T > 6.1) $('#foto').click(); else if (T > 1 && T < 1.66) irMundo(mu + 1); else if (T > 4 && T < 5) extra++; else if (T > 2 && T < 3) irA(actual + 1); });
+  addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d && T > 2 && T < 3) irA(actual + d); else if (d && T > 1 && T < 1.66) irMundo(mu + d); });
   if (matchMedia('(pointer: coarse)').matches && (!document.featurePolicy || document.featurePolicy.allowsFeature('accelerometer'))) addEventListener('deviceorientation', e => { if (e.gamma == null || ahora - dedo.t < 1.5) return; dedo.x = lim(e.gamma / 28, -1, 1); dedo.y = lim((45 - e.beta) / 35, -1, 1); dedo.gi = true; }, {passive: true});
 
   // ---------- scroll ----------
   const sec = $$('section'); const tiempo = () => { const y = scrollY + 1; let k = 0; while (k < sec.length - 1 && sec[k + 1].offsetTop <= y) k++; const s = sec[k], alto = k === sec.length - 1 ? s.offsetHeight - innerHeight : s.offsetHeight; return k + lim((y - s.offsetTop) / alto, 0, .9999); };
   let actual = 0; const irA = i => { i = lim(i, 0, NF - 1); const s = sec[2]; scrollTo({top: s.offsetTop + s.offsetHeight * (.1 + (i + .5) / NF * .84), behavior: calmo ? 'auto' : 'smooth'}); };
-  const textos = [[-1, .16], [1.08, 1.5], [2.09, 2.95], [3.1, 3.9], [4.1, 4.86], [5.5, 5.95], [6.2, 9]].map(([a, b], k) => [sec[k].querySelector('.t'), a, b]), rot = $$('#rot b'), velo = $('#velo'), nombre = $('#nombre'), ver = $('#ver');
+  let mu = 0; const M0 = 1.06, M1 = 1.64, irMundo = i => { i = lim(i, 0, 3); const s = sec[1]; scrollTo({top: s.offsetTop + s.offsetHeight * (M0 - 1 + (i + .5) / 4 * (M1 - M0)), behavior: calmo ? 'auto' : 'smooth'}); };
+  const bot = $$('#mundos button'), frase = $('#frase'), FRASE = ['Tú y tu perro, en globo sobre los Andes.', 'Ustedes dos, de picnic entre las nubes.', 'Tu hincha, en pleno grito de gol.', 'Papá e hijo, el día del cumpleaños.']; bot.forEach((b, i) => b.onclick = () => irMundo(i));
+  const textos = [[-1, .16], [1.05, 1.66], [2.09, 2.95], [3.1, 3.9], [4.1, 4.86], [5.5, 5.95], [6.2, 9]].map(([a, b], k) => [sec[k].querySelector('.t'), a, b]), rot = $$('#rot b'), velo = $('#velo'), nombre = $('#nombre'), ver = $('#ver');
 
   // ---------- pintar la hoja ----------
   let ult = null, auto = 0; const trazo = (u, v, g = 40) => { xM.strokeStyle = xM.fillStyle = 'rgba(255,255,255,.24)'; xM.lineWidth = g; const a = [u * 320, (1 - v) * 400]; xM.beginPath(); xM.moveTo(...(ult || a)); xM.lineTo(a[0] + .1, a[1]); xM.stroke(); ult = a; tM.needsUpdate = true; };
@@ -147,10 +161,10 @@ async function empezar() {
     const t0 = s - listo, idle = s - dedo.t > 2.2 && !dedo.gi; if (idle && !calmo) { dedo.x += (Math.sin(s * .5) * .55 - dedo.x) * dt * .8; dedo.y += (.25 + Math.cos(s * .37) * .35 - dedo.y) * dt * .8; } dedo.sx += (dedo.x - dedo.sx) * (1 - Math.exp(-dt * 6)); dedo.sy += (dedo.y - dedo.sy) * (1 - Math.exp(-dt * 6));
     textos.forEach(([e, a, b]) => e.classList.toggle('on', T >= a && T < b));
     const A = T < 2, B = T >= 2 && T < 6, C = T >= 6; pared.visible = A || C; mundo.visible = A; taller.visible = B;
-    document.body.classList.toggle('claro', A && T > (cel ? 1.57 : .95) || B && T < 2.03);
+    document.body.classList.toggle('claro', A && (cel ? mu > 0 && T > 1.1 : T > .95) || B && T < 2.03);
     const c = camara(T), ab = A && T > .85 ? tr(T, .85, 1.05) : 0, mv = calmo ? 0 : 1;
     cam.position.set(c[0] + dedo.sx * mv * (A ? mez(.12, .16, ab) : B ? (T < 3.95 ? .18 : .05) : .2), c[1] + dedo.sy * mv * (A ? mez(.12, .07, ab) : B && T > 3.95 ? 0 : .1), c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]);
-    velo.style.opacity = A ? tr(T, 1.9, 1.985) : B ? (T < 5 ? 1 - tr(T, 2, 2.05) : tr(T, 5.95, 5.995)) : 1 - tr(T, 6, 6.06); velo.style.background = T > 4 ? '#1b2229' : '#eef2f4';
+    velo.style.opacity = A ? tr(T, 1.92, 1.985) : B ? (T < 5 ? 1 - tr(T, 2, 2.05) : tr(T, 5.95, 5.995)) : 1 - tr(T, 6, 6.06); velo.style.background = T > 4 ? '#1b2229' : '#eef2f4';
     E.background.copy(B ? TALLER : NOCHE); E.fog.color.copy(E.background); E.fog.near = B ? 6 : 30; E.fog.far = B ? 13 : 60;
     if (A || C) escenaPared(A, t0, s); if (A) escenaMundo(s); if (B) escenaTaller(s);
     R.render(E, cam);
@@ -165,8 +179,16 @@ async function empezar() {
     if (!A) { mTu.rotation.y = resorte('tuY', dedo.sx * .16); mTu.position.z = .02; const m = matTu.userData.u; if (m.uP.value > 0 && m.uP.value < 1) m.uP.value = Math.min(1, m.uP.value + dt / 2.6); }
   }
   function escenaMundo(s) {
-    P.aire.uB.value = mez(.0, 1, su(lim((s - listo - .55) / .7))); const w = calmo ? 0 : 1, y0 = (K.cy + (0 - K.cy) * cFrente.scale.x);
-    cFrente.position.y = y0 + w * .012 * Math.sin(s * 1.1); cFrente.rotation.z = w * .012 * Math.sin(s * .8); gran.position.y = gran.userData.y + w * .015 * Math.sin(s * 1.1 - .3); gran.rotation.y = .13 + w * .1 * Math.sin(s * .25); const ce = tr(T, 1.66, 1.93);
+    P.aire.uB.value = mez(.0, 1, su(lim((s - listo - .55) / .7))); const w = calmo ? 0 : 1;
+    const ce = tr(T, 1.76, 1.94), ya = T < M0 ? 0 : Math.min(3, Math.floor((T - M0) / (M1 - M0) * 4)); if (ya !== mu || !bot[mu].hasAttribute('aria-current')) { mu = ya; bot.forEach((b, i) => i === mu ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); frase.textContent = FRASE[mu]; const c = new THREE.Color(); if (COLP[mu]) { for (let i = 0; i < NP; i++) papelitos.setColorAt(i, c.set(COLP[mu][i % COLP[mu].length])); papelitos.instanceColor.needsUpdate = true; } }
+    [P.aire.uS0, P.aire.uS1, P.aire.uS2, P.aire.uN].forEach((u, j) => u.value.lerp(CIELO[mu][j], calmo ? 1 : 1 - Math.exp(-dt * 3.2)));
+    // sale el que estaba y, cuando ya casi no está, entra el siguiente
+    const sale = M.some((m, i) => i !== mu && (an['m' + i] ?? 0) > .45), q = M.map((m, i) => { const on = i === mu, p = calmo ? +on : va('m' + i, on && !sale ? 1 : on ? an['m' + i] ?? 0 : 0, on ? .95 : .5, i === 0 && mu === 0 ? 1 : 0); m.g.visible = p > 0; return [p, on ? 1 - (1 - p) ** 3 : su(p), on]; }), bam = (p, a, b) => { const t = lim((p - a) / (b - a)); return 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2; };
+    if (M[0].g.visible) { const m = M[0], [p, e] = q[0]; m.g.position.set(w * .012 * Math.sin(s * .6), (1 - e) * 2.9 + w * .014 * Math.sin(s * 1.1), 0); m.g.rotation.z = w * .014 * Math.sin(s * .8) + (1 - e) * .1; m.z.gran.rotation.y = .13 + w * .1 * Math.sin(s * .25); m.z.p.position.y = -.645 + w * .006 * Math.sin(s * 2.2); }
+    if (M[1]?.g.visible) { const m = M[1], [p, e, on] = q[1]; m.g.position.set((1 - e) * (on ? 1.9 : -1.9), w * .014 * Math.sin(s * .9), 0); m.z.p.rotation.z = w * .008 * Math.sin(s * .7); m.z.c.scale.setScalar(on ? Math.max(.001, bam(p, .45, 1)) : 1); }
+    if (M[2]?.g.visible) { const m = M[2], [p, e, on] = q[2], sa = Math.abs(Math.sin(s * 2.5)); m.z.t.rotation.x = -(1 - (on ? bam(p, 0, .75) : e)) * 1.5; m.z.p.position.y = (cel ? -.41 : -.53) - (1 - (on ? bam(p, .35, 1) : e)) * 1.7 + w * .1 * sa; m.z.p.rotation.z = w * .05 * Math.sin(s * 2.5); }
+    if (M[3]?.g.visible) { const m = M[3], [p, e, on] = q[3]; m.z.p.rotation.x = -(1 - (on ? bam(p, 0, .7) : e)) * 1.5; m.z.p.rotation.z = w * .018 * Math.sin(s * 1.6); const c = on ? rebote(lim((p - .3) / .7)) : e; m.z.c.position.y = (cel ? -.53 : -.585) + (1 - c) * 1.9; m.z.c.rotation.z = (1 - c) * .25; }
+    const pa = va('pap', COLP[mu] && q[mu] && q[mu][0] > .6 && T > 1 ? 1 : 0, .5); papelitos.visible = pa > 0; if (pa > 0) { dP.forEach((d, i) => { const t = (d.f + (calmo ? 0 : s * d.v)) % 1; oP.position.set(d.x + .05 * Math.sin(s * d.g + i), .85 - t * 1.6, d.z); oP.rotation.set(s * d.g * w + i, s * d.g * .7 * w, i); oP.scale.setScalar(pa); oP.updateMatrix(); papelitos.setMatrixAt(i, oP.matrix); }); papelitos.instanceMatrix.needsUpdate = true; }
     for (const n of nubes) { n.position.x = n.userData.x + (n.userData.banco ? n.userData.banco * (1 - ce) * 9 : 0) + w * .16 * Math.sin(s * n.userData.v * 2 + n.userData.f); n.position.y = n.userData.y + w * .02 * Math.sin(s * .7 + n.userData.f); }
     for (const b of globos) { b.position.y = b.userData.y + w * .09 * Math.sin(s * .6 + b.userData.f); b.rotation.y = s * b.userData.v * w; b.rotation.z = w * .05 * Math.sin(s * .5 + b.userData.f); }
   }
@@ -225,7 +247,7 @@ async function empezar() {
   medidas(); let ra; addEventListener('resize', () => { clearTimeout(ra); ra = setTimeout(() => { if (Math.abs(innerWidth / ($('#gl').clientHeight || 1) - asp) > .004) medidas(); }, 120); });
   // compila todo antes de abrir la cortina, para que no dé tirones después
   taller.visible = pared.visible = mundo.visible = mTu.visible = true; for (const o of [lap, hoja, plancha, caja, ...calc]) o.visible = true; R.compile(E, cam); R.render(E, cam);
-  T = Tm = tiempo(); listo = performance.now() / 1000; antes = listo; document.documentElement.classList.add('listo'); requestAnimationFrame(cuadro); window.cf = {an, get T() { return T; }, R, saltar() { T = tiempo(); }};
+  T = Tm = tiempo(); listo = performance.now() / 1000; antes = listo; document.documentElement.classList.add('listo'); requestAnimationFrame(cuadro); window.cf = {an, resto,  get T() { return T; }, R, saltar() { T = tiempo(); }};
 }
 let calidad = 1;
 empezar().catch(e => { console.error(e); document.documentElement.classList.add('listo', 'sin3d'); $$('.t').forEach(t => t.classList.add('on')); });
