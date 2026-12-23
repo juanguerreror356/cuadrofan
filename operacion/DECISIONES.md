@@ -112,3 +112,4 @@
 - Pedido de Sebastián: sin pantalla de espera, las cuatro categorías a la vista y un solo lápiz que pinta toda la hoja. Los ocho lápices por zonas quedaban a parches y se retiran.
 - Solo en el prototipo privado. No publicado.
 - Corrección de Sebastián el mismo día: las cuatro categorías van solo en la primera pantalla; la galería vuelve a un cuadro a la vez. Se quitan "112 diseños" y las líneas del final ("Prototipo…" y el enlace al catálogo). Queda el aviso "Fotos de ejemplo hechas con IA" junto a las fotos. Sebastián la da por primera versión buena.
+- **Publicada la versión calmada en cuadrofan.com el 2026-12-23** con autorización de Sebastián. Deployment `39c34206`. La web anterior queda guardada como "versión 404" (etiqueta `version-404`, deployment `6c80443a`). La guía de precios no salió: faltan confirmar los precios de otras tiendas. El recorrido 3D sigue siendo el camino visual y sigue privado.

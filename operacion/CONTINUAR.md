@@ -8,14 +8,16 @@ Lee esto primero, luego `CLAUDE.md`, `AGENTS.md` y el final de `operacion/DECISI
 - Sebastián es el fundador y Sofía la cofundadora. Español colombiano natural y directo, con veredicto propio.
 - Fútbol se queda. Mascotas, parejas y familia deben crecer para no depender de marcas ajenas.
 
-## Pendiente de aprobación: versión calmada (22 de diciembre, noche)
-Sebastián vio la web publicada "muy colorinchuda y de IA". En la rama ya está la versión nueva y **no está publicada**: blanco, yeso (`#edebe8`) y tinta, letra Familjen Grotesk, verde solo para WhatsApp, y el cuadro puesto en cuartos a tamaño creíble (`tools/escenas.py`, se genera al construir). Ya no hay color por colección ni por equipo. Falta su sí para publicar.
+## Versión calmada: publicada el 23 de diciembre de 2026
+Con el sí de Sebastián. Blanco, yeso (`#edebe8`) y tinta, letra Familjen Grotesk, verde solo para WhatsApp y el cuadro puesto en cuartos (`tools/escenas.py`). Incluye las respuestas para compradores y los eventos de medición. No incluye el 3D, los videos ni la guía de precios (`data/publicacion.json`, `guia_precios`: se prende al confirmar los precios de otras tiendas).
+
+**Respaldo "versión 404"**: así llamó Sebastián a la web anterior. Etiqueta de git `version-404` (commit `de38c3c`) y deployment `6c80443a` en Cloudflare. Para volver: Rollback a ese deployment. El camino visual sigue siendo el recorrido 3D (etiqueta `recorrido-3d-v1`).
 
 ## Prototipo "entra al cuadro" (23 de diciembre)
 Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámara atraviesa la ventanilla (`Alísio`) y dos estilos de video (personajes animados con tarjetas, y tipografía de cine con recortes). El prototipo de portada está en `prototipos/entra-al-cuadro/`, con su propio LEEME. No está publicado en cuadrofan.com. Sebastián lo rechazó ("netamente scrollear, no hay animación", se veía hecho con IA). El segundo, con objetos 3D reales, está en `prototipos/recorrido-3d/`, con LEEME y el pedido de imágenes para ChatGPT. Idea: usarlo solo en la portada y dejar las páginas de Google rápidas y normales.
 
 ## Lo que sigue, en orden
-1. **Google**: el sitemap se envió el 23 de diciembre. Search Console mostró "No se ha podido obtener", pero Cloudflare registró tres lecturas de Google a `/sitemap.xml` ese día, todas con respuesta 200. Revisar a los dos o tres días; no reenviarlo muchas veces. Falta pedir indexación de las páginas principales.
+1. **Google**: el sitemap se envió el 23 de diciembre. Search Console mostró "No se ha podido obtener", pero Cloudflare registró tres lecturas de Google a `/sitemap.xml` ese día, todas con respuesta 200. Revisar a los dos o tres días; no reenviarlo muchas veces. Portada: ya está en Google (rastreada el 22). Mascotas: indexación pedida el 23. Parejas: descubierta por el sitemap, falta pedirla, igual que familia y fútbol.
 2. **Ganancia por cuadro**: Sebastián la entregó el 23 de diciembre. Está en el tablero privado, no aquí. Falta confirmar los costos estimados.
 3. **Tres fotos reales** de un cuadro terminado: frente, reverso y kit completo.
 4. **Pedido de prueba** completo por WhatsApp desde un celular.
@@ -27,7 +29,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 - **Eventos**: `web_preview/assets/eventos.js`, con los nombres del plan 2027. La experiencia 3D avisa con `cf:medir`; si se monta en la web, ese archivo los recoge. `purchase` no sale de la web: se anota en el registro de ventas.
 - **Canal en WhatsApp**: el mensaje termina con `(Código web: GOOGLE)`, `CHATGPT`, etc. Sirve para saber qué canal vende.
 - **GA4**: apagado. Para prenderlo, poner el ID en `data/medicion.json` y reconstruir; `/privacidad/` cambia sola.
-- **Auditoría**: `python3 tools/auditar_seo.py CARPETA/web_preview` después de construir con `--produccion`. Última: 164 páginas, 162 indexables, sin fallas.
+- **Auditoría**: `python3 tools/auditar_seo.py CARPETA/web_preview` después de construir con `--produccion`. Última: 163 páginas, 161 indexables, sin fallas.
 - **Respuestas y guía de precios**: `tools/respuestas.py`. Los precios de otras tiendas salieron de resultados de búsqueda: confirmarlos antes de publicar y cada tres meses.
 - **Tablero privado** con los 10 indicadores, competidores y registro semanal: es un artefacto de la cuenta de Sebastián ("CuadroFan: tablero de crecimiento 2027"). No va en este repo.
 
@@ -40,7 +42,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `6c80443a`. Anterior al rediseño: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
