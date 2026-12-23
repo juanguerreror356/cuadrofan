@@ -5,7 +5,7 @@ from pathlib import Path
 
 CSS = '''<style>
 .mbar,.cf-wa-flot{display:none!important}
-.ped[hidden],.listo[hidden]{display:none!important}
+.ped[hidden],.listo[hidden],.res2 img[hidden]{display:none!important}
 .demo{margin:28px 0;padding:14px 18px;border:1.5px dashed #8f8a82;border-radius:8px;background:#fff8e2;font-size:15px}
 .ped{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 56px;align-items:start;margin:36px 0 64px}
 .ped fieldset{border:0;margin:0 0 40px;padding:0;min-width:0}.ped legend{font:700 24px/1.2 var(--titulo);color:var(--tinta);padding:0;margin:0 0 16px}
@@ -34,8 +34,8 @@ def pagina(B, paginas):
     cuerpo = (CSS + '<section class="hero"><h1>Pide tu cuadro</h1><p class="lead">Pagas aquí y nos mandas las fotos por WhatsApp. Ves el diseño antes de que lo imprimamos.</p></section>'
         '<p class="demo"><b>Demostración.</b> Esta página todavía no cobra y no guarda lo que escribas.</p>'
         '<form class="ped" id="ped" novalidate><div>'
-        f'<fieldset><legend>1. Tu diseño</legend><div class="dosc"><div class="c"><label for="cat"><b>Categoría</b></label><select id="cat">{cats}</select></div>'
-        '<div class="c"><label for="dis"><b>Diseño de partida</b></label><select id="dis"><option value="">Mi propia idea</option></select></div></div>'
+        f'<fieldset><legend>1. Tu diseño</legend><div class="dosc"><div class="c"><label for="cat"><b>Categoría</b></label><select id="cat" required><option value="">Escoge una categoría</option>{cats}</select></div>'
+        '<div class="c"><label for="dis"><b>Diseño de partida</b></label><select id="dis" required disabled><option value="">Escoge un diseño</option></select></div></div>'
         '<div class="c"><label for="idea"><b>¿Qué quieres que salga? (opcional)</b></label><textarea id="idea" name="idea" maxlength="400" placeholder="Nombres, lugar, frase o fecha"></textarea></div>'
         f'<p class="aviso" id="avf" hidden>{B.AVISO_FUTBOL}</p></fieldset>'
         '<fieldset><legend>2. A dónde lo mandamos</legend>'
@@ -53,8 +53,8 @@ def pagina(B, paginas):
         '<label class="ok"><input type="checkbox" id="ac1" required><span>Leí y acepto estas reglas y las <a href="/envios-y-condiciones/" target="_blank">condiciones</a>.</span></label>'
         '<label class="ok"><input type="checkbox" id="ac2" required><span>Autorizo a CuadroFan a usar mis datos y fotos para hacer y entregar este pedido, como explica <a href="/privacidad/" target="_blank">Fotos y privacidad</a>.</span></label>'
         '<p class="count">CuadroFan, Bogotá. WhatsApp +57 302 357 1724. Autoridad de protección al consumidor: <a href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a>.</p></fieldset></div>'
-        '<aside class="res2" aria-labelledby="rt"><img id="rim" src="/assets/banco/marcos/H-globo-golden.webp" width="447" height="547" alt="Diseño elegido, montaje ilustrativo"><h2 id="rt">Tu pedido</h2>'
-        f'<dl><div><dt>Diseño</dt><dd id="rd">Mi propia idea</dd></div><div><dt>Cuadro 20 × 25 cm, hoja para colorear y stickers</dt><dd>{B.PRECIO}</dd></div><div><dt>Envío</dt><dd id="re">{m(bog)}</dd></div><div class="tot"><dt>Total</dt><dd id="rtot" aria-live="polite">{m(B.CAT["precio_cop"] + bog)}</dd></div></dl>'
+        '<aside class="res2" aria-labelledby="rt"><img id="rim" width="447" height="547" alt="Diseño elegido, montaje ilustrativo" hidden><h2 id="rt">Tu pedido</h2>'
+        f'<dl><div><dt>Diseño</dt><dd id="rd">Por escoger</dd></div><div><dt>Cuadro 20 × 25 cm, hoja para colorear y stickers</dt><dd>{B.PRECIO}</dd></div><div><dt>Envío</dt><dd id="re">{m(bog)}</dd></div><div class="tot"><dt>Total</dt><dd id="rtot" aria-live="polite">{m(B.CAT["precio_cop"] + bog)}</dd></div></dl>'
         '<button class="btn btn-p" type="submit" id="pag">Pagar</button><a class="btn btn-g" id="pw" href="' + B.WA_GENERAL + '">Prefiero pedir por WhatsApp</a>'
         '<p>Por WhatsApp ves primero el diseño y pagas cuando lo apruebes.</p></aside></form>'
         '<section class="listo" id="listo" tabindex="-1" hidden><h2>Hasta aquí llega la demostración</h2><p>Aquí se abriría la página de pago segura por <b id="lt"></b>. No se cobró nada y tus datos no salieron de esta pantalla.</p>'
