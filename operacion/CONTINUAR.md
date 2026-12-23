@@ -36,3 +36,12 @@ Deployment vigente: `6c80443a`. Anterior al rediseño: `b99b2980`. Volver atrás
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
+
+## Mercado Libre (22 de diciembre)
+- La aplicación "CuadroFan Gestión" ya está en producción. Todavía no tiene usuarios: falta que la cuenta de vendedor la autorice.
+- Antes de autorizar: renovar la clave secreta (quedó visible en una captura) y revisar que los permisos no incluyan publicidad, promociones, facturación ni ventas y envíos.
+- La clave y el token nunca van en el chat ni en este repositorio. El token va en Network secrets del entorno `cuadrofan`.
+- Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
+
+## Recorrido 3D
+- A Sebastián le encantó el boceto. Sigue privado; faltan las fotos reales y las imágenes de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.
