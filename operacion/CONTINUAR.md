@@ -12,7 +12,7 @@ Lee esto primero, luego `CLAUDE.md`, `AGENTS.md` y el final de `operacion/DECISI
 Sebastián vio la web publicada "muy colorinchuda y de IA". En la rama ya está la versión nueva y **no está publicada**: blanco, yeso (`#edebe8`) y tinta, letra Familjen Grotesk, verde solo para WhatsApp, y el cuadro puesto en cuartos a tamaño creíble (`tools/escenas.py`, se genera al construir). Ya no hay color por colección ni por equipo. Falta su sí para publicar.
 
 ## Prototipo "entra al cuadro" (23 de diciembre)
-Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámara atraviesa la ventanilla (`Alísio`) y dos estilos de video (personajes animados con tarjetas, y tipografía de cine con recortes). El prototipo de portada está en `prototipos/entra-al-cuadro/`, con su propio LEEME. No está publicado en cuadrofan.com. Idea: usarlo solo en la portada y dejar las páginas de Google rápidas y normales.
+Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámara atraviesa la ventanilla (`Alísio`) y dos estilos de video (personajes animados con tarjetas, y tipografía de cine con recortes). El prototipo de portada está en `prototipos/entra-al-cuadro/`, con su propio LEEME. No está publicado en cuadrofan.com. Sebastián lo rechazó ("netamente scrollear, no hay animación", se veía hecho con IA). El segundo, con objetos 3D reales, está en `prototipos/recorrido-3d/`, con LEEME y el pedido de imágenes para ChatGPT. Idea: usarlo solo en la portada y dejar las páginas de Google rápidas y normales.
 
 ## Lo que sigue, en orden
 1. **Google**: enviar `https://cuadrofan.com/sitemap.xml` en Search Console y pedir indexación de portada, mascotas, parejas, regalos y fútbol. Lo hace Sebastián con su cuenta.
