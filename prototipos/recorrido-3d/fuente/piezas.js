@@ -7,7 +7,7 @@ export const CALIDA = new THREE.Color(1, .74, .46);
 export const lamparas = {pos: [new THREE.Vector3(-9, 0, 0), new THREE.Vector3(0, 0, 0), new THREE.Vector3(9, 0, 0)], k: new THREE.Vector3(0, 0, 0)};
 const uLam = {uLp: {value: lamparas.pos}, uLk: {value: lamparas.k}};
 
-const carga = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url); const b = await r.blob(), im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im; };
+const carga = async url => { const dentro = globalThis.CF_IMG?.[url]; if (dentro) { const im = new Image(); im.src = dentro; await im.decode(); return im; } const r = await fetch(url); if (!r.ok) throw new Error(url); const b = await r.blob(), im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im; };
 export async function textura(url, {color = true, repite = 0} = {}) {
   const t = new THREE.Texture(await carga(url)); if (color) t.colorSpace = THREE.SRGBColorSpace;
   if (repite) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repite, repite); }
