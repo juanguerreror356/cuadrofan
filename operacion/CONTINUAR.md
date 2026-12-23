@@ -74,3 +74,10 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Prueba con "¿Nos conocemos?" (autorizada, tope 450 créditos):** él, voz "Mario C." (`crXOIS13NaTVLeuWd3Dp`), lista: 267 créditos. Ella, "Grandma Aurora" (`aYQAm4rWuigkeuRA5i92`), pendiente: 143 créditos; el 23 dic el cupo gratis estaba ocupado y no arrancó ni cobró.
 - Para terminarla: generar la toma de ella con `eleven_v4`, guardarla como `videos/salida/corto_cafe_voz/voces/ella.mp3`, agregar sus 7 cortes en `cortes.json` y correr `python3 tools/corto_cafe.py --voz`. Texto exacto: `[deadpan] Un poquito. / Vivo acá. / Casada. / Era de mi florero. / [softly] Ya estás en casa, mi amor. / [warmly] Se casó con ella. / Todos los días.` (una frase por párrafo).
 - Audios y video de prueba son privados y no están en el repositorio. El original sin voces no cambió.
+
+## Corto "Él es Juan" (23 de diciembre)
+- Idea de Sebastián: el hincha que se ilusiona en enero, renuncia en junio y vuelve al primer gol de julio. Sin equipo fijo: la camiseta cambia de color y no se nombra ningún club. El final se mete en el cuadro de Juan y empalma con el primer fotograma.
+- Voz elegida por Sebastián: Dan Dan, `9F4C8ztpNUmXkdDDbz3J`, modelo `eleven_v4`, una sola toma (637 créditos). El guion está en `tools/voz_juan.py`. El audio es privado: `videos/salida/juan/voz/dan.mp3`.
+- Se arma con `python3 tools/corto_juan.py` → `videos/salida/juan/el_es_juan.mp4`. Sonido en `tools/banda_juan.py`.
+- Es prueba privada. Para publicarlo falta: el sí de Sebastián, voz generada con un plan de pago, quitar "Prueba privada" del rótulo y decidir los cuadros del cierre. Para anuncios, versión de cierre solo con colores.
+- Fecha ideal: del 18 al 21 de enero de 2027; la Liga arranca el 22.

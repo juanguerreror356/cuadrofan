@@ -317,6 +317,7 @@ ESTILO = {
     'ella': dict(pelo='largo', cab=CAFE, ropa=LILA, mujer=1, cejas=(50, 30, 26)),
     'el': dict(pelo='corto', cab=CAFE, ropa=CREMA_S, camisa=0, cejas=(44, 26, 22)),
     'lectora': dict(pelo='largo', cab=((206, 104, 66), (150, 62, 44), (96, 36, 32), (60, 20, 22)), ropa=((84, 150, 150), (52, 112, 116), (30, 76, 84), (16, 46, 54)), gafas=1, mujer=1, cejas=(110, 48, 36))}
+ESTILO['juan'] = dict(pelo='corto', cab=CAFE, ropa=CREMA_S, barba=1, corta=1, cejas=(40, 24, 22))   # la camiseta llega en la pose: ropa, franja, cuello
 PM = ((255, 214, 184), (240, 184, 146), (206, 140, 104))
 
 
@@ -332,22 +333,31 @@ MASA = {'mono': ((-108, -36, 46), (-124, -88, 50), (-98, -142, 56), (-34, -174, 
         'largo': ((-116, -30, 50), (-126, -88, 52), (-98, -144, 58), (-34, -176, 60), (34, -178, 60), (98, -144, 58), (126, -88, 52), (116, -30, 50), (0, -118, 112))}
 
 
+def mez_(a, b, u): return a + (b - a) * u
+
+
 def persona(c, e, quien, objeto=None, fase='todo'):
     """Origen: asiento. Alto ≈ 820. fase: 'cuerpo' | 'brazos' | 'todo' (permite poner la mesa entre los dos)."""
-    S = ESTILO[quien]; HL, HM, HO, HK = S['cab']; RL, RM, RO, RK = S['ropa']; e = dict(parp=(226, 164, 126), **e)
+    S = ESTILO[quien]; HL, HM, HO, HK = S['cab']; RL, RM, RO, RK = e.get('ropa', S['ropa']); e = dict(parp=(226, 164, 126), **e)
     c.save(); c.rotate(e.get('inclina', 0)); r = e.get('respira', 0); hu = e.get('hombros', 0)
     if fase != 'brazos':
         hx, hy = e.get('cab', (0, 0)); tx, ty = e.get('gira', (0, 0)); fx, fy = tx * 34, ty * 24
         if S['pelo'] == 'largo': forma(c, curva([(-120 + hx, -640), (120 + hx, -640), (176 + hx, -480), (168, -330), (110, -250), (-110, -250), (-168, -330), (-176 + hx, -480)]), degr((-150, -600), (150, -260), [HM, HO, HO]), 6, HK)
         to = curva([(-70, -436 + hu), (70, -436 + hu), (160, -400 + hu), (190 + r, -250), (186, -40), (168, 48), (-168, 48), (-186, -40), (-190 - r, -250), (-160, -400 + hu)])
         forma(c, to, degr((-190, -400), (190, 0), [RL, RM, RO]), 6, RK); recorte(c, to)
-        for xx in range(-184, 200, 26): c.drawPath(curva([(xx, -410), (xx * 1.06 + 4, -220), (xx, 60)], False), trazo(3, RO, 66))
+        if S.get('corta'):          # camiseta deportiva lisa o de franjas, sin escudos ni marcas
+            if e.get('franja'):
+                for xx in range(-168, 200, 84): c.drawPath(curva([(xx, -470), (xx * 1.06, -220), (xx, 70)], False), trazo(40, e['franja']))
+            for l in (-1, 1): c.drawPath(curva([(l * 128, -330), (l * 150, -180), (l * 138, 40)], False), trazo(14, RO, 70))
+        else: [c.drawPath(curva([(xx, -410), (xx * 1.06 + 4, -220), (xx, 60)], False), trazo(3, RO, 66)) for xx in range(-184, 200, 26)]
         if S['pelo'] == 'mono':   # saco abierto con blusa
             forma(c, curva([(-44, -468 + hu), (44, -468 + hu), (52, -300), (60, 66), (-60, 66), (-52, -300)]), degr((-60, 0), (60, 0), [(255, 250, 242), (246, 234, 220), (222, 204, 190)]), 5, RK)
             for by in (-340, -270, -200, -130): elipse(c, 0, by, 7, 7, (214, 184, 160))
         c.restore()
         if S.get('camisa'):
             for l in (-1, 1): forma(c, curva([(0, -372 + hu), (l * 22, -432 + hu), (l * 74, -440 + hu), (l * 70, -392 + hu), (l * 40, -350 + hu)]), degr((0, -440), (0, -350), [(214, 232, 250), (160, 190, 224)]), 5, (66, 84, 120))
+        elif S.get('corta'):
+            q = skia.Path(); q.moveTo(-66, -446 + hu); q.lineTo(0, -356 + hu); q.lineTo(66, -446 + hu); q.close(); c.drawPath(q, degr((0, -446), (0, -356), [PM[2], PM[1]])); k = skia.Path(); k.moveTo(-74, -440 + hu); k.lineTo(0, -350 + hu); k.lineTo(74, -440 + hu); c.drawPath(k, trazo(30, RK)); c.drawPath(k, trazo(19, e.get('cuello', RL)))
         else: forma(c, curva([(-66, -446 + hu), (0, -420 + hu), (66, -446 + hu), (72, -410 + hu), (0, -380 + hu), (-72, -410 + hu)]), degr((-70, 0), (70, 0), [RL, RM, RO]), 5, RK)
         salchicha(c, [(0, -414 + hu), (hx * .6, -474 + hu + hy * .5)], [38, 37], degr((0, -478), (0, -400), [PM[2], PM[1]]), 6, LH, 8)
         if e.get('corbatin'):
@@ -364,6 +374,13 @@ def persona(c, e, quien, objeto=None, fase='todo'):
         ca = curva([(0, -136), (82, -120), (121, -50), (119, 36), (88 + q, 102), (38 + q, 141), (-38 - q, 141), (-88 - q, 102), (-119, 36), (-121, -50), (-82, -120)])
         forma(c, ca, radial((-40 + fx, -40 + fy), 240, PM), 6, LH); recorte(c, ca)
         for l in (-1, 1): elipse(c, l * 78 + fx, 58 + fy, 34, 23, rell((244, 104, 98), 84))
+        if S.get('barba'): elipse(c, fx * 1.1, 116 + fy, 104, 74, rell((92, 56, 50), 78)); elipse(c, fx * 1.2, 92 + fy, 52, 24, rell((240, 184, 146), 120))
+        if e.get('pintura'):        # rayas de hincha en los cachetes; 'chorrea' las hace llorar
+            for l in (-1, 1):
+                for j, k in enumerate(e['pintura']):
+                    y = 46 + j * 22 + fy; x = l * 80 + fx; c.drawLine(x - 25, y + l * 3, x + 25, y - l * 3, trazo(17, k, 235))
+                    for q in (-15, 3, 17):
+                        if e.get('chorrea'): c.drawLine(x + q, y, x + q, y + e['chorrea'] * (30 + (q * 7 + j * 11) % 34), trazo(7, k, 215))
         if S['pelo'] != 'calva': elipse(c, fx * .4, -122, 150, 58, rell((150, 90, 80), 74))
         else: elipse(c, -34 + fx * .5, -104, 34, 12, rell((255, 246, 232), 120))
         if S.get('arrugas'):
@@ -381,7 +398,10 @@ def persona(c, e, quien, objeto=None, fase='todo'):
         nx, ny = fx * 1.45, 50 + fy * 1.25; g = 1 if S.get('mujer') else 1.3
         elipse(c, nx, ny, 20 * g, 15 * g, radial((nx - 5, ny - 6), 28 * g, [(255, 200, 170), (226, 152, 116)])); c.drawPath(curva([(nx - 16 * g, ny + 8 * g), (nx, ny + 15 * g), (nx + 16 * g, ny + 8 * g)], False), trazo(5, (190, 112, 82)))
         m, bx, by, h = e.get('boca', 'sonrie'), fx * 1.25, 98 + fy * 1.15, e.get('habla', 0); lab = (190, 62, 76) if S.get('mujer') else (124, 54, 46)
-        if h > .15: elipse(c, bx, by + 4, 20 + 5 * h, 5 + 17 * h, rell((112, 26, 38)), 7, lab)
+        if m == 'grita':
+            q = .35 + .65 * h; p = curva([(bx - 46, by - 16), (bx, by - 24), (bx + 46, by - 16), (bx + 40, by + 34 * q), (bx, by + 54 * q), (bx - 40, by + 34 * q)]); forma(c, p, rell((112, 26, 38)), 7, lab)
+            recorte(c, p); elipse(c, bx, by - 24, 50, 16, (255, 255, 255)); elipse(c, bx, by + 56 * q, 32, 22, (240, 106, 116)); c.restore()
+        elif h > .15: elipse(c, bx, by + 4, 20 + 5 * h, 5 + 17 * h, rell((112, 26, 38)), 7, lab)
         elif m == 'rie':
             p = curva([(bx - 48, by - 14), (bx, by - 6), (bx + 48, by - 14), (bx + 33, by + 20), (bx, by + 34), (bx - 33, by + 20)]); forma(c, p, rell((112, 26, 38)), 7, lab)
             recorte(c, p); elipse(c, bx, by - 16, 52, 18, (255, 255, 255)); elipse(c, bx, by + 36, 28, 18, (240, 106, 116)); c.restore()
@@ -416,6 +436,11 @@ def persona(c, e, quien, objeto=None, fase='todo'):
     if fase != 'cuerpo':
         for l, k in ((-1, 'mano_i'), (1, 'mano_d')):
             h = (l * 144, -366 + hu); q = e.get(k, (l * 96, -44)); q3 = q[:2]; z = q[4] if len(q) > 4 else 1; cod = codo(h, q3, 196 * z, 184 * z, l * .5)
+            if S.get('corta'):
+                salchicha(c, [h, cod, q3], [40, 35, 28], degr((h[0] - 60, 0), (h[0] + 60, 0), PM), 6, LH)
+                f = .74; s_ = (mez_(h[0], cod[0], f), mez_(h[1], cod[1], f)); salchicha(c, [h, s_], [48, 52], degr((h[0] - 60, 0), (h[0] + 60, 0), [RL, RM, RO]), 6, RK, 10)
+                nx_, ny_ = -(cod[1] - h[1]), cod[0] - h[0]; d_ = math.hypot(nx_, ny_) or 1; g_ = (mez_(h[0], cod[0], f + .1), mez_(h[1], cod[1], f + .1)); c.drawLine(g_[0] - nx_ / d_ * 44, g_[1] - ny_ / d_ * 44, g_[0] + nx_ / d_ * 44, g_[1] + ny_ / d_ * 44, trazo(15, e.get('cuello', RL)))
+                dx, dy = q3[0] - cod[0], q3[1] - cod[1]; d = math.hypot(dx, dy) or 1; mano(c, q3[0] + dx / d * 26, q3[1] + dy / d * 26, q[2] if len(q) > 2 else math.degrees(math.atan2(dy, dx)) + 90, q[3] if len(q) > 3 else 'puno', l); continue
             salchicha(c, [h, cod, q3], [46, 40, 32], degr((h[0] - 60, 0), (h[0] + 60, 0), [RL, RM, RO]), 6, RK)
             dx, dy = q3[0] - cod[0], q3[1] - cod[1]; d = math.hypot(dx, dy) or 1
             salchicha(c, [(q3[0] - dx / d * 14, q3[1] - dy / d * 14), (q3[0] + dx / d * 4, q3[1] + dy / d * 4)], [35, 34], rell(RL), 5, RK, 5)
