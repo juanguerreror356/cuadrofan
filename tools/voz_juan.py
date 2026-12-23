@@ -1,21 +1,22 @@
-"""Voz de "Él es Juan": corta la toma única (videos/salida/juan/voz/dan.mp3) en frases, las aprieta y arma la línea de tiempo.
+"""Voz de "Él es Juan": corta la toma única (videos/salida/juan/voz, archivo TOMA) en frases, las aprieta y arma la línea de tiempo.
 El audio es privado y no va al repositorio. Los tiempos de cada palabra vienen de la generación de la voz."""
 import subprocess
 from pathlib import Path
 import numpy as np
 SR = 44100
 DIR = Path(__file__).resolve().parent.parent / 'videos/salida/juan/voz'
-RIT = 1.13
+RIT = 1.10
+TOMA = 'edwin.mp3'      # Edwin Orozco, la voz que escogió Sebastián el 23 dic 2026
 # clave: (inicio, fin en la toma, pausa después, [(palabra, inicio)…])
-F = [('juan', .04, .82, .22, 'Él .08|es .24|Juan. .52'), ('enero', 1.04, 1.55, .22, 'Enero. 1.04'), ('cuentas', 1.80, 3.05, .05, 'Juan 1.84|ya 2.16|hizo 2.32|cuentas: 2.56'),
-     ('campeones', 3.15, 5.42, .28, '¡Este 3.22|semestre 3.52|somos 4.0|campeones! 4.56'), ('van', 5.61, 6.76, .22, 'Van 5.76|1 6.08|a 6.24|0. 6.4'), ('fecha', 6.86, 7.98, .38, 'Es 6.96|la 7.08|primera 7.2|fecha. 7.52'),
-     ('febrero', 8.33, 8.97, .12, 'Febrero. 8.4'), ('perdieron', 9.28, 10.0, .22, 'Perdieron. 9.28'), ('proceso', 10.14, 12.02, .32, 'Juan 10.16|dice 10.52|que 10.72|es 10.88|parte 11.04|del 11.28|proceso. 11.52'),
-     ('abril', 12.40, 12.92, .12, 'Abril. 12.4'), ('otra', 13.19, 14.60, .18, 'Perdieron 13.2|otra 13.76|vez. 14.16'), ('nove', 14.71, 16.33, .12, 'Juan 14.8|ya 15.12|no 15.28|ve 15.4|los 15.52|partidos… 15.68'), ('radio', 16.48, 17.78, .62, 'los 16.56|sufre 16.76|por 17.12|radio. 17.36'),
-     ('junio', 18.16, 18.72, .12, 'Junio. 18.24'), ('eliminados', 19.03, 20.0, .62, 'Eliminados. 19.04'), ('jamas', 20.13, 22.12, .62, '¡Jamás 20.2|vuelvo 20.8|a 21.06|apoyar 21.12|a 21.4|este 21.52|equipo! 21.68'),
-     ('catorce', 22.38, 24.58, .12, 'Juan 22.6|ha 22.8|renunciado 22.96|14 23.52|veces. 24.08'), ('casa', 24.69, 26.93, .36, 'La 24.72|camiseta 24.88|nunca 25.52|ha 25.84|salido 26.0|de 26.36|la 26.44|casa. 26.56'),
-     ('julio', 27.37, 27.89, .10, 'Julio. 27.44'), ('primer', 28.15, 29.02, .16, 'Primer 28.16|partido. 28.48'), ('gol', 29.24, 29.79, .18, 'Un 29.28|gol. 29.44'), ('rebote', 29.93, 30.68, 1.90, 'De 30.0|rebote. 30.16'),
-     ('susurro', 31.15, 32.14, .12, 'Este 31.2|semestre… 31.56'), ('gritan', 32.39, 33.74, .34, '¡somos 32.65|campeones! 33.0'), ('eres', 34.06, 34.90, .06, 'Si 34.16|eres 34.36|Juan, 34.56'), ('conoces', 34.98, 36.03, .30, 'o 35.0|conoces 35.12|a 35.48|un 35.56|Juan, 35.68'),
-     ('cuadro', 36.16, 38.65, .16, 'en 36.24|CuadroFan 36.4|le 36.92|hacemos 37.0|el 37.44|cuadro 37.6|de 38.0|su 38.08|equipo. 38.24'), ('mandaselo', 38.86, 40.0, 1.62, 'Mándaselo 38.96|a 39.46|tu 39.52|Juan. 39.76')]
+F = [('juan', .04, .82, .14, 'Él .08|es .24|Juan. .48'), ('arranca', .88, 2.0, .16, '¡Arranca .90|la 1.50|liga! 1.58'), ('cuentas', 2.10, 3.52, .05, 'Y 2.14|Juan 2.24|ya 2.56|hizo 2.72|cuentas: 3.04'),
+     ('campeones', 3.54, 5.78, .30, '¡Este 3.6|semestre 4.04|somos 4.56|campeones! 4.96'), ('van', 5.92, 7.06, .20, 'Van 5.96|1 6.4|a 6.62|0. 6.74'), ('fecha', 7.40, 8.38, .40, 'Es 7.44|la 7.58|primera 7.68|fecha. 8.08'),
+     ('febrero', 8.76, 9.29, .12, 'Febrero. 8.8'), ('perdieron', 9.55, 10.18, .24, 'Perdieron. 9.58'), ('proceso', 10.42, 12.32, .34, 'Juan 10.46|dice 10.72|que 11.02|es 11.2|parte 11.4|del 11.74|proceso. 11.88'),
+     ('abril', 12.58, 13.07, .12, 'Abril. 12.62'), ('otra', 13.24, 14.31, .20, 'Perdieron 13.28|otra 13.72|vez. 14.0'), ('nove', 14.50, 16.12, .12, 'Juan 14.54|ya 14.9|no 15.08|ve 15.22|los 15.34|partidos… 15.48'), ('radio', 16.20, 17.40, .62, 'los 16.24|sufre 16.48|por 16.84|radio. 17.0'),
+     ('junio', 17.60, 18.05, .12, 'Junio. 17.64'), ('eliminados', 18.24, 19.12, .62, 'Eliminados. 18.28'), ('jamas', 19.20, 20.99, .66, '¡Jamás 19.24|vuelvo 19.84|a 20.1|apoyar 20.18|a 20.44|este 20.52|equipo! 20.62'),
+     ('catorce', 21.30, 23.56, .12, 'Juan 21.34|ha 21.68|renunciado 21.8|14 22.5|veces. 22.98'), ('casa', 23.68, 25.82, .38, 'La 23.72|camiseta 23.84|nunca 24.5|ha 24.84|salido 24.96|de 25.24|la 25.34|casa. 25.42'),
+     ('julio', 26.12, 26.58, .10, 'Julio. 26.16'), ('primer', 26.76, 27.66, .16, 'Primer 26.8|partido. 27.12'), ('gol', 27.82, 28.34, .20, 'Un 27.86|gol. 28.0'), ('rebote', 28.50, 29.17, 1.90, 'De 28.54|rebote. 28.68'),
+     ('susurro', 29.55, 30.84, .02, 'Este 29.6|semestre… 29.9'), ('gritan', 30.84, 32.17, .34, '¡somos 30.9|campeones! 31.42'), ('eres', 32.42, 33.32, .06, 'Si 32.46|eres 32.68|Juan, 32.92'), ('conoces', 33.34, 34.58, .24, 'o 33.38|conoces 33.5|a 33.94|un 34.02|Juan, 34.16'),
+     ('cuadro', 34.58, 37.03, .20, 'en 34.62|CuadroFan 34.8|le 35.32|hacemos 35.4|el 35.92|cuadro 36.06|de 36.42|su 36.52|equipo. 36.62'), ('mandaselo', 37.18, 38.27, .30, 'Mándaselo 37.22|a 37.7|tu 37.8|Juan. 37.94'), ('renuncie', 38.44, 39.63, 1.0, 'antes 38.48|de 38.8|que 38.9|renuncie 39.06')]
 INI = .10
 T, FIN, PAL = {}, {}, []      # inicio y fin de cada frase en el video; palabras [(clave, texto, inicio)]
 _t = INI
@@ -30,7 +31,7 @@ def _lee(f, filtro, entrada=None):
     return np.frombuffer(subprocess.run(a, input=None if entrada is None else entrada.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').astype(float)
 def cargar():
     """[(clave, inicio, onda, boca a 100 Hz)]"""
-    x = _lee(DIR / 'dan.mp3', 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110'); L = []
+    x = _lee(DIR / TOMA, 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=110'); L = []
     for k, a, b, g, w in F:
         y = _lee(None, f'atempo={RIT}', x[int(a * SR):int(b * SR)]); r = np.sqrt(np.mean(y ** 2)); m = {'susurro': .085, 'campeones': .19, 'jamas': .20, 'gritan': .20}.get(k, .16)
         y = y * m / r; y = .85 * np.tanh(y / .85); n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); n = int(.03 * SR); y[-n:] *= np.linspace(1, 0, n)

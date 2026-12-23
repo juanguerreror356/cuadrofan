@@ -16,7 +16,7 @@ import voz_juan
 from voz_juan import T, FIN, PAL, DUR
 
 TINTA = (43, 20, 62); AMA = (255, 206, 64); BLA = (255, 255, 255)
-VOZ = {k: (a, b) for k, a, _, b in voz_juan.cargar()} if (voz_juan.DIR / 'dan.mp3').exists() else {}
+VOZ = {k: (a, b) for k, a, _, b in voz_juan.cargar()} if (voz_juan.DIR / voz_juan.TOMA).exists() else {}
 def boca(t, *K):
     for k in K:
         if k in VOZ:
@@ -104,7 +104,7 @@ def e_calle(c, t):
 def aviso_liga(c, t):
     """El gancho de la fecha. No entra en t=0 para que el empalme con el cuadro del cierre siga limpio."""
     u = back(t / .22, 2.2); c.save(); c.translate(540, 372); c.scale(u, u); c.rotate(-2.5 + .8 * math.sin(t * 9))
-    caja(c, -452, -70, 452, 92, 30, rell(TINTA), 10, BLA); letra(c, '¡ARRANCA LA LIGA!', 0, 50, 84, BLA, 900, maxw=820)
+    v = max(0, 1 - abs(t + .14 - T['arranca'] - .25) / .25); c.scale(1 + .05 * v, 1 + .05 * v); caja(c, -452, -70, 452, 92, 30, rell(TINTA), 10, BLA); letra(c, '¡ARRANCA LA LIGA!', 0, 50, 84, AMA if t + .14 > T['arranca'] else BLA, 900, maxw=820)
     f = fte(44, 900); w = f.measureText(LIGA) + 64; caja(c, -w / 2, -116, w / 2, -42, 37, rell(AMA), 8, TINTA); letra(c, LIGA, 0, -63, 44, TINTA, 900); c.restore()
 
 
@@ -335,18 +335,19 @@ ESC = [(0, e_calle), (T['cuentas'] - D, e_cuentas), (T['van'] - D, e_primera), (
 # subtítulos: grupos cortos, la palabra que suena va en amarillo
 def subs(c, t):
     for i, (k, L) in enumerate(PAL):
-        if T[k] - .03 <= t < min(FIN[k] + (.16 if k != 'mandaselo' else 9), T[PAL[i + 1][0]] - .03 if i + 1 < len(PAL) else 99):
+        if T[k] - .03 <= t < min(FIN[k] + (.16 if k != 'mandaselo' else 9), T[PAL[i + 1][0]] - .03 if i + 1 < len(PAL) and k != 'mandaselo' else 99):
             G, a = [], []
             for w in L:
                 a.append(w)
                 if len(' '.join(x[0] for x in a)) >= 15 or len(a) == 4: G.append(a); a = []
             if a: G.append(a) if len(G) == 0 or len(a) > 1 or len(a[0][0]) > 7 else G[-1].extend(a)
             g = next(q for q in reversed(G) if t >= q[0][1] - .06 or q is G[0]); act = max((j for j, w in enumerate(g) if t >= w[1] - .04), default=0)
+            if k == 'arranca': return      # ya está en el letrero
             if k == 'rebote' and t > T['rebote'] + .36: return      # deja leer el chiste
             y = 330 if k in ('eres', 'conoces', 'cuadro', 'mandaselo') else 1500; tam = 84 if y == 330 else 78; f = fte(tam, 900); esp = tam * .28; an = sum(f.measureText(w[0]) for w in g) + esp * (len(g) - 1); q = min(1, 900 / an); u = back((t - g[0][1] + .1) / .16, 2)
             if k == 'mandaselo' and t > DUR - .62: return
             if k == 'mandaselo':
-                y = 282; v = back((t - FIN[k] - .12) / .2, 2.4)
+                y = 282; v = back((t - T['renuncie'] + .04) / .2, 2.4)
                 if v > .02: en(c, 540, 400, v, lambda: letra(c, 'antes de que renuncie', 0, 0, 60, AMA, 900, (TINTA, 18)), -2)
             c.save(); c.translate(540, y); c.scale(q * u, q * u); x = -an / 2
             for paso in (0, 1):
