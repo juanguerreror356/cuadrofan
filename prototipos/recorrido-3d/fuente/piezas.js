@@ -13,6 +13,16 @@ export async function textura(url, {color = true, repite = 0} = {}) {
   if (repite) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repite, repite); }
   t.anisotropy = 8; t.needsUpdate = true; return t;
 }
+// Textura que se puede usar ya y se llena cuando llega su imagen. Primero bajan las marcadas con «ya»; las demás esperan a que la pared esté lista.
+const urgentes = [], cola = []; let abre, R_; const turno = new Promise(f => abre = f), bmp = typeof createImageBitmap === 'function' && !!navigator.userAgentData;
+export const listas = () => Promise.all(urgentes).then(abre);
+export const libera = R => { R_ = R; const sube = () => { const t = cola.shift(); if (t) { if (t.image?.width > 1) R.initTexture(t); (window.requestIdleCallback || setTimeout)(sube, {timeout: 200}); } else setTimeout(sube, 250); }; sube(); };
+export function diferida(url, {color = true, repite = 0, ya = 0, fondo = '#d9d4c8'} = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = 1; if (fondo) { const x = c.getContext('2d'); x.fillStyle = fondo; x.fillRect(0, 0, 1, 1); }
+  const t = new THREE.Texture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; if (repite) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repite, repite); } t.anisotropy = 8; t.needsUpdate = true;
+  const p = (async () => { if (!ya) await turno; let im; if (bmp && !repite && !globalThis.CF_IMG) { const r = await fetch(url); if (!r.ok) throw new Error(url); im = await createImageBitmap(await r.blob(), {imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none'}); t.flipY = false; } else im = await carga(url); t.dispose(); t.image = im; t.needsUpdate = true; if (!ya) cola.push(t); })();
+  if (ya) urgentes.push(p); else p.catch(e => console.warn(e)); return t;
+}
 export function lienzo(w, h, pinta) { const c = document.createElement('canvas'); c.width = w; c.height = h; pinta(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 
 // Luz de las lámparas de cuadro sobre cualquier material (sin costo de luces reales)

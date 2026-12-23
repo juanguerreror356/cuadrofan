@@ -107,3 +107,7 @@
 - No se crean archivos ni marcas especiales para IA: Google dice que su guía de siempre aplica también a sus respuestas generativas. Se responden preguntas reales de compra con datos confirmados.
 - La portada 3D no reemplaza la web: se probará contra la portada ligera cuando haya medición.
 - En vista previa local. No publicado.
+
+## 23 de diciembre de 2026: recorrido 3D
+- Pedido de Sebastián: sin pantalla de espera, las cuatro categorías a la vista y un solo lápiz que pinta toda la hoja. Los ocho lápices por zonas quedaban a parches y se retiran.
+- Solo en el prototipo privado. No publicado.
