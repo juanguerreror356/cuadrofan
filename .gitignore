@@ -13,3 +13,7 @@ web_preview/assets/historias/
 web_preview/assets/og/
 # Se generan al construir (tools/escenas.py)
 web_preview/assets/escenas/
+# Fotos de ejemplo y cortos: pendientes de aprobación para publicar (tools y fuente/preparar/7_escenarios.py los regeneran)
+prototipos/recorrido-3d/cortos/
+prototipos/recorrido-3d/img/t-*.webp
+prototipos/recorrido-3d/img/v-*.webp
