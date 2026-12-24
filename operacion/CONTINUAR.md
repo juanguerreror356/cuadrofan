@@ -144,3 +144,12 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Lo que funciona en el mercado:** animadas por días de la semana, listas numeradas, chat del pedido y, sobre todo, el producto real en la mano junto a la foto original. Análisis en `revision_privada/enero/mercado.py` y en el tablero privado.
 - **Mercado Libre:** los 16 textos son para publicaciones que ya existen (MCO). `tools/conectar_mercado_libre.html` ahora pide lectura y escritura; en la aplicación debe quedar solo «Publicación y sincronización». Con el permiso guardado en Network secrets: leer la tienda, guardar copia de cada publicación y corregir títulos, textos y fotos.
 - **Regalo de Navidad:** corto y cuadro para imprimir (`tools/regalo_navidad.py`, `con_voz.py regalo`). Es personal, no se publica sin su sí.
+
+## Mercado Libre: listo para aplicar (23 de diciembre, noche)
+- `tools/mercado_libre.py`: `fotos`, `leer` (copia de seguridad), `plan`, `aplicar [ID]` y `volver ID` (a la primera copia). Probado contra una tienda simulada, no contra la real.
+- 11 de las 16 publicaciones ya tienen 4 fotos de 1200 x 1200 en `revision_privada/mercado_libre/fotos`: portada sobre blanco sin textos, en la casa, otro diseño y kit. Faltan las de 5 publicaciones con camiseta; el pedido para ChatGPT está en `pedido_5_imagenes.md`.
+- Orden cuando haya permiso: `leer`, `plan`, una publicación de prueba con `aplicar ID`, revisarla y luego el resto.
+
+## Tareas agendadas
+- **24 dic, 8:23 a. m.:** investigación y descripciones nuevas de los 18 borradores. En las descripciones no va «WhatsApp: wa.me/…» (Sebastián, 23 dic). Página de enlaces para la bio con dos asesores, Juan y Sofi.
+- **5 ene, 8:50 a. m.:** recordatorio, sin falla, de grabar tres videos de 15 segundos del cuadro real.
