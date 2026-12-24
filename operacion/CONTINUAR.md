@@ -42,7 +42,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 - Antes de cobrar: cuenta de Wompi, nombre legal + documento/NIT + dirección de notificación (no la casa) en la web, correo con el resumen del pedido, y revisión de un abogado.
 - "48 horas" para avisar daños, en portada, preguntas y condiciones: propuesto suavizarlo porque no puede recortar la garantía legal. Falta autorización.
 
-## Cómo publicar (solo con el sí explícito de Sebastián)
+## Cómo publicar (el 23 de diciembre Sebastián autorizó todo: se hace y se informa)
 1. Copia limpia: `git archive HEAD | tar -x -C CARPETA`. Ahí, `python3 tools/build_paginas.py --produccion` y luego `python3 tools/build_home.py --produccion`.
 2. En `web_preview/` de esa copia, quita `LEEME.txt`, `clasico`, `assets/banco/disenos` y `assets/banco/mockups`. Deja `arte`, `marcos`, `thumbs`, `assets/og` y `assets/escenas`.
 3. `python3 tools/publicar/preparar.py CARPETA/web_preview TRABAJO`.
@@ -51,7 +51,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `e136a4e1` (con Google Analytics). Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `bc3c588a` (24 dic 2026: «La foto que nunca existió», «Quiénes somos» y mascotas al frente). Anterior: `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
@@ -97,7 +97,7 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Sebastián trajo un informe de ChatGPT y otro de Gemini. Síntesis, decisiones y números: solo en `revision_privada/puente/` y el tablero privado. No van aquí.
 - **Decisión aprobada:** entrar por mascotas y diferenciarse con «la foto que nunca existió» (juntar a quienes no salen juntos). Meta: diez ventas a precio real. Anuncios solo después de tres pedidos pagados sin pauta.
 - **No por ahora:** perfil de negocio en Google (exige atención en persona), contraentrega sin anticipo, cambiar el vidrio sin probar envíos.
-- **Web, lista en vista previa y sin publicar:** mascotas al frente de la galería, sección «La foto que nunca existió» (`ejemplo_juntar`), página «Quiénes somos» (`quienes_somos`), textos de «un cuadro y dos regalos» y nombres limpios en `fuente_home/data/publicaciones.json`. Las dos banderas de `data/publicacion.json` están en `false`: con `--produccion` no salen hasta que Sebastián diga sí.
+- **Web, publicada el 24 de diciembre (hora UTC):** mascotas al frente de la galería, sección «La foto que nunca existió» (`ejemplo_juntar`), página «Quiénes somos» (`quienes_somos`), textos de «un cuadro y dos regalos» y nombres limpios en `fuente_home/data/publicaciones.json`. Las dos banderas de `data/publicacion.json` están en `false`: con `--produccion` no salen hasta que Sebastián diga sí.
 - **Prompts y textos de Mercado Libre:** `revision_privada/prompts/armar.py` genera cinco prompts para imprimir (ilustración sola, frase aparte), uno de foto de muestra y los textos de 16 publicaciones. Los pega Sebastián; la tienda no se toca.
 - **Videos «El acusado» y «Mamá no sale en ninguna»:** `python3 tools/cortos_enero.py acusado|mama` arma tres versiones de cada uno; solo cambia el comienzo (A, B, C). Música en `tools/banda_enero.py`. Salen en `videos/salida/enero/`, privado. Voces de prueba: Alejandro (`sDSHR4NP2A6Ol4x03K76`) y Sofía (`qIvdA6Hd1V5csJbzlVbN`). Para publicarlos: sí de Sebastián, voz regenerada con plan pago y marcar contenido hecho con IA. Enlaces: `/cuadros-personalizados-mascotas/` y `/juntar-fotos-en-un-cuadro/`.
 - **Tres videos diarios desde enero (decisión de Sebastián, 23 dic):** una historia animada, un video real de Juan y Sofi y uno rápido. Plan de los 93, guiones, guía para grabar, temas de los doce meses y seis pedidos de diseño para ChatGPT: https://claude.ai/artifact/3izgf3KdjWiyXFh5bYckcr (se arma con `revision_privada/enero/armar.py`).
@@ -135,3 +135,10 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Publicar desde el chat:** el conector de vidIQ publica y programa en TikTok e Instagram y activa la etiqueta de IA; según su ficha, no cobra créditos por esas dos redes. Falta que Sebastián conecte las cuentas. Metricool gratis da unas 20 publicaciones al mes. Leer métricas en vidIQ gasta 5 de 150 créditos mensuales por consulta: con una revisión semanal alcanza. En TikTok, la privacidad, los comentarios y la confirmación de música los decide Sebastián. No probado todavía.
 - **Responder a compradores:** a futuro, agente de WhatsApp (por ejemplo, el de ElevenLabs) sobre WhatsApp Business Platform, en un número distinto al de la aplicación. No contratarlo ni conectarlo sin su sí. Mientras tanto, respuestas rápidas.
 
+## Cierre del 23 de diciembre (noche, Bogotá)
+- **Autorización amplia de Sebastián:** «te autorizo todo lo que quieras, no me pidas permiso de nada». Se actúa y se informa. No cambia lo que solo pueden hacer ustedes (iniciar sesión, pagar, datos legales) ni las reglas de marca y verdad.
+- **Web:** para publicar hay que copiar `prototipos/recorrido-3d/img/t-fotos.webp` y `t-cuadro.webp` a la copia limpia (no están en git) y quitar la carpeta `pedir` mientras `pedido_web` siga apagado.
+- **Videos:** 35 aprobados y sin marcas de ropa, en los bancos y en el repositorio privado. Faltan 32 animados para completar enero; del 1 al 9 está completo.
+- **Redes:** falta que Sebastián conecte Instagram y TikTok en vidIQ. Apenas estén, subir y programar del 1 al 9 de enero a las 12:15 y 18:15 de Bogotá, probando primero con uno.
+- **Mercado Libre:** 16 textos listos; la tienda no se ha tocado. Falta recortar permisos de la aplicación y volver a conectar la cuenta en modo lectura.
+- **Regalo de Navidad:** corto y cuadro para imprimir (`tools/regalo_navidad.py`, `con_voz.py regalo`). Es personal, no se publica sin su sí.

@@ -4,6 +4,6 @@
   "envio_bogota": 15000,
   "envio_nacional": 20000,
   "_nota": "guia_precios: se prende al confirmar los precios de otras tiendas. pedido_web: página /pedir/ con pago en línea; se prende cuando haya cuenta de pagos, condiciones aprobadas por Sebastián y precios de envío confirmados con una cotización. En vista previa se construyen siempre. ejemplo_juntar: sección «La foto que nunca existió» de la portada; se prende cuando Sebastián apruebe publicar las fotos de ejemplo. quienes_somos: se prende cuando los fundadores aprueben el texto.",
-  "ejemplo_juntar": false,
-  "quienes_somos": false
+  "ejemplo_juntar": true,
+  "quienes_somos": true
 }

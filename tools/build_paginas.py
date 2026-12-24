@@ -506,8 +506,8 @@ INFO = [
 # Historia contada por los fundadores (23-dic-2026). No nombra a quienes recibieron cuadros: falta su permiso.
 QUIENES_HTML = (hero('Quiénes somos', 'Somos Juan y Sofi', 'Hacemos cuadros con las fotos que ya tienes en el celular. Somos dos, en Bogotá, y estamos empezando.', 'Hola Juan y Sofi, quiero un cuadro.') +
     '<section class="blk prose"><h2>Empezó con unos regalos</h2>'
-    '<p>Juan lleva años jugando con la inteligencia artificial para hacer imágenes. Un día empezó a enmarcarlas y a regalarlas. La gente se emocionaba y nos preguntaba cómo hacer uno para alguien más.</p>'
-    '<p>De eso nos enamoramos. Una foto en el celular se pierde entre miles. La misma historia en un cuadro se queda en la mesa de noche.</p>'
+    '<p>Juan lleva años jugando con la inteligencia artificial para hacer imágenes. Un día empezó a enmarcarlas y a regalarlas. Y lo vio claro: un cuadro así es un regalazo, porque nadie más tiene esa historia.</p>'
+    '<p>Una foto en el celular se pierde entre miles. La misma historia en un cuadro se queda en la mesa de noche.</p>'
     '<h2>Qué hacemos nosotros y qué hace la inteligencia artificial</h2>'
     '<p>La inteligencia artificial nos ayuda a ilustrar. Nosotros escogemos, corregimos, imprimimos y armamos el cuadro. Tú decides si se parece: no imprimimos nada que no hayas aprobado.</p>'
     '<h2>Somos una marca nueva</h2>'

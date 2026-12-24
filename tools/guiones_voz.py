@@ -75,6 +75,19 @@ cp1 [warm] y nos hicieron un cuadro ilustrado con los tres.''')),
 sp1 [proud] y me hicieron su cuadro ilustrado.''')),
  gmari2=('mariana', _g('''ap0 [cheerful] Le mandé dos fotos nuestras a CuadroFan, ¡y mira el cuadro que nos hicieron!
 np0 [friendly] Tú nos mandas tus fotos, y te hacemos un cuadro ilustrado.''')),
+ navg=('grave', _g('''rg0 [cold] Juan. Sofi. Siéntense.
+rg1 [deadpan] Tenemos que hablar.
+rg2 [bored] Así que hicimos una vaca.
+rg3 [deadpan] Recogimos cero pesos.
+rg4 [bored] Listo. Ahora sí, a vender.''')),
+ navd=('costeno', _g('''rd0 [charming] Hace unos días, nosotros ni existíamos.
+rd1 [excited] ¡Pero les hicimos esto!''')),
+ navs=('mamacosta', _g('''rs0 [bossy, laughing] ¡Y a mí ya me colgaron en una sala!''')),
+ navl=('lina', _g('''rl0 [deadpan] A mí me cambiaron por una salchicha.''')),
+ nava=('abuelo', _g('''ra0 [elderly man, warm] Y a mí me volvieron a casar.''')),
+ navm=('mariana', _g('''rm0 [soft, warm] El primer cuadro de CuadroFan no es para un cliente.
+rm1 [tender] Es para ustedes dos. Por sacarnos de la cabeza, y ponernos en la pared.
+rm2 [warm, smiling] Feliz Navidad, Juan y Sofi.''')),
  costeno=('costeno', _g('''pe0 [deadpan] Mis propósitos. Atentamente: el perro.
 pe1 No comerme otro zapato.
 pe2 [guilty] Fallé, mi llave.

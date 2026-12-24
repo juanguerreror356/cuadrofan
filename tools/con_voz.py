@@ -11,6 +11,7 @@ import guiones_voz
 import historias_mudas as HM
 import rapidos_enero as Q
 import rapidos_mas as M
+import regalo_navidad
 from rapidos_mas import DIR, FPS, W, H, X264
 SR = 44100; INI, COLA = .06, .20      # aire antes y después de cada frase
 def _c(s): return {k: (float(a), float(b)) for k, a, b in (x.split() for x in s.split(','))}
@@ -34,7 +35,7 @@ _j = lambda D: [(D, 'jn4'), (D + 2.3, None), (D + 2.75, 'grave:je1'), (D + 5.0, 
 V.update(persona2=lista('lina', 'pd', 2), daselo=dict(q='julieta', seg=[(i, f'da{i}') for i in range(11)] + [(11.5, 'kit')], c0=11.5, dur=15.75, tr=0, mus=[(0, 99, 'alegre')], fx=[(i, 'pop') for i in range(1, 10)] + [(10, 'bien')]),
  trae=suelto('julieta', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'tb3'), (9.9, 'pide')], de='trae'), escena=suelto('julieta', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
  jefe_A=suelto('lina', [(0, 'jn0'), (1.7, 'jn1')] + _j(3.0), de='jefe_A'), jefe_B=suelto('lina', [(0, 'jn2'), (1.5, 'jn3')] + _j(3.3), de='jefe_B'))      # falta la toma de Lina: r_lina.mp3 y sus CORTES
-V['ano'] = suelto('anon', ano_nuevo.SEG, de='ano'); V.update({h: suelto(q, seg, de=h) for h, (q, seg) in ganchos_fuertes.SEGS.items()})
+V['regalo'] = suelto('navg', regalo_navidad.SEG, de='regalo'); V['ano'] = suelto('anon', ano_nuevo.SEG, de='ano'); V.update({h: suelto(q, seg, de=h) for h, (q, seg) in ganchos_fuertes.SEGS.items()})
 def _pcm(f, filtro='anull', x=None):
     a = ['ffmpeg', '-v', 'error'] + (['-i', str(f)] if x is None else ['-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-']) + ['-af', filtro, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-']
     return np.frombuffer(subprocess.run(a, input=None if x is None else x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').astype(float)

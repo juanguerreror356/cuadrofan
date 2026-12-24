@@ -240,7 +240,7 @@ def juntar(wa):
         <div class="cf-junta-cta"><a class="cf-btn cf-btn-dark" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" target="_blank" rel="noopener">Quiero juntar mis fotos</a><a class="cf-ver-todo" href="/juntar-fotos-en-un-cuadro/">Qué fotos sirven</a></div></div>
       <div class="cf-junta-arte"><div class="cf-junta-fotos">{f('persona', 'Foto de una mujer con gafas', 784, 484)}{f('perro', 'Foto de un perro salchicha', 386, 484)}{f('gato', 'Foto de un gato naranja', 386, 484)}<p>Tres fotos sueltas</p></div>
         <div class="cf-junta-cuadro">{f('cuadro', 'Ilustración de la misma mujer leyendo con su perro y su gato', 784, 980)}<p>Un solo cuadro</p></div></div>
-      <small>Ejemplo hecho con inteligencia artificial. No es un pedido entregado.</small>
+      <small>Así quedan cuando juntamos tres fotos que nunca estuvieron en la misma.</small>
     </section>'''
 
 
