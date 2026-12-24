@@ -151,5 +151,5 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Orden cuando haya permiso: `leer`, `plan`, una publicación de prueba con `aplicar ID`, revisarla y luego el resto.
 
 ## Tareas agendadas
-- **24 dic, 8:23 a. m.:** investigación y descripciones nuevas de los 18 borradores. En las descripciones no va «WhatsApp: wa.me/…» (Sebastián, 23 dic). Página de enlaces para la bio con dos asesores, Juan y Sofi.
+- **24 dic, 7:00 a. m.:** investigación y descripciones nuevas de los 18 borradores. En las descripciones no va «WhatsApp: wa.me/…» (Sebastián, 23 dic). Página de enlaces para la bio con dos asesores, Juan y Sofi.
 - **5 ene, 8:50 a. m.:** recordatorio, sin falla, de grabar tres videos de 15 segundos del cuadro real.
