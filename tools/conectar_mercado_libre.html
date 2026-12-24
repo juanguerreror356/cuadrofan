@@ -15,9 +15,10 @@ button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offs
 <main>
 <h1>Conectar CuadroFan con Mercado Libre</h1>
 <p>Lo que escribas aquí va directo a Mercado Libre. Esta página no guarda nada.</p>
+<p id="dentro" role="alert" hidden style="font-weight:600;color:#a01616">Aquí no funciona: descarga este archivo y ábrelo en Chrome.</p>
 <h2>1. Autoriza</h2>
 <p>Entra con la cuenta principal de la tienda, sin importar con qué correo la abriste. Pide permiso para <b>ver y arreglar las publicaciones</b>. Antes, en Mis aplicaciones, deja prendido únicamente «Publicación y sincronización». Al terminar llegas a GitHub: copia la dirección completa de la barra.</p>
-<a class="b" target="_blank" rel="noreferrer" href="https://auth.mercadolibre.com.co/authorization?response_type=code&client_id=7862175718157976&redirect_uri=https://github.com/juanguerreror356/cuadrofan&state=cuadrofan&scope=read%20write">Autorizar en Mercado Libre</a>
+<a class="b" target="_blank" rel="noreferrer" href="https://auth.mercadolibre.com.co/authorization?response_type=code&client_id=7862175718157976&redirect_uri=https://github.com/juanguerreror356/cuadrofan&state=cuadrofan">Autorizar en Mercado Libre</a>
 <h2>2. Saca el permiso</h2>
 <label for="d">Dirección de GitHub</label><input id="d" autocomplete="off" spellcheck="false" placeholder="Aquí va la dirección que copiaste de la barra"><button id="pega" type="button">Pegar lo que copié</button><p id="ve" role="status"></p>
 <label for="c">Client Secret</label><input id="c" type="password" autocomplete="new-password">
@@ -31,7 +32,7 @@ button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offs
 </div>
 </main>
 <script>
-const $=i=>document.getElementById(i);let valor='';
+const $=i=>document.getElementById(i);if(window.top!==window.self)$('dentro').hidden=false;let valor='';
 const codigo=()=>{const t=$('d').value.trim(),c=(t.match(/[?&]code=([^&#\s]+)/)||[])[1]||t;return /^TG-[\w-]{15,}$/.test(c)?c:''};
 const mira=()=>{$('mal').textContent='';$('ve').textContent=!$('d').value?'':codigo()?'Bien: esta sí trae el código.':'Esta no sirve. Tiene que traer code=TG- seguido de muchas letras y números, sin puntos suspensivos.'};
 $('d').oninput=mira;
@@ -46,7 +47,7 @@ $('ir').onclick=async()=>{
     const r=await fetch('https://api.mercadolibre.com/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',client_id:'7862175718157976',client_secret:clave,code,redirect_uri:'https://github.com/juanguerreror356/cuadrofan'})});
     const j=await r.json();
     if(!j.access_token)$('mal').textContent=j.error==='invalid_client'?'El Client Secret no coincide. Cópialo otra vez.':j.error==='invalid_grant'?'El código venció o ya se usó. Autoriza de nuevo y pega la dirección nueva.':'Mercado Libre respondió: '+(j.message||j.error||r.status);
-    else if((j.scope||'').includes('urn:')&&!(j.scope||'').split(/\s+/).some(x=>x.startsWith('urn:')&&!x.startsWith('urn:global:admin:'))){$('c').value=$('d').value='';$('ve').textContent='';$('mal').textContent='Conectó, pero falta el permiso de publicaciones. En Mis aplicaciones pon «Publicación y sincronización» en «Lectura y escritura», guarda y repite desde el paso 1.'}
+    else if((j.scope||'').includes('urn:')&&!(j.scope||'').split(/\s+/).some(x=>x.startsWith('urn:')&&!x.startsWith('urn:global:admin:'))){$('c').value=$('d').value='';$('ve').textContent='';$('mal').textContent='Conectó, pero falta el permiso de publicaciones. Entra a mercadolibre.com.co/accounts/my-apps, quítale el acceso a CuadroFan Gestión y repite desde el paso 1.'}
     else{valor='Bearer '+j.access_token;$('p').textContent=(j.scope||'Mercado Libre no los informó.')+(/advertis|promo|bill|invoic|order|shipment|payment/i.test(j.scope||'')?' · Ojo: quedaron permisos de más (publicidad, promociones, facturación o ventas). No lo guardes: apágalos en Mis aplicaciones y autoriza de nuevo.':'');$('c').value=$('d').value='';$('ve').textContent='';$('bien').hidden=false;$('copiar').textContent='Copiar el valor';$('copiar').focus()}
   }catch(e){$('mal').textContent='No pude hablar con Mercado Libre. Revisa el internet e intenta otra vez.'}
   $('ir').disabled=false;
