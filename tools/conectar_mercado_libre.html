@@ -10,7 +10,7 @@ p{margin:0 0 12px}label{display:block;font-weight:600;margin:14px 0 4px}
 input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #7b858c;border-radius:6px;background:#fff;color:inherit}
 button,.b{display:inline-block;font:600 17px system-ui,sans-serif;padding:13px 20px;margin-top:16px;border:0;border-radius:6px;background:#22282d;color:#fff;text-decoration:none;cursor:pointer}
 button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offset:2px}
-#mal{color:#a11717;font-weight:600;margin-top:16px}#bien{border-top:2px solid #22282d;margin-top:32px;padding-top:8px}code{overflow-wrap:anywhere;font-size:14px}
+#ve{font-weight:600;margin:10px 0 0;min-height:1.5em}#mal{color:#a11717;font-weight:600;margin-top:16px}#bien{border-top:2px solid #22282d;margin-top:32px;padding-top:8px}code{overflow-wrap:anywhere;font-size:14px}
 </style>
 <main>
 <h1>Conectar CuadroFan con Mercado Libre</h1>
@@ -19,7 +19,7 @@ button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offs
 <p>Entra con la cuenta principal de la tienda, sin importar con qué correo la abriste. Pide permiso para <b>ver y arreglar las publicaciones</b>. Antes, en Mis aplicaciones, deja prendido únicamente «Publicación y sincronización». Al terminar llegas a GitHub: copia la dirección completa de la barra.</p>
 <a class="b" target="_blank" rel="noreferrer" href="https://auth.mercadolibre.com.co/authorization?response_type=code&client_id=7862175718157976&redirect_uri=https://github.com/juanguerreror356/cuadrofan&state=cuadrofan&scope=read%20write">Autorizar en Mercado Libre</a>
 <h2>2. Saca el permiso</h2>
-<label for="d">Dirección de GitHub</label><input id="d" autocomplete="off" spellcheck="false">
+<label for="d">Dirección de GitHub</label><input id="d" autocomplete="off" spellcheck="false" placeholder="Aquí va la dirección que copiaste de la barra"><button id="pega" type="button">Pegar lo que copié</button><p id="ve" role="status"></p>
 <label for="c">Client Secret</label><input id="c" type="password" autocomplete="new-password">
 <button id="ir">Sacar el permiso</button>
 <div id="mal" role="alert"></div>
@@ -32,16 +32,21 @@ button:disabled{opacity:.5}:focus-visible{outline:3px solid #1769aa;outline-offs
 </main>
 <script>
 const $=i=>document.getElementById(i);let valor='';
+const codigo=()=>{const t=$('d').value.trim(),c=(t.match(/[?&]code=([^&#\s]+)/)||[])[1]||t;return /^TG-[\w-]{15,}$/.test(c)?c:''};
+const mira=()=>{$('mal').textContent='';$('ve').textContent=!$('d').value?'':codigo()?'Bien: esta sí trae el código.':'Esta no sirve. Tiene que traer code=TG- seguido de muchas letras y números, sin puntos suspensivos.'};
+$('d').oninput=mira;
+$('pega').onclick=async()=>{try{$('d').value=await navigator.clipboard.readText();mira()}catch(e){$('d').focus();$('ve').textContent='No pude pegar solo. Haz clic en la casilla y usa Ctrl + V.'}};
+document.querySelector('a.b').onclick=()=>{$('d').value='';$('mal').textContent='';$('ve').textContent='Cuando se abra GitHub, copia toda la dirección de la barra y vuelve aquí.'};
 $('ir').onclick=async()=>{
   $('mal').textContent='';$('bien').hidden=true;valor='';
-  const t=$('d').value.trim(),code=(t.match(/[?&]code=([^&#\s]+)/)||[])[1]||(/^TG-[\w-]+$/.test(t)?t:''),clave=$('c').value.trim();
+  const code=codigo(),clave=$('c').value.trim();
   if(!code||!clave){$('mal').textContent=code?'Falta el Client Secret.':'Esa dirección no trae el código. Cópiala completa después de autorizar.';return}
   $('ir').disabled=true;
   try{
     const r=await fetch('https://api.mercadolibre.com/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',client_id:'7862175718157976',client_secret:clave,code,redirect_uri:'https://github.com/juanguerreror356/cuadrofan'})});
     const j=await r.json();
     if(!j.access_token)$('mal').textContent=j.error==='invalid_client'?'El Client Secret no coincide. Cópialo otra vez.':j.error==='invalid_grant'?'El código venció o ya se usó. Autoriza de nuevo y pega la dirección nueva.':'Mercado Libre respondió: '+(j.message||j.error||r.status);
-    else{valor='Bearer '+j.access_token;$('p').textContent=(j.scope||'Mercado Libre no los informó.')+(/advertis|promo|bill|invoic|order|shipment|payment/i.test(j.scope||'')?' · Ojo: quedaron permisos de más (publicidad, promociones, facturación o ventas). No lo guardes: apágalos en Mis aplicaciones y autoriza de nuevo.':'');$('c').value=$('d').value='';$('bien').hidden=false;$('copiar').textContent='Copiar el valor';$('copiar').focus()}
+    else{valor='Bearer '+j.access_token;$('p').textContent=(j.scope||'Mercado Libre no los informó.')+(/advertis|promo|bill|invoic|order|shipment|payment/i.test(j.scope||'')?' · Ojo: quedaron permisos de más (publicidad, promociones, facturación o ventas). No lo guardes: apágalos en Mis aplicaciones y autoriza de nuevo.':'');$('c').value=$('d').value='';$('ve').textContent='';$('bien').hidden=false;$('copiar').textContent='Copiar el valor';$('copiar').focus()}
   }catch(e){$('mal').textContent='No pude hablar con Mercado Libre. Revisa el internet e intenta otra vez.'}
   $('ir').disabled=false;
 };
