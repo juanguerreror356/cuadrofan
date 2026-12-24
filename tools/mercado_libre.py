@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Mercado Libre: fotos, copia de seguridad y cambios de las 16 publicaciones.
+"""Mercado Libre: fotos, copia de seguridad y cambios de título y descripción.
 
-  fotos            arma 3 fotos de 1200 × 1200 por publicación (portada limpia, en la casa, kit completo)
+  fotos            (archivo) arma 3 fotos de 1200 × 1200 por publicación (portada limpia, en la casa, kit completo)
   leer             guarda una copia completa de la tienda antes de tocar nada
   plan             muestra qué cambiaría; no cambia nada
-  aplicar [ID...]  sube fotos, título y descripción (todas o solo las que se nombren)
+  aplicar ID...    cambia título y descripción de las que se nombren, o de «todas»; no toca fotos, precio ni cantidad
   volver ID        deja una publicación como estaba en la copia
 
 El permiso va en Network secrets del entorno (host api.mercadolibre.com, header Authorization); aquí nunca se escribe.
@@ -20,11 +20,6 @@ FOTOS = {'MCO4446603566': ('B-CF-060', 'H-globo-golden', 'globo-golden'), 'MCO22
  'MCO2247980823': ('H-picnic-monserrate', 'B-CF-012', 'picnic-monserrate'), 'MCO2247981513': ('B-CF-053', 'H-noche-gamer-pareja', 'picnic-monserrate'), 'MCO4446225768': ('H-pareja-brindis', 'B-CF-018', 'picnic-monserrate'),
  'MCO4643384998': ('B-CF-052', 'B-CF-122', 'picnic-monserrate'), 'MCO4449575840': ('B-CF-065', 'B-CF-114', 'picnic-monserrate'),
  'MCO4449824586': None, 'MCO2209154071': None, 'MCO2207701073': None, 'MCO2207694679': None, 'MCO4496492868': None}
-
-
-def textos():
-    t = next(R.glob('revision_privada/**/mercado_libre.md')).read_text(encoding='utf-8')
-    return {m[1].replace('-', ''): (m[2], m[3].strip()) for m in re.finditer(r'## (MCO-\d+)\n\*\*(.+?)\*\*.*?```\n(.*?)```', t, re.S)}
 
 
 def fotos():
@@ -77,41 +72,78 @@ def copia(k=-1):      # -1: la última lectura; 0: la primera, que es como estab
     return {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in c[k].glob('*.json')}
 
 
-def cambios(x, t, x_id):
-    q = {}
-    if t[0] != x['title'] and not x.get('sold_quantity') and not x.get('catalog_listing'): q['titulo'] = t[0]
-    if t[1] != x['_descripcion'].strip(): q['descripcion'] = t[1]
-    f = sorted((O / 'fotos' / x_id).glob('*.jpg'))
-    if f: q['fotos'] = f
+# Título (sin «Blanco»: Mercado Libre agrega el color al final) y primera frase, según la foto que ya tiene cada publicación
+NUEVO = {
+ 'MCO2248004581': ('Cuadro Personalizado Mamá Y Su Perro 20x25 Cm', 'Ella y su perro, en una escena elegante que nunca posaron. Un regalo para quien trata a su mascota como de la familia.'),
+ 'MCO4446603566': ('Retrato Ilustrado De Tu Perro Con Tus Fotos 20x25 Cm', 'Tú y tu perro corriendo juntos, con sus manchas, sus orejas y su cara de siempre.'),
+ 'MCO2247957595': ('Cuadro Personalizado Niño Con Su Perro 20x25 Cm', 'Tu hijo y su mejor amigo, campeones por un día. Hacemos la escena con sus fotos.'),
+ 'MCO2247979253': ('Cuadro Personalizado Aventura Con Tu Perro 20x25 Cm', 'La aventura que tu perro y tú todavía no han hecho, convertida en un cuadro.'),
+ 'MCO2247954169': ('Cuadro Personalizado Tú Y Tu Mascota 20x25 Cm', 'El paseo de siempre con tu mascota, en una ilustración para colgar en la pared.'),
+ 'MCO2185348375': ('Cuadro Personalizado De Tu Mascota 20x25 Cm', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.'),
+ 'MCO2247888551': ('Regalo Para Amantes De Perros Personalizado 20x25 Cm', 'Tu perro y tú caminando por la ciudad que escojas, en un cuadro hecho con sus fotos.'),
+ 'MCO2247980823': ('Cuadro Personalizado Pareja De Hinchas 20x25 Cm', 'Cada uno con su color, pero en el mismo cuadro. Para la pareja que discute el domingo y se contenta el lunes.'),
+ 'MCO2247981513': ('Cuadro Personalizado Pareja Con Mascota 20x25 Cm', 'Ustedes dos y su mascota, juntos en el paisaje que escojan, aunque nunca hayan logrado esa foto.'),
+ 'MCO4449824586': ('Regalo Aniversario Cuadro Viajes En Pareja 20x25 Cm', 'Los lugares que han conocido juntos, en un solo cuadro de aniversario.'),
+ 'MCO4446225768': ('Cuadro Personalizado De Pareja Con Fotos 20x25 Cm', 'Ustedes dos en una escena que les pertenezca: el viaje, la primera cita o un domingo cualquiera.'),
+ 'MCO4643384998': ('Cuadro Personalizado Mamá E Hija 20x25 Cm', 'Ese paseo de la mano que mamá no quiere olvidar, en un cuadro hecho con sus fotos.'),
+ 'MCO2373567269': ('Regalo Para Abuela Cuadro Personalizado 20x25 Cm', 'La abuela con sus nietos en un solo abrazo, aunque cada uno esté en una foto distinta.'),
+ 'MCO4496492868': ('Cuadro Personalizado Niño Futbolista 20x25 Cm', 'Tu hijo levantando la copa que siempre se imaginó, en un cuadro hecho con sus fotos.')}
+CUERPO = """QUÉ RECIBES
+- Cuadro vertical de aproximadamente 20 x 25 cm, con marco blanco y vidrio.
+- 2 hojas para colorear con tus personajes.
+- 1 hoja de stickers personalizados.
+- Empaque tipo regalo.
+
+CÓMO FUNCIONA
+1. Haces la compra.
+2. Nos mandas las fotos y la idea por el chat de la compra. Sirven las del celular, aunque cada uno salga en una distinta.
+3. Te mostramos la ilustración antes de imprimir. Puedes pedir hasta 2 ajustes sin costo.
+4. Cuando la apruebas, la imprimimos, la enmarcamos y la despachamos.
+
+QUÉ FOTOS SIRVEN
+Una por persona o mascota, con la cara visible y buena luz. El fondo no importa.
+
+BUENO SABER
+Ilustramos con ayuda de inteligencia artificial. Nosotros escogemos y corregimos el resultado, y tú lo apruebas. Es una ilustración, no una foto retocada. Las imágenes de esta publicación son ejemplos: el tuyo se hace con tus fotos."""
+
+
+def color(x): return next((a.get('value_name') for a in x['attributes'] if a['id'] == 'COLOR'), None)
+
+
+def cambios(x, i):
+    t, d = NUEVO[i]; q = {}; d = d + '\n\n' + CUERPO
+    if t != x.get('family_name') and not x.get('sold_quantity'): q['titulo'] = t
+    if color(x) != 'Blanco': q['color'] = 'Blanco'
+    if d != x['_descripcion'].strip(): q['descripcion'] = d
     return q
 
 
 def plan(ids=()):
-    C, T = copia(), textos()
-    for i in ids or T:
-        if i not in C: print(i, 'no está en la tienda'); continue
-        q = cambios(C[i], T[i], i); print(f"\n{i} ({C[i]['status']})\n  título: {C[i]['title']}\n      → {q.get('titulo', 'igual')}\n  descripción: {'cambia' if 'descripcion' in q else 'igual'}\n  fotos: {len(C[i]['pictures'])} → {len(q['fotos']) if 'fotos' in q else 'faltan las nuevas; quedan las de antes'}")
+    C = copia()
+    for i in ids or NUEVO:
+        q = cambios(C[i], i); print(f"{i}  {C[i]['title']}\n      → {q.get('titulo', 'igual')} {'Blanco' if 'titulo' in q else ''}| cambia: {', '.join(q) or 'nada'} | fotos: quedan las de hoy")
+
+
+def guarda(i, titulo, col, desc):
+    b = {}
+    if titulo: b['family_name'] = titulo
+    if col: b['attributes'] = [{'id': 'COLOR', 'value_name': col}]
+    if b: pide(f'/items/{i}', 'PUT', b)
+    if desc: pide(f'/items/{i}/description?api_version=2', 'PUT', {'plain_text': desc})
 
 
 def aplicar(ids):
-    C, T = copia(), textos()
-    for i in ids or T:
-        if i not in C: continue
-        q = cambios(C[i], T[i], i); b = {}
-        if 'titulo' in q: b['title'] = q['titulo']
-        if 'fotos' in q:
-            P = [pide('/pictures/items/upload', 'POST', archivo=p)['id'] for p in q['fotos']]; b['pictures'] = [{'id': p} for p in P]
-            if C[i].get('variations'): b['variations'] = [{'id': v['id'], 'picture_ids': P} for v in C[i]['variations']]
-        if b: pide(f'/items/{i}', 'PUT', b)
-        if 'descripcion' in q: pide(f'/items/{i}/description?api_version=2', 'PUT' if C[i]['_descripcion'] else 'POST', {'plain_text': q['descripcion'] + '\n'})
-        print(i, 'listo:', ', '.join(q) or 'sin cambios')
+    if not ids: raise SystemExit('Nombra las publicaciones, o escribe: todas')
+    C = copia()
+    for i in (NUEVO if ids == ['todas'] else ids):
+        q = cambios(C[i], i); guarda(i, q.get('titulo'), q.get('color'), q.get('descripcion'))
+        y = pide(f'/items/{i}'); d = pide(f'/items/{i}/description')['plain_text'].strip()
+        ok = y['status'] == C[i]['status'] and y['price'] == C[i]['price'] and y['available_quantity'] == C[i]['available_quantity'] and [p['id'] for p in y['pictures']] == [p['id'] for p in C[i]['pictures']] and ('descripcion' not in q or d == q['descripcion'])
+        print(i, y['status'], '|', y['title'], '|', 'precio, cantidad, fotos y texto: bien' if ok else 'REVISAR')
 
 
 def volver(i):
-    x = copia(0)[i]; b = {'pictures': [{'id': p['id']} for p in x['pictures']]}
-    if not x.get('sold_quantity'): b['title'] = x['title']
-    if x.get('variations'): b['variations'] = [{'id': v['id'], 'picture_ids': v['picture_ids']} for v in x['variations']]
-    pide(f'/items/{i}', 'PUT', b); pide(f'/items/{i}/description?api_version=2', 'PUT', {'plain_text': x['_descripcion']}); print(i, 'como estaba')
+    x = copia(0)[i]; guarda(i, x.get('family_name'), color(x), x['_descripcion']); print(i, 'como estaba')
 
 
 if __name__ == '__main__':
