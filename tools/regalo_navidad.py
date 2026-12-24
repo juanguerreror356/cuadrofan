@@ -12,6 +12,35 @@ def en_persona(c, e, s=1.0):      # el gorro sigue la cabeza de una persona
 def gente_n(c, q, x, y, s, m, t=0): e = dict(dict(respira=resp(t), mano_i=(-96, -44), mano_d=(96, -44)), **m); en(c, x, y, s, lambda: (persona(c, e, q), en_persona(c, e)))
 def perro_n(c, x, y, s, m, lazo_=False): en(c, x, y, s, lambda: (teckel(c, m), K.en_cabeza(c, m, lambda d: gorro_n(c, 0 + d[0] * .3, -74, .62, -6)) if not lazo_ else lazo(c, m)))
 def gato_n(c, x, y, s, m, cor=1): en(c, x, y, s, lambda: (michi(c, m), corbata(c, m) if cor else None, K.en_cabeza(c, m, lambda d: gorro_n(c, 0 + d[0] * .3, -66, .6, 5), True)))
+# ---- Juan y Sofi según sus fotos: crespos negros y sonrisa grande; crespa larga con raíz oscura y puntas claras
+NEGRO = ((92, 80, 88), (48, 38, 46), (26, 20, 28), (12, 8, 14)); RAIZ = ((120, 82, 62), (84, 54, 42), (58, 36, 30), (34, 20, 18)); MIEL = ((236, 206, 172), (196, 158, 124), (150, 112, 86), (80, 54, 42))
+ESTILO['juan_n'] = dict(ESTILO['hin'], barba=0, corta=0, camisa=0, cab=NEGRO, cejas=(26, 18, 22), ropa=((74, 158, 116), (28, 104, 76), (12, 70, 54), (4, 36, 30)))
+ESTILO['sofi_n'] = dict(ESTILO['ella'], cab=RAIZ, cejas=(62, 38, 30), ropa=((244, 96, 104), (204, 32, 62), (146, 14, 46), (74, 4, 26)))
+PIEL = dict(juan_n=((255, 220, 194), (242, 190, 156), (208, 146, 114)), sofi_n=((250, 206, 168), (226, 168, 126), (184, 122, 86)))
+def _mix(a, b, u): return tuple(tuple(int(x + (y - x) * u) for x, y in zip(p, q)) for p, q in zip(a, b))
+def crespos(c, L, C, g=None):      # crespos cortos: una sola silueta despeinada con vueltas adentro
+    import elenco
+    forma(c, elenco._union(L), g or degr((-110, -190), (110, -60), C[:3]), 6, C[3])
+    for j, (x, y, r) in enumerate(L):
+        l = -1 if j % 2 else 1; C = _mix(RAIZ, MIEL, max(0, min(1, (y + 30) / 220))) if g else C; c.drawPath(curva([(x - l * r * .62, y + r * .3), (x - l * r * .5, y - r * .42), (x + l * r * .2, y - r * .62), (x + l * r * .58, y - r * .05), (x + l * r * .12, y + r * .3)], False), trazo(6, C[3], 190)); c.drawPath(curva([(x - l * r * .4, y + r * .05), (x - l * r * .26, y - r * .34), (x + l * r * .18, y - r * .4)], False), trazo(5, C[0], 230))
+def _cabeza(c, e, f): hx, hy = e.get('cab', (0, 0)); c.save(); c.translate(hx, -452 + hy); c.rotate(e.get('ladea', 0)); c.translate(0, -128); f(); c.restore()
+def pareja_n(c, q, x, y, s, m, gorro_=True):
+    import elenco
+    e = dict(dict(respira=0, mano_i=(-96, -44), mano_d=(96, -44)), **m); pm, elenco.PM = elenco.PM, PIEL[q]
+    def f():
+        gs = degr((0, -110), (0, 250), [RAIZ[1], RAIZ[1], _mix(RAIZ, MIEL, .55)[1], MIEL[1], MIEL[1]])
+        if q == 'sofi_n': _cabeza(c, e, lambda: [crespos(c, [(l * a, b, r) for a, b, r in ((120, -86, 40), (150, -44, 42), (166, 8, 44), (176, 62, 46), (180, 118, 46), (174, 172, 44), (158, 222, 42), (132, 262, 38), (100, 284, 32), (110, 20, 60), (120, 110, 64), (112, 200, 60))], RAIZ, gs) for l in (-1, 1)])
+        persona(c, e, q); fx = e.get('gira', (0, 0))[0] * 34
+        if q == 'sofi_n':      # collar, aretes y crespos delante
+            c.drawPath(curva([(-58, -402), (0, -352), (58, -402)], False), trazo(6, (232, 180, 70))); [elipse(c, a, -350 + b, 9, 9, (255, 214, 110), 3, (150, 96, 20)) for a, b in ((-8, 2), (8, 2), (0, -7), (0, 11))]
+            _cabeza(c, e, lambda: [crespos(c, [(l * a, b, r) for a, b, r in ((104, -92, 28), (124, -62, 32), (134, -14, 33), (140, 38, 34), (144, 90, 35), (140, 142, 35), (128, 190, 33), (112, 230, 29), (96, 262, 22), (168, 60, 26), (170, 124, 27), (156, 178, 25))], RAIZ, gs) for l in (-1, 1)])
+        else:                  # cuello blanco de la camisa y crespos cortos
+            [forma(c, curva([(0, -386), (l * 26, -434), (l * 78, -446), (l * 78, -402), (l * 44, -366)]), degr((0, -446), (0, -366), [(255, 255, 255), (222, 226, 232)]), 5, (90, 100, 110)) for l in (-1, 1)]
+            _cabeza(c, e, lambda: [crespos(c, [(l * 126, -86, 30), (l * 130, -52, 24), (l * 122, -22, 16)], NEGRO) for l in (-1, 1)])
+        if gorro_: en_persona(c, e)
+        if q == 'juan_n': _cabeza(c, e, lambda: crespos(c, [(-104, -112, 34), (-66, -120, 36), (-78, -92, 26), (-26, -116, 38), (-32, -84, 24), (18, -122, 38), (12, -88, 28), (60, -118, 36), (58, -90, 24), (102, -108, 32)], NEGRO))
+        else: _cabeza(c, e, lambda: [crespos(c, [(l * 106, -106, 28), (l * 74, -116, 22), (l * 122, -76, 22)], RAIZ, gs) for l in (-1, 1)])
+    en(c, x, y, s, f); elenco.PM = pm
 def arbol(c, x, y, s, t):
     c.save(); c.translate(x, y); c.scale(s, s); caja(c, -26, -10, 26, 80, 6, rell((130, 78, 48)), 6, (60, 30, 20))
     for yy, w in ((0, 230), (-160, 184), (-310, 134)): q = skia.Path(); q.moveTo(0, yy - 280); q.lineTo(w, yy); q.lineTo(-w, yy); q.close(); c.drawPath(q, degr((-w, 0), (w, 0), [(70, 176, 112), (20, 96, 72)])); c.drawPath(q, trazo(7, (8, 50, 40)))
@@ -38,8 +67,8 @@ def pinta_cuadro(c):
     c.drawRect(skia.Rect.MakeLTRB(-20, 1330, 1560, 1960), degr((0, 1330), (0, 1920), [(150, 74, 84), (84, 36, 62)])); [c.drawLine(-20, y, 1560, y, trazo(5, (60, 24, 48), 110)) for y in range(1420, 1920, 90)]
     # los que salieron de la cabeza, atrás
     for q, x, y, s, m in (('abuelo', 210, 1330, .86, dict(boca='sonrie', gira=(.4, 0), ladea=8)), ('abuela', 480, 1270, .82, dict(boca='rie', gira=(-.3, 0), ladea=-7)), ('suegra', 1056, 1270, .84, dict(boca='rie', gira=(-.2, 0), ladea=5, ceja=6)), ('lectora', 1326, 1330, .86, dict(boca='sonrie', gira=(-.4, 0), ladea=-6, ojo=.8))): gente_n(c, q, x, y, s, m)
-    m = dict(boca='rie', ojo=0, feliz=1, gira=(.3, 0), ladea=6, cab=(6, 0), mano_i=(-96, -44), mano_d=(190, -210, 60)); gente_n(c, 'juan_n', 590, 1770, 1.14, m)
-    m = dict(boca='rie', gira=(-.3, 0), ladea=-6, cab=(-6, 0), ceja=8, mano_i=(-190, -210, -60), mano_d=(96, -44)); gente_n(c, 'sofi_n', 946, 1770, 1.14, m)
+    m = dict(boca='rie', ceja=10, gira=(.3, 0), ladea=6, cab=(-6, 0), mano_i=(-96, -44), mano_d=(190, -210, 60)); pareja_n(c, 'juan_n', 560, 1770, 1.14, m)
+    m = dict(boca='rie', gira=(-.3, 0), ladea=-6, cab=(-6, 0), ceja=8, mano_i=(-190, -210, -60), mano_d=(96, -44)); pareja_n(c, 'sofi_n', 950, 1770, 1.14, m)
     perro_n(c, 268, 1800, 1.3, dict(boca=.5, gira=(.3, -.1), ladea=-6, oreja=-4)); gato_n(c, 1262, 1800, 1.3, dict(ojo=.5, rendija=.15, cola=-8, gira=(-.1, 0))); perro_n(c, 768, 1840, .88, dict(boca=.5, ladea=5, oreja=5), True)
     letra(c, 'JUAN Y SOFI', 768, 250, 150, BLA, 900, (TINTA, 40), 1100); letra(c, 'El primer cuadro de CuadroFan', 768, 330, 62, AMA, 900, (TINTA, 24), 1100)
 def arte_regalo(): return img('arte_regalo', pinta_cuadro, 1536, 1920)
