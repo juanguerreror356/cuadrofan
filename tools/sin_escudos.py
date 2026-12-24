@@ -4,6 +4,8 @@ import pathlib, cv2, numpy as np
 from PIL import Image
 R = pathlib.Path(__file__).resolve().parent.parent; D = R / 'videos/salida/sin_escudos'
 Z = {      # zonas en una rejilla de 600 x 750: x0, y0, x1, y1
+ 'papa-hijo-cumple': [(380, 520, 450, 604), (242, 560, 272, 616), (272, 574, 322, 620), (446, 396, 554, 486), (168, 470, 242, 502)],
+ 'mama-hijo-cumple': [(98, 384, 146, 428), (176, 384, 242, 462), (0, 284, 70, 350)],
  'hincha-millos': [(92, 70, 246, 232), (300, 614, 408, 716), (132, 568, 212, 644), (490, 352, 550, 424)],
  'hincha-nacional': [(476, 88, 582, 216), (214, 348, 312, 406), (374, 332, 460, 440), ],
  'hincha-junior': [(446, 130, 600, 296), (378, 356, 456, 436), (208, 372, 290, 424)],
