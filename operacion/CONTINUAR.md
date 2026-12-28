@@ -51,7 +51,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `bc3c588a` (24 dic 2026: «La foto que nunca existió», «Quiénes somos» y mascotas al frente). Anterior: `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
@@ -140,9 +140,10 @@ El repo es público, así que el material privado y los videos terminados no se 
 - **Web:** para publicar hay que copiar `prototipos/recorrido-3d/img/t-fotos.webp` y `t-cuadro.webp` a la copia limpia (no están en git) y quitar la carpeta `pedir` mientras `pedido_web` siga apagado.
 - **Videos:** 35 aprobados y sin marcas de ropa, en los bancos y en el repositorio privado. Faltan 32 animados para completar enero; del 1 al 9 está completo.
 - **Redes:** Instagram y TikTok ya están conectadas en vidIQ. Los 18 videos del 1 al 9 de enero están en **borrador**, con hora y descripción nueva; no están programados. Sebastián pidió ver las descripciones antes de que algo salga: se programan solo cuando las apruebe (`vidiq_social_post_publish` por cada borrador). El video de prueba que salió el 23 lo borra él; vidIQ no elimina publicaciones.
-- **Descripciones:** remate del chiste, pregunta o «mándaselo a…», qué hacemos con palabras de búsqueda, WhatsApp y 4 hashtags (máximo 5 en las dos redes). Etiqueta de IA y de marca propia encendidas en la plataforma, no en el video. Voces realistas hechas con IA la exigen.
+- **Descripciones (28 dic):** primera línea corta con la historia, qué hacemos con «cuadro personalizado», «Escríbenos por WhatsApp, enlace en el perfil» y 4 hashtags (máximo 5). Nunca «wa.me/…» en el texto. Fuente única: `revision_privada/enero/textos.py`. Los 18 borradores de vidIQ ya las tienen y **siguen sin programar**: faltan el sí de Sebastián y después `vidiq_social_post_publish` por cada uno. Nueve llevan «Mándaselo a…» para comparar envíos. Etiqueta de IA y de marca propia encendidas en la plataforma, no en el video.
+- **Enlace del perfil:** `cuadrofan.com/hola`, con «Habla con Juan» y «Habla con Sofi» (`tools/enlaces_bio.py`). Los dos abren el mismo WhatsApp; Sebastián lo pone en Instagram y TikTok.
 - **Lo que funciona en el mercado:** animadas por días de la semana, listas numeradas, chat del pedido y, sobre todo, el producto real en la mano junto a la foto original. Análisis en `revision_privada/enero/mercado.py` y en el tablero privado.
-- **Mercado Libre:** los 16 textos son para publicaciones que ya existen (MCO). `tools/conectar_mercado_libre.html` ahora pide lectura y escritura; en la aplicación debe quedar solo «Publicación y sincronización». Con el permiso guardado en Network secrets: leer la tienda, guardar copia de cada publicación y corregir títulos, textos y fotos.
+- **Mercado Libre (23 dic):** la conexión funcionó. Hay 20 publicaciones (19 activas), 0 ventas y 46 visitas en 30 días. Las fotos de la tienda se quedan. `tools/mercado_libre.py plan` muestra 14 cambios de título y descripción; **no se ha aplicado ninguno**. Faltan tres respuestas: «dale» para cambiar la primera, si se pausan las cinco de fútbol y si el kit trae 1 o 2 hojas para colorear. El permiso dura 6 horas: hay que sacar otro con `tools/conectar_mercado_libre.html` (sin `scope` en el enlace; Prefijo vacío en el secreto) y, al terminar, renovar el Client Secret.
 - **Regalo de Navidad:** corto y cuadro para imprimir (`tools/regalo_navidad.py`, `con_voz.py regalo`). Es personal, no se publica sin su sí.
 
 ## Mercado Libre: listo para aplicar (23 de diciembre, noche)

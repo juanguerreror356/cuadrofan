@@ -340,6 +340,8 @@ def main():
     if PEDIDO: pedido.pagina(sys.modules[__name__], paginas)
     else: (WEB / 'pedir/index.html').unlink(missing_ok=True); (WEB / 'assets/pedir.js').unlink(missing_ok=True) if PROD else None
     paginas += seo
+    import enlaces_bio
+    enlaces_bio.pagina(sys.modules[__name__])   # la del perfil de redes; no va en el sitemap
     # página de error: sin ella Cloudflare Pages responde la portada en cualquier dirección inexistente
     err = ('<section class="hero"><h1>Esta página se movió justo cuando íbamos a tomar la foto</h1><p class="lead">Pasa mucho con perros y gatos. Vuelve al catálogo o cuéntanos qué buscabas.</p>'
            f'<div class="acts"><a class="btn btn-p" href="/catalogo/">Ver el catálogo</a><a class="btn btn-wa" href="{WA_GENERAL}">Preguntar por WhatsApp</a></div></section>' + enlaces('Colecciones', NAV[1:6]))
