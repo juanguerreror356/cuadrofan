@@ -10,5 +10,5 @@
 - Fútbol: nunca "oficial" ni "licenciado"; sin escudos ni logos de clubes ni jugadores reales; solo colores de camiseta. Sin anuncios pagados que nombren clubes.
 - Personajes, voces o música de terceros (Marvel, etc.): **no se usan**. De las referencias se toma la metodología, nunca el material.
 - Pagos visibles: Nequi, Daviplata y transferencia. Nunca dirección física.
-- Mercado Libre Clips: solo grabaciones reales del producto de la publicación; sin animaciones, precios, contacto ni redes. Si no hay grabación, se entrega un guion de rodaje, no un video.
+- Mercado Libre Clips: el cuadro de esa misma publicación, en grabación real o en 3D fiel al producto (Sebastián lo pidió el 28 dic 2026); sin precios, contacto, redes, logo ni letras. Cada video va en una sola publicación. Las grabaciones reales siguen siendo mejores: cuando existan, reemplazan al 3D.
 - No publicar, comprar ni gastar créditos sin el "sí" explícito de Sebastián.
