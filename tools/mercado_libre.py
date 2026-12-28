@@ -151,14 +151,16 @@ def guarda(i, q):
 
 def aplicar(ids, dias=None):
     if not ids: raise SystemExit('Nombra las publicaciones, o escribe: todas')
-    C = copia(); fam = {}
+    C = copia()
     for i in (NUEVO if ids == ['todas'] else ids):
         q = cambios(C[i], i, dias); guarda(i, q); y = pide(f'/items/{i}'); d = pide(f'/items/{i}/description')['plain_text'].strip()
         ok = all(y[k] == C[i][k] for k in ('status', 'price', 'available_quantity')) and [p['id'] for p in y['pictures']] == [p['id'] for p in C[i]['pictures']] and ('descripcion' not in q or d == q['descripcion']) and all(atr(y, a['id']) == a['value_name'] for a in q.get('attributes', []))
         t = next((z['value_name'] for z in y.get('sale_terms', []) if z['id'] == 'MANUFACTURING_TIME'), 'sin definir')
-        if y.get('family_id') in fam: print('  OJO: quedó agrupada con', fam[y['family_id']])
-        fam[y.get('family_id')] = i
         print(i, y['status'], '|', y['title'], '| elaboración:', t, '|', 'precio, cantidad, fotos y textos: bien' if ok else 'REVISAR')
+
+    time.sleep(15); fam = {}      # el grupo se recalcula unos segundos después
+    for i in NUEVO: fam.setdefault(pide(f'/items/{i}').get('family_id'), []).append(i)
+    print('agrupadas:', [v for v in fam.values() if len(v) > 1] or 'ninguna')
 
 
 def estado(ids, v):
