@@ -179,6 +179,9 @@ CATALOGO = {
     'B-CF-054': ('Regalo Casa Nueva Cuadro De Pareja Con Foto 20x25 Cm', 'Romántico', 'Casa Nueva', 'El primer cuadro para las paredes que todavía están vacías.', 'Cuadro personalizado para casa nueva', 'pareja que estrena casa o apartamento, trasteo y matrimonio'),
 }
 
+if (O / 'nichos.json').exists():      # nichos investigados el 28 dic: mismos campos
+    for z in json.loads((O / 'nichos.json').read_text(encoding='utf-8')): CATALOGO[z['id']] = tuple(z[k] for k in ('titulo', 'tema', 'modelo', 'frase', 'clave', 'ideal'))
+
 SEIS = ('portada', 'medidas', 'hoja1', 'hoja2', 'stickers', 'kit')      # sin las seis no se publica
 
 
