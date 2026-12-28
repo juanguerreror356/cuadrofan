@@ -5,7 +5,8 @@ IDS=sorted(f[5:-4] for f in glob.glob('arte_*.png')); N='mn/%04d'; n=len(glob.gl
 TINTE=[(1,1,1),(1.03,1,.95),(.97,1,1.03)]
 def dibujo(i):
     im=cv2.imread(f'arte_{i}.png')[...,::-1]; h,w=im.shape[:2]
-    if i=='MCO2247957595': w=int(h*.70); im=cv2.resize(im,(w,h))
+    if i=='MCO2247957595':      # con borde blanco, como en su publicación, para no cortar los pies
+        w=int(h*.70); im=cv2.resize(im,(w,h)); H2=int(h*1.09); W2=int(H2*RAZON); f=np.full((H2,W2,3),246,'u1'); f[(H2-h)//2:(H2-h)//2+h,(W2-w)//2:(W2-w)//2+w]=im; return lineal(f)
     if w/h<RAZON: w=int(w*min(1.03,RAZON/(w/h))); im=cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA); c=int(w/RAZON); y=int((h-c)*(0 if i in ARRIBA else .3)); im=im[y:y+c]
     else: im=recorta(im)
     return lineal(im)
