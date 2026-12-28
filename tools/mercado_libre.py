@@ -78,27 +78,29 @@ def copia(k=-1):      # -1: la última lectura; 0: la primera, que es como estab
 # Una publicación por diseño: título, tema y modelo distintos para que Mercado Libre no las agrupe como variantes (decisión de Sebastián, 28 dic 2026).
 # El título va sin «Blanco»: el color se agrega solo al final. Título, tema, modelo, primera frase, frase con lo que la gente busca, para quién es.
 NUEVO = {
- 'MCO2247957595': ('Cuadro Personalizado Niño Y Perro Con Fotos 20x25 Cm', 'Mascota', 'Niño Y Perro', 'Uno hace el gol y el otro se lleva el balón. Tu hijo y su perro, por fin en el mismo equipo.', 'Cuadro personalizado de niño con su perro', 'cumpleaños de niños, decorar su cuarto y familias con mascota'),
- 'MCO2248004581': ('Cuadro Personalizado Mamá Y Su Perro Regalo 20x25 Cm', 'Mascota', 'Mamá Y Su Perro', 'Mamá no quería perro. Hoy él duerme en toda la cama y ella en la orillita. Aquí los pusimos a bailar.', 'Cuadro personalizado de mamá con su mascota', 'Día de la Madre, cumpleaños de mamá y amantes de los perros'),
- 'MCO2247979253': ('Cuadro Perro Husky Personalizado Con Fotos 20x25 Cm', 'Mascota', 'Perro En La Nieve', 'En la casa le tiene miedo a la licuadora. En el cuadro cruza la nieve contigo como si nada.', 'Cuadro de perro personalizado, sea husky o de cualquier raza', 'dueños de husky, amantes de los perros y regalos de cumpleaños'),
- 'MCO2247954169': ('Cuadro Perro Golden Personalizado Con Fotos 20x25 Cm', 'Mascota', 'Paseo Con Golden', 'Le dices que van a salir y ya te está esperando en la puerta. Ese paseo, en un cuadro hecho con sus fotos.', 'Cuadro de perro personalizado, sea golden o de cualquier raza', 'dueños de golden, amantes de los perros y decoración del hogar'),
+ 'MCO2247957595': ('Cuadro Personalizado Con Fotos Niño Y Perro 20x25 Cm', 'Mascota', 'Niño Y Perro', 'Uno hace el gol y el otro se lleva el balón. Tu hijo y su perro, por fin en el mismo equipo.', 'Cuadro personalizado de niño con su perro', 'cumpleaños de niños, decorar su cuarto y familias con mascota'),
+ 'MCO2248004581': ('Cuadro Personalizado Con Fotos Mamá Y Perro 20x25 Cm', 'Mascota', 'Mamá Y Su Perro', 'Mamá no quería perro. Hoy él duerme en toda la cama y ella en la orillita. Aquí los pusimos a bailar.', 'Cuadro personalizado de mamá con su mascota', 'Día de la Madre, cumpleaños de mamá y amantes de los perros'),
+ 'MCO2247979253': ('Cuadro Personalizado Con Fotos Perro Husky 20x25 Cm', 'Mascota', 'Perro En La Nieve', 'En la casa le tiene miedo a la licuadora. En el cuadro cruza la nieve contigo como si nada.', 'Cuadro de perro personalizado, sea husky o de cualquier raza', 'dueños de husky, amantes de los perros y regalos de cumpleaños'),
+ 'MCO2247954169': ('Cuadro Personalizado Con Fotos Perro Golden 20x25 Cm', 'Mascota', 'Paseo Con Golden', 'Le dices que van a salir y ya te está esperando en la puerta. Ese paseo, en un cuadro hecho con sus fotos.', 'Cuadro de perro personalizado, sea golden o de cualquier raza', 'dueños de golden, amantes de los perros y decoración del hogar'),
  'MCO4446603566': ('Retrato De Mascota Personalizado Con Fotos 20x25 Cm', 'Mascota', 'Retrato De Mascota', 'Tú y tu perro corriendo juntos, con sus manchas, sus orejas y su cara de siempre.', 'Retrato de mascota personalizado, de perro o de gato', 'recordar a tu mascota, regalar a quien la quiere y decorar la sala'),
- 'MCO2185348375': ('Cuadro Personalizado De Mascota Con Fotos 20x25 Cm', 'Mascota', 'Tú Y Tu Mascota', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.', 'Cuadro personalizado de mascota y su dueño', 'cumpleaños, Amor y Amistad y amantes de las mascotas'),
+ 'MCO2185348375': ('Cuadro Personalizado Con Fotos De Mascota 20x25 Cm', 'Mascota', 'Tú Y Tu Mascota', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.', 'Cuadro personalizado de mascota y su dueño', 'cumpleaños, Amor y Amistad y amantes de las mascotas'),
  'MCO2247888551': ('Regalo Amante De Perros Cuadro Personalizado 20x25 Cm', 'Mascota', 'Regalo Amantes De Perros', 'Para quien tiene más fotos del perro que de la familia. Dibujamos a los dos caminando por la ciudad que escojas.', 'Regalo para amantes de los perros: un cuadro personalizado', 'cumpleaños, regalo de amiga, de novia o de quien vive para su perro'),
  'MCO2247981513': ('Cuadro Personalizado Pareja Con Mascota 20x25 Cm', 'Pareja', 'Pareja Con Mascota', 'Uno parpadea, el otro sale cortado y el perro mira para otro lado. Aquí por fin salen bien los tres.', 'Cuadro personalizado de pareja con su mascota', 'aniversario, casa nueva y parejas con perro o gato'),
- 'MCO2247980823': ('Cuadro Personalizado Pareja Hinchas Fútbol 20x25 Cm', 'Pareja', 'Pareja De Hinchas', 'Cada uno con su color, pero en el mismo cuadro. Para la pareja que discute el domingo y se contenta el lunes.', 'Cuadro personalizado de pareja de hinchas de fútbol', 'aniversario, regalo para novio futbolero y parejas de equipos distintos'),
- 'MCO4446225768': ('Cuadro Personalizado Para Parejas Con Fotos 20x25 Cm', 'Pareja', 'Retrato De Pareja', 'Uno escoge la película y el otro se duerme a los diez minutos. Los dibujamos en la escena que más se les parezca.', 'Cuadro personalizado para parejas', 'regalo para novio o novia, San Valentín y Amor y Amistad'),
+ 'MCO2247980823': ('Cuadro Personalizado Con Fotos Pareja Hincha 20x25 Cm', 'Pareja', 'Pareja De Hinchas', 'Cada uno con su color, pero en el mismo cuadro. Para la pareja que discute el domingo y se contenta el lunes.', 'Cuadro personalizado de pareja de hinchas de fútbol', 'aniversario, regalo para novio futbolero y parejas de equipos distintos'),
+ 'MCO4446225768': ('Cuadro Personalizado Con Fotos Para Pareja 20x25 Cm', 'Pareja', 'Retrato De Pareja', 'Uno escoge la película y el otro se duerme a los diez minutos. Los dibujamos en la escena que más se les parezca.', 'Cuadro personalizado para parejas', 'regalo para novio o novia, San Valentín y Amor y Amistad'),
  'MCO4449824586': ('Regalo Aniversario Cuadro De Pareja Con Foto 20x25 Cm', 'Pareja', 'Aniversario Viajes', 'El viaje en que se perdieron, el del aguacero y el que repetirían mañana: todos en un solo cuadro.', 'Regalo de aniversario para pareja: un cuadro personalizado con sus viajes', 'aniversario de novios o de casados y parejas viajeras'),
- 'MCO4643384998': ('Cuadro Personalizado Mamá E Hija Regalo 20x25 Cm', 'Familia', 'Mamá E Hija', 'Mamá toma todas las fotos y por eso no sale en ninguna. Aquí va contigo, de la mano.', 'Cuadro personalizado de mamá e hija', 'Día de la Madre, cumpleaños de mamá y recuerdos de familia'),
+ 'MCO4643384998': ('Cuadro Personalizado Con Fotos Mamá E Hija 20x25 Cm', 'Familia', 'Mamá E Hija', 'Mamá toma todas las fotos y por eso no sale en ninguna. Aquí va contigo, de la mano.', 'Cuadro personalizado de mamá e hija', 'Día de la Madre, cumpleaños de mamá y recuerdos de familia'),
  'MCO2373567269': ('Regalo Para Abuela Cuadro Personalizado 20x25 Cm', 'Familia', 'Abuela Y Nietos', 'La abuela con sus nietos en un solo abrazo, aunque cada uno esté en una foto distinta.', 'Regalo para abuela: un cuadro personalizado con sus nietos', 'cumpleaños de la abuela, Día de la Madre y reuniones de familia'),
- 'MCO4496492868': ('Cuadro Personalizado Niño Fútbol Con Fotos 20x25 Cm', 'Fútbol', 'Niño Futbolista', 'En la sala ya ganó como tres finales. Ahora tu hijo levanta la copa, en un cuadro hecho con sus fotos.', 'Cuadro personalizado de niño futbolista', 'cumpleaños de niños, Día del Niño y decorar su cuarto'),
- 'MCO2207694679': ('Cuadro Personalizado Fútbol Con Tus Fotos 20x25 Cm', 'Fútbol', 'Tú En La Cancha', 'Ese partido lo has jugado mil veces en la cabeza. Aquí por fin sales en la cancha.', 'Cuadro personalizado de fútbol', 'cumpleaños, regalo para novio y amantes del fútbol'),
+ 'MCO4496492868': ('Cuadro Personalizado Con Fotos Niño Fútbol 20x25 Cm', 'Fútbol', 'Niño Futbolista', 'En la sala ya ganó como tres finales. Ahora tu hijo levanta la copa, en un cuadro hecho con sus fotos.', 'Cuadro personalizado de niño futbolista', 'cumpleaños de niños, Día del Niño y decorar su cuarto'),
+ 'MCO2207694679': ('Cuadro Personalizado Con Fotos De Fútbol 20x25 Cm', 'Fútbol', 'Tú En La Cancha', 'Ese partido lo has jugado mil veces en la cabeza. Aquí por fin sales en la cancha.', 'Cuadro personalizado de fútbol', 'cumpleaños, regalo para novio y amantes del fútbol'),
  'MCO2209154071': ('Cuadro Personalizado Futbolista Con Foto 20x25 Cm', 'Fútbol', 'Celebración En La Cancha', 'De la tribuna a la cancha, sin pasar por el entrenamiento. Tú, celebrando en tu propio cuadro.', 'Cuadro personalizado de futbolista con tu cara', 'regalo para hombre, para hermano y para el que juega los domingos'),
  'MCO4449575840': ('Regalo Para Hincha De Fútbol Cuadro Con Foto 20x25 Cm', 'Fútbol', 'Regalo Para Hincha', 'El que grita cada gol como si lo hubiera hecho él, ahora sí está en la foto de la celebración.', 'Regalo para hincha de fútbol: un cuadro personalizado', 'Día del Padre, cumpleaños y el fanático de la casa'),
  'MCO2207701073': ('Cuadro Decorativo Fútbol Personalizado Fotos 20x25 Cm', 'Fútbol', 'Después Del Partido', 'Sentado en el césped, después del partido que siempre te imaginaste. Lo hacemos con tus fotos.', 'Cuadro decorativo de fútbol personalizado', 'decorar el cuarto, la oficina o el rincón de ver los partidos'),
  'MCO2210372203': ('Cuadro Personalizado De Hincha Con Tus Fotos 20x25 Cm', 'Fútbol', 'Hincha En El Estadio', 'Para el que no falta a un partido y todavía no tiene una buena foto en el estadio.', 'Cuadro personalizado de hincha en el estadio', 'regalo para papá futbolero, amigos de tribuna y cumpleaños')}
 # Decisión de Sebastián (28 dic 2026): las cinco de fútbol se quedan activas. No se tocan sus fotos ni sus diseños.
 FUTBOL = ['MCO2207694679', 'MCO2209154071', 'MCO4449575840', 'MCO2207701073', 'MCO2210372203']
+# Dos tenían el paquete mal (130 cm y 5 kg: $25.200 de envío; 61 cm y 1,5 kg). Se usa el que ya declara la de mamá e hija; confirmar con un cuadro empacado.
+PAQUETE = {i: {'SELLER_PACKAGE_HEIGHT': '33 cm', 'SELLER_PACKAGE_WIDTH': '27 cm', 'SELLER_PACKAGE_LENGTH': '5 cm', 'SELLER_PACKAGE_WEIGHT': '687 g'} for i in ('MCO2247981513', 'MCO4496492868')}
 CUERPO = """{clave}, hecho con tus fotos. Mide 20 x 25 cm aprox. y trae marco blanco y vidrio.
 Ves la ilustración antes de imprimir y puedes pedir hasta 2 ajustes sin costo.
 Trae 2 hojas para colorear, stickers y empaque de regalo.
@@ -125,7 +127,9 @@ def atr(x, k): return next((a.get('value_name') for a in x['attributes'] if a['i
 def cambios(x, i, dias=None):
     t, tema, modelo, d, clave, ideal = NUEVO[i]; q = {}; d = d + '\n\n' + CUERPO.format(clave=clave, ideal=ideal) + ('\nEs una ilustración de hincha: no es un producto oficial de ningún club ni jugador.' if i in FUTBOL else '')
     if t != x.get('family_name') and not x.get('sold_quantity'): q['family_name'] = t
-    A = [{'id': k, 'value_name': v} for k, v in (('COLOR', 'Blanco'), ('PAINTING_THEME', tema), ('MODEL', modelo), ('HEIGHT', '25 cm'), ('WIDTH', '20 cm')) if atr(x, k) != v]
+    F = {'COLOR': 'Blanco', 'FRAME_COLOR': 'Blanco', 'BRAND': 'CuadroFan', **PAQUETE.get(i, {})}
+    if not atr(x, 'GTIN') and not atr(x, 'EMPTY_GTIN_REASON'): F['EMPTY_GTIN_REASON'] = 'El producto no tiene código registrado'
+    A = [{'id': k, 'value_name': v} for k, v in (*F.items(), ('PAINTING_THEME', tema), ('MODEL', modelo), ('HEIGHT', '25 cm'), ('WIDTH', '20 cm')) if atr(x, k) != v]
     if A: q['attributes'] = A
     if dias: q['sale_terms'] = [{'id': z['id'], 'value_name': z['value_name']} for z in x.get('sale_terms', []) if z['id'] != 'MANUFACTURING_TIME'] + [{'id': 'MANUFACTURING_TIME', 'value_name': f'{dias} días'}]
     if d != x['_descripcion'].strip(): q['descripcion'] = d
@@ -139,7 +143,8 @@ def plan(ids=()):
 
 
 def guarda(i, q):
-    q = dict(q); d = q.pop('descripcion', None)
+    q = dict(q); d = q.pop('descripcion', None); t = q.pop('family_name', None)
+    if t: pide(f'/items/{i}/family_name', 'PUT', {'family_name': t})      # el título va por su propia ruta
     if q: pide(f'/items/{i}', 'PUT', q)
     if d is not None: pide(f'/items/{i}/description?api_version=2', 'PUT', {'plain_text': d})
 
@@ -183,7 +188,7 @@ def medir():       # solo lee: calidad, lo que falta, diagnóstico de cada foto 
 
 
 def volver(i):
-    x = copia(0)[i]; guarda(i, {'family_name': x.get('family_name'), 'attributes': [{'id': k, 'value_name': atr(x, k)} for k in ('COLOR', 'PAINTING_THEME', 'MODEL', 'HEIGHT', 'WIDTH')], 'status': x['status'], 'descripcion': x['_descripcion'],
+    x = copia(0)[i]; guarda(i, {'family_name': x.get('family_name'), 'attributes': [{'id': k, 'value_name': atr(x, k)} for k in ('COLOR', 'FRAME_COLOR', 'BRAND', 'PAINTING_THEME', 'MODEL', 'HEIGHT', 'WIDTH', *PAQUETE['MCO2247981513'])], 'status': x['status'], 'descripcion': x['_descripcion'],
                                 'sale_terms': [{'id': z['id'], 'value_name': z['value_name']} for z in x.get('sale_terms', [])] + [{'id': 'MANUFACTURING_TIME', 'value_id': None, 'value_name': None}]}); print(i, 'como estaba')
 
 
