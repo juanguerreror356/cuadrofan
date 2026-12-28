@@ -163,6 +163,43 @@ def aplicar(ids, dias=None):
     print('agrupadas:', [v for v in fam.values() if len(v) > 1] or 'ninguna')
 
 
+
+# Publicaciones creadas con diseños del catálogo: diseño -> (título, tema, modelo, primera frase, clave, ideal para)
+CATALOGO = {
+    'B-CF-060': ('Cuadro Gato Personalizado Con Fotos 20x25 Cm', 'Animales', 'Gato Rey', 'En la casa manda el gato. Ya era hora de que tuviera su retrato oficial.', 'Cuadro de gato personalizado', 'amantes de los gatos, cumpleaños, o para el que dice que el gato no es el consentido'),
+    'B-CF-110': ('Cuadro De Gato Astronauta Personalizado 20x25 Cm', 'Animales', 'Gato Astronauta', 'A las tres de la mañana sale corriendo por toda la casa. Ahora sabemos a dónde iba.', 'Cuadro personalizado de gato astronauta', 'amantes de los gatos, cuarto de niños y cumpleaños'),
+    'B-CF-038': ('Regalo Amante De Los Gatos Cuadro Con Foto 20x25 Cm', 'Animales', 'Persona Y Gato', 'Él lee, el gato duerme y nadie se mueve hasta que el gato diga.', 'Cuadro personalizado de persona y gato', 'amantes de los gatos, lectores y cumpleaños'),
+    'B-CF-068': ('Regalo Perro Adoptado Cuadro Personalizado 20x25 Cm', 'Animales', 'Perro Adoptado', 'Dicen que lo rescataste. Los dos saben que fue al revés.', 'Cuadro personalizado de perro adoptado', 'celebrar una adopción, amantes de los perros y recuerdos de mascota'),
+    'B-CF-073': ('Regalo Para Hermana O Amiga Cuadro Con Foto 20x25 Cm', 'Familia', 'Hermanas', 'Para la que sale en todas tus fotos y sabe todas las historias.', 'Cuadro personalizado para hermanas o amigas', 'hermana, mejor amiga, cumpleaños o recuerdo de un viaje'),
+    'B-CF-114': ('Cuadro Familiar Personalizado Con Fotos 20x25 Cm', 'Familia', 'Familia', 'Por fin salen todos, hasta el que siempre toma la foto.', 'Cuadro familiar personalizado', 'mamá, papá, aniversario o familias que viven lejos'),
+    'B-CF-122': ('Regalo Cumpleaños Cuadro Personalizado Foto 20x25 Cm', 'Familia', 'Cumpleaños', 'La torta dura una tarde. El cuadro se queda en la pared.', 'Cuadro personalizado de cumpleaños', 'cumpleaños de mamá, papá, hijos o pareja'),
+    'H-boda-anillos': ('Regalo De Bodas Cuadro Personalizado Fotos 20x25 Cm', 'Romántico', 'Boda', 'Un regalo de matrimonio que no es otra licuadora.', 'Cuadro personalizado de bodas', 'recién casados, aniversario o pedida de mano'),
+    'H-grado-familia': ('Regalo De Grado Cuadro Personalizado Foto 20x25 Cm', 'Familia', 'Grado', 'Trasnochó, lloró, se graduó. Eso merece pared.', 'Cuadro personalizado de grado', 'graduación de colegio, universidad o posgrado'),
+    'H-picnic-monserrate': ('Cuadro Pareja En Bogotá Personalizado Foto 20x25 Cm', 'Romántico', 'Pareja En Bogotá', 'Ustedes dos, un cafecito y Monserrate al fondo.', 'Cuadro personalizado de pareja en Bogotá', 'novios, aniversario o alguien que extraña a Bogotá'),
+    'B-CF-054': ('Regalo Casa Nueva Cuadro De Pareja Con Foto 20x25 Cm', 'Romántico', 'Casa Nueva', 'El primer cuadro para las paredes que todavía están vacías.', 'Cuadro personalizado para casa nueva', 'pareja que estrena casa o apartamento, trasteo y matrimonio'),
+}
+
+
+def crear(ids, valor=99000, solo_validar=False):      # crea activas; anota cada una para no duplicarla
+    from concurrent.futures import ThreadPoolExecutor
+    f = O / 'nuevas' / 'creadas.json'; hechas = json.loads(f.read_text()) if f.exists() else {}
+    def uno(d):
+        if d in hechas: return f'{d} ya existe: {hechas[d]}'
+        t, tema, modelo, frase, clave, ideal = CATALOGO[d]; assert len(t) <= 53, t
+        q = {'family_name': t, 'category_id': 'MCO1635', 'price': valor, 'currency_id': 'COP', 'available_quantity': 50, 'buying_mode': 'buy_it_now', 'condition': 'new', 'listing_type_id': 'gold_special',
+             'sale_terms': [{'id': 'WARRANTY_TYPE', 'value_name': 'Garantía del vendedor'}, {'id': 'WARRANTY_TIME', 'value_name': '7 días'}], 'shipping': {'mode': 'me2', 'free_shipping': True, 'local_pick_up': False},
+             'attributes': [{'id': k, 'value_name': v} for k, v in {'BRAND': 'CuadroFan', 'MODEL': modelo, 'COLOR': 'Blanco', 'FRAME_COLOR': 'Blanco', 'PAINTING_THEME': tema, 'HEIGHT': '25 cm', 'WIDTH': '20 cm', 'INCLUDES_FRAME': 'Sí', 'WITH_GLASS': 'Sí',
+                 'WITH_PHRASES': 'Sí' if d == 'H-grado-familia' else 'No', 'PANEL_TYPE': 'Panel único', 'SALE_FORMAT': 'Unidad', 'UNITS_PER_PACK': '1', 'EMPTY_GTIN_REASON': 'El producto no tiene código registrado', **PAQUETE['MCO2247981513']}.items()]}
+        q['pictures'] = [{'id': pide('/pictures/items/upload', 'POST', archivo=O / 'nuevas' / f'{d}_{k}.jpg')['id']} for k in range(1, 5)]
+        if solo_validar:
+            try: urllib.request.urlopen(urllib.request.Request(API + '/items/validate', data=json.dumps(q).encode(), method='POST', headers={'Content-Type': 'application/json'}), timeout=60); return d + ' válida'
+            except urllib.error.HTTPError as e: return f'{d} {e.code} {e.read().decode()[:900]}'
+        y = pide('/items', 'POST', q); hechas[d] = y['id']; f.write_text(json.dumps(hechas, indent=1))
+        pide(f"/items/{y['id']}/description", 'POST', {'plain_text': frase + '\n\n' + CUERPO.format(clave=clave, ideal=ideal)})
+        return f"{d} {y['id']} {y['status']} {y['title']} {y['permalink']}"
+    with ThreadPoolExecutor(3) as t: print(*t.map(uno, ids), sep='\n')
+
+
 def precio(valor, ids):      # precio de lista; un descuento solo es verdadero si este precio de verdad se cobró antes
     from concurrent.futures import ThreadPoolExecutor
     def uno(i):
@@ -207,5 +244,5 @@ def volver(i):
 if __name__ == '__main__':
     q, a = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
     dias = int(a.pop(a.index('--dias') + 1)) if '--dias' in a else None; a = [z for z in a if z != '--dias']
-    {'precio': lambda: precio(int(a[0]), list(NUEVO) if a[1:] == ['todas'] else a[1:]), 'fotos': fotos, 'leer': leer, 'medir': medir, 'buscan': buscan, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado(a, 'paused'),
+    {'validar': lambda: crear(a or list(CATALOGO), solo_validar=True), 'crear': lambda: crear(a or list(CATALOGO)), 'precio': lambda: precio(int(a[0]), list(NUEVO) if a[1:] == ['todas'] else a[1:]), 'fotos': fotos, 'leer': leer, 'medir': medir, 'buscan': buscan, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado(a, 'paused'),
      'activar': lambda: estado(a, 'active'), 'volver': lambda: volver(a[0])}.get(q, lambda: print(__doc__))()
