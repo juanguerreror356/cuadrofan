@@ -179,18 +179,22 @@ CATALOGO = {
     'B-CF-054': ('Regalo Casa Nueva Cuadro De Pareja Con Foto 20x25 Cm', 'Romántico', 'Casa Nueva', 'El primer cuadro para las paredes que todavía están vacías.', 'Cuadro personalizado para casa nueva', 'pareja que estrena casa o apartamento, trasteo y matrimonio'),
 }
 
+SEIS = ('portada', 'medidas', 'hoja1', 'hoja2', 'stickers', 'kit')      # sin las seis no se publica
+
 
 def crear(ids, valor=99000, solo_validar=False):      # crea activas; anota cada una para no duplicarla
     from concurrent.futures import ThreadPoolExecutor
     f = O / 'nuevas' / 'creadas.json'; hechas = json.loads(f.read_text()) if f.exists() else {}
     def uno(d):
         if d in hechas: return f'{d} ya existe: {hechas[d]}'
+        F = [O / 'nuevas' / f'{d}_{k}.jpg' for k in SEIS]; falta = [x.name for x in F if not x.exists()]
+        if falta: return f'{d} no se publica, faltan fotos: {falta}'
         t, tema, modelo, frase, clave, ideal = CATALOGO[d]; assert len(t) <= 53, t
         q = {'family_name': t, 'category_id': 'MCO1635', 'price': valor, 'currency_id': 'COP', 'available_quantity': 50, 'buying_mode': 'buy_it_now', 'condition': 'new', 'listing_type_id': 'gold_special',
              'sale_terms': [{'id': 'WARRANTY_TYPE', 'value_name': 'Garantía del vendedor'}, {'id': 'WARRANTY_TIME', 'value_name': '7 días'}], 'shipping': {'mode': 'me2', 'free_shipping': True, 'local_pick_up': False},
              'attributes': [{'id': k, 'value_name': v} for k, v in {'BRAND': 'CuadroFan', 'MODEL': modelo, 'COLOR': 'Blanco', 'FRAME_COLOR': 'Blanco', 'PAINTING_THEME': tema, 'HEIGHT': '25 cm', 'WIDTH': '20 cm', 'INCLUDES_FRAME': 'Sí', 'WITH_GLASS': 'Sí',
                  'WITH_PHRASES': 'Sí' if d == 'H-grado-familia' else 'No', 'PANEL_TYPE': 'Panel único', 'SALE_FORMAT': 'Unidad', 'UNITS_PER_PACK': '1', 'EMPTY_GTIN_REASON': 'El producto no tiene código registrado', **PAQUETE['MCO2247981513']}.items()]}
-        q['pictures'] = [{'id': pide('/pictures/items/upload', 'POST', archivo=O / 'nuevas' / f'{d}_{k}.jpg')['id']} for k in range(1, 5)]
+        q['pictures'] = [{'id': pide('/pictures/items/upload', 'POST', archivo=x)['id']} for x in F]
         if solo_validar:
             try: urllib.request.urlopen(urllib.request.Request(API + '/items/validate', data=json.dumps(q).encode(), method='POST', headers={'Content-Type': 'application/json'}), timeout=60); return d + ' válida'
             except urllib.error.HTTPError as e: return f'{d} {e.code} {e.read().decode()[:900]}'
