@@ -185,7 +185,7 @@ if (O / 'nichos.json').exists():      # nichos investigados el 28 dic: mismos ca
 SEIS = ('portada', 'medidas', 'hoja1', 'hoja2', 'stickers', 'kit')      # sin las seis no se publica
 
 
-def crear(ids, valor=99000, solo_validar=False):      # crea activas; anota cada una para no duplicarla
+def crear(ids, valor=79000, solo_validar=False):      # crea activas; anota cada una para no duplicarla
     from concurrent.futures import ThreadPoolExecutor
     f = O / 'nuevas' / 'creadas.json'; hechas = json.loads(f.read_text()) if f.exists() else {}
     def uno(d):
