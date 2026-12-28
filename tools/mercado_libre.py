@@ -163,6 +163,16 @@ def aplicar(ids, dias=None):
     print('agrupadas:', [v for v in fam.values() if len(v) > 1] or 'ninguna')
 
 
+def precio(valor, ids):      # precio de lista; un descuento solo es verdadero si este precio de verdad se cobró antes
+    from concurrent.futures import ThreadPoolExecutor
+    def uno(i):
+        a = pide(f'/items/{i}')
+        if a['price'] != valor: pide(f'/items/{i}', 'PUT', {'price': valor}); time.sleep(6)
+        b = pide(f'/items/{i}'); ok = b['price'] == valor and all(a[k] == b[k] for k in ('title', 'status', 'available_quantity', 'listing_type_id')) and len(a['pictures']) == len(b['pictures'])
+        return f"{i} {a['price']} -> {b['price']} {'bien' if ok else 'REVISAR'}"
+    with ThreadPoolExecutor(3) as t: print(*t.map(uno, ids), sep='\n')
+
+
 def estado(ids, v):
     for i in ids: print(i, pide(f'/items/{i}', 'PUT', {'status': v})['status'])
 
@@ -197,5 +207,5 @@ def volver(i):
 if __name__ == '__main__':
     q, a = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
     dias = int(a.pop(a.index('--dias') + 1)) if '--dias' in a else None; a = [z for z in a if z != '--dias']
-    {'fotos': fotos, 'leer': leer, 'medir': medir, 'buscan': buscan, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado(a, 'paused'),
+    {'precio': lambda: precio(int(a[0]), list(NUEVO) if a[1:] == ['todas'] else a[1:]), 'fotos': fotos, 'leer': leer, 'medir': medir, 'buscan': buscan, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado(a, 'paused'),
      'activar': lambda: estado(a, 'active'), 'volver': lambda: volver(a[0])}.get(q, lambda: print(__doc__))()
