@@ -4,7 +4,9 @@
   fotos            (archivo) arma 3 fotos de 1200 × 1200 por publicación (portada limpia, en la casa, kit completo)
   leer             guarda una copia completa de la tienda antes de tocar nada
   plan             muestra qué cambiaría; no cambia nada
-  aplicar ID...    cambia título y descripción de las que se nombren, o de «todas»; no toca fotos, precio ni cantidad
+  medir            solo lee: calidad, qué falta, diagnóstico de fotos y costo de envío
+  aplicar ID... [--dias N]  título, ficha, descripción y días de elaboración (o «todas»); no toca fotos, precio ni cantidad
+  pausar repetidas|futbol|ID...   y   activar ID...
   volver ID        deja una publicación como estaba en la copia
 
 El permiso va en Network secrets del entorno (host api.mercadolibre.com, header Authorization); aquí nunca se escribe.
@@ -72,32 +74,30 @@ def copia(k=-1):      # -1: la última lectura; 0: la primera, que es como estab
     return {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in c[k].glob('*.json')}
 
 
-# Título (sin «Blanco»: Mercado Libre agrega el color al final) y primera frase, según la foto que ya tiene cada publicación
+# Título (sin «Blanco»: Mercado Libre agrega el color al final), tema, modelo y primera frase, según la foto que ya tiene cada publicación
 NUEVO = {
- 'MCO2248004581': ('Cuadro Personalizado Mamá Y Su Perro 20x25 Cm', 'Ella y su perro, en una escena elegante que nunca posaron. Un regalo para quien trata a su mascota como de la familia.'),
- 'MCO4446603566': ('Retrato Ilustrado De Tu Perro Con Tus Fotos 20x25 Cm', 'Tú y tu perro corriendo juntos, con sus manchas, sus orejas y su cara de siempre.'),
- 'MCO2247957595': ('Cuadro Personalizado Niño Con Su Perro 20x25 Cm', 'Tu hijo y su mejor amigo, campeones por un día. Hacemos la escena con sus fotos.'),
- 'MCO2247979253': ('Cuadro Personalizado Aventura Con Tu Perro 20x25 Cm', 'La aventura que tu perro y tú todavía no han hecho, convertida en un cuadro.'),
- 'MCO2247954169': ('Cuadro Personalizado Tú Y Tu Mascota 20x25 Cm', 'El paseo de siempre con tu mascota, en una ilustración para colgar en la pared.'),
- 'MCO2185348375': ('Cuadro Personalizado De Tu Mascota 20x25 Cm', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.'),
- 'MCO2247888551': ('Regalo Para Amantes De Perros Personalizado 20x25 Cm', 'Tu perro y tú caminando por la ciudad que escojas, en un cuadro hecho con sus fotos.'),
- 'MCO2247980823': ('Cuadro Personalizado Pareja De Hinchas 20x25 Cm', 'Cada uno con su color, pero en el mismo cuadro. Para la pareja que discute el domingo y se contenta el lunes.'),
- 'MCO2247981513': ('Cuadro Personalizado Pareja Con Mascota 20x25 Cm', 'Ustedes dos y su mascota, juntos en el paisaje que escojan, aunque nunca hayan logrado esa foto.'),
- 'MCO4449824586': ('Regalo Aniversario Cuadro Viajes En Pareja 20x25 Cm', 'Los lugares que han conocido juntos, en un solo cuadro de aniversario.'),
- 'MCO4446225768': ('Cuadro Personalizado De Pareja Con Fotos 20x25 Cm', 'Ustedes dos en una escena que les pertenezca: el viaje, la primera cita o un domingo cualquiera.'),
- 'MCO4643384998': ('Cuadro Personalizado Mamá E Hija 20x25 Cm', 'Ese paseo de la mano que mamá no quiere olvidar, en un cuadro hecho con sus fotos.'),
- 'MCO2373567269': ('Regalo Para Abuela Cuadro Personalizado 20x25 Cm', 'La abuela con sus nietos en un solo abrazo, aunque cada uno esté en una foto distinta.'),
- 'MCO4496492868': ('Cuadro Personalizado Niño Futbolista 20x25 Cm', 'Tu hijo levantando la copa que siempre se imaginó, en un cuadro hecho con sus fotos.')}
-CUERPO = """QUÉ RECIBES
-- Cuadro vertical de aproximadamente 20 x 25 cm, con marco blanco y vidrio.
-- 2 hojas para colorear con tus personajes.
-- 1 hoja de stickers personalizados.
-- Empaque tipo regalo.
+ 'MCO2247957595': ('Cuadro Personalizado De Niño Y Mascota 20x25 Cm', 'Mascota', 'Retrato Niño Y Mascota', 'Uno hace el gol y el otro se lleva el balón. Tu hijo y su perro, por fin en el mismo equipo.'),
+ 'MCO4446603566': ('Retrato Ilustrado Personalizado De Perro 20x25 Cm', 'Mascota', 'Retrato Perro', 'Tú y tu perro corriendo juntos, con sus manchas, sus orejas y su cara de siempre.'),
+ 'MCO2185348375': ('Cuadro Personalizado De Tu Mascota Con Fotos 20x25 Cm', 'Mascota', 'Retrato Mascota', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.'),
+ 'MCO2247888551': ('Cuadro De Perro Personalizado Para Regalo 20x25 Cm', 'Mascota', 'Paseo Con Tu Perro', 'Para quien tiene más fotos del perro que de la familia. Dibujamos a los dos caminando por la ciudad que escojas.'),
+ 'MCO2247981513': ('Cuadro Personalizado Pareja Con Mascota 20x25 Cm', 'Pareja', 'Pareja Con Mascota', 'Uno parpadea, el otro sale cortado y el perro mira para otro lado. Aquí por fin salen bien los tres.'),
+ 'MCO2247980823': ('Cuadro Personalizado Pareja Hinchas Fútbol 20x25 Cm', 'Pareja', 'Pareja De Hinchas', 'Cada uno con su color, pero en el mismo cuadro. Para la pareja que discute el domingo y se contenta el lunes.'),
+ 'MCO4446225768': ('Cuadro Personalizado Para Parejas Con Fotos 20x25 Cm', 'Pareja', 'Retrato Pareja', 'Uno escoge la película y el otro se duerme a los diez minutos. Los dibujamos en la escena que más se les parezca.'),
+ 'MCO4449824586': ('Cuadro Personalizado Aniversario Pareja 20x25 Cm', 'Pareja', 'Aniversario', 'El viaje en que se perdieron, el del aguacero y el que repetirían mañana: todos en un solo cuadro de aniversario.'),
+ 'MCO4643384998': ('Cuadro Personalizado Mamá E Hija Regalo 20x25 Cm', 'Familia', 'Mamá E Hija', 'Mamá toma todas las fotos y por eso no sale en ninguna. Aquí va contigo, de la mano.'),
+ 'MCO2373567269': ('Cuadro Personalizado Abuela Y Nietos Regalo 20x25 Cm', 'Familia', 'Abuela Y Nietos', 'La abuela con sus nietos en un solo abrazo, aunque cada uno esté en una foto distinta.'),
+ 'MCO4496492868': ('Cuadro Personalizado Niño Futbolista 20x25 Cm', 'Fútbol', 'Niño Futbolista', 'En la sala ya ganó como tres finales. Ahora tu hijo levanta la copa, en un cuadro hecho con sus fotos.')}
+# Se pausan, no se borran: tres casi iguales a otras y sin visitas, y cinco de fútbol con jugadores, escudos o marcas de terceros
+REPETIDAS = ['MCO2248004581', 'MCO2247979253', 'MCO2247954169']
+FUTBOL = ['MCO2207694679', 'MCO2209154071', 'MCO4449575840', 'MCO2207701073', 'MCO2210372203']
+CUERPO = """Te hacemos un cuadro ilustrado con tus fotos: 20 x 25 cm aprox., marco blanco y vidrio.
+Ves la ilustración antes de imprimir y puedes pedir hasta 2 ajustes sin costo.
+Trae hojas para colorear, stickers y empaque de regalo.
 
 CÓMO FUNCIONA
 1. Haces la compra.
-2. Nos mandas las fotos y la idea por el chat de la compra. Sirven las del celular, aunque cada uno salga en una distinta.
-3. Te mostramos la ilustración antes de imprimir. Puedes pedir hasta 2 ajustes sin costo.
+2. Nos mandas las fotos y la idea por los mensajes de tu compra. Sirven las del celular, aunque cada uno salga en una distinta.
+3. Te mostramos la ilustración por ahí mismo.
 4. Cuando la apruebas, la imprimimos, la enmarcamos y la despachamos.
 
 QUÉ FOTOS SIRVEN
@@ -107,13 +107,15 @@ BUENO SABER
 Ilustramos con ayuda de inteligencia artificial. Nosotros escogemos y corregimos el resultado, y tú lo apruebas. Es una ilustración, no una foto retocada. Las imágenes de esta publicación son ejemplos: el tuyo se hace con tus fotos."""
 
 
-def color(x): return next((a.get('value_name') for a in x['attributes'] if a['id'] == 'COLOR'), None)
+def atr(x, k): return next((a.get('value_name') for a in x['attributes'] if a['id'] == k), None)
 
 
-def cambios(x, i):
-    t, d = NUEVO[i]; q = {}; d = d + '\n\n' + CUERPO
-    if t != x.get('family_name') and not x.get('sold_quantity'): q['titulo'] = t
-    if color(x) != 'Blanco': q['color'] = 'Blanco'
+def cambios(x, i, dias=None):
+    t, tema, modelo, d = NUEVO[i]; q = {}; d = d + '\n\n' + CUERPO
+    if t != x.get('family_name') and not x.get('sold_quantity'): q['family_name'] = t
+    A = [{'id': k, 'value_name': v} for k, v in (('COLOR', 'Blanco'), ('PAINTING_THEME', tema), ('MODEL', modelo)) if atr(x, k) != v]
+    if A: q['attributes'] = A
+    if dias: q['sale_terms'] = [{'id': z['id'], 'value_name': z['value_name']} for z in x.get('sale_terms', []) if z['id'] != 'MANUFACTURING_TIME'] + [{'id': 'MANUFACTURING_TIME', 'value_name': f'{dias} días'}]
     if d != x['_descripcion'].strip(): q['descripcion'] = d
     return q
 
@@ -121,31 +123,54 @@ def cambios(x, i):
 def plan(ids=()):
     C = copia()
     for i in ids or NUEVO:
-        q = cambios(C[i], i); print(f"{i}  {C[i]['title']}\n      → {q.get('titulo', 'igual')} {'Blanco' if 'titulo' in q else ''}| cambia: {', '.join(q) or 'nada'} | fotos: quedan las de hoy")
+        q = cambios(C[i], i); print(f"{i}  {C[i]['title']}\n      → {NUEVO[i][0]} Blanco | cambia: {', '.join(q) or 'nada'}")
+    print('\nSe pausan:'); [print(' ', i, C[i]['title']) for i in REPETIDAS + FUTBOL]
 
 
-def guarda(i, titulo, col, desc):
-    b = {}
-    if titulo: b['family_name'] = titulo
-    if col: b['attributes'] = [{'id': 'COLOR', 'value_name': col}]
-    if b: pide(f'/items/{i}', 'PUT', b)
-    if desc: pide(f'/items/{i}/description?api_version=2', 'PUT', {'plain_text': desc})
+def guarda(i, q):
+    q = dict(q); d = q.pop('descripcion', None)
+    if q: pide(f'/items/{i}', 'PUT', q)
+    if d is not None: pide(f'/items/{i}/description?api_version=2', 'PUT', {'plain_text': d})
 
 
-def aplicar(ids):
+def aplicar(ids, dias=None):
     if not ids: raise SystemExit('Nombra las publicaciones, o escribe: todas')
     C = copia()
     for i in (NUEVO if ids == ['todas'] else ids):
-        q = cambios(C[i], i); guarda(i, q.get('titulo'), q.get('color'), q.get('descripcion'))
-        y = pide(f'/items/{i}'); d = pide(f'/items/{i}/description')['plain_text'].strip()
-        ok = y['status'] == C[i]['status'] and y['price'] == C[i]['price'] and y['available_quantity'] == C[i]['available_quantity'] and [p['id'] for p in y['pictures']] == [p['id'] for p in C[i]['pictures']] and ('descripcion' not in q or d == q['descripcion'])
-        print(i, y['status'], '|', y['title'], '|', 'precio, cantidad, fotos y texto: bien' if ok else 'REVISAR')
+        q = cambios(C[i], i, dias); guarda(i, q); y = pide(f'/items/{i}'); d = pide(f'/items/{i}/description')['plain_text'].strip()
+        ok = all(y[k] == C[i][k] for k in ('status', 'price', 'available_quantity')) and [p['id'] for p in y['pictures']] == [p['id'] for p in C[i]['pictures']] and ('descripcion' not in q or d == q['descripcion']) and all(atr(y, a['id']) == a['value_name'] for a in q.get('attributes', []))
+        t = next((z['value_name'] for z in y.get('sale_terms', []) if z['id'] == 'MANUFACTURING_TIME'), 'sin definir')
+        print(i, y['status'], '|', y['title'], '| elaboración:', t, '|', 'precio, cantidad, fotos y textos: bien' if ok else 'REVISAR')
+
+
+def estado(ids, v):
+    for i in ids: print(i, pide(f'/items/{i}', 'PUT', {'status': v})['status'])
+
+
+def medir():       # solo lee: calidad, lo que falta, diagnóstico de cada foto y costo de envío que paga el vendedor
+    yo = pide('/users/me')['id']; C = copia(); o = {}
+    for i in C:
+        if C[i]['status'] != 'active': continue
+        r = {}
+        for n, f in (('calidad', lambda: pide(f'/item/{i}/performance')), ('envio', lambda: pide(f'/users/{yo}/shipping_options/free?item_id={i}&verbose=true&free_shipping=true')), ('visitas', lambda: pide(f'/items/{i}/visits/time_window?last=30&unit=day').get('total_visits'))):
+            try: r[n] = f()
+            except SystemExit as e: r[n] = str(e)[:160]
+        r['fotos'] = []
+        for k, p in enumerate(C[i]['pictures']):
+            try: g = pide('/moderations/pictures/diagnostic', 'POST', {'picture_id': p['id'], 'context': {'category_id': C[i]['category_id'], 'title': C[i]['title'], 'picture_type': 'other' if k else 'thumbnail'}}); r['fotos'].append([h['name'] for z in g['diagnostics'] for h in z['detections']])
+            except SystemExit as e: r['fotos'].append(str(e)[:120])
+        o[i] = r; c = r['calidad']; e = r['envio']
+        print(i, 'calidad', c['score'] if isinstance(c, dict) else c, '| falta:', [v['key'] for z in c['buckets'] for v in z['variables'] if v['status'] == 'PENDING'] if isinstance(c, dict) else '', '| envío', e['coverage']['all_country']['list_cost'] if isinstance(e, dict) else e, '| visitas', r['visitas'], '| portada:', r['fotos'][0] or 'bien')
+    (O / f"medicion_{time.strftime('%Y%m%d_%H%M')}.json").write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
 def volver(i):
-    x = copia(0)[i]; guarda(i, x.get('family_name'), color(x), x['_descripcion']); print(i, 'como estaba')
+    x = copia(0)[i]; guarda(i, {'family_name': x.get('family_name'), 'attributes': [{'id': k, 'value_name': atr(x, k)} for k in ('COLOR', 'PAINTING_THEME', 'MODEL')], 'status': x['status'], 'descripcion': x['_descripcion'],
+                                'sale_terms': [{'id': z['id'], 'value_name': z['value_name']} for z in x.get('sale_terms', [])] + [{'id': 'MANUFACTURING_TIME', 'value_id': None, 'value_name': None}]}); print(i, 'como estaba')
 
 
 if __name__ == '__main__':
     q, a = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
-    {'fotos': fotos, 'leer': leer, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a), 'volver': lambda: volver(a[0])}.get(q, lambda: print(__doc__))()
+    dias = int(a.pop(a.index('--dias') + 1)) if '--dias' in a else None; a = [z for z in a if z != '--dias']
+    {'fotos': fotos, 'leer': leer, 'medir': medir, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado({'repetidas': REPETIDAS, 'futbol': FUTBOL}.get(a[0] if a else '', a), 'paused'),
+     'activar': lambda: estado(a, 'active'), 'volver': lambda: volver(a[0])}.get(q, lambda: print(__doc__))()
