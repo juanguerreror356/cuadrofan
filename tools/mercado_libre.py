@@ -6,7 +6,7 @@
   plan             muestra qué cambiaría; no cambia nada
   medir            solo lee: calidad, qué falta, diagnóstico de fotos y costo de envío
   aplicar ID... [--dias N]  título, ficha, descripción y días de elaboración (o «todas»); no toca fotos, precio ni cantidad
-  pausar repetidas|futbol|ID...   y   activar ID...
+  pausar ID...   y   activar ID...
   volver ID        deja una publicación como estaba en la copia
 
 El permiso va en Network secrets del entorno (host api.mercadolibre.com, header Authorization); aquí nunca se escribe.
@@ -74,25 +74,35 @@ def copia(k=-1):      # -1: la última lectura; 0: la primera, que es como estab
     return {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in c[k].glob('*.json')}
 
 
-# Título (sin «Blanco»: Mercado Libre agrega el color al final), tema, modelo y primera frase, según la foto que ya tiene cada publicación
+# Título (sin «Blanco»: Mercado Libre agrega el color al final), tema, modelo y primera frase, según la foto que ya tiene cada publicación.
+# Mercado Libre agrupa como variantes las que comparten título: los grupos de mascota (4), pareja (2) y fútbol (4) conservan un solo título, tema y modelo.
+G_MASCOTA, G_PAREJA = ('Cuadro Personalizado De Mascota Con Fotos 20x25 Cm', 'Mascota', 'Retrato Mascota'), ('Cuadro Personalizado Para Parejas Con Fotos 20x25 Cm', 'Pareja', 'Retrato Pareja')
+G_FUTBOL = ('Cuadro Personalizado De Fútbol Con Tus Fotos 20x25 Cm', 'Fútbol', 'Retrato Fútbol')
 NUEVO = {
- 'MCO2247957595': ('Cuadro Personalizado De Niño Y Mascota 20x25 Cm', 'Mascota', 'Retrato Niño Y Mascota', 'Uno hace el gol y el otro se lleva el balón. Tu hijo y su perro, por fin en el mismo equipo.'),
+ 'MCO2247957595': (*G_MASCOTA, 'Uno hace el gol y el otro se lleva el balón. Tu hijo y su perro, por fin en el mismo equipo.'),
+ 'MCO2248004581': (*G_MASCOTA, 'Mamá no quería perro. Hoy él duerme en toda la cama y ella en la orillita. Aquí los pusimos a bailar.'),
+ 'MCO2247979253': (*G_MASCOTA, 'En la casa le tiene miedo a la licuadora. En el cuadro cruza la nieve contigo como si nada.'),
+ 'MCO2247954169': (*G_MASCOTA, 'Dices «vamos» y ya te está esperando en la puerta. Ese paseo con tu mascota, en un cuadro hecho con sus fotos.'),
  'MCO4446603566': ('Retrato Ilustrado Personalizado De Perro 20x25 Cm', 'Mascota', 'Retrato Perro', 'Tú y tu perro corriendo juntos, con sus manchas, sus orejas y su cara de siempre.'),
- 'MCO2185348375': ('Cuadro Personalizado De Tu Mascota Con Fotos 20x25 Cm', 'Mascota', 'Retrato Mascota', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.'),
+ 'MCO2185348375': ('Retrato Personalizado Tú Y Tu Mascota 20x25 Cm', 'Mascota', 'Tú Y Tu Mascota', '¿Quién saca a pasear a quién? Cuéntanos esa historia de tu mascota y la volvemos un cuadro.'),
  'MCO2247888551': ('Cuadro De Perro Personalizado Para Regalo 20x25 Cm', 'Mascota', 'Paseo Con Tu Perro', 'Para quien tiene más fotos del perro que de la familia. Dibujamos a los dos caminando por la ciudad que escojas.'),
  'MCO2247981513': ('Cuadro Personalizado Pareja Con Mascota 20x25 Cm', 'Pareja', 'Pareja Con Mascota', 'Uno parpadea, el otro sale cortado y el perro mira para otro lado. Aquí por fin salen bien los tres.'),
  'MCO2247980823': ('Cuadro Personalizado Pareja Hinchas Fútbol 20x25 Cm', 'Pareja', 'Pareja De Hinchas', 'Cada uno con su color, pero en el mismo cuadro. Para la pareja que discute el domingo y se contenta el lunes.'),
- 'MCO4446225768': ('Cuadro Personalizado Para Parejas Con Fotos 20x25 Cm', 'Pareja', 'Retrato Pareja', 'Uno escoge la película y el otro se duerme a los diez minutos. Los dibujamos en la escena que más se les parezca.'),
- 'MCO4449824586': ('Cuadro Personalizado Aniversario Pareja 20x25 Cm', 'Pareja', 'Aniversario', 'El viaje en que se perdieron, el del aguacero y el que repetirían mañana: todos en un solo cuadro de aniversario.'),
+ 'MCO4446225768': (*G_PAREJA, 'Uno escoge la película y el otro se duerme a los diez minutos. Los dibujamos en la escena que más se les parezca.'),
+ 'MCO4449824586': (*G_PAREJA, 'El viaje en que se perdieron, el del aguacero y el que repetirían mañana: todos en un solo cuadro de aniversario.'),
  'MCO4643384998': ('Cuadro Personalizado Mamá E Hija Regalo 20x25 Cm', 'Familia', 'Mamá E Hija', 'Mamá toma todas las fotos y por eso no sale en ninguna. Aquí va contigo, de la mano.'),
  'MCO2373567269': ('Cuadro Personalizado Abuela Y Nietos Regalo 20x25 Cm', 'Familia', 'Abuela Y Nietos', 'La abuela con sus nietos en un solo abrazo, aunque cada uno esté en una foto distinta.'),
- 'MCO4496492868': ('Cuadro Personalizado Niño Futbolista 20x25 Cm', 'Fútbol', 'Niño Futbolista', 'En la sala ya ganó como tres finales. Ahora tu hijo levanta la copa, en un cuadro hecho con sus fotos.')}
-# Se pausan, no se borran: tres casi iguales a otras y sin visitas, y cinco de fútbol con jugadores, escudos o marcas de terceros
-REPETIDAS = ['MCO2248004581', 'MCO2247979253', 'MCO2247954169']
+ 'MCO4496492868': ('Cuadro Personalizado Niño Futbolista 20x25 Cm', 'Fútbol', 'Niño Futbolista', 'En la sala ya ganó como tres finales. Ahora tu hijo levanta la copa, en un cuadro hecho con sus fotos.'),
+ 'MCO2207694679': (*G_FUTBOL, 'Ese partido lo has jugado mil veces en la cabeza. Aquí por fin sales en la cancha.'),
+ 'MCO2209154071': (*G_FUTBOL, 'De la tribuna a la cancha, sin pasar por el entrenamiento. Tú, celebrando en tu propio cuadro.'),
+ 'MCO4449575840': (*G_FUTBOL, 'El que grita cada gol como si lo hubiera hecho él, ahora sí está en la foto de la celebración.'),
+ 'MCO2207701073': (*G_FUTBOL, 'Sentado en el césped, después del partido que siempre te imaginaste. Lo hacemos con tus fotos.'),
+ 'MCO2210372203': ('Cuadro Personalizado De Hincha Con Tus Fotos 20x25 Cm', 'Fútbol', 'Retrato Hincha', 'Para el que no falta a un partido y todavía no tiene una buena foto en el estadio.')}
+# Decisión de Sebastián (28 dic 2026): las cinco de fútbol se quedan activas. No se tocan sus fotos ni sus diseños.
 FUTBOL = ['MCO2207694679', 'MCO2209154071', 'MCO4449575840', 'MCO2207701073', 'MCO2210372203']
 CUERPO = """Te hacemos un cuadro ilustrado con tus fotos: 20 x 25 cm aprox., marco blanco y vidrio.
 Ves la ilustración antes de imprimir y puedes pedir hasta 2 ajustes sin costo.
-Trae hojas para colorear, stickers y empaque de regalo.
+Trae 2 hojas para colorear, stickers y empaque de regalo.
 
 CÓMO FUNCIONA
 1. Haces la compra.
@@ -111,9 +121,9 @@ def atr(x, k): return next((a.get('value_name') for a in x['attributes'] if a['i
 
 
 def cambios(x, i, dias=None):
-    t, tema, modelo, d = NUEVO[i]; q = {}; d = d + '\n\n' + CUERPO
+    t, tema, modelo, d = NUEVO[i]; q = {}; d = d + '\n\n' + CUERPO + ('\nEs una ilustración de hincha: no es un producto oficial de ningún club ni jugador.' if i in FUTBOL else '')
     if t != x.get('family_name') and not x.get('sold_quantity'): q['family_name'] = t
-    A = [{'id': k, 'value_name': v} for k, v in (('COLOR', 'Blanco'), ('PAINTING_THEME', tema), ('MODEL', modelo)) if atr(x, k) != v]
+    A = [{'id': k, 'value_name': v} for k, v in (('COLOR', 'Blanco'), ('PAINTING_THEME', tema), ('MODEL', modelo), ('HEIGHT', '25 cm'), ('WIDTH', '20 cm')) if atr(x, k) != v]
     if A: q['attributes'] = A
     if dias: q['sale_terms'] = [{'id': z['id'], 'value_name': z['value_name']} for z in x.get('sale_terms', []) if z['id'] != 'MANUFACTURING_TIME'] + [{'id': 'MANUFACTURING_TIME', 'value_name': f'{dias} días'}]
     if d != x['_descripcion'].strip(): q['descripcion'] = d
@@ -124,7 +134,6 @@ def plan(ids=()):
     C = copia()
     for i in ids or NUEVO:
         q = cambios(C[i], i); print(f"{i}  {C[i]['title']}\n      → {NUEVO[i][0]} Blanco | cambia: {', '.join(q) or 'nada'}")
-    print('\nSe pausan:'); [print(' ', i, C[i]['title']) for i in REPETIDAS + FUTBOL]
 
 
 def guarda(i, q):
@@ -165,12 +174,12 @@ def medir():       # solo lee: calidad, lo que falta, diagnóstico de cada foto 
 
 
 def volver(i):
-    x = copia(0)[i]; guarda(i, {'family_name': x.get('family_name'), 'attributes': [{'id': k, 'value_name': atr(x, k)} for k in ('COLOR', 'PAINTING_THEME', 'MODEL')], 'status': x['status'], 'descripcion': x['_descripcion'],
+    x = copia(0)[i]; guarda(i, {'family_name': x.get('family_name'), 'attributes': [{'id': k, 'value_name': atr(x, k)} for k in ('COLOR', 'PAINTING_THEME', 'MODEL', 'HEIGHT', 'WIDTH')], 'status': x['status'], 'descripcion': x['_descripcion'],
                                 'sale_terms': [{'id': z['id'], 'value_name': z['value_name']} for z in x.get('sale_terms', [])] + [{'id': 'MANUFACTURING_TIME', 'value_id': None, 'value_name': None}]}); print(i, 'como estaba')
 
 
 if __name__ == '__main__':
     q, a = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
     dias = int(a.pop(a.index('--dias') + 1)) if '--dias' in a else None; a = [z for z in a if z != '--dias']
-    {'fotos': fotos, 'leer': leer, 'medir': medir, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado({'repetidas': REPETIDAS, 'futbol': FUTBOL}.get(a[0] if a else '', a), 'paused'),
+    {'fotos': fotos, 'leer': leer, 'medir': medir, 'plan': lambda: plan(a), 'aplicar': lambda: aplicar(a, dias), 'pausar': lambda: estado(a, 'paused'),
      'activar': lambda: estado(a, 'active'), 'volver': lambda: volver(a[0])}.get(q, lambda: print(__doc__))()
