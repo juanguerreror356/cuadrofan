@@ -51,7 +51,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `4e41ea62` (29 dic 2026: portada con recorrido 3D). Anterior: `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `49409d0f` (29 dic 2026: «Ver en 3D» en cada diseño). Anteriores: `4e41ea62` (portada con recorrido 3D), `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
@@ -67,6 +67,13 @@ El repo es público, así que el material privado y los videos terminados no se 
 
 ## Fotos reales en la portada (29 dic 2026)
 - Sección «Así es de verdad» lista (`cuadro_real` en `tools/home_secciones.py`), sin publicar. Se enciende sola al construir cuando exista `web_preview/assets/real/mano.webp`; también usa `original.webp` (foto del cliente) y `reverso.webp` (ya está, sacada del video de Sebastián). Solo fotos reales, con permiso, sin escudos, marcas ni famosos.
+
+## «Ver en 3D» en cada diseño (publicado el 29 de diciembre de 2026)
+- Pedido de Sebastián: que cada comprador vea en 3D el diseño que le gusta. Botón en las 112 tarjetas (portada, catálogo y colecciones) y en las fichas. Se gira, se ve por detrás, se desarma y pide ese diseño por WhatsApp con su referencia.
+- `web_preview/assets/ver3d.js` pone los botones y la ventana; `fuente_home/visor3d/visor.js` es el 3D (usa el marco de `prototipos/recorrido-3d/fuente/piezas.js`). Se arma con `tools/armar_3d.sh CARPETA_NPM`. El 3D solo baja al tocar el botón.
+- Enlace directo para compartir: `cuadrofan.com/catalogo/#3d=REFERENCIA`.
+- `tools/arte_3d.py` sacó el dibujo de los 29 diseños que solo existían con marco: `web_preview/assets/banco/arte3d/`. Un diseño nuevo sin dibujo limpio necesita correrlo.
+- Medición en GA4: `visor_3d` (ref, categoría), `visor_3d_vista` y `whatsapp_click` con origen `visor_3d`.
 
 ## Recorrido 3D
 - **En la portada desde el 29 de diciembre de 2026**, por pedido de Sebastián. Lo arma `tools/home_recorrido.py` y se prende con `portada_3d` en `data/publicacion.json` (en `false` vuelve la introducción anterior). Deployment `4e41ea62`; para volver atrás en Cloudflare: Rollback a `51078842`.

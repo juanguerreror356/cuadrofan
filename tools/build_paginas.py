@@ -175,6 +175,7 @@ def layout(path, title, desc, migas, cuerpo, og_img=None, ld=(), color_=None):
 <div class="mbar"><div class="p">Cuadro + kit<b>{PRECIO}</b></div><a class="btn btn-wa" href="{wa_barra}">Pedir por WhatsApp</a></div>
 <script src="/assets/filtros.js" defer></script>
 <script src="/assets/eventos.js" defer></script>
+<script src="/assets/ver3d.js" defer></script>
 </body>
 </html>
 '''

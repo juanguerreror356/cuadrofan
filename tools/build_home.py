@@ -199,7 +199,7 @@ def main():
         + HS.explora_compra(PUBS, S['redes']) + '</div></nav>\n  ')
     h = h.replace('<footer class="site-footer">', explora + '<footer class="site-footer">', 1)
     h = h.replace('<script type="module" src="js/cuadrofan-studio.js"></script>',
-                  '<script src="/assets/eventos.js"></script>\n  <script type="module" src="js/cuadrofan-studio.js"></script>', 1)
+                  '<script src="/assets/eventos.js"></script>\n  <script src="/assets/ver3d.js" defer></script>\n  <script type="module" src="js/cuadrofan-studio.js"></script>', 1)
     # portada compacta v2: sin recorrido por capítulos (alargaba el scroll); colecciones + fútbol + galería en un bloque
     h = re.sub(r'<!--<a href="#transformacion">La transformación</a><a href="#kit">El kit</a></nav>', '', h, count=1)
     h, k = re.subn(r'\s*<section class="story".*?</section>', '', h, count=1, flags=re.S); assert k == 1
@@ -262,6 +262,8 @@ def versionar():
     v = lambda f: hashlib.sha1(f.read_bytes()).hexdigest()[:8]
     js = WEB / 'js/cuadrofan-studio.js'
     js.write_text(js.read_text('utf-8').replace("'./cuadrofan-world.js'", f"'./cuadrofan-world.js?v={v(WEB / 'js/cuadrofan-world.js')}'"), 'utf-8')
+    c = WEB / 'assets/ver3d.js'
+    c.write_text(c.read_text('utf-8').replace("'/js/cuadrofan-visor3d.js'", f"'/js/cuadrofan-visor3d.js?v={v(WEB / 'js/cuadrofan-visor3d.js')}'"), 'utf-8')
     c = WEB / 'recorrido/carga.js'
     if c.exists(): c.write_text(c.read_text('utf-8').replace("'/recorrido/viaje.js'", f"'/recorrido/viaje.js?v={v(WEB / 'recorrido/viaje.js')}'"), 'utf-8')
     for f in WEB.rglob('*.html'):
