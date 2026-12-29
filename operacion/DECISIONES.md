@@ -123,3 +123,8 @@
 - Art. 43: es ineficaz la cláusula que permite no devolver lo pagado cuando el contrato no se ejecutó en todo o en parte. Por eso "solo saldo" antes de imprimir no blinda; saldo **a elección del cliente** sí se puede ofrecer.
 - Art. 50: identidad completa del vendedor, total con envío antes de pagar, resumen del pedido y enlace a la SIC.
 - Art. 51: con pago electrónico, el cliente puede pedir la reversión del pago en los casos de ley.
+
+## 29 de diciembre de 2026: el recorrido 3D abre la portada
+- Decisión de Sebastián. Reemplaza lo anotado el 23 de diciembre («no reemplaza la web»).
+- Evidencia usada (leída en resúmenes de buscador): el 3D que deja examinar el producto subió ventas en pruebas de marcas (GANT, 6,3 %, dato del proveedor); controlar el scroll frustra a quien viene a comprar (Nielsen Norman Group); 0,1 s menos de carga se asoció con 8,4 % más conversión en tiendas (Deloitte y Google). No se encontró una prueba de que una portada 3D completa venda más.
+- Por eso se acortó, se puso la oferta en la primera pantalla y el 3D no bloquea nada.

@@ -15,7 +15,8 @@ export async function textura(url, {color = true, repite = 0} = {}) {
 }
 // Textura que se puede usar ya y se llena cuando llega su imagen. Primero bajan las marcadas con «ya»; las demás esperan a que la pared esté lista.
 const urgentes = [], cola = []; let abre, R_; const turno = new Promise(f => abre = f), bmp = typeof createImageBitmap === 'function' && !!navigator.userAgentData;
-export const listas = () => Promise.all(urgentes).then(abre);
+// En la portada, lo que no se ve en la pared espera a que la persona toque o baje (o 4 segundos): quien se va de una no gasta datos.
+export const listas = () => Promise.all(urgentes).then(() => { if (!document.querySelector('#recorrido')) return abre(); for (const e of ['scroll', 'pointerdown', 'touchstart', 'wheel', 'keydown']) addEventListener(e, abre, {once: true, passive: true}); setTimeout(abre, 4000); });
 export const libera = R => { R_ = R; const sube = () => { const t = cola.shift(); if (t) { if (t.image?.width > 1) R.initTexture(t); (window.requestIdleCallback || setTimeout)(sube, {timeout: 200}); } else setTimeout(sube, 250); }; sube(); };
 export function diferida(url, {color = true, repite = 0, ya = 0, fondo = '#d9d4c8'} = {}) {
   const c = document.createElement('canvas'); c.width = c.height = 1; if (fondo) { const x = c.getContext('2d'); x.fillStyle = fondo; x.fillRect(0, 0, 1, 1); }

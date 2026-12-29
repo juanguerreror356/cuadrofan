@@ -3,13 +3,16 @@
 import * as THREE from 'three';
 import * as P from './piezas.js';
 
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// En la portada de cuadrofan.com vive dentro de #recorrido: menos cuadros en la fila, sin caja ni cortos, y las imágenes en /recorrido/.
+const RAIZ = document.querySelector('#recorrido') || document, PORTADA = RAIZ !== document, BASE = PORTADA ? '/recorrido/' : '', HTML = document.documentElement;
+const $ = s => RAIZ.querySelector(s), $$ = s => [...RAIZ.querySelectorAll(s)];
 const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mez = (a, b, t) => a + (b - a) * t, su = t => t * t * (3 - 2 * t);
 const tr = (x, a, b) => su(lim((x - a) / (b - a))), rebote = t => { const n = 7.5625, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984375; };
 const respira = () => new Promise(f => setTimeout(f));
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, V3 = THREE.Vector3;
 
-const FILA = [['H-golden-aurora', 'Bajo la aurora boreal', 0], ['B-CF-054', 'Nuestro primer hogar', 1], ['B-CF-106', 'Familia tricolor', 2], ['B-CF-070', 'Abuelos, nuestro mayor tesoro', 3], ['B-CF-110', 'Misión espacial felina', 0], ['B-CF-023', 'Amor sobre dos ruedas', 1], ['B-CF-040', 'Mi pequeño hincha verdolaga', 2], ['H-mama-grado', 'Eres nuestro orgullo', 3], ['H-globo-golden', 'Selfie entre las nubes', 0]];
+const FILA = [['H-golden-aurora', 'Bajo la aurora boreal', 0], ['B-CF-054', 'Nuestro primer hogar', 1], ['B-CF-106', 'Familia tricolor', 2], ['B-CF-070', 'Abuelos, nuestro mayor tesoro', 3], ['B-CF-110', 'Misión espacial felina', 0], ['B-CF-023', 'Amor sobre dos ruedas', 1], ['B-CF-040', 'Mi pequeño hincha verdolaga', 2], ['H-mama-grado', 'Eres nuestro orgullo', 3], ['H-globo-golden', 'Selfie entre las nubes', 0]].filter(([n]) => !PORTADA || ['H-golden-aurora', 'B-CF-054', 'H-mama-grado', 'B-CF-110', 'H-globo-golden'].includes(n));
+const HIN = PORTADA ? 'H-hincha-azul' : 'H-hincha-millos-ella', FAM = PORTADA ? 'B-CF-070' : 'H-papa-hijo-cumple';
 const CAT = [['Mascotas', 'mascotas'], ['Parejas', 'parejas'], ['Fútbol', 'futbol'], ['Familia', 'familia']], NF = FILA.length, SUELO = -.707;
 
 // ---------- tiempo propio: valores que van hacia su meta en segundos, no en píxeles ----------
@@ -27,9 +30,9 @@ async function empezar() {
     for (const x of [-1, 1]) for (const y of [-1, 1]) pl(1.7, 2.1, -4.5 + x * .95, 3 + y * 1.15, 6, '#dfe9f5', 7); pl(5, 1.2, 5, 4, 3, '#ffdcae', 4); pl(9, 9, 0, 9, 0, '#8fa2b5', .7); pl(3, 6, 8, 0, -2, '#93a8bd', 1.1);
     E.environment = new THREE.PMREMGenerator(R).fromScene(s, .03).texture; }
 
-  const I = n => `img/${n}.webp`, artes = {}, D = (n, o = {}) => P.diferida(I(n), o), sinC = {color: false};
+  const I = n => `${BASE}img/${n}.webp`, artes = {}, D = (n, o = {}) => P.diferida(I(n), o), sinC = {color: false};
   const [luz, estuco, madera, lineas, carton, logo] = [D('luz', {...sinC, ya: 1}), D('estuco', {...sinC, repite: .8, ya: 1}), D('madera', {repite: 1, ya: 1}), D('lineas', {ya: 1}), D('carton', {...sinC, repite: 1, ya: 1}), D('logo', {ya: 1})];
-  for (const n of ['H-globo-golden', 'H-picnic-monserrate', 'H-hincha-millos-ella', 'H-papa-hijo-cumple']) artes[n] = D(n, {ya: 1});
+  for (const n of ['H-globo-golden', 'H-picnic-monserrate', HIN, FAM]) artes[n] = D(n, {ya: 1});
   await Promise.all([P.listas(), document.fonts.load('700 100px Familjen'), document.fonts.load('700 40px Manrope')]);
   const vacio = {fondo: null}, eB = D('e-bosque', vacio), tAtras = D('m-canasto-atras', vacio), tMasc = D('m-mascotas', vacio), tCan = D('m-canasto', vacio), tFotos = D('t-fotos'), tCuadro = D('t-cuadro'); FILA.forEach(([n]) => artes[n] ??= D(n)); const stk = D('stickers', vacio), ventana = D('ventana', {...sinC, fondo: '#fff'});
   P.aire.uG.value = carton; const gris = carton.clone(); gris.colorSpace = THREE.SRGBColorSpace;
@@ -46,7 +49,7 @@ async function empezar() {
       q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ; uniform sampler2D tLuz; uniform vec4 uLk; uniform vec3 uLp[4]; float lz(vec2 p){float v=texture2D(tLuz,clamp(vec2(p.x+2.,p.y+2.6)/4.,.003,.997)).r;return pow(v,2.2);}')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float eL=0.; for(int i=0;i<4;i++) eL+=uLk[i]*lz(vQ-uLp[i].xy+vec2(0.,1.)); totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.44)*eL*2.7*clamp(1.+normal.y*2.4,.4,1.8);'); };
     const w = new THREE.Mesh(new THREE.ShapeGeometry(s), m); w.receiveShadow = true; pared.add(w); }
-  const uD = {value: 0}, mCen = P.marco(P.laminaQueSeAbre(artes['H-globo-golden'], uD)); mCen.userData.tabla.visible = false; const HERO = [mCen, ...['H-picnic-monserrate', 'H-hincha-millos-ella', 'H-papa-hijo-cumple'].map(n => P.marco(P.laminaDe(artes[n])))];
+  const uD = {value: 0}, mCen = P.marco(P.laminaQueSeAbre(artes['H-globo-golden'], uD)); mCen.userData.tabla.visible = false; const HERO = [mCen, ...['H-picnic-monserrate', HIN, FAM].map(n => P.marco(P.laminaDe(artes[n])))];
   const lams = [0, 1, 2, 3].map(() => P.lampara()); pared.add(...HERO, ...lams);
   const chapas = CAT.map(([c]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, .22), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, depthTest: false, fog: false, toneMapped: false, map: P.lienzo(560, 123, (x, w, h) => { x.fillStyle = '#1d2730'; x.font = '700 84px Familjen'; x.letterSpacing = '-2px'; x.textAlign = 'center'; const a = x.measureText(c).width + 56; x.beginPath(); x.roundRect((w - a) / 2, 4, a, h - 8, 26); x.fill(); x.fillStyle = '#fff'; x.fillText(c, w / 2, 88); })})); m.renderOrder = 6; pared.add(m); return m; });
   // repisa con cosas de la casa
@@ -64,7 +67,7 @@ async function empezar() {
   const mFo = P.marco(P.laminaDe(tCuadro)), mos = P.mosaico(tFotos, tCuadro), uMo = mos.userData.u, copias = [P.copia(.8, .494, 'La selfi'), P.copia(.44, .55, 'El perro, otro día'), P.copia(.44, .55, 'El gato, cuando quiso')]; gFo.add(mFo, mos, ...copias); copias.forEach((c, i) => uMo.uS.value[i].set(c.userData.w, c.userData.h));
   const CORTOS = [['3000-fotos-de-lucas', '3.000 fotos de Lucas', 'Tres mil fotos en el celular. Ninguna sirve. Una ni siquiera es Lucas.', '36 s', 'un cuadro con mi mascota'], ['intento-64', 'Intento 64', 'Ella solo quería una foto con su salchicha y su gato. Ellos tenían otros planes.', '26 s', 'juntar a los míos en un cuadro'], ['nos-conocemos', '¿Nos conocemos?', 'Llevan 52 años casados. Él la vuelve a conquistar cada tarde a las cinco.', '59 s', 'un cuadro de los dos']];
   const tCor = CORTOS.map(() => P.lienzo(4, 5, (x, w, h) => { x.fillStyle = '#20282f'; x.fillRect(0, 0, w, h); })), mCo = CORTOS.map((c, i) => { const m = P.marco(P.laminaDe(tCor[i])); gCo.add(m); return m; }); let tit3, tit4, tit5, iC = 0, pidio = false;
-  const traeCortos = () => { if (pidio) return; pidio = true; CORTOS.forEach(async ([n], i) => { const t = await P.textura(I('v-' + n)); t.repeat.set(1 / 5, 1 / 4); t.offset.set(0, .75); R.initTexture(t); const m = mCo[i].userData.lamina.material; m.map = t; tCor[i] = t; }); };
+  const traeCortos = () => { if (pidio || PORTADA) return; pidio = true; CORTOS.forEach(async ([n], i) => { const t = await P.textura(I('v-' + n)); t.repeat.set(1 / 5, 1 / 4); t.offset.set(0, .75); R.initTexture(t); const m = mCo[i].userData.lamina.material; m.map = t; tCor[i] = t; }); };
 
   await respira(); // ===== 2. MUNDO DE PAPEL =====
   const mundo = new THREE.Group(); E.add(mundo); const nubes = [], globos = [];
@@ -186,6 +189,7 @@ async function empezar() {
 
   let listo = 0, antes = 0, lento = 0, idle = false;
   function cuadro(ms) {
+    if (HTML.classList.contains('sin3d')) return;
     requestAnimationFrame(cuadro); const s = ms / 1000; dt = lim(s - antes, .001, .05); if (s - antes < .25) { lento += ((s - antes > .027 ? 1 : 0) - lento) * .03; if (lento > .7 && calidad > .5 && s - listo > 3) { calidad -= .17; lento = 0; medidas(); } } antes = s; ahora = s;
     Tm = tiempo(); if (Tm > 5.5) traeCortos(); if (Tm > .02) mide('experience_start'); W = calmo || Math.abs(Tm - W) > 2.5 ? Tm : W + (Tm - W) * (1 - Math.exp(-dt * 5.5)); situa();
     if (scrollY > sec[6].offsetTop + sec[6].offsetHeight) return;
@@ -314,8 +318,8 @@ async function empezar() {
 
   medidas(); let ra; addEventListener('resize', () => { clearTimeout(ra); ra = setTimeout(() => { if (Math.abs(innerWidth / ($('#gl').clientHeight || 1) - asp) > .004) medidas(); }, 120); });
   // abre con lo que se ve y prepara lo demás por detrás, para que ni la entrada espere ni el recorrido dé tirones
-  W = Tm = tiempo(); situa(); await R.compileAsync(pared, cam, E); listo = performance.now() / 1000; antes = listo; cuadro(listo * 1000); document.documentElement.classList.add('listo'); window.cf = {an, resto, R, get T() { return T; }, saltar() { W = tiempo(); situa(); }};
+  W = Tm = tiempo(); situa(); await R.compileAsync(pared, cam, E); listo = performance.now() / 1000; antes = listo; cuadro(listo * 1000); HTML.classList.add('listo'); dispatchEvent(new Event('cf:recorrido')); window.cf = {an, resto, R, get T() { return T; }, saltar() { W = tiempo(); situa(); }};
   P.libera(R); for (const g of [mundo, taller, gFo, gCo]) await R.compileAsync(g, cam, E).catch(() => {}); await resto; await R.compileAsync(mundo, cam, E).catch(() => {}); window.cf.todo = true;
 }
 let calidad = 1;
-empezar().catch(e => { console.error(e); document.documentElement.classList.add('listo', 'sin3d'); $$('.t').forEach(t => t.classList.add('on')); });
+empezar().catch(e => { console.error(e); HTML.classList.add('listo', 'sin3d'); dispatchEvent(new Event('cf:recorrido')); $$('.t').forEach(t => t.classList.add('on')); });

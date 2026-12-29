@@ -51,7 +51,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `4e41ea62` (29 dic 2026: portada con recorrido 3D). Anterior: `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
@@ -66,6 +66,11 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
 
 ## Recorrido 3D
+- **En la portada desde el 29 de diciembre de 2026**, por pedido de Sebastián. Lo arma `tools/home_recorrido.py` y se prende con `portada_3d` en `data/publicacion.json` (en `false` vuelve la introducción anterior). Deployment `4e41ea62`; para volver atrás en Cloudflare: Rollback a `51078842`.
+- Cómo decide: la primera pantalla es foto, precio y dos botones; el 3D entra solo si está listo antes de que la persona baje, y no entra con ahorro de datos, 3G, poca memoria, movimiento reducido o sin tarjeta gráfica. `?ver3d` lo fuerza en equipos sin tarjeta gráfica. Tomas de carga de la portada: `img/cartel-p-*.webp`.
+- Diferencias con el prototipo: 12,8 pantallas en vez de unas 36; sin caja ni cortos; en la pared y la fila, dibujos sin escudos (`H-hincha-azul`, hecho con las piezas del mundo de fútbol).
+- Se mide en GA4: `recorrido_modo` (3d, foto, liviano, ya_bajo, lento), `recorrido_escena`, `recorrido_salto` y `whatsapp_click` con origen `recorrido`. Regla: revisar a los 14 días con pedidos pagados; si los que ven el 3D escriben menos por WhatsApp que los que ven la foto, se apaga o se acorta (ojo: los equipos de cada grupo son distintos, no es una prueba A/B).
+- Para publicar, copiar antes `t-fotos.webp` y `t-cuadro.webp`; el entorno ya permite `api.cloudflare.com`, `cuadrofan.com` y la vista previa.
 - **29 dic:** el marco 3D ya copia el real por delante y por detrás (video de Sebastián), hay botón «Ver por detrás» en el kit y se corrigió la primera imagen en celular, que salía cortada. Sigue privado; falta el sí para llevarlo a cuadrofan.com y medirlo en un celular real.
 - **Modelo 3D del cuadro (29 dic):** artefacto privado «Cuadro CuadroFan».
 - A Sebastián le encantó el boceto. Sigue privado; las 8 imágenes de ChatGPT ya están montadas como cuatro mundos y el 23 de diciembre entraron los escenarios nuevos, las fotos que se juntan y los cortos en marcos; faltan las fotos reales de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.

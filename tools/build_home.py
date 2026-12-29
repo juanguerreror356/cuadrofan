@@ -234,6 +234,9 @@ def main():
                   '<script type="module" src="js/cuadrofan-portada.js"></script>\n  <script type="module" src="js/cuadrofan-intro.js"></script>', 1)
     (WEB / 'js' / 'cuadrofan-intro.js').write_text(HI.JS, encoding='utf-8')
     (WEB / 'js' / 'cuadrofan-portada.js').write_text(HS.JS2, encoding='utf-8')
+    if CONF.get('portada_3d'):
+        import home_recorrido as HR
+        h = HR.aplicar(h, WEB)
     (WEB / 'index.html').write_text(h, encoding='utf-8')
 
     css = WEB / 'css' / 'cuadrofan-studio.css'
@@ -258,9 +261,11 @@ def versionar():
     v = lambda f: hashlib.sha1(f.read_bytes()).hexdigest()[:8]
     js = WEB / 'js/cuadrofan-studio.js'
     js.write_text(js.read_text('utf-8').replace("'./cuadrofan-world.js'", f"'./cuadrofan-world.js?v={v(WEB / 'js/cuadrofan-world.js')}'"), 'utf-8')
+    c = WEB / 'recorrido/carga.js'
+    if c.exists(): c.write_text(c.read_text('utf-8').replace("'/recorrido/viaje.js'", f"'/recorrido/viaje.js?v={v(WEB / 'recorrido/viaje.js')}'"), 'utf-8')
     for f in WEB.rglob('*.html'):
         h = f.read_text('utf-8')
-        n = re.sub(r'((?:href|src)="/?)((?:assets|css|js)/[\w./-]+\.(?:css|js))"', lambda m: f'{m[1]}{m[2]}?v={v(WEB / m[2])}"', h)
+        n = re.sub(r'((?:href|src)="/?)((?:assets|css|js|recorrido)/[\w./-]+\.(?:css|js))"', lambda m: f'{m[1]}{m[2]}?v={v(WEB / m[2])}"', h)
         if n != h: f.write_text(n, 'utf-8')
 
 
