@@ -251,7 +251,7 @@ def galeria(items, grupos=()):
 def hero(kick, h1, intro, cta_msg):
     idea = cta_msg.replace('Hola CuadroFan, ', '')
     return f'''<section class="hero"><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
-<p class="price"><strong>{PRECIO}</strong><span>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers. Envío aparte.</span></p>
+<p class="price"><strong>{PRECIO}</strong><span>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers. Envío incluido.</span></p>
 <div class="acts"><a class="btn btn-wa" href="{wa(cta_msg)}">Pedir por WhatsApp</a><a class="btn btn-g" href="/?idea={quote(idea[0].upper() + idea[1:])}#crear">Personalizar paso a paso</a></div></section>{CONFIANZA}'''
 
 
@@ -390,7 +390,7 @@ def main():
 > {S['eslogan']} CuadroFan convierte fotos de personas y mascotas en una ilustración personalizada y la entrega enmarcada en Colombia.
 
 - Producto: cuadro vertical de aprox. 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers de la misma escena.
-- Precio: {PRECIO} COP. El envío se paga aparte y depende de la ciudad.
+- Precio: {PRECIO} COP. El envío a todo Colombia está incluido.
 - Pedido: por WhatsApp, +57 302 357 1724. El cliente ve la propuesta antes de imprimir, con hasta 2 ajustes sin costo.
 - Tiempo: producción y despacho en menos de 24 horas desde que están las fotos, los datos y el diseño aprobado. La entrega depende de la transportadora.
 - Pago: Nequi, Daviplata o transferencia. Despachos desde {S['ciudad']} a todo Colombia.
@@ -471,11 +471,11 @@ def patch_home(links_equipos, links_ocasiones):
 
 
 FAQ = [
-    ('¿Dónde comprar un cuadro personalizado en Colombia?', f'En CuadroFan ilustramos tus fotos y enviamos desde {S["ciudad"]} a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan {PRECIO} COP, más el envío. Se pide por WhatsApp al +57 302 357 1724.'),
+    ('¿Dónde comprar un cuadro personalizado en Colombia?', f'En CuadroFan ilustramos tus fotos y enviamos desde {S["ciudad"]} a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan {PRECIO} COP, con envío incluido. Se pide por WhatsApp al +57 302 357 1724.'),
     ('¿Pueden juntar personas de fotos diferentes?', 'Sí. Mándanos una foto clara de cada persona o mascota, aunque sean de días o años distintos, y las reunimos en una sola ilustración.'),
     ('¿Qué incluye mi CuadroFan?', 'Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño: un cuadro y dos regalos.'),
     ('¿Se cuelga o se para en la mesa?', 'Las dos. Se puede colgar en la pared, y atrás trae una pata plegable para ponerlo de pie en una mesa o una repisa.'),
-    ('¿Cuánto cuesta?', f'{PRECIO} COP más el envío, que depende de tu ciudad y te confirmamos por WhatsApp antes de pagar.'),
+    ('¿Cuánto cuesta?', f'{PRECIO} COP con el envío a todo Colombia incluido.'),
     ('¿Cuánto se demora?', 'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad.'),
     ('¿Cómo pago?', 'Por WhatsApp con Nequi, Daviplata o transferencia bancaria, cuando apruebes tu propuesta.'),
     ('¿Desde dónde envían?', f'Desde {S["ciudad"]} a todo Colombia.'),
@@ -498,7 +498,7 @@ COMO_HTML = (hero('Cómo funciona', 'Cómo funciona CuadroFan',
              '<li>Nombre, celular y dirección de quien recibe.</li></ul>'
              '<h2>Qué recibes</h2><ul><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear con tu misma ilustración.</li><li>Hoja de stickers del mismo diseño.</li></ul></section>' + MARCO)
 ENVIOS_HTML = ('<section class="hero"><h1>Envíos y condiciones</h1><p class="lead">Reglas claras antes de pagar.</p></section>'
-               '<section class="blk prose"><h2>Envíos</h2><ul><li>Enviamos desde Bogotá a todo Colombia. El costo depende de la ciudad y te lo confirmamos antes del pago.</li>'
+               '<section class="blk prose"><h2>Envíos</h2><ul><li>Enviamos desde Bogotá a todo Colombia. El envío está incluido en el precio.</li>'
                '<li>Producción y despacho: menos de 24 horas desde que tenemos tus fotos, tus datos completos y la propuesta aprobada.</li>'
                '<li>Entrega: según la transportadora y el destino. Te compartimos la guía de seguimiento.</li></ul>'
                '<h2>Tu diseño antes de imprimir</h2><ul><li>Te mostramos la ilustración por WhatsApp antes de producir.</li><li>Puedes pedir hasta 2 ajustes sin costo.</li><li>Solo imprimimos cuando la apruebas.</li></ul>'

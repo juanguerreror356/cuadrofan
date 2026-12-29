@@ -2,7 +2,7 @@
  "schema": 1,
  "generado_por": "tools/build_catalogo.py",
  "precio_cop": 79000,
- "envio": "Envío a todo Colombia, costo según ciudad (se cotiza por WhatsApp).",
+ "envio": "Envío a todo Colombia incluido en el precio.",
  "tiempo": "Producción y despacho en menos de 24 h con los datos completos.",
  "pago": "Por WhatsApp.",
  "total": 117,

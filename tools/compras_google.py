@@ -15,7 +15,7 @@ import escenas
 R = Path(__file__).resolve().parent.parent
 SITIO, LADO = 'https://cuadrofan.com', 1200
 QUIEN = {'mascotas': 'de mascota', 'parejas': 'para parejas', 'familia': 'para la familia'}
-INCLUYE = 'Se ilustra desde tus fotos. Incluye cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers. Ves el diseño antes de imprimir. El envío se paga aparte.'
+INCLUYE = 'Se ilustra desde tus fotos. Incluye cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers. Ves el diseño antes de imprimir. El envío está incluido.'
 XMP = ('<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" '
        'xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"/>'
        '</rdf:RDF></x:xmpmeta>').encode()

@@ -423,7 +423,7 @@ class Escenas:
             qq = suave((t - .5 - .2 * i) / .3)
             if qq > 0:
                 d.text(((W - d.textlength(txt, font=f)) // 2, y + 40 * (1 - qq)), txt, font=f, fill=col, stroke_width=8, stroke_fill=TINTA)
-        for txt, y in [('Cuadro 20 × 25 + hoja para colorear + stickers', 1490), ('Desde $79.000 COP · envío aparte', 1540)]:
+        for txt, y in [('Cuadro 20 × 25 + hoja para colorear + stickers', 1490), ('Desde $79.000 COP · envío incluido', 1540)]:
             d.text(((W - d.textlength(txt, font=manrope(36))) // 2, y), txt, font=manrope(36), fill=CREMA)
         pul = 1 + .05 * math.sin(t * 7)
         bw, bh, by = int(660 * pul), int(116 * pul), 1620

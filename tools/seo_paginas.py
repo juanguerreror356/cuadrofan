@@ -12,6 +12,9 @@ from xml.sax.saxutils import escape as xe
 INCLUYE = 'Incluye cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño.'
 
 
+ENVIO_LD = {'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': 0, 'currency': 'COP'}, 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'CO'}}
+
+
 def lista(titulo, puntos):
     return f'<section class="blk prose"><h2>{x(titulo)}</h2><ul>' + ''.join(f'<li>{x(p)}</li>' for p in puntos) + '</ul></section>'
 
@@ -27,7 +30,7 @@ def producto(B, i, texto, url):
     return {'@type': 'Product', '@id': url + '#producto', 'name': f"Cuadro personalizado: {i['titulo']}", 'description': f'{texto} {INCLUYE}',
             'image': [f"{B.S['url']}/assets/banco/thumbs/{i['id']}.webp", f"{B.S['url']}{B.foto(i['id'])[0]}"], 'sku': i['id'], 'brand': {'@type': 'Brand', 'name': 'CuadroFan'},
             'category': 'Cuadros personalizados', 'size': '20 × 25 cm',
-            'offers': {'@type': 'Offer', 'url': url, 'price': B.CAT['precio_cop'], 'priceCurrency': 'COP', 'availability': 'https://schema.org/InStock',
+            'offers': {'@type': 'Offer', 'url': url, 'price': B.CAT['precio_cop'], 'priceCurrency': 'COP', 'availability': 'https://schema.org/InStock', 'shippingDetails': ENVIO_LD,
                        'itemCondition': 'https://schema.org/NewCondition', 'areaServed': 'CO', 'seller': {'@id': B.S['url'] + '/#org'}}}
 
 
@@ -58,7 +61,7 @@ def generar(B, paginas):
         c += B.enlaces('Te puede ayudar', [('/guias/como-tomarle-una-buena-foto-a-tu-mascota/', 'Cómo tomarle una buena foto a tu mascota'), ('/guias/regalos-para-amantes-de-perros-y-gatos/', 'Regalos para amantes de perros y gatos')])
         c += B.enlaces('Otras razas', [p for p in l_razas if p[0] != path]) + B.enlaces('También te puede servir', l_sit)
         B.escribir(path, B.layout(path, next(t for t in (f"Cuadro personalizado de {n} con tus fotos | CuadroFan", f"Cuadro personalizado de {n} | CuadroFan") if len(t) <= 65),
-                                  f"Tu {n} ilustrado desde tus fotos, solo o contigo. Cuadro 20 × 25 con marco blanco + hoja para colorear + stickers. {B.PRECIO}, envío aparte.",
+                                  f"Tu {n} ilustrado desde tus fotos, solo o contigo. Cuadro 20 × 25 con marco blanco + hoja para colorear + stickers. {B.PRECIO}, envío incluido.",
                                   [('Inicio', '/'), ('Mascotas', mas), (n[0].upper() + n[1:], None)], c, ld=[lista_ld(B, its, f"Cuadros personalizados de {r['plural']}")]), paginas)
 
     for s in D['situaciones']:
@@ -86,7 +89,7 @@ def generar(B, paginas):
     c += lista('Qué contarnos del hincha', ['El equipo y cuál camiseta: la de este año o la del título que nunca superó.', 'Con quién va: solo, en pareja, con sus hijos o con el perro de pañoleta.',
                                             'Dónde lo ponemos: la tribuna, la sala de la casa o la tienda de la esquina.', 'También sirve para el equipo del colegio, de la empresa o de los domingos.']) + B.PASOS
     B.escribir(path, B.layout(path, 'Cuadros de fútbol de todos los equipos | CuadroFan',
-                              f'Cuadro del hincha con sus fotos y los colores de su equipo: clubes de Colombia, del mundo o el de su barrio. No oficial. {B.PRECIO}, envío aparte.',
+                              f'Cuadro del hincha con sus fotos y los colores de su equipo: clubes de Colombia, del mundo o el de su barrio. No oficial. {B.PRECIO}, envío incluido.',
                               [('Inicio', '/'), ('Fútbol', fp), ('Todos los equipos', None)], c), paginas)
 
     # Fichas de producto (sin fútbol) + feed para Google Merchant Center
@@ -110,7 +113,7 @@ def generar(B, paginas):
                   if escenas.sirve(i['id']) else '')
         c = (f'<section class="ficha"><img src="{B.foto(i["id"])[0]}" alt="Cuadro personalizado {x(i["titulo"])}: simulación digital con marco blanco" width="447" height="547" fetchpriority="high">'
              f'<div><h1>{x(i["titulo"])}</h1><p class="ref">{x(cat["nav"])}. Referencia {i["id"]}</p><p class="lead">{x(t)}</p>'
-             f'<p class="price"><strong>{B.PRECIO}</strong><span>Envío aparte, según tu ciudad.</span></p>'
+             f'<p class="price"><strong>{B.PRECIO}</strong><span>Envío incluido a todo Colombia.</span></p>'
              f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk{" con-foto" if cuarto else ""}">{cuarto}<div><h2>Qué recibes</h2>'
              f'<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear y stickers del mismo diseño.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
              + (f'<p class="count">Va bien para: {x(", ".join(ideal).lower())}.</p>' if ideal else '')
@@ -129,7 +132,7 @@ def generar(B, paginas):
         if i['id'] not in fuera:
             feed.append(f"<item><g:id>{i['id']}</g:id><g:title>{xe('Cuadro personalizado con tus fotos: ' + i['titulo'])}</g:title><g:description>{xe(t + ' ' + INCLUYE)}</g:description>"
                         f"<g:link>{url}</g:link><g:image_link>{S['url']}/assets/banco/thumbs/{i['id']}.webp</g:image_link><g:availability>in_stock</g:availability>"
-                        f"<g:price>{B.CAT['precio_cop']}.00 COP</g:price><g:condition>new</g:condition><g:brand>CuadroFan</g:brand><g:identifier_exists>no</g:identifier_exists>"
+                        f"<g:price>{B.CAT['precio_cop']}.00 COP</g:price><g:shipping><g:country>CO</g:country><g:price>0 COP</g:price></g:shipping><g:condition>new</g:condition><g:brand>CuadroFan</g:brand><g:identifier_exists>no</g:identifier_exists>"
                         f"<g:product_type>{xe('Cuadros personalizados > ' + cat['nav'])}</g:product_type></item>")
     org = {'@id': S['url'] + '/#org'}
     for g in GG:

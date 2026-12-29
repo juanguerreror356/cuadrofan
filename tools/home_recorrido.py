@@ -106,7 +106,7 @@ def bloque():
     una('cartel-ancho.webp" alt=""', 'cartel-ancho.webp" alt="" width="2352" height="1232"')
     una('<h1 class="oc">', '<h1 class="oc" id="hero-title">')
     una('<p class="ind">Baja y entra</p>', '<div class="acc"><button class="b" type="button" data-open-studio>Hacer el mío</button><a class="b" href="#disenos" data-salto>Ver diseños</a></div>')
-    una('Cuadros personalizados con tus fotos.<br>20 × 25 cm, $79.000 y envío aparte.', 'Cuadro de 20 × 25 cm, <b>$79.000</b> más envío.<br>Lo apruebas antes de imprimir.')
+    una('Cuadros personalizados con tus fotos.<br>20 × 25 cm, $79.000 con envío incluido.', 'Cuadro de 20 × 25 cm, <b>$79.000</b> con envío incluido.<br>Lo apruebas antes de imprimir.')
     # escenas que en la portada ya están explicadas abajo: quedan vacías, solo con lo que el programa busca
     b, k = re.subn(r'<section data-k="5">.*?</section>', '<section data-k="5" aria-hidden="true"><div class="q"><div class="t"></div></div></section>', b, flags=re.S); assert k == 1
     b, k = re.subn(r'<section data-k="cortos">.*?</section>', '<section data-k="cortos" aria-hidden="true" inert><div class="q"><div class="t"><p><b id="cN"></b><span id="cL"></span></p><button id="cV" type="button" tabindex="-1"></button><a id="cP"></a></div></div></section>', b, flags=re.S); assert k == 1

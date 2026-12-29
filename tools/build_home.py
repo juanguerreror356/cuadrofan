@@ -143,13 +143,13 @@ def main():
         return h.replace(a, b)
     h = una(h, 'https://cuadrofan.pages.dev/images/seo/og-cuadrofan.jpg', S['url'] + '/assets/og/' + next((WEB / 'assets/og').glob('portada-*.jpg')).name)
     h = una(h, 'La fecha de producción, disponibilidad y entrega se confirman según tu idea y ciudad de destino al coordinar el pedido. El costo del envío es adicional.',
-            'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad. El envío se paga aparte.')
+            'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad. El envío está incluido.')
     h = una(h, 'El diseño personalizado y su revisión se coordinan contigo por WhatsApp antes de producirlo.', 'Sí. Te mandamos la propuesta por WhatsApp y puedes pedir hasta 2 ajustes sin costo antes de imprimir.')
     h = una(h, 'Ilustraciones de referencia, no pedidos entregados.<br>', 'Ilustraciones de referencia hechas con IA, no pedidos entregados.<br>Algunos diseños muestran escudos, jugadores o marcas de terceros: son ilustraciones de hinchas, no productos oficiales ni licenciados.<br>')
     h = una(h, '<strong>Elige o arrastra tus fotos</strong>', '<strong>Prueba una foto en el marco (opcional)</strong>')
     h = una(h, 'Opcional. También puedes compartirlas directamente en el chat.', 'Aquí solo la ves tú. Al final la adjuntas en WhatsApp.')
     h = re.sub(r'39 historias para hacer tuyas', f'{len(cat)} historias para hacer tuyas', h)
-    h = una(h, '<div class="faq-items">', '<div class="faq-items"><details><summary>¿Dónde comprar un cuadro personalizado en Colombia?</summary><p>En CuadroFan ilustramos tus fotos y enviamos desde Bogotá a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan $79.000 COP, más el envío. Se pide por WhatsApp.</p></details>')
+    h = una(h, '<div class="faq-items">', '<div class="faq-items"><details><summary>¿Dónde comprar un cuadro personalizado en Colombia?</summary><p>En CuadroFan ilustramos tus fotos y enviamos desde Bogotá a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan $79.000 COP, con envío incluido. Se pide por WhatsApp.</p></details>')
     titulo = 'Cuadros personalizados con tus fotos en Colombia | CuadroFan'
     desc = ('Cuadros personalizados 20 × 25 cm con marco blanco, hoja para colorear y stickers: mascotas, parejas, familia y fútbol. '
             'Desde $79.000 COP. Pide por WhatsApp.')
@@ -166,7 +166,7 @@ def main():
          'description': 'Ilustración hecha desde tus fotos en un cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers de la misma escena. Apruebas el diseño antes de imprimir.',
          'image': [S['url'] + '/assets/banco/marcos/H-globo-golden.webp', S['url'] + '/assets/banco/marcos/H-pareja-brindis.webp'],
          'brand': {'@type': 'Brand', 'name': 'CuadroFan'}, 'category': 'Cuadros personalizados', 'size': '20 × 25 cm', 'color': 'Blanco',
-         'offers': {'@type': 'Offer', 'url': S['url'] + '/', 'price': CAT['precio_cop'], 'priceCurrency': 'COP', 'availability': 'https://schema.org/InStock',
+         'offers': {'@type': 'Offer', 'url': S['url'] + '/', 'price': CAT['precio_cop'], 'priceCurrency': 'COP', 'availability': 'https://schema.org/InStock', 'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': 0, 'currency': 'COP'}, 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'CO'}},
                     'itemCondition': 'https://schema.org/NewCondition', 'areaServed': 'CO', 'seller': {'@id': S['url'] + '/#org'}}},
         {'@type': 'WebSite', 'name': 'CuadroFan', 'url': S['url'] + '/', 'inLanguage': 'es-CO', 'publisher': {'@id': S['url'] + '/#org'}}]}
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>', h, count=1, flags=re.S)

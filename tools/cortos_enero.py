@@ -91,7 +91,7 @@ def obra_limpia(k): q = R / f'videos/salida/sin_escudos/{k}.webp'; return q if q
 def cuadro_de(c, k, an, brillo=-1):
     if k not in CACHE: CACHE[k] = ARTE[k]() if k in ARTE else skia.Image.fromarray(np.array(Image.open(obra_limpia(k)).convert('RGBA')), colorType=RGBA)
     CACHE['arte'] = CACHE[k]; marco(c, an, brillo)
-PRECIO = '$79.000 + envío'      # solo sale en los videos de producto (precio=True)
+PRECIO = '$79.000, envío incluido'      # solo sale en los videos de producto (precio=True)
 def sello_marca(c, x, y, r, u=1):
     """logo original dentro de su círculo, sin tocarlo"""
     im = CACHE.setdefault('logo_disco', skia.Image.fromarray(np.array(Image.open(R / 'web_preview/assets/images-cuadrofan-logo-disc.webp').convert('RGBA')), colorType=RGBA))
@@ -103,7 +103,7 @@ def oferta(c, t, y0=1290, precio=False):
     if u <= .01: return
     y = y0 + (110 if precio else 134); sello_marca(c, 182, y + 40, 120, u); en(c, 668, y, u * (1 + .02 * math.sin(t * 7)), lambda: (caja(c, -324, -64, 324, 64, 64, degr((0, -64), (0, 64), [(64, 224, 124), (28, 178, 88)]), 8, (12, 70, 44)), letra(c, 'Escríbenos por WhatsApp', 0, 15, 44, BLA, 900, maxw=580)))
     en(c, 668, y + 126 + 5 * math.sin(t * 6), u, lambda: (letra(c, 'Link en la descripción', 0, 0, 46, AMA, 900, (TINTA, 16)), forma(c, curva([(-26, 22), (26, 22), (0, 52)]), rell(AMA), 6, TINTA)))
-    if precio: en(c, 540, y + 236, u, lambda: (caja(c, -250, -40, 250, 40, 40, rell(AMA), 7, TINTA), letra(c, PRECIO, 0, 15, 42, TINTA, 900)))
+    if precio: en(c, 540, y + 236, u, lambda: (caja(c, -345, -40, 345, 40, 40, rell(AMA), 7, TINTA), letra(c, PRECIO, 0, 15, 42, TINTA, 900, maxw=640)))
 def hoja(k): return CACHE.setdefault('h_' + k, skia.Image.fromarray(np.array(Image.open(R / f'web_preview/assets/images-kit-art-{k}.webp').convert('RGBA')), colorType=RGBA))
 def kit(c, t, base, otros, titulo='Trae stickers y hoja para colorear', hojas=None, precio=False):
     """Cierre: referencias reales del catálogo y las dos hojas que vienen con el cuadro."""

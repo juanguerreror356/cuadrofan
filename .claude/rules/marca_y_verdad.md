@@ -1,7 +1,7 @@
 # Reglas de marca y veracidad (aplican a todo video, guion y pieza)
 
 - Eslogan exacto: **Historias que sí puedes enmarcar.** Logo original (`web_preview/assets/images-cuadrofan-logo-disc.webp`), sin redibujarlo, deformarlo ni recolorearlo.
-- Producto: cuadro de aprox. 20 × 25 cm, marco blanco con vidrio, ilustración personalizada, hoja para colorear y hoja de stickers. Precio desde $79.000 COP, envío aparte (confirmar vigencia antes de publicar).
+- Producto: cuadro de aprox. 20 × 25 cm, marco blanco con vidrio, ilustración personalizada, hoja para colorear y hoja de stickers. Precio: $79.000 COP con envío incluido a todo Colombia (Sebastián, 29 dic 2026).
 - **Prohibido inventar**: compradores, testimonios, reacciones "reales", cifras de ventas, reseñas, urgencias falsas, descuentos inexistentes o tiempos de entrega.
 - **Videos sin rótulos ni aclaraciones, ninguna** (Sebastián, 23 dic 2026, decisión del dueño): no va "Historia de ficción", "Demostración", "Prototipo", "Ilustraciones de ejemplo", "ejemplo de otro diseño", "Producto no oficial" ni nada parecido. Espantan. En el cierre solo van "Trae stickers y hoja para colorear", el logo, "Escríbenos por WhatsApp" y "Link en la descripción" (y el precio, en los de producto). A cambio: ningún video dice ni insinúa que algo sea oficial, un pedido entregado o una foto real si no lo es, y el fútbol sale sin escudos ni marcas.
 - **Cierre obligatorio de todo video** (no negociable, Sebastián, 23 dic 2026): logo de CuadroFan, "Escríbenos por WhatsApp" y debajo "Link en la descripción".

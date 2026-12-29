@@ -156,7 +156,7 @@ def main():
         it['incluye'] = 'Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers'
         it['disponible_publicar'] = it['marco_blanco']
     out = {'schema': 1, 'generado_por': 'tools/build_catalogo.py', 'precio_cop': PRECIO,
-           'envio': 'Envío a todo Colombia, costo según ciudad (se cotiza por WhatsApp).',
+           'envio': 'Envío a todo Colombia incluido en el precio.',
            'tiempo': 'Producción y despacho en menos de 24 h con los datos completos.',
            'pago': 'Por WhatsApp.', 'total': len(items), 'items': items}
     (ROOT / 'data/catalogo.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

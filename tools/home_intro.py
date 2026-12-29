@@ -45,7 +45,7 @@ def intro(wa):
           <article class="cf-cap is-on" data-cap="0">
             <h1 id="hero-title">Historias que sí puedes enmarcar.</h1>
             <p class="cf-lead">Tu mascota, tu pareja, tu familia o tu equipo en una sola ilustración, aunque en las fotos salgan por separado.</p>
-            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm con marco, hoja para colorear y stickers. Envío aparte. Lo ves antes de imprimir.</p>
+            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm con marco, hoja para colorear y stickers. Envío incluido. Lo ves antes de imprimir.</p>
             <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="#disenos">Ver diseños</a></div>
             <p class="cf-down"><span aria-hidden="true">↓</span> Desliza para conocer el cuadro</p>
           </article>
@@ -67,7 +67,7 @@ def intro(wa):
           </article>
           <article class="cf-cap" data-cap="4">
             <h2>Ahora, la tuya</h2>
-            <p class="cf-lead">El cuadro, la hoja para colorear y los stickers por <b>$79.000</b>. El envío va aparte.</p>
+            <p class="cf-lead">El cuadro, la hoja para colorear y los stickers por <b>$79.000</b>. El envío está incluido.</p>
             <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" target="_blank" rel="noopener">WhatsApp</a></div>
           </article>
         </div>

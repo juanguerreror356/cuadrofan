@@ -5,7 +5,7 @@ Configúralas en WhatsApp Business → Herramientas para la empresa → Respuest
 ¡Hola! 💜 Gracias por escribirle a CuadroFan, *historias que sí puedes enmarcar.* Cuéntame: ¿para quién es el cuadro y qué historia quieres contar? Si viste un diseño en la web, mándame su código (ej. B-CF-034).
 
 **(/incluye) Qué incluye y precio**
-Tu CuadroFan trae *un cuadro y dos regalos*: el cuadro de 20 × 25 cm con marco blanco y vidrio, una hoja para colorear y stickers del mismo diseño. Vale *$79.000*; el envío depende de tu ciudad. ¿A qué ciudad lo enviamos?
+Tu CuadroFan trae *un cuadro y dos regalos*: el cuadro de 20 × 25 cm con marco blanco y vidrio, una hoja para colorear y stickers del mismo diseño. Vale *$79.000*, con el envío incluido a todo Colombia. ¿A qué ciudad lo enviamos?
 
 **(/fotos) Pedir fotos**
 ¡Perfecto! Envíame por aquí:
@@ -21,7 +21,7 @@ Con eso te preparo la propuesta.
 Para el envío necesito: nombre completo de quien recibe, celular, ciudad, dirección completa (barrio, torre, apto) y algún punto de referencia.
 
 **(/pago) Datos de pago**
-El total es *$79.000 + envío $____* = *$____*. Puedes pagar por: Nequi, Daviplata o transferencia bancaria [COMPLETAR números/cuenta]. Cuando tengas el comprobante, envíamelo por aquí ✅
+El total es *$79.000*, con el envío incluido. Puedes pagar por: Nequi, Daviplata o transferencia bancaria [COMPLETAR números/cuenta]. Cuando tengas el comprobante, envíamelo por aquí ✅
 
 **(/despachado) Despacho**
 ¡Tu CuadroFan ya va en camino! 🚚 Transportadora: ____ · Guía: ____. Cualquier novedad me escribes. ¡Gracias por enmarcar tu historia con nosotros! 💜
