@@ -134,6 +134,7 @@ def generar(B, paginas, links_ocasiones):
                   f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk"><h2>Qué recibes</h2>'
                   '<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Eliges camiseta, época y lugar, o la versión solo con colores.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
                   f'<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>{aviso}</section>')
+        cuerpo += B.MARCO
         fm = FF.get(i['id'])
         if fm:
             cuerpo += ('<div class="dos"><section class="blk prose"><h2>Qué se puede cambiar</h2><ul>' + ''.join(f'<li>{x(p)}</li>' for p in fm['cambia']) + f'</ul></section><section class="blk prose"><h2>La foto que necesitamos</h2><p>{x(fm["foto"])}</p>'

@@ -133,3 +133,11 @@ h2{font-family:var(--titulo);font-weight:600;font-size:clamp(26px,2.9vw,38px);li
 .tabla{overflow-x:auto}.tabla table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}.tabla th,.tabla td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid #d8d5d0;font-weight:400}.tabla thead th,.tabla tbody th{font-weight:700}.prose h3{font-size:19px;margin:26px 0 4px}
 main>.w>.prose:first-child{padding-top:clamp(32px,5vw,56px)}
 @media(max-width:640px){.tabla table{min-width:0}.tabla table,.tabla tbody,.tabla tr,.tabla th,.tabla td{display:block}.tabla thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tabla tr{border-bottom:1px solid #d8d5d0;padding:14px 0}.tabla tbody th,.tabla td{border:0;padding:2px 0}}
+
+/* fotos sueltas → cuadro, y fotos reales del marco */
+.junta{margin:0 0 64px}.junta-arte{display:grid;grid-template-columns:1fr 1.05fr;gap:5%;align-items:center;max-width:860px}.junta img,.marco-real img{display:block;width:100%;height:auto}
+.junta-fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.junta-fotos img:first-child,.junta-fotos p{grid-column:1/-1}.junta-arte p{margin:12px 0 0;font-size:16px;font-weight:700}
+.junta-cuadro img{border:clamp(10px,1.3vw,18px) solid #fbfaf7;box-shadow:0 0 0 1px #d3cec5,0 18px 34px #3b342a38;box-sizing:border-box}
+.marco-real{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px 28px;align-items:center;margin:0 0 64px}.marco-real p{max-width:40ch;margin:0}.marco-real figure{margin:0;align-self:start}.marco-real img{aspect-ratio:4/5;object-fit:cover;border-radius:6px}.marco-real figcaption{margin-top:10px;font-size:15px;font-weight:700}
+@media(max-width:760px){.junta-arte{gap:14px;grid-template-columns:1fr 1fr}.junta-arte p{font-size:15px}.marco-real{grid-template-columns:1fr 1fr;gap:18px 12px}.marco-real>div{grid-column:1/-1}}
+.junta>.count{margin:14px 0 0}

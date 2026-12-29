@@ -63,7 +63,7 @@ def generar(B, paginas):
 
     for s in D['situaciones']:
         path, its = f"/{s['slug']}/", [por[k] for k in s['dis'] if k in por]
-        c = B.hero(s['kick'], s['h1'], s['intro'], s['msg']) + '<!--cf-par--><!--/cf-par-->' + ''.join(lista(t, p) for t, p in s['bloques'])
+        c = B.hero(s['kick'], s['h1'], s['intro'], s['msg']) + '<!--cf-par--><!--/cf-par-->' + (B.JUNTA if s['slug'].startswith('juntar') else '') + ''.join(lista(t, p) for t, p in s['bloques'])
         c += '<section><h2>Ideas para empezar</h2>' + B.galeria(its) + '</section>' + B.PASOS + B.enlaces('También te puede servir', [p for p in l_sit if p[0] != path])
         B.escribir(path, B.layout(path, s['title'], s['description'], [('Inicio', '/'), (s['nav'], None)], c, ld=[lista_ld(B, its, s['h1'])]), paginas)
 
@@ -116,6 +116,7 @@ def generar(B, paginas):
              + (f'<p class="count">Va bien para: {x(", ".join(ideal).lower())}.</p>' if ideal else '')
              + '<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>' + (f'<p class="aviso">{B.AVISO_MARCAS}</p>' if i['id'] in B.MARCAS else '') + '</div></section>')
         c += f'<section class="blk prose"><h2>Cómo lo volvemos tuyo</h2><p>{x(D["detalle"][i["id"]])}</p><p>Mira también <a href="/como-funciona/">cómo funciona</a> y las <a href="/envios-y-condiciones/">condiciones de envío</a>.</p></section>'
+        c += B.MARCO
         fm = FM.get(i['id'])
         if fm:
             c += '<div class="dos">' + lista('Qué se puede cambiar', fm['cambia']) + (f'<section class="blk prose"><h2>La foto que necesitamos</h2><p>{x(fm["foto"])}</p>'

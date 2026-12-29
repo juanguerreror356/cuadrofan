@@ -34,6 +34,13 @@ AVISO_MARCAS = ('Algunos diseños muestran camisetas, escudos, jugadores o marca
                 'sin afiliación, patrocinio ni licencia de sus titulares.')
 CONFIANZA = ('<ul class="ben"><li><b>Lo ves antes de imprimir</b>Hasta 2 ajustes sin costo.</li><li><b>Pagas cuando apruebes</b>Nequi, Daviplata o transferencia.</li>'
              '<li><b>Sale en menos de 24 horas</b>Con tus fotos, tus datos y el diseño aprobado.</li><li><b>Si llega dañado, lo reponemos</b>Avísanos en 48 horas con fotos.</li></ul>')
+_im = lambda f, a, w, h: f'<img src="/assets/{f}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+JUNTA = ('<section class="junta" aria-labelledby="junta-t"><h2 id="junta-t">Tres fotos sueltas, un solo cuadro</h2><div class="junta-arte"><div class="junta-fotos">'
+         + _im('junta/persona', 'Foto de una mujer con gafas', 784, 484) + _im('junta/perro', 'Foto de un perro salchicha', 386, 484) + _im('junta/gato', 'Foto de un gato naranja', 386, 484)
+         + '<p>Lo que nos mandas</p></div><div class="junta-cuadro">' + _im('junta/cuadro', 'Ilustración de la misma mujer leyendo con su perro y su gato', 784, 980) + '<p>Lo que dibujamos</p></div></div><p class="count">Fotos de ejemplo hechas con IA.</p></section>')
+MARCO = ('<section class="marco-real" aria-labelledby="marco-t"><div><h2 id="marco-t">El marco, sin montaje</h2><p>Dos fotos reales de cuadros nuestros ya terminados. Marco blanco brillante con vidrio, tapa rígida y seguros metálicos. Se cuelga, o se para en la mesa con su pata plegable.</p></div>'
+         '<figure>' + _im('real/esquina', 'Esquina real del marco blanco, con la moldura escalonada', 592, 740) + '<figcaption>La moldura, de cerca</figcaption></figure>'
+         '<figure>' + _im('real/enmano', 'Reverso real del cuadro sostenido en la mano: tapa café, seguros metálicos y pata plegable', 720, 900) + '<figcaption>Por detrás</figcaption></figure></section>')
 RETIRO = ('Si eres titular de una marca, un escudo o una imagen y quieres que retiremos un diseño, escríbenos por WhatsApp con la referencia y lo retiramos mientras lo revisamos.')
 ETQ = {  # nombres visibles de las etiquetas
     'destinatario': {'pareja': 'Para pareja', 'papa': 'Para papá', 'mama': 'Para mamá', 'hijos': 'Con hijos',
@@ -464,6 +471,7 @@ FAQ = [
     ('¿Dónde comprar un cuadro personalizado en Colombia?', f'En CuadroFan ilustramos tus fotos y enviamos desde {S["ciudad"]} a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan {PRECIO} COP, más el envío. Se pide por WhatsApp al +57 302 357 1724.'),
     ('¿Pueden juntar personas de fotos diferentes?', 'Sí. Mándanos una foto clara de cada persona o mascota, aunque sean de días o años distintos, y las reunimos en una sola ilustración.'),
     ('¿Qué incluye mi CuadroFan?', 'Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño: un cuadro y dos regalos.'),
+    ('¿Se cuelga o se para en la mesa?', 'Las dos. Se puede colgar en la pared, y atrás trae una pata plegable para ponerlo de pie en una mesa o una repisa.'),
     ('¿Cuánto cuesta?', f'{PRECIO} COP más el envío, que depende de tu ciudad y te confirmamos por WhatsApp antes de pagar.'),
     ('¿Cuánto se demora?', 'Lo producimos y despachamos en menos de 24 horas cuando tenemos tus fotos, tus datos completos y la propuesta aprobada. La entrega depende de la transportadora y de tu ciudad.'),
     ('¿Cómo pago?', 'Por WhatsApp con Nequi, Daviplata o transferencia bancaria, cuando apruebes tu propuesta.'),
@@ -474,18 +482,18 @@ FAQ = [
     ('¿Usan inteligencia artificial?', 'Sí. La usamos para ilustrar a partir de tus fotos. Nosotros escogemos y corregimos el resultado, y tú lo apruebas antes de que se imprima.'),
     ('¿Qué pasa con mis fotos?', 'Las usamos solo para crear tu cuadro, no las publicamos sin tu permiso y las borramos 30 días después de la entrega.'),
     ('¿Hacen cuadros de cualquier equipo?', 'Sí, ilustramos al hincha con el equipo de su preferencia. Es una ilustración personalizada no oficial, sin afiliación con los clubes.'),
-    ('¿Las imágenes de la web son fotos reales?', 'Los mockups son simulaciones digitales del cuadro terminado y las ilustraciones son ejemplos de estilo, no fotos de clientes.'),
+    ('¿Las imágenes de la web son fotos reales?', 'Las del marco, de cerca y por detrás, sí. Las demás vistas del cuadro son simulaciones digitales y las ilustraciones son ejemplos de estilo, no fotos de clientes.'),
 ]
 FAQ_HTML = ('<section class="hero"><h1>Preguntas frecuentes</h1><p class="lead">Todo lo que necesitas saber antes de pedir tu CuadroFan.</p></section>'
             '<section class="blk faq">' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ) + '</section>'
             f'<p><a class="btn btn-wa" href="{WA_GENERAL}">¿Otra duda? Escríbenos</a></p>')
 COMO_HTML = (hero('Cómo funciona', 'Cómo funciona CuadroFan',
                   'Convertimos tus fotos en una ilustración estilo película animada y te la entregamos enmarcada, con una hoja para colorear y stickers del mismo diseño.',
-                  'Hola CuadroFan, quiero empezar mi cuadro.') + PASOS +
+                  'Hola CuadroFan, quiero empezar mi cuadro.') + JUNTA + PASOS +
              '<section class="blk prose"><h2>Qué necesitamos de ti</h2><ul><li>Fotos claras de cada persona o mascota, con la cara visible.</li>'
              '<li>La historia: equipo, ocasión, lugar, ropa o accesorios especiales.</li><li>Una frase, si quieres que aparezca en el cuadro.</li>'
              '<li>Nombre, celular y dirección de quien recibe.</li></ul>'
-             '<h2>Qué recibes</h2><ul><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear con tu misma ilustración.</li><li>Hoja de stickers del mismo diseño.</li></ul></section>')
+             '<h2>Qué recibes</h2><ul><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear con tu misma ilustración.</li><li>Hoja de stickers del mismo diseño.</li></ul></section>' + MARCO)
 ENVIOS_HTML = ('<section class="hero"><h1>Envíos y condiciones</h1><p class="lead">Reglas claras antes de pagar.</p></section>'
                '<section class="blk prose"><h2>Envíos</h2><ul><li>Enviamos desde Bogotá a todo Colombia. El costo depende de la ciudad y te lo confirmamos antes del pago.</li>'
                '<li>Producción y despacho: menos de 24 horas desde que tenemos tus fotos, tus datos completos y la propuesta aprobada.</li>'
