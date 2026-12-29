@@ -71,6 +71,33 @@ op2 [warm] y me hicieron un cuadro ilustrado de los dos.
 op3 [deadpan] Ahora la otra vive en mi sala.
 cp0 [casual] Le mandamos las fotos a CuadroFan,
 cp1 [warm] y nos hicieron un cuadro ilustrado con los tres.''')),
+ vsj=('julieta', _g('''vj0 [serious, dramatic] Encontré a otra en el celular de mi novio.
+vj1 [hurt] Tenía fotos de ella. Escondidas. ¡Un montón!
+vj2 [disgusted] Dormida.
+vj3 [disgusted] Masticando.
+vj4 [confused] ¿Peleando con una sombrilla?
+vj5 [shocked] Esperen… ¡esa soy yo!
+vj6 [casual] Él le mandó esas fotos a CuadroFan,
+vj7 [warm] y nos hicieron un cuadro ilustrado de los dos.
+vj8 [deadpan] Bueno. Con esa sí se puede quedar.''')),
+ vsa=('alejandro', _g('''va0 [shy, warm] Es que cuando posas, no te pareces.''')),
+ fsl=('lina', _g('''fl0 [serious, dramatic] Mi esposo no sabe qué día nos casamos.
+fl1 [deadpan] Doce años. Doce.
+fl2 [suspicious] Pero hoy llegó con un regalo.
+fl3 [soft, moved] Era el café donde nos conocimos. Con las dos tazas… y la lluvia.
+fl4 [casual] Le contó todo a CuadroFan por WhatsApp, y mandó una foto de cada uno.
+fl5 [tender] Se acordó hasta de que llovía.
+fl6 [deadpan] El aniversario es en marzo.''')),
+ fsh=('edwin', _g('''fh0 [nervous, excited] ¡Feliz aniversario, mi amor!
+fh1 [proud, laughing] Entonces… voy adelantado.''')),
+ dsp=('parce', _g('''dk0 [casual] Mi novia y yo vemos películas juntos. A cuatrocientos sesenta kilómetros.
+dk1 [playful] Tres, dos, uno… ¡play!
+dk2 [annoyed] Yo siempre voy cuatro segundos atrás.
+dk3 [deadpan] Y ella me cuenta el final.
+dk4 [warm] Así que le mandé a CuadroFan una foto de ella, y una mía.
+dk5 [warm, proud] Y nos hicieron un cuadro ilustrado, en el mismo sofá.''')),
+ dsm=('mariana', _g('''dm0 [shocked, excited] ¡No! ¡El asesino era el abuelo!
+dm1 [tender, moved] Ahí sí vamos en el mismo segundo.''')),
  gparce2=('parce', _g('''sp0 [casual] Le mandé una foto de ella a CuadroFan,
 sp1 [proud] y me hicieron su cuadro ilustrado.''')),
  gmari2=('mariana', _g('''ap0 [cheerful] Le mandé dos fotos nuestras a CuadroFan, ¡y mira el cuadro que nos hicieron!
