@@ -67,7 +67,7 @@ El repo es público, así que el material privado y los videos terminados no se 
 
 ## Fotos reales en la portada (29 dic 2026)
 - **29 dic, tarde:** el video de los cuadros reales no da una foto del frente: en los tres salen jugadores famosos, el Hombre Araña o el logo de Mercado Libre, y caras de personas. Mientras llega una limpia, `cuadro_real` muestra «El marco, sin montaje» con dos fotos reales (`esquina.webp`, diez cuadros del video sumados, y `enmano.webp`). **Publicada en cuadrofan.com el 29 dic con el sí de Sebastián** (deployment `d8f7d2a1`; anterior `43111cf0`). Al existir `mano.webp` vuelve sola la sección completa.
-- La portada dice «Se cuelga o se para en la mesa», pero en el video no se ve gancho para colgar. Confirmar con Sebastián.
+- La portada dice «Se cuelga o se para en la mesa», y **Sebastián confirmó el 29 dic que sí se cuelga**: la frase se queda. En el video no se ve gancho; falta saber con qué se cuelga para poder explicarlo.
 - **Google (Cloudflare, robots verificados):** Googlebot leyó el sitemap el 24 y el 27 y decenas de páginas entre el 22 y el 26, sin errores. El 27 y 28 casi no volvió. Hay robots falsos que dicen ser Googlebot. Consultas y puestos solo se ven en Search Console.
 - Sección «Así es de verdad» lista (`cuadro_real` en `tools/home_secciones.py`), sin publicar. Se enciende sola al construir cuando exista `web_preview/assets/real/mano.webp`; también usa `original.webp` (foto del cliente) y `reverso.webp` (ya está, sacada del video de Sebastián). Solo fotos reales, con permiso, sin escudos, marcas ni famosos.
 
