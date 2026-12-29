@@ -244,6 +244,25 @@ def juntar(wa):
     </section>'''
 
 
+def cuadro_real(wa, web):
+    """«Así es de verdad»: solo fotos reales. Sale lo que exista en assets/real: original.webp, mano.webp y reverso.webp.
+    Nada de montajes, IA ni 3D aquí. Cada foto con permiso de quien sale y sin escudos, marcas ni famosos."""
+    from urllib.parse import quote
+    from PIL import Image
+    fotos = [('original', 'Foto que nos mandaron', 'La foto que nos mandaron'), ('mano', 'Cuadro CuadroFan terminado, sostenido en la mano', 'El cuadro terminado'),
+             ('reverso', 'Reverso real del cuadro: marco blanco, tapa café, seguros metálicos y pata plegable', 'Por detrás')]
+    hay = [(n, a, t, Image.open(web / f'assets/real/{n}.webp').size) for n, a, t in fotos if (web / f'assets/real/{n}.webp').exists()]
+    if 'mano' not in {h[0] for h in hay}: return ''   # sin la foto del frente no se publica: el reverso solo no vende
+    par = {'original', 'mano'} <= {h[0] for h in hay}
+    texto = ('Esta es la foto que recibimos y este es el cuadro que entregamos.' if par else 'Este es uno de nuestros cuadros, tal como sale de nuestras manos.') + ' Marco blanco con vidrio, tapa rígida, seguros metálicos y una pata plegable para ponerlo de pie.'
+    msg = quote('Hola CuadroFan, quiero un cuadro como el de las fotos reales.')
+    figs = ''.join(f'<figure class="cf-real-{n}"><img src="/assets/real/{n}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>' for n, a, t, (w, h) in hay)
+    return f'''<section class="cf-real" id="de-verdad" aria-labelledby="cf-real-t">
+      <div class="cf-real-txt"><h2 id="cf-real-t">Así es de verdad</h2><p>{texto}</p><a class="cf-btn cf-btn-dark" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" data-origen="cuadro_real" target="_blank" rel="noopener">Quiero el mío</a></div>
+      <div class="cf-real-fotos" data-n="{len(hay)}">{figs}</div>
+    </section>'''
+
+
 # ===================== Portada compacta v2 (21-dic): llamativa y corta =====================
 COLOR_CAT = {'mascotas': '#ff8a1f', 'parejas': '#ff4d7d', 'familia': '#2fd3c8', 'futbol': '#2bd46b'}
 

@@ -226,6 +226,7 @@ def main():
                   '<script type="module" src="js/cuadrofan-studio.js"></script>\n  <script type="module" src="js/cuadrofan-portada.js"></script>', 1)
     if CONF['ejemplo_juntar'] or not PROD:
         fotos_juntar(); h, k = re.subn(r'(<section class="collection section-pad")', lambda m: HS.juntar(S['whatsapp']) + '\n\n    ' + m[1], h, count=1); assert k == 1
+    h, k = re.subn(r'(<section class="kit section-pad")', lambda m: HS.cuadro_real(S['whatsapp'], WEB) + '\n\n    ' + m[1], h, count=1); assert k == 1
     # intro por capítulos (modelo 16-nov) en lugar del hero estático
     import home_intro as HI
     h, k = re.subn(r'<section class="hero" id="inicio".*?</section>\s*', HI.intro(S['whatsapp']) + '\n    ', h, count=1, flags=re.S); assert k == 1

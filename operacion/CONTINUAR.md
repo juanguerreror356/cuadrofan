@@ -65,6 +65,9 @@ El repo es público, así que el material privado y los videos terminados no se 
 - La clave y el token nunca van en el chat ni en este repositorio. El token va en Network secrets del entorno `cuadrofan`.
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
 
+## Fotos reales en la portada (29 dic 2026)
+- Sección «Así es de verdad» lista (`cuadro_real` en `tools/home_secciones.py`), sin publicar. Se enciende sola al construir cuando exista `web_preview/assets/real/mano.webp`; también usa `original.webp` (foto del cliente) y `reverso.webp` (ya está, sacada del video de Sebastián). Solo fotos reales, con permiso, sin escudos, marcas ni famosos.
+
 ## Recorrido 3D
 - **En la portada desde el 29 de diciembre de 2026**, por pedido de Sebastián. Lo arma `tools/home_recorrido.py` y se prende con `portada_3d` en `data/publicacion.json` (en `false` vuelve la introducción anterior). Deployment `4e41ea62`; para volver atrás en Cloudflare: Rollback a `51078842`.
 - Cómo decide: la primera pantalla es foto, precio y dos botones; el 3D entra solo si está listo antes de que la persona baje, y no entra con ahorro de datos, 3G, poca memoria, movimiento reducido o sin tarjeta gráfica. `?ver3d` lo fuerza en equipos sin tarjeta gráfica. Tomas de carga de la portada: `img/cartel-p-*.webp`.
