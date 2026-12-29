@@ -34,6 +34,9 @@ AVISO_MARCAS = ('Algunos diseños muestran camisetas, escudos, jugadores o marca
                 'sin afiliación, patrocinio ni licencia de sus titulares.')
 CONFIANZA = ('<ul class="ben"><li><b>Lo ves antes de imprimir</b>Hasta 2 ajustes sin costo.</li><li><b>Pagas cuando apruebes</b>Nequi, Daviplata o transferencia.</li>'
              '<li><b>Sale en menos de 24 horas</b>Con tus fotos, tus datos y el diseño aprobado.</li><li><b>Si llega dañado, lo reponemos</b>Avísanos en 48 horas con fotos.</li></ul>')
+# primer mensaje de WhatsApp: dejar empezada la historia hace más fácil contestar que un «quiero un cuadro»
+ABRE = {'mascotas': 'Hola CuadroFan, quiero un cuadro de mi mascota. Se llama ___ y te mando su foto.', 'parejas': 'Hola CuadroFan, quiero un cuadro de los dos. Te mando una foto de cada uno.',
+        'familia': 'Hola CuadroFan, quiero un cuadro de mi familia. Somos ___ y te mando las fotos.', 'san-valentin': 'Hola CuadroFan, quiero un cuadro para San Valentín. Es para ___ y va para la ciudad de ___.'}
 _im = lambda f, a, w, h: f'<img src="/assets/{f}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 JUNTA = ('<section class="junta" aria-labelledby="junta-t"><h2 id="junta-t">Tres fotos sueltas, un solo cuadro</h2><div class="junta-arte"><div class="junta-fotos">'
          + _im('junta/persona', 'Foto de una mujer con gafas', 784, 484) + _im('junta/perro', 'Foto de un perro salchicha', 386, 484) + _im('junta/gato', 'Foto de un gato naranja', 386, 484)
@@ -284,8 +287,8 @@ def main():
             continue  # la construye futbol_paginas.py
         items = [i for i in ITEMS if i['categoria'] == c['categoria']]
         path = f"/{c['slug']}/"
-        cuerpo = hero('Regalos personalizados · Colombia', c['h1'], c['intro'], f"Hola CuadroFan, quiero un cuadro de {c['nav'].lower()}.")
-        cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + PASOS + respuestas.bloque(c['categoria'], PRECIO, GUIA)
+        cuerpo = hero('Regalos personalizados · Colombia', c['h1'], c['intro'], ABRE.get(c['categoria'], f"Hola CuadroFan, quiero un cuadro de {c['nav'].lower()}."))
+        cuerpo += f'<section><h2>Diseños de {c["nav"].lower()}</h2>' + galeria(items, c['filtros']) + '</section>' + (JUNTA if c['categoria'] != 'futbol' else '') + MARCO + PASOS + respuestas.bloque(c['categoria'], PRECIO, GUIA)
         if c['categoria'] == 'mascotas':
             cuerpo += enlaces('Por raza', l_razas)
         cuerpo += enlaces('Situaciones especiales', l_sit)
@@ -300,8 +303,8 @@ def main():
         elif o.get('solo_cat'):
             items = [i for i in items if i['categoria'] == o['solo_cat']]
         path = f"/regalos/{o['slug']}/"
-        cuerpo = hero('Regalos por ocasión', o['h1'], o['intro'], f"Hola CuadroFan, busco un regalo de {o['nav']}.")
-        cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + ocasion_extra(o) + futbol_paginas.bloques(sys.modules[__name__], o['bloques']) + ocasion_preguntas(o) + PASOS
+        cuerpo = hero('Regalos por ocasión', o['h1'], o['intro'], ABRE.get(o['slug'], f"Hola CuadroFan, busco un regalo de {o['nav']}."))
+        cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + ocasion_extra(o) + futbol_paginas.bloques(sys.modules[__name__], o['bloques']) + ocasion_preguntas(o) + MARCO + PASOS
         cuerpo += enlaces('Otras ocasiones', [p for p in links_ocasiones if o['slug'] not in p[0]])
         escribir(path, layout(path, o['title'], o['description'], [('Inicio', '/'), ('Regalos', '/regalos/'), (o['nav'], None)],
                               cuerpo, ld=[seo_paginas.lista_ld(sys.modules[__name__], items, o['h1'])]), paginas)
