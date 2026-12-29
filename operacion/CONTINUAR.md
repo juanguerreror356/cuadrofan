@@ -51,7 +51,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `45f37f40` (29 dic 2026: textos de parejas y familia). Anteriores: `4fd6e8d7` (textos de mascotas y dos guías), `49409d0f` («Ver en 3D» en cada diseño), `4e41ea62` (portada con recorrido 3D), `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `43111cf0` (29 dic 2026: fútbol y San Valentín). Anteriores: `45f37f40` (textos de parejas y familia), `4fd6e8d7` (textos de mascotas y dos guías), `49409d0f` («Ver en 3D» en cada diseño), `4e41ea62` (portada con recorrido 3D), `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
@@ -80,7 +80,7 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Medido: Google leyó 162 páginas en 7 días, sin contar `/catalogo/`; Bing casi no ha entrado; cada ficha tenía unas 50 palabras propias; la marca no salió en el buscador de la sesión (de Estados Unidos).
 - Orden propuesto: reseñas reales, textos propios por diseño (mascotas primero), guías, enlaces de otros sitios, pago en la web.
 
-- **Fichas largas y guías (29 dic):** `data/fichas_mascotas.json`, `fichas_parejas.json` y `fichas_familia.json` (46 diseños: qué se cambia, qué foto, preguntas y título de búsqueda) y `data/guias.json` (tres guías: regalos para amantes de mascotas, foto de tu mascota, qué fotos sirven para pareja o familia). Las arma `tools/seo_paginas.py`. Sigue fútbol: sus fichas usan `data/futbol.json`.
+- **Fichas largas y guías (29 dic):** `data/fichas_mascotas.json`, `fichas_parejas.json` y `fichas_familia.json` (46 diseños: qué se cambia, qué foto, preguntas y título de búsqueda) y `data/guias.json` (tres guías: regalos para amantes de mascotas, foto de tu mascota, qué fotos sirven para pareja o familia). Las arma `tools/seo_paginas.py`. Las 50 de fútbol están en `data/fichas_futbol.json` y las arma `tools/futbol_paginas.py`. San Valentín: `data/paginas.json`; sus textos de redes y WhatsApp están en la página privada «San Valentín 2027, listo para copiar».
 
 ## Recorrido 3D
 - **En la portada desde el 29 de diciembre de 2026**, por pedido de Sebastián. Lo arma `tools/home_recorrido.py` y se prende con `portada_3d` en `data/publicacion.json` (en `false` vuelve la introducción anterior). Deployment `4e41ea62`; para volver atrás en Cloudflare: Rollback a `51078842`.
