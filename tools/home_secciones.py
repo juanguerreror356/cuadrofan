@@ -252,13 +252,18 @@ def cuadro_real(wa, web):
     fotos = [('original', 'Foto que nos mandaron', 'La foto que nos mandaron'), ('mano', 'Cuadro CuadroFan terminado, sostenido en la mano', 'El cuadro terminado'),
              ('reverso', 'Reverso real del cuadro: marco blanco, tapa café, seguros metálicos y pata plegable', 'Por detrás')]
     hay = [(n, a, t, Image.open(web / f'assets/real/{n}.webp').size) for n, a, t in fotos if (web / f'assets/real/{n}.webp').exists()]
-    if 'mano' not in {h[0] for h in hay}: return ''   # sin la foto del frente no se publica: el reverso solo no vende
+    if 'mano' not in {h[0] for h in hay}:   # todavía no hay foto del frente que se pueda mostrar: solo el marco, de cerca y por detrás
+        det = [('esquina', 'Esquina real del marco blanco, con la moldura escalonada', 'La moldura, de cerca'), ('enmano', 'Reverso real del cuadro sostenido en la mano: tapa café, seguros metálicos y pata plegable', 'Por detrás')]
+        if not all((web / f'assets/real/{n}.webp').exists() for n, *_ in det): return ''
+        hay = [(n, a, t, Image.open(web / f'assets/real/{n}.webp').size) for n, a, t in det]; titulo = 'El marco, sin montaje'
+        texto = 'Dos fotos reales de cuadros nuestros ya terminados. Marco blanco brillante con vidrio, tapa rígida, seguros metálicos y una pata plegable para ponerlo de pie.'
+    else: titulo, texto = 'Así es de verdad', None
     par = {'original', 'mano'} <= {h[0] for h in hay}
-    texto = ('Esta es la foto que recibimos y este es el cuadro que entregamos.' if par else 'Este es uno de nuestros cuadros, tal como sale de nuestras manos.') + ' Marco blanco con vidrio, tapa rígida, seguros metálicos y una pata plegable para ponerlo de pie.'
+    texto = texto or (('Esta es la foto que recibimos y este es el cuadro que entregamos.' if par else 'Este es uno de nuestros cuadros, tal como sale de nuestras manos.') + ' Marco blanco con vidrio, tapa rígida, seguros metálicos y una pata plegable para ponerlo de pie.')
     msg = quote('Hola CuadroFan, quiero un cuadro como el de las fotos reales.')
     figs = ''.join(f'<figure class="cf-real-{n}"><img src="/assets/real/{n}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>' for n, a, t, (w, h) in hay)
     return f'''<section class="cf-real" id="de-verdad" aria-labelledby="cf-real-t">
-      <div class="cf-real-txt"><h2 id="cf-real-t">Así es de verdad</h2><p>{texto}</p><a class="cf-btn cf-btn-dark" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" data-origen="cuadro_real" target="_blank" rel="noopener">Quiero el mío</a></div>
+      <div class="cf-real-txt"><h2 id="cf-real-t">{titulo}</h2><p>{texto}</p><a class="cf-btn cf-btn-dark" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" data-origen="cuadro_real" target="_blank" rel="noopener">Quiero el mío</a></div>
       <div class="cf-real-fotos" data-n="{len(hay)}">{figs}</div>
     </section>'''
 
