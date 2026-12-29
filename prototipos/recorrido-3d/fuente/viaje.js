@@ -262,9 +262,10 @@ async function empezar() {
     const cat = T > 3.03 ? 4 : FILA[idx][2]; palabras.forEach((m, i) => { const o = va('w' + i, i === cat && T > 2.04 && T < 3.96 ? 1 : 0, i === cat ? .55 : .3), e = 1 - (1 - o) ** 3; m.visible = o > 0; m.material.opacity = e; v.set(0, (cel ? (i === 4 ? .62 : .66) : .57) - (1 - e) * .22 * (i === cat ? 1 : -1), .5).unproject(cam).sub(cam.position); m.position.y = cam.position.y + v.y * (-5.2 - cam.position.z) / v.z; m.position.x = -dedo.sx * .12; });
     if (nombre.dataset.i != idx) { nombre.dataset.i = idx; nombre.textContent = FILA[idx][1]; const q = CAT[FILA[idx][2]]; ver.textContent = 'Ver ' + q[0].toLowerCase(); ver.href = `https://cuadrofan.com/cuadros-personalizados-${q[1]}/`; $('#este').href = wa(`Hola CuadroFan, quiero un cuadro como «${FILA[idx][1]}» (${FILA[idx][0]}), pero con mis fotos.`); }
     // --- kit desarmado
-    const ex = su(va('ex', T > 3.1 && T < 3.88 ? 1 : 0, 1.15)), k3 = tr(T, 3, 3.12), k4 = su(va('hoja', T > 3.9 ? 1 : 0, 1.0)), enc = va('cajon', T > 5.12 ? 1 : 0, 1.7);
+    if (detras && (T < 3 || T > 3.9)) voltea(false); const at = su(va('atras', detras ? 1 : 0, 1.3)); fM.pata.rotation.x = .5 * su(lim(at * 2 - 1));
+    const ex = su(va('ex', T > 3.1 && T < 3.88 && !detras ? 1 : 0, 1.15)), k3 = tr(T, 3, 3.12), k4 = su(va('hoja', T > 3.9 ? 1 : 0, 1.0)), enc = va('cajon', T > 5.12 ? 1 : 0, 1.7);
     dedo.vg *= Math.exp(-dt * 2.6); if (T > 3 && T < 3.9) { dedo.giro += dedo.vg * dt * 6; if (Math.abs(dedo.giro) > .5) mide('frame_rotate'); } else dedo.giro += (Math.round(dedo.giro / 6.2832) * 6.2832 - dedo.giro) * (1 - Math.exp(-dt * 5));
-    const gy = (-.62 + (calmo ? 0 : .1 * Math.sin(s * .5)) + dedo.sx * .12) * ex + dedo.giro, gx = .16 * ex, sep = cel ? .74 : 1;
+    const gy = (-.62 + (calmo ? 0 : .1 * Math.sin(s * .5)) + dedo.sx * .12) * ex + (Math.PI + .5 + dedo.sx * .15) * at + dedo.giro, gx = .16 * ex + .1 * at, sep = cel ? .74 : 1;
     if (T > 3) { F.piv.visible = true; F.piv.rotation.x = 0; F.piv.position.set(0, SUELO, .1); const cae = lim(enc * 1.7 - .7), arr = Math.sin(lim(enc * 1.7 - .4) * Math.PI) * .5;
       // del centro a un lado de la mesa y luego a la caja
       F.m.position.set(0, P.H / 2 + .12 * k3 * (1 - k4) - k4 * (P.H / 2 - .02) + (calmo ? 0 : .015 * Math.sin(s * .9) * ex), mez(0, -3.1, k4)); eu.set(gx - k4 * Math.PI / 2, gy * (1 - k4), k4 * .12); F.m.rotation.copy(eu);
@@ -299,6 +300,8 @@ async function empezar() {
     // --- rótulos del kit
     const pts = [[fM.mold, -.56, .5, .05], [fM.vidrio, -.5, -.42, 0], [fM.lamina, .5, .42, 0], [hoja, .53, .02, 0], [plancha, .33, 0, .3]]; rot.forEach((b, i) => { const vis = ex > .92 && T > 3.05 && T < 3.86; b.style.opacity = vis ? 1 : 0; if (ex < .05) return; const [o, x, y, z] = pts[i]; v.set(x, y, z); o.updateWorldMatrix(true, false); v.applyMatrix4(o.matrixWorld).project(cam); const X = (v.x * .5 + .5) * innerWidth, Y = (.5 - v.y * .5) * gl.clientHeight; b.style.transform = `translate(${i < 2 ? X - b.offsetWidth - 6 : X + 6}px,${Y - 8}px)`; });
   }
+  let detras = false; const bVuelta = $('#vuelta'); function voltea(si) { detras = si; bVuelta.textContent = si ? 'Ver por delante' : 'Ver por detrás'; bVuelta.setAttribute('aria-pressed', si); }
+  bVuelta.onclick = () => { voltea(!detras); mide('frame_rotate'); };
   const despegaSi = (m, p) => P.despega(m, Math.round(p * 200) / 200);
 
   // ---------- la foto de la persona ----------

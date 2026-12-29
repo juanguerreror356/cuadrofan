@@ -66,6 +66,8 @@ El repo es público, así que el material privado y los videos terminados no se 
 - Nada se publica ni se cambia en la tienda sin un sí de Sebastián.
 
 ## Recorrido 3D
+- **29 dic:** el marco 3D ya copia el real por delante y por detrás (video de Sebastián), hay botón «Ver por detrás» en el kit y se corrigió la primera imagen en celular, que salía cortada. Sigue privado; falta el sí para llevarlo a cuadrofan.com y medirlo en un celular real.
+- **Modelo 3D del cuadro (29 dic):** artefacto privado «Cuadro CuadroFan».
 - A Sebastián le encantó el boceto. Sigue privado; las 8 imágenes de ChatGPT ya están montadas como cuatro mundos y el 23 de diciembre entraron los escenarios nuevos, las fotos que se juntan y los cortos en marcos; faltan las fotos reales de `prototipos/recorrido-3d/PEDIDO_IMAGENES.md`.
 
 ## ElevenLabs (23 de diciembre)

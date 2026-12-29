@@ -36,9 +36,10 @@ export function conLamparas(m, extra) {
   }; m.customProgramCacheKey = () => 'lam' + (extra ? extra.toString().length : ''); return m;
 }
 
-const blanco = conLamparas(new THREE.MeshStandardMaterial({color: '#efece5', roughness: .42, envMapIntensity: .55}));
+const blanco = conLamparas(new THREE.MeshStandardMaterial({color: '#f3f2ee', roughness: .24, envMapIntensity: .7}));
 const vidrioM = new THREE.MeshStandardMaterial({color: 0, roughness: .06, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .85});
-const tabla = new THREE.MeshStandardMaterial({color: '#8c7355', roughness: .9});
+const tabla = new THREE.MeshStandardMaterial({color: '#fff', vertexColors: true, roughness: .88, envMapIntensity: .6});
+const metal = new THREE.MeshStandardMaterial({color: '#e4e6e8', metalness: .25, roughness: .25, envMapIntensity: 1.4});
 
 // Moldura barrida con ingletes: el perfil es (hacia afuera, hacia el frente)
 function moldura(w, h, perfil) {
@@ -49,16 +50,24 @@ function moldura(w, h, perfil) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 const curva = (p, n = 5) => { const c = new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'catmullrom', .35); return c.getPoints(n * p.length).map(v => [v.x, v.y]); };
-const PERFIL = [[0, .012], ...curva([[0, .05], [.006, .062], [.016, .066], [.03, .078], [.05, .087], [.066, .088], [.078, .082], [.082, .07]]), [.082, 0]];
-const gMold = moldura(1, 1.25, PERFIL), gLam = new THREE.PlaneGeometry(1, 1.25), gTabla = new THREE.BoxGeometry(1.14, 1.39, .012);
+// Perfil del marco real (video del 29 dic 2026): labio, media caña lisa hacia adentro, tres escalones finos afuera y reborde atrás donde se hunde la tapa.
+// Un punto repetido deja la arista viva.
+const vivo = p => p.flatMap(q => [q, q]);
+const PERFIL = [...vivo([[0, .012], [0, .046], [.005, .046]]), ...curva([[.005, .05], [.014, .056], [.026, .07], [.038, .084], [.047, .088], [.054, .086]]), ...vivo([[.056, .08], [.061, .08], [.063, .066], [.068, .066], [.07, .052], [.075, .052], [.077, .038], [.082, .038], [.082, -.03], [.03, -.03], [.03, .012]])];
+const gMold = moldura(1, 1.25, PERFIL), gLam = new THREE.PlaneGeometry(1, 1.25), conColor = (g, c) => { const k = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) k.toArray(a, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; }, KRAFT = '#bda68a';
+// Reverso: tapa café hundida, ranura de la pata, cuatro ganchos de metal (dos por lado) y pata plegable
+const BIS = .13, gTabla = mergeGeometries([conColor(new THREE.BoxGeometry(1.056, 1.306, .012), KRAFT), conColor(new THREE.BoxGeometry(.19, .008, .003).translate(0, BIS + .008, -.0065), '#2c2118')]);
+const gPata = conColor(new THREE.BoxGeometry(.18, .74, .012).translate(0, -.37, -.007), '#b59d80');
+const gGancho = mergeGeometries([[-1, .36], [1, .36], [-1, -.36], [1, -.36]].flatMap(([l, y]) => [new THREE.BoxGeometry(.075, .03, .004).translate(l * .475, y, -.012), new THREE.BoxGeometry(.03, .034, .007).translate(l * .505, y, -.014), new THREE.CylinderGeometry(.015, .015, .004, 16).rotateX(Math.PI / 2).translate(l * .4375, y, -.012), new THREE.SphereGeometry(.007, 10, 8).translate(l * .4375, y, -.014)].map(g => g.toNonIndexed())));
 export const W = 1.164, H = 1.414;
 
 export function laminaDe(tex) { return conLamparas(new THREE.MeshStandardMaterial({map: tex, roughness: .8, envMapIntensity: .5})); }
 export function marco(mat) {
   const g = new THREE.Group(), m = new THREE.Mesh(gMold, blanco), v = new THREE.Mesh(gLam, vidrioM), t = new THREE.Mesh(gTabla, tabla);
   m.castShadow = m.receiveShadow = true; t.castShadow = true; v.position.z = .045; v.renderOrder = 5; t.position.z = .006; g.add(m, v, t);
+  const gan = new THREE.Mesh(gGancho, metal), pata = new THREE.Mesh(gPata, tabla); pata.position.set(0, BIS, -.006); pata.castShadow = true; pata.receiveShadow = t.receiveShadow = true; t.add(gan, pata);
   let l = null; if (mat) { l = new THREE.Mesh(gLam, mat); l.position.z = .022; l.receiveShadow = true; g.add(l); }
-  g.userData = {mold: m, vidrio: v, lamina: l, tabla: t}; return g;
+  g.userData = {mold: m, vidrio: v, lamina: l, tabla: t, pata}; return g;
 }
 
 // Letras con cuerpo, puestas en la pared
