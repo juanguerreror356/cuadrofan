@@ -51,7 +51,7 @@ Sebastián mandó cuatro videos de referencia: una web de viajes donde la cámar
 6. Prueba primero en `vista-previa.cuadrofan.pages.dev` con `branch=vista-previa`. Espera un minuto: las imágenes nuevas tardan en propagarse.
 7. Para revisar en vivo, pocas peticiones a la vez. Una ráfaga grande deja lenta la conexión de la sesión.
 
-Deployment vigente: `49409d0f` (29 dic 2026: «Ver en 3D» en cada diseño). Anteriores: `4e41ea62` (portada con recorrido 3D), `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
+Deployment vigente: `4fd6e8d7` (29 dic 2026: textos de mascotas y dos guías). Anteriores: `49409d0f` («Ver en 3D» en cada diseño), `4e41ea62` (portada con recorrido 3D), `51078842` (28 dic 2026: página `/hola/`). Anterior: `bc3c588a` («La foto que nunca existió», «Quiénes somos» y mascotas al frente) y `e136a4e1`. Sin Analytics: `39c34206`. Anterior ("versión 404"): `6c80443a`. Lanzamiento: `b99b2980`. Volver atrás: Cloudflare, Deployments, Rollback.
 
 ## Lo que no está en el repo
 El repo es público, así que el material privado y los videos terminados no se suben. Sebastián tiene la copia.
@@ -77,8 +77,10 @@ El repo es público, así que el material privado y los videos terminados no se 
 
 ## Posicionamiento (29 dic 2026)
 - `www.cuadrofan.com` redirige (301) a `cuadrofan.com` con una regla de Cloudflare («www a la direccion principal», en Redirect Rules). Antes servía una copia completa. Para deshacer: apagar esa regla.
-- Medido: Google leyó 162 páginas en 7 días, sin contar `/catalogo/`; Bing casi no ha entrado; cada ficha tiene unas 25 palabras propias; la marca no salió en el buscador de la sesión (de Estados Unidos).
+- Medido: Google leyó 162 páginas en 7 días, sin contar `/catalogo/`; Bing casi no ha entrado; cada ficha tenía unas 50 palabras propias; la marca no salió en el buscador de la sesión (de Estados Unidos).
 - Orden propuesto: reseñas reales, textos propios por diseño (mascotas primero), guías, enlaces de otros sitios, pago en la web.
+
+- **Fichas de mascotas y guías (29 dic):** `data/fichas_mascotas.json` (17 diseños: qué se cambia, qué foto, preguntas y título de búsqueda) y `data/guias.json` (regalos para amantes de mascotas, cómo tomar la foto). Las arma `tools/seo_paginas.py`. Siguen parejas y familia con el mismo formato.
 
 ## Recorrido 3D
 - **En la portada desde el 29 de diciembre de 2026**, por pedido de Sebastián. Lo arma `tools/home_recorrido.py` y se prende con `portada_3d` en `data/publicacion.json` (en `false` vuelve la introducción anterior). Deployment `4e41ea62`; para volver atrás en Cloudflare: Rollback a `51078842`.

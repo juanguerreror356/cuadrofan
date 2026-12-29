@@ -374,7 +374,7 @@ def main():
 
 ## Colecciones
 ''' + ''.join(f'- [{t}]({S["url"]}{h})\n' for h, t in NAV[:6]) + '\n## Regalos por ocasión\n' + ''.join(f'- [{t}]({S["url"]}{h})\n' for h, t in links_ocasiones)
-        + '\n## Ayuda\n' + ''.join(f'- [{n}]({S["url"]}{h}): {d}\n' for h, _, d, n, _ in INFO), encoding='utf-8')
+        + '\n## Ayuda\n' + ''.join(f'- [{g["nav"]}]({S["url"]}/guias/{g["slug"]}/): {g["desc"]}\n' for g in json.loads((ROOT / 'data/guias.json').read_text(encoding='utf-8'))) + ''.join(f'- [{n}]({S["url"]}{h}): {d}\n' for h, _, d, n, _ in INFO), encoding='utf-8')
     (WEB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
         ''.join(f'<url><loc>{S["url"]}{u}</loc><lastmod>{hoy}</lastmod>{imagenes(u)}</url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     if PROD:
