@@ -75,6 +75,11 @@ El repo es público, así que el material privado y los videos terminados no se 
 - `tools/arte_3d.py` sacó el dibujo de los 29 diseños que solo existían con marco: `web_preview/assets/banco/arte3d/`. Un diseño nuevo sin dibujo limpio necesita correrlo.
 - Medición en GA4: `visor_3d` (ref, categoría), `visor_3d_vista` y `whatsapp_click` con origen `visor_3d`.
 
+## Posicionamiento (29 dic 2026)
+- `www.cuadrofan.com` redirige (301) a `cuadrofan.com` con una regla de Cloudflare («www a la direccion principal», en Redirect Rules). Antes servía una copia completa. Para deshacer: apagar esa regla.
+- Medido: Google leyó 162 páginas en 7 días, sin contar `/catalogo/`; Bing casi no ha entrado; cada ficha tiene unas 25 palabras propias; la marca no salió en el buscador de la sesión (de Estados Unidos).
+- Orden propuesto: reseñas reales, textos propios por diseño (mascotas primero), guías, enlaces de otros sitios, pago en la web.
+
 ## Recorrido 3D
 - **En la portada desde el 29 de diciembre de 2026**, por pedido de Sebastián. Lo arma `tools/home_recorrido.py` y se prende con `portada_3d` en `data/publicacion.json` (en `false` vuelve la introducción anterior). Deployment `4e41ea62`; para volver atrás en Cloudflare: Rollback a `51078842`.
 - Cómo decide: la primera pantalla es foto, precio y dos botones; el 3D entra solo si está listo antes de que la persona baje, y no entra con ahorro de datos, 3G, poca memoria, movimiento reducido o sin tarjeta gráfica. `?ver3d` lo fuerza en equipos sin tarjeta gráfica. Tomas de carga de la portada: `img/cartel-p-*.webp`.
