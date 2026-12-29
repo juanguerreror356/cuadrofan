@@ -188,25 +188,97 @@
       "tag": "amor-y-amistad",
       "solo_cat": "parejas",
       "nav": "San Valentín",
-      "title": "Regalo de San Valentín personalizado con sus fotos | CuadroFan",
-      "description": "Regalo para el 14 de febrero hecho con sus fotos: su primera cita, su viaje o su sofá, ilustrados y enmarcados. $79.000, envío aparte.",
+      "title": "Regalo de San Valentín 2027 con sus fotos | CuadroFan",
+      "description": "Regalo para el 14 de febrero hecho con sus fotos: qué diseño va con cada pareja, qué escribir y cuándo pedirlo. $79.000, envío aparte.",
       "h1": "Regalos de San Valentín que no se marchitan el lunes",
       "intro": "El 14 de febrero regala la escena que solo ustedes entienden: la primera cita, el viaje que salió mal o el domingo de cobija. La ilustramos con sus fotos, aunque nunca hayan salido bien en la misma.",
       "bloques": [
         [
-          "Escenas que funcionan para el 14 de febrero",
+          "Cuándo pedirlo para el 14 de febrero",
           [
-            "La primera cita, aunque haya sido en una cafetería sin foto. Con una foto de cada uno la armamos.",
-            "Ese viaje que salió mal y ahora es la historia que más cuentan.",
-            "Un domingo normal: cobija, película y crispetas. Es la que más se parece a su vida."
+            "En 2027 cae domingo. Puede que la transportadora no entregue ese día, así que apunta a recibirlo a más tardar el viernes 12.",
+            "Enero es el mejor momento: hay tiempo para buscar las fotos, pedir los dos ajustes sin costo y elegir la frase.",
+            "Si ya es febrero, escríbenos primero con tu ciudad. Te decimos con franqueza si alcanza."
           ]
         ],
         [
-          "Para que te llegue a tiempo",
+          "Si es sorpresa",
           [
-            "El 14 de febrero de 2027 cae domingo. Escríbenos con varios días de margen: el despacho sale en menos de 24 horas desde que apruebas el diseño, y la transportadora se demora según tu ciudad.",
-            "Si es sorpresa, dinos. Hablamos solo contigo y puedes poner tu dirección para la entrega."
+            "Avísanos en el primer mensaje. Todo lo hablamos contigo, no con quien lo recibe.",
+            "Puedes poner tu dirección o la del trabajo para la entrega.",
+            "Para las fotos, revisa tu celular antes de pedirlas: casi siempre hay una buena que olvidaste."
           ]
+        ]
+      ],
+      "dis": [
+        "B-CF-121",
+        "B-CF-012",
+        "B-CF-113",
+        "H-picnic-monserrate",
+        "B-CF-024",
+        "H-pareja-cocinando",
+        "B-CF-053",
+        "H-noche-gamer-pareja",
+        "B-CF-018",
+        "B-CF-023",
+        "H-pareja-brindis",
+        "B-CF-054"
+      ],
+      "elige": [
+        [
+          "B-CF-012",
+          "Llevan poquito",
+          "La primera cita está fresca. Es un detalle bonito sin asustar a nadie con un anillo."
+        ],
+        [
+          "H-pareja-brindis",
+          "Ya son varios años",
+          "Pon el número de años y mezcla una foto de cuando empezaron con una de hoy."
+        ],
+        [
+          "B-CF-024",
+          "Se ven poco o viven lejos",
+          "Los sienta en el mismo sofá, con la misma cobija. Dentro de Colombia se lo mandamos a su casa."
+        ],
+        [
+          "H-noche-gamer-pareja",
+          "Dice que San Valentín es cursi",
+          "Ni una rosa. Dos controles, un gato y la cara de quien va perdiendo."
+        ],
+        [
+          "B-CF-053",
+          "El amor incluye mascotas",
+          "Los que mandan en la casa también salen. Una foto de cada uno."
+        ],
+        [
+          "H-pareja-cocinando",
+          "No van a salir ese día",
+          "Domingo en la casa y la receta de siempre, incluso la que se quemó."
+        ]
+      ],
+      "frases": [
+        "La fecha en que se conocieron, sola. El que la reconoce sonríe.",
+        "El apodo que nadie más puede usar.",
+        "«Lo volvería a hacer», con el nombre del viaje que salió mal.",
+        "«Mesa 4», «Ruta 80» o el lugar exacto donde se hablaron.",
+        "Nada. Hay escenas que no necesitan letrero."
+      ],
+      "preguntas": [
+        [
+          "¿Necesito una foto de los dos juntos?",
+          "No. Con una foto clara de cada uno armamos la escena, aunque sean de años distintos."
+        ],
+        [
+          "¿Qué incluye?",
+          "El cuadro de 20 × 25 cm con marco blanco y vidrio, una hoja para colorear y stickers de la misma escena. Cuesta $79.000 y el envío va aparte, según la ciudad."
+        ],
+        [
+          "¿Puedo ver cómo queda antes de que lo impriman?",
+          "Sí. Te mandamos la propuesta por WhatsApp, puedes pedir hasta 2 ajustes sin costo y pagas cuando la apruebas."
+        ],
+        [
+          "¿También sirve para Amor y Amistad?",
+          "Sí. En Colombia se celebra en septiembre. El cuadro no lleva fecha si tú no la pides."
         ]
       ]
     },

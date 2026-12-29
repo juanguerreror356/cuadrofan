@@ -84,6 +84,20 @@ def tema(path):
     return next((v for k, v in (('futbol', 'futbol'), ('guias', 'futbol'), ('mascota', 'mascotas'), ('pareja', 'parejas'), ('aniversario', 'parejas'), ('amor', 'parejas'), ('valentin', 'parejas'), ('boda', 'parejas')) if k in path), 'familia')
 
 
+def ocasion_extra(o):
+    """Bloques propios de una fecha: qué diseño según la pareja y qué escribir."""
+    if not o.get('elige'): return ''
+    por = {i['id']: i for i in ITEMS}
+    filas = ''.join(f'<li><b>{e(cuando)}</b><p>{e(razon)} <a href="/disenos/{por[k]["slug"]}/">{e(por[k]["titulo"])}</a></p></li>' for k, cuando, razon in o['elige'])
+    return (f'<section class="blk prose"><h2>Cuál va con ustedes</h2><ul>{filas}</ul></section>'
+            f'<section class="blk prose"><h2>Qué escribir en el cuadro</h2><ul>{"".join(f"<li>{e(t)}</li>" for t in o["frases"])}</ul></section>')
+
+
+def ocasion_preguntas(o):
+    if not o.get('preguntas'): return ''
+    return '<section class="blk prose"><h2>Preguntas para esta fecha</h2>' + ''.join(f'<h3>{e(q)}</h3><p>{e(r)}</p>' for q, r in o['preguntas']) + '</section>'
+
+
 def con_marco(i):
     return (WEB / f'assets/banco/marcos/{i}.webp').exists()
 
@@ -280,7 +294,7 @@ def main():
             items = [i for i in items if i['categoria'] == o['solo_cat']]
         path = f"/regalos/{o['slug']}/"
         cuerpo = hero('Regalos por ocasión', o['h1'], o['intro'], f"Hola CuadroFan, busco un regalo de {o['nav']}.")
-        cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + futbol_paginas.bloques(sys.modules[__name__], o['bloques']) + PASOS
+        cuerpo += '<section><h2>Ideas de regalo</h2>' + galeria(items, ['categoria']) + '</section>' + ocasion_extra(o) + futbol_paginas.bloques(sys.modules[__name__], o['bloques']) + ocasion_preguntas(o) + PASOS
         cuerpo += enlaces('Otras ocasiones', [p for p in links_ocasiones if o['slug'] not in p[0]])
         escribir(path, layout(path, o['title'], o['description'], [('Inicio', '/'), ('Regalos', '/regalos/'), (o['nav'], None)],
                               cuerpo, ld=[seo_paginas.lista_ld(sys.modules[__name__], items, o['h1'])]), paginas)

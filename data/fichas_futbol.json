@@ -1,0 +1,702 @@
+{
+ "H-hincha-millos-ella": {
+  "seo": "Cuadro de hincha de Millonarios para ella",
+  "cambia": [
+   "El letrero: su nombre, su grito o lo que le dirías tú.",
+   "La corona, los aretes y el peinado."
+  ],
+  "foto": "Una donde esté riéndose con los dientes afuera. La sonrisa de foto de carné apaga este diseño.",
+  "preguntas": [
+   [
+    "¿Cuánto texto cabe en el cartel?",
+    "Hasta seis palabras se leen bien. Si es más largo, lo partimos en dos líneas y te lo mostramos antes de imprimir."
+   ]
+  ]
+ },
+ "H-pareja-america": {
+  "seo": "Cuadro de pareja hincha del América de Cali",
+  "cambia": [
+   "La frase del cartel y quién sostiene cada lado.",
+   "La camiseta: la de ahora o la de la época en que se conocieron."
+  ],
+  "foto": "Como los dos van gritando, manden fotos con la boca abierta. Un pantallazo de un video celebrando sirve si salió nítido.",
+  "preguntas": [
+   [
+    "¿Y si uno de los dos es de otro equipo?",
+    "Cada uno va con sus colores. Ese cuadro da para conversación: todo el que llega a la casa pregunta."
+   ]
+  ]
+ },
+ "H-hincha-nacional": {
+  "seo": "Cuadro para hincha de Atlético Nacional",
+  "cambia": [
+   "El apodo en el letrero, como le dicen en el parche.",
+   "La gorra, la barba y la bufanda."
+  ],
+  "foto": "Si siempre usa gorra, mándala con gorra y otra sin ella, para saber cómo es la frente y el pelo.",
+  "preguntas": [
+   [
+    "¿Sirve de regalo de cumpleaños?",
+    "Sí. Cambiamos la frase por su edad o por el año en que se volvió hincha."
+   ]
+  ]
+ },
+ "H-hincha-millos": {
+  "seo": "Cuadro de hincha de Millonarios con su frase",
+  "cambia": [
+   "La frase, con su letra favorita: gruesa, cursiva o de pancarta.",
+   "La bandera de atrás, que puede llevar el nombre del barrio."
+  ],
+  "foto": "De frente y con la cara completa. Si trae pintura de guerra en los cachetes, deja una sin pintar.",
+  "preguntas": [
+   [
+    "¿Pueden escribir una grosería?",
+    "Preferimos que no. Con el grito original y un par de puntos suspensivos todo el mundo entiende."
+   ]
+  ]
+ },
+ "H-pareja-santafe": {
+  "seo": "Cuadro de pareja hincha de Santa Fe",
+  "cambia": [
+   "Los papelitos: rojos, blancos o mezclados.",
+   "Las chaquetas, por si en su estadio siempre hace frío."
+  ],
+  "foto": "Dos selfis con luz de día. Los llevamos nosotros a la tribuna, sin fila ni boleta.",
+  "preguntas": [
+   [
+    "¿Se puede poner la fecha de un partido?",
+    "Sí. Dinos cuál fue y la ponemos pequeña, como un secreto entre ustedes."
+   ]
+  ]
+ },
+ "H-hincha-junior": {
+  "seo": "Cuadro de hincha del Junior para mujer",
+  "cambia": [
+   "El mensaje del cartel.",
+   "Las gafas, las trenzas o el sombrero que siempre lleva."
+  ],
+  "foto": "Al sol de la Costa le sobra luz: tómala en la sombra, para que no salga con los ojos cerrados.",
+  "preguntas": [
+   [
+    "¿Es buen regalo para una amiga?",
+    "Sí. Ponle en el cartel ese chiste que solo entienden ustedes dos."
+   ]
+  ]
+ },
+ "H-papa-hija-santafe": {
+  "seo": "Cuadro de papá e hija hinchas de Santa Fe",
+  "cambia": [
+   "La edad de ella: niña, adolescente o la de hoy.",
+   "Hija por hijo, y papá por mamá o abuelo."
+  ],
+  "foto": "Junta una foto vieja de los dos en un partido con una de ahora. Escogemos entre todos cuál edad emociona más.",
+  "preguntas": [
+   [
+    "¿Sirve para el Día del Padre?",
+    "Sí. En 2027 cae el 20 de junio. Con unos días de margen llega tranquilo."
+   ]
+  ]
+ },
+ "H-santafe-celebracion": {
+  "seo": "Cuadro de hincha de Santa Fe celebrando",
+  "cambia": [
+   "La bufanda, que puede ser la que ya tiene.",
+   "El estadio lleno por la calle del barrio después del título."
+  ],
+  "foto": "Sirve de cuerpo medio, con un brazo arriba si se deja. Si no, el puño lo ponemos nosotros.",
+  "preguntas": [
+   [
+    "¿Puede ir sin ningún texto?",
+    "Así es este. Es el que escogen quienes quieren colgarlo en la oficina."
+   ]
+  ]
+ },
+ "H-bucaramanga-hincha": {
+  "seo": "Cuadro de hincha del Atlético Bucaramanga",
+  "cambia": [
+   "El pelo, las gafas y los accesorios.",
+   "Los papelitos por una bandera o por los cerros de atrás."
+  ],
+  "foto": "Una de frente con la cara despejada. El amarillo cerca de la piel cambia el tono, así que mejor si no lleva ropa amarilla en la foto.",
+  "preguntas": [
+   [
+    "¿La pueden hacer con un hombre o un niño?",
+    "Sí. La pose se mantiene y cambiamos a la persona por la tuya."
+   ]
+  ]
+ },
+ "H-santafe-mejor-hincha": {
+  "seo": "Cuadro «el mejor hincha» de Santa Fe",
+  "cambia": [
+   "La frase en el cielo.",
+   "La gorra, los tatuajes y la bufanda."
+  ],
+  "foto": "Tiene los dos brazos arriba, así que ayuda ver los tatuajes o las manillas. Manda una de los brazos si los tiene.",
+  "preguntas": [
+   [
+    "¿Es buen regalo para un amigo?",
+    "Sí. Y si lo compran entre varios, pongan sus iniciales chiquitas en una esquina."
+   ]
+  ]
+ },
+ "H-santafe-hincha-celebracion": {
+  "seo": "Cuadro de hincha con bufanda de Santa Fe",
+  "cambia": [
+   "El texto tejido en la bufanda.",
+   "El pelo recogido o suelto y las argollas."
+  ],
+  "foto": "Manda una con las manos cerca de la cara. Las uñas y los anillos también cuentan quién es.",
+  "preguntas": [
+   [
+    "¿Cuántas letras caben en la bufanda?",
+    "Unas veinticinco. Entre más corta la frase, más grande queda el tejido."
+   ]
+  ]
+ },
+ "H-hincha-euforica-estadio": {
+  "seo": "Cuadro de hincha del América de Cali",
+  "cambia": [
+   "La bandera del fondo.",
+   "La expresión: grito, risa o llanto del bueno."
+  ],
+  "foto": "Ponle un video de ese gol que nunca supera y tómale la foto mientras lo ve. Ahí sale la cara.",
+  "preguntas": [
+   [
+    "¿Puede salir con su hijo o su perro?",
+    "Sí. Hacemos espacio a su lado y le ponemos los mismos colores."
+   ]
+  ]
+ },
+ "H-nacional-hincha-celebrando": {
+  "seo": "Cuadro de hincha de Nacional en el estadio",
+  "cambia": [
+   "La pintura de la cara.",
+   "Las luces de noche por un partido de domingo a las tres."
+  ],
+  "foto": "Es un primer plano, así que la foto tiene que ser muy nítida. Limpia el lente y acércate.",
+  "preguntas": [
+   [
+    "¿Se nota si la foto es vieja?",
+    "La edad sí se nota. Dinos si lo quieres como está hoy o como estaba en ese campeonato."
+   ]
+  ]
+ },
+ "H-nacional-pasion-verdiblanca": {
+  "seo": "Cuadro de hincha del Deportivo Cali",
+  "cambia": [
+   "El cartel completo: nombre, fecha o motivo.",
+   "La tribuna de atrás, más llena o más cerca."
+  ],
+  "foto": "De los hombros hacia arriba y sin gafas de sol. El resto del cuerpo lo ajustamos con lo que nos cuentes.",
+  "preguntas": [
+   [
+    "¿Pueden poner el nombre de un hijo?",
+    "Sí. Muchos carteles de estadio empiezan justo así: con un nombre y un corazón torcido."
+   ]
+  ]
+ },
+ "H-millonarios-selfie": {
+  "seo": "Cuadro de selfi de pareja hincha de Millonarios",
+  "cambia": [
+   "Quién sostiene el celular.",
+   "Pareja por hermanos, primos o papá e hija."
+  ],
+  "foto": "Las selfis agrandan la nariz de quien está más cerca. Manda también una que les haya tomado otra persona.",
+  "preguntas": [
+   [
+    "¿Sirve si ya tenemos la selfi real?",
+    "Sí, y es más divertido: cuelgan la ilustración y guardan la foto movida."
+   ]
+  ]
+ },
+ "B-CF-065": {
+  "seo": "Cuadro de papá e hijo hinchas, azul y blanco",
+  "cambia": [
+   "Los colores, para el equipo del colegio, del barrio o de la empresa.",
+   "El número y el nombre en la espalda."
+  ],
+  "foto": "Busca una donde hagan la misma cara. Si no existe, manda dos por separado y hacemos el parecido nosotros.",
+  "preguntas": [
+   [
+    "¿Hacen equipos que no son profesionales?",
+    "Sí. Mándanos una foto del uniforme y dinos el nombre del equipo."
+   ]
+  ]
+ },
+ "B-CF-020": {
+  "seo": "Cuadro de pareja hincha del Deportivo Cali",
+  "cambia": [
+   "El año de la camiseta.",
+   "El atardecer por noche de partido."
+  ],
+  "foto": "Como van abrazados, dinos quién es más alto y por cuánto. Se nota apenas miran el cuadro.",
+  "preguntas": [
+   [
+    "¿Pueden dibujar una camiseta antigua?",
+    "La hacemos con sus colores y su estilo. Una foto de la prenda ayuda más que el año solo."
+   ]
+  ]
+ },
+ "B-CF-032": {
+  "seo": "Cuadro de mujer hincha del América de Cali",
+  "cambia": [
+   "El pelo, el maquillaje y los accesorios.",
+   "Las gradas por la calle, la terraza o la sala."
+  ],
+  "foto": "No hace falta que lleve la camiseta puesta. Importa que se vea como es ella un domingo.",
+  "preguntas": [
+   [
+    "¿Sirve para una mamá hincha?",
+    "Claro. Dile que es para otra cosa, pídele la foto y prepárate para el grito."
+   ]
+  ]
+ },
+ "B-CF-033": {
+  "seo": "Cuadro de hincha de Nacional con copa",
+  "cambia": [
+   "La copa: la del título, la del barrio o la del torneo de la empresa.",
+   "El nombre del equipo de los domingos en la bandera."
+  ],
+  "foto": "Si hay foto con el trofeo de verdad, mándala. Le copiamos hasta el golpe que tiene en la base.",
+  "preguntas": [
+   [
+    "¿Lo puedo hacer para todo mi equipo?",
+    "Podemos hacer un cuadro por jugador. Cuéntanos cuántos son por WhatsApp y te respondemos con el valor."
+   ]
+  ]
+ },
+ "B-CF-034": {
+  "seo": "Cuadro de hincha de Millonarios con corazón",
+  "cambia": [
+   "El nombre o la fecha de su primer partido.",
+   "Las uñas, las manillas y el peinado."
+  ],
+  "foto": "Pídele la foto haciendo el corazón con las manos. Los dedos de cada quien se doblan distinto.",
+  "preguntas": [
+   [
+    "¿Queda bien para una niña?",
+    "Sí. Es de los más tiernos de la colección y trae la hoja para que ella lo coloree."
+   ]
+  ]
+ },
+ "B-CF-035": {
+  "seo": "Cuadro de pareja cardenal en la tribuna",
+  "cambia": [
+   "La pintura de la cara de cada uno.",
+   "La hora: sol de tarde o luces de noche."
+  ],
+  "foto": "Una por persona, y ojalá las dos con la misma luz. Si una es de noche, buscamos emparejar los tonos.",
+  "preguntas": [
+   [
+    "¿Sirve para aniversario?",
+    "Sí. Pon la fecha en la grada, como si fuera el número de la silla."
+   ]
+  ]
+ },
+ "B-CF-037": {
+  "seo": "Cuadro de hincha de la Selección Colombia",
+  "cambia": [
+   "El nombre y el número en la espalda.",
+   "La plaza, la playa o la calle donde vio el partido."
+  ],
+  "foto": "De pie y de frente. Si vive afuera, que se tome la foto donde esté: el fondo lo cambiamos.",
+  "preguntas": [
+   [
+    "Vive en otro país, ¿se lo pueden enviar?",
+    "Despachamos dentro de Colombia. Muchos lo reciben aquí y se lo entregan cuando viene o cuando alguien viaja."
+   ]
+  ]
+ },
+ "B-CF-039": {
+  "seo": "Cuadro de pareja de Santa Fe con su perro",
+  "cambia": [
+   "El perro, con su raza y sus mañas.",
+   "Las crispetas por lechona, empanadas o tinto."
+  ],
+  "foto": "Al perro tómale la foto sentado y a su altura. La pañoleta se la ponemos nosotros, que él no se deja.",
+  "preguntas": [
+   [
+    "¿Pueden ir dos perros?",
+    "Sí. Manda una foto de cada uno y dinos cuál se come las crispetas."
+   ]
+  ]
+ },
+ "B-CF-040": {
+  "seo": "Cuadro de niño hincha de Nacional con su perro",
+  "cambia": [
+   "El nombre del niño en la camiseta.",
+   "El perro por gato, hámster o hermanito."
+  ],
+  "foto": "A los niños tómasela cuando gritan de verdad. Ponle el partido y dispara varias seguidas.",
+  "preguntas": [
+   [
+    "¿Sirve para decorar su cuarto?",
+    "Sí. Además del cuadro llegan los stickers y la hoja para colorear de la misma escena."
+   ]
+  ]
+ },
+ "B-CF-042": {
+  "seo": "Cuadro de pareja hincha del Junior",
+  "cambia": [
+   "La playa, la terraza o el malecón.",
+   "Los sombreros, las gafas y la ropa."
+  ],
+  "foto": "Las fotos en la playa salen a contraluz. Pónganse de cara al sol de la tarde, no de espaldas.",
+  "preguntas": [
+   [
+    "¿Puede salir nuestra ciudad atrás?",
+    "Sí. Dinos qué se ve desde donde ustedes ven los partidos."
+   ]
+  ]
+ },
+ "B-CF-043": {
+  "seo": "Cuadro de hincha del Tolima con su gato",
+  "cambia": [
+   "El gato, con sus manchas exactas.",
+   "La cobija y lo que se ve en el televisor."
+  ],
+  "foto": "Del gato necesitamos la cara y el lomo. Del hincha basta una de frente: dormido lo ponemos nosotros.",
+  "preguntas": [
+   [
+    "¿De verdad le ponen camiseta al gato?",
+    "En el dibujo sí. Es la única forma conocida de lograrlo sin rasguños."
+   ]
+  ]
+ },
+ "B-CF-055": {
+  "seo": "Cuadro de su primer partido de Colombia",
+  "cambia": [
+   "La fecha y el rival de ese día.",
+   "Papá por mamá, abuelo o tío."
+  ],
+  "foto": "Manda la foto del niño de esa época, no la de ahora. La del adulto también, si la encuentras.",
+  "preguntas": [
+   [
+    "El partido lo vimos en la casa, ¿importa?",
+    "Para nada. El primer partido es el primero, y en el cuadro sí consiguieron boleta."
+   ]
+  ]
+ },
+ "B-CF-086": {
+  "seo": "Cuadro de pareja de Millonarios en casa",
+  "cambia": [
+   "La consola, los afiches y el color del sofá.",
+   "El perro por gato, o por los dos."
+  ],
+  "foto": "Mándanos una foto de la sala además de las de ustedes. Con dos detalles reales ya se siente su casa.",
+  "preguntas": [
+   [
+    "¿Pueden dibujar nuestra sala tal cual?",
+    "La acercamos mucho: muebles, colores y ventana. Es una ilustración, así que se ve más ordenada que en la vida real."
+   ]
+  ]
+ },
+ "B-CF-087": {
+  "seo": "Cuadro de pareja de Santa Fe con su gato",
+  "cambia": [
+   "Las manchas del gato y el color de los ojos.",
+   "El control, las crispetas y la cobija."
+  ],
+  "foto": "Al gato, de día y cerca de la ventana. A ustedes, como estén: aquí no hay que arreglarse.",
+  "preguntas": [
+   [
+    "¿Se puede sin el videojuego?",
+    "Sí. Lo cambiamos por el partido, una película o la siesta."
+   ]
+  ]
+ },
+ "B-CF-091": {
+  "seo": "Cuadro de pareja embajadora en el estadio",
+  "cambia": [
+   "Quién grita y quién se apoya.",
+   "La bandera, con un nombre o una fecha."
+  ],
+  "foto": "Una de perfil o de medio lado de quien va recostado. De frente, la nariz engaña.",
+  "preguntas": [
+   [
+    "¿Es buena idea para San Valentín?",
+    "Sí, si en la casa se habla más de alineaciones que de flores. Pídelo en enero."
+   ]
+  ]
+ },
+ "B-CF-092": {
+  "seo": "Cuadro de perro y gato hinchas de Millonarios",
+  "cambia": [
+   "El color y el nombre de cada pañoleta.",
+   "El sofá, parecido al que ya no se puede salvar."
+  ],
+  "foto": "Una de cada uno, por separado. Juntarlos para la foto es pedir un empate imposible.",
+  "preguntas": [
+   [
+    "¿Pueden ser dos perros?",
+    "Sí. También dos gatos, o un perro y un conejo. Dinos quiénes son."
+   ]
+  ]
+ },
+ "B-CF-098": {
+  "seo": "Cuadro de familia hincha de Santa Fe",
+  "cambia": [
+   "Cuántos son y sus edades.",
+   "La pintura de la cara, distinta para cada uno."
+  ],
+  "foto": "Que cada quien mande la suya. En las fotos de familia siempre hay uno mirando para otro lado.",
+  "preguntas": [
+   [
+    "¿Puede entrar la abuela?",
+    "Debe. Manda su foto y dinos si grita más que los niños."
+   ]
+  ]
+ },
+ "B-CF-094": {
+  "seo": "Cuadro romántico de pareja de Nacional",
+  "cambia": [
+   "El beso: en la frente, en el cachete o un abrazo.",
+   "La bandera del fondo, más visible o más discreta."
+  ],
+  "foto": "Van muy cerca, así que pedimos una de frente y una de lado de cada uno.",
+  "preguntas": [
+   [
+    "¿Se puede hacer más romántico que futbolero?",
+    "Sí. Bajamos la bandera a un cojín y el resto lo hace el abrazo."
+   ]
+  ]
+ },
+ "B-CF-095": {
+  "seo": "Cuadro de niño hincha del Madrid con su perro",
+  "cambia": [
+   "El nombre y el número de su camiseta.",
+   "El perro, con su raza y su color."
+  ],
+  "foto": "Con la gorra al revés se le ve toda la cara. Tómale una así, a su altura y riéndose.",
+  "preguntas": [
+   [
+    "¿Es un producto oficial del equipo?",
+    "No. Es una ilustración de hincha hecha con tus fotos, sin relación con el club."
+   ]
+  ]
+ },
+ "B-CF-096": {
+  "seo": "Cuadro de pareja en la tribuna de Nacional",
+  "cambia": [
+   "Las poses: puño arriba, brazos cruzados o manos en la cabeza.",
+   "La tribuna, cerca de la cancha o arriba."
+  ],
+  "foto": "Dos fotos de medio cuerpo alcanzan. Dinos qué cara pone cada uno cuando el equipo va ganando.",
+  "preguntas": [
+   [
+    "¿Pueden ir más amigos al lado?",
+    "Sí. Cuéntanos cuántos son y te decimos cómo se ven en este tamaño."
+   ]
+  ]
+ },
+ "B-CF-097": {
+  "seo": "Cuadro de tu perro con la Selección Colombia",
+  "cambia": [
+   "El perro, sea de la raza que sea.",
+   "El balón, la cancha y el nombre en la pañoleta."
+  ],
+  "foto": "Dos: una de la cara y otra echado, con las patas adelante. Así acomodamos el balón.",
+  "preguntas": [
+   [
+    "¿Lo hacen con gatos?",
+    "Sí. El gato no corre tras el balón, pero posa mejor que cualquier perro."
+   ]
+  ]
+ },
+ "B-CF-099": {
+  "seo": "Cuadro de gato hincha de Millonarios",
+  "cambia": [
+   "El nombre del gato en la camiseta.",
+   "El balón por un control o el plato de la comida."
+  ],
+  "foto": "La cara de frente y una del cuerpo de lado. Las manchas del lomo son su huella.",
+  "preguntas": [
+   [
+    "Mi gato es gris liso, ¿se va a reconocer?",
+    "Sí, por los ojos, las orejas y la forma de la cara. Manda una con buena luz."
+   ]
+  ]
+ },
+ "B-CF-100": {
+  "seo": "Cuadro de pareja hincha del Barcelona",
+  "cambia": [
+   "El lugar: la ciudad, el estadio de lejos o su terraza.",
+   "La fecha del viaje, hecho o pendiente."
+  ],
+  "foto": "Si ya fueron, manda la foto del viaje aunque ustedes salgan pequeños. Para las caras usamos otras.",
+  "preguntas": [
+   [
+    "¿Podemos salir sin camiseta del equipo?",
+    "Sí. Con una bufanda o los colores en la ropa basta."
+   ]
+  ]
+ },
+ "B-CF-101": {
+  "seo": "Cuadro de perro y gato hinchas del Madrid",
+  "cambia": [
+   "Cada mascota, con sus colores reales.",
+   "Las pañoletas, con nombre o sin él."
+  ],
+  "foto": "Si tu perro es blanco, evita el fondo blanco en la foto: se le pierden las orejas.",
+  "preguntas": [
+   [
+    "¿Puede ir solo uno?",
+    "Sí. Queda más grande y se le ve mejor la cara."
+   ]
+  ]
+ },
+ "B-CF-102": {
+  "seo": "Cuadro de pareja de Nacional con perro y gato",
+  "cambia": [
+   "El orden en el sofá.",
+   "Quién canta el himno y quién duerme."
+  ],
+  "foto": "Una por cabeza. Empieza por el gato, que es el que más tarda en cooperar.",
+  "preguntas": [
+   [
+    "¿Cuatro protagonistas se ven bien en 20 × 25?",
+    "Sí, es lo que muestra el ejemplo. Con más de cuatro, te decimos antes cómo quedaría."
+   ]
+  ]
+ },
+ "B-CF-103": {
+  "seo": "Cuadro de pareja escarlata celebrando",
+  "cambia": [
+   "El color y la cantidad de papelitos.",
+   "El fondo: estadio, calle o la sala con los vecinos asomados."
+  ],
+  "foto": "Queremos gritos. Pónganse el gol en el celular y que un tercero tome la ráfaga.",
+  "preguntas": [
+   [
+    "¿Se puede en versión más tranquila?",
+    "Sí. Bajamos los papelitos y dejamos la sonrisa. También hay otros diseños más calmados."
+   ]
+  ]
+ },
+ "B-CF-104": {
+  "seo": "Cuadro de familia hincha del Junior",
+  "cambia": [
+   "Cuántos hijos van y sus edades.",
+   "El fondo: estadio, playa o la terraza de la casa."
+  ],
+  "foto": "Una por persona y con luz pareja. Para el niño, la más reciente que tengas.",
+  "preguntas": [
+   [
+    "¿Puedo pedir dos iguales, uno para los abuelos?",
+    "Sí. Escríbenos cuántos quieres y a qué direcciones van, y te confirmamos el valor."
+   ]
+  ]
+ },
+ "B-CF-105": {
+  "seo": "Cuadro de pareja culé con su gato",
+  "cambia": [
+   "El gato, sus manchas y su nombre.",
+   "La cobija y el sofá."
+  ],
+  "foto": "Van dormidos, pero mándenlas despiertos: así vemos bien los ojos, la nariz y las pestañas.",
+  "preguntas": [
+   [
+    "¿Lo hacen con los ojos abiertos?",
+    "Sí. Cambiamos la siesta por los tres viendo el partido."
+   ]
+  ]
+ },
+ "B-CF-106": {
+  "seo": "Cuadro de familia con la Selección Colombia",
+  "cambia": [
+   "Quiénes van y desde qué país mandan la foto.",
+   "La bandera, el paisaje o la calle de la infancia."
+  ],
+  "foto": "Abran un grupo de WhatsApp, cada uno manda la suya como documento, y tú nos reenvías todas.",
+  "preguntas": [
+   [
+    "Estamos regados por el mundo, ¿se puede?",
+    "Para eso es. En el dibujo por fin ven el partido en la misma tribuna."
+   ]
+  ]
+ },
+ "B-CF-108": {
+  "seo": "Cuadro de abuelo y nieto hinchas del Junior",
+  "cambia": [
+   "El sombrero, las gafas y el bastón del abuelo.",
+   "La camiseta de cada época."
+  ],
+  "foto": "Del abuelo sirve una foto en papel, tomada de frente y sin brillo. Del nieto, una de este mes.",
+  "preguntas": [
+   [
+    "El abuelo ya no está, ¿lo pueden hacer?",
+    "Sí. Mándanos lo que tengas de él y cuéntanos cómo gritaba los goles."
+   ]
+  ]
+ },
+ "B-CF-109": {
+  "seo": "Cuadro de pareja madridista en casa",
+  "cambia": [
+   "Quién gana en la consola y la cara de quien pierde.",
+   "Los adornos de la sala y el perro."
+  ],
+  "foto": "Además de las caras, manda una foto del rincón donde juegan. Los cables no los dibujamos.",
+  "preguntas": [
+   [
+    "¿Pueden poner los trofeos que tenemos?",
+    "Sí. Aunque sean del torneo de la empresa, mándanos la foto."
+   ]
+  ]
+ },
+ "B-CF-115": {
+  "seo": "Cuadro de niño hincha del Barcelona",
+  "cambia": [
+   "El nombre y el número en la camiseta.",
+   "El patio, el parque o la cancha del colegio."
+  ],
+  "foto": "En pleno grito o riéndose, después de jugar. Despeinado queda mejor que recién bañado.",
+  "preguntas": [
+   [
+    "¿Le pueden poner la cara de un jugador al lado?",
+    "Aquí el protagonista es él. Preferimos que comparta la cancha con su hermano, su papá o su perro."
+   ]
+  ]
+ },
+ "B-CF-117": {
+  "seo": "Cuadro de pareja verdolaga con su gato",
+  "cambia": [
+   "La palabra o el dibujo del neón.",
+   "La ciudad que se ve por la ventana."
+  ],
+  "foto": "La escena es de noche, pero la foto tiene que ser de día. El verde del neón lo ponemos después.",
+  "preguntas": [
+   [
+    "¿Qué puede decir el neón?",
+    "Un apodo, un año o una palabra corta. Hasta ocho letras se leen de una."
+   ]
+  ]
+ },
+ "B-CF-118": {
+  "seo": "Cuadro de hincha de Millonarios con su perro",
+  "cambia": [
+   "El perro, sea criollo o de raza.",
+   "La bufanda de cada uno."
+  ],
+  "foto": "La persona de frente y el perro con la lengua afuera. Tómala después de jugar con él.",
+  "preguntas": [
+   [
+    "En el estadio no dejan entrar perros, ¿y aquí?",
+    "Aquí entra gratis y sin correa. Dinos cómo se llama."
+   ]
+  ]
+ },
+ "B-CF-119": {
+  "seo": "Cuadro de mujer hincha de Nacional con su gato",
+  "cambia": [
+   "La vista de la ventana, que puede ser la suya.",
+   "El tinto por aromática, vino o chocolate."
+  ],
+  "foto": "Una de ella tranquila, mirando hacia un lado, y otra del gato despierto.",
+  "preguntas": [
+   [
+    "¿Sirve para alguien que ve el fútbol sin gritar?",
+    "Es justo para esa persona. Tiene los colores del equipo sin parecer un afiche."
+   ]
+  ]
+ }
+}

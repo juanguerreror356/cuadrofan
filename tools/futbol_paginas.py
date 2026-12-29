@@ -118,6 +118,7 @@ def generar(B, paginas, links_ocasiones):
                                   ld=[{'@type': 'Article', 'headline': g['h1'], 'description': g['desc'], 'inLanguage': 'es-CO', 'author': {'@id': B.S['url'] + '/#org'}, 'publisher': {'@id': B.S['url'] + '/#org'}}]), paginas)
 
     # ---- fichas de hincha (los diseños con figuras se quedan en catálogo, sin página propia)
+    FF = json.loads((B.ROOT / 'data/fichas_futbol.json').read_text(encoding='utf-8'))
     for i in todos:
         t = F['disenos'].get(i['id'])
         if not t:
@@ -133,12 +134,16 @@ def generar(B, paginas, links_ocasiones):
                   f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk"><h2>Qué recibes</h2>'
                   '<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Eliges camiseta, época y lugar, o la versión solo con colores.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
                   f'<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>{aviso}</section>')
+        fm = FF.get(i['id'])
+        if fm:
+            cuerpo += ('<div class="dos"><section class="blk prose"><h2>Qué se puede cambiar</h2><ul>' + ''.join(f'<li>{x(p)}</li>' for p in fm['cambia']) + f'</ul></section><section class="blk prose"><h2>La foto que necesitamos</h2><p>{x(fm["foto"])}</p>'
+                       '<p><a href="/guias/fotos-para-un-cuadro-de-hincha/">Fotos para un cuadro de hincha</a></p></section></div><section class="blk prose">' + ''.join(f'<h2>{x(q)}</h2><p>{x(r)}</p>' for q, r in fm['preguntas']) + '</section>')
         if eq:
             cuerpo += B.enlaces(f'Más para hinchas de {eq}', [(f"{BASE}{conf[eq]['slug']}/", f'Todos los de {eq}')] + mis)
         elif mis:
             cuerpo += B.enlaces('Más escenas de fútbol', mis)
         cuerpo += '<section><h2>Parecidos a este</h2>' + B.galeria(rel) + '</section>' + B.PASOS
         d = f'{t[:105].rsplit(" ", 1)[0]}…'.replace('.…', '.') + f' Hazlo con tus fotos. {B.PRECIO}.'
-        B.escribir(path, B.layout(path, (f"{i['titulo']}: cuadro de {eq}" if eq and eq.split()[-1].lower() not in i['titulo'].lower() and len(i['titulo'] + eq) < 42 else i['titulo'] + (': cuadro de hincha' if len(i['titulo']) < 34 else '')) + ' | CuadroFan', d,
+        B.escribir(path, B.layout(path, fm['seo'] + (' | CuadroFan' if len(fm['seo']) <= 53 else '') if fm else (f"{i['titulo']}: cuadro de {eq}" if eq and eq.split()[-1].lower() not in i['titulo'].lower() and len(i['titulo'] + eq) < 42 else i['titulo'] + (': cuadro de hincha' if len(i['titulo']) < 34 else '')) + ' | CuadroFan', d,
                                   [('Inicio', '/'), ('Fútbol', BASE)] + ([(eq, f"{BASE}{conf[eq]['slug']}/")] if eq else []) + [(i['titulo'], None)], cuerpo), paginas)
     print(f'Fútbol: {len(todos)} diseños, {len(conf)} equipos, {len(cols)} colecciones, {len(F["disenos"])} fichas, {len(F["guias"])} guías')
