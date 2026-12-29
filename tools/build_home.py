@@ -188,7 +188,7 @@ def main():
               ('Por ocasión', [(f"/regalos/{o['slug']}/", o['nav']) for o in CFG['ocasiones']] + [(f"/{s['slug']}/", s['nav']) for s in SEO['situaciones']]),
               ('Por raza', [(f"/cuadros-personalizados-mascotas/{r['slug']}/", r['nombre'][0].upper() + r['nombre'][1:]) for r in SEO['razas']]),
               ('Ayuda', [('/regalos/buscador/', 'Buscador de regalos'), *([('/quienes-somos/', 'Quiénes somos')] if CONF['quienes_somos'] or not PROD else []), ('/como-funciona/', 'Cómo funciona'),
-                         ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/guias/como-tomarle-una-buena-foto-a-tu-mascota/', 'Foto de tu mascota'), ('/guias/regalos-para-amantes-de-perros-y-gatos/', 'Regalos para amantes de mascotas'), ('/envios-y-condiciones/', 'Envíos y condiciones'), ('/privacidad/', 'Fotos y privacidad')])]
+                         ('/preguntas-frecuentes/', 'Preguntas frecuentes'), ('/guias/como-tomarle-una-buena-foto-a-tu-mascota/', 'Foto de tu mascota'), ('/guias/que-fotos-sirven-para-un-cuadro-de-pareja-o-familia/', 'Qué fotos sirven'), ('/guias/regalos-para-amantes-de-perros-y-gatos/', 'Regalos para amantes de mascotas'), ('/envios-y-condiciones/', 'Envíos y condiciones'), ('/privacidad/', 'Fotos y privacidad')])]
     import home_secciones as HS
     ga4 = json.loads((Path(__file__).resolve().parent.parent / 'data/medicion.json').read_text(encoding='utf-8'))['ga4']
     if ga4:

@@ -1,24 +1,197 @@
 [
-{"slug":"regalos-para-amantes-de-perros-y-gatos","nav":"Regalos para amantes de perros y gatos","fecha":"2026-12-29",
-"h1":"Qué regalarle a alguien que ama a su perro o a su gato","title":"Regalos para amantes de perros y gatos en Colombia","desc":"Ideas de regalo según la persona: quien acaba de adoptar, quien vive con varios, quien perdió a su mascota o quien ya lo tiene todo. Qué evitar y cómo acertar.",
-"lead":"El mejor regalo para quien ama a su mascota casi nunca es para «los perros» o «los gatos» en general: es sobre el suyo, con su nombre, sus manchas y sus mañas. Estas ideas van según la persona.",
-"secs":[["A quien acaba de adoptar",["Los primeros días se gasta en todo, así que lo práctico ayuda de verdad: un bono de veterinaria, el concentrado que ya come o una placa con nombre y teléfono.","Si quieres algo para guardar, busca que tenga la fecha de llegada. Ese día se vuelve cumpleaños."]],
-["A quien habla de su perro como de un hijo",["Regálale algo donde salgan los dos. Casi todos tienen mil fotos del perro y ninguna decente con él, porque siempre son los que toman la foto.","Una ilustración hecha con una foto de cada uno resuelve eso: no tienen que haber posado juntos."]],
-["A quien vive con un gato",["Primero la persona: una buena cobija, un libro, café. El gato se va a apropiar de cualquiera de los tres.","Para el gato, pregunta antes. Muchos ignoran el juguete y se quedan con la caja."]],
-["A quien tiene varias mascotas",["Que estén todas. Dejar por fuera a una se nota, y te lo van a decir.","Si nunca salen juntas en una foto, busca un regalo que las pueda reunir a partir de fotos separadas."]],
-["A quien perdió a su mascota",["No hay afán. Un mensaje que diga su nombre vale más que un paquete a los dos días.","Cuando sea el momento, funcionan las cosas tranquilas: una foto bien impresa, una carta, una planta o un cuadro de recuerdo. Si dudas, pregúntale a alguien cercano."]],
-["A quien dice que no quiere nada",["Esa persona sí quiere, solo que no quiere otro pocillo. Ve por algo con historia: el paseo que siempre hacen, el sillón que comparten o el viaje que se deben."]],
-["Qué evitar",["Adivinar la talla de ropa o de arnés. Mide antes o regala un bono.","Comida o premios sin preguntar: puede tener alergias o dieta.","Una mascota de sorpresa. Esa decisión le toca a quien la va a cuidar."]]],
-"cta":"Hola CuadroFan, busco un regalo para alguien que ama a su mascota. Te cuento: ","ver":["/cuadros-personalizados-mascotas/","Ver diseños de mascotas"]},
-{"slug":"como-tomarle-una-buena-foto-a-tu-mascota","nav":"Cómo tomarle una buena foto a tu mascota","fecha":"2026-12-29",
-"h1":"Cómo tomarle una buena foto a tu perro o a tu gato con el celular","title":"Cómo tomarle una buena foto a tu perro o gato","desc":"Luz, altura y trucos para que tu mascota mire a la cámara. Qué hacer con perros negros, gatos y perros pequeños, y qué fotos sirven para un cuadro.",
-"lead":"Ponte a la altura de sus ojos, cerca de una ventana y sin flash. Con eso ya tienes la mitad. La otra mitad es paciencia y algo que suene.",
-"secs":[["La luz",["De día y con la ventana a un lado. La luz amarilla de la sala le cambia el color del pelo.","Afuera, mejor la sombra clara que el sol de mediodía, que deja la cara oscura y le hace cerrar los ojos.","El flash le pinta los ojos de verde y lo asusta. Apágalo."]],
-["La altura",["Agáchate o súbelo. Las fotos desde arriba le agrandan la cabeza y le esconden el cuerpo.","Limpia el lente antes. Parece obvio, pero lleva meses en tu bolsillo."]],
-["Que te mire",["Pide ayuda: una persona hace el ruido justo detrás del celular mientras otra dispara.","Guarda el sonido nuevo para el final. Después de la tercera vez ya no le interesa.","Usa la ráfaga: deja el botón oprimido y después escoges."]],
-["Si es negro o muy oscuro",["Busca luz de lado y un fondo claro. Toca su cara en la pantalla para que el celular aclare la foto.","Si no se le ven los ojos en la foto, tampoco se le van a ver en el dibujo."]],
-["Si es un gato",["Espera a que esté sentado mirando por la ventana. Ahí tienes luz y calma al mismo tiempo.","No lo persigas con el celular. Siéntate cerca y deja que se acerque."]],
-["Qué fotos mandar para un cuadro",["Una de la cara, de frente. Otra de cuerpo entero, para las manchas y la cola.","Si tiene algo muy suyo, una oreja caída, un ojo de cada color, una cicatriz, tómale foto a eso.","Mándalas por WhatsApp como documento, no como foto: así llegan sin perder calidad."]],
-["Y si solo tienes fotos viejas",["Sirven. Manda varias, aunque sean borrosas o fotos tomadas a papel. De cada una se rescata un detalle."]]],
-"cta":"Hola CuadroFan, ya tengo las fotos de mi mascota. Se llama: ","ver":["/juntar-fotos-en-un-cuadro/","Juntar fotos separadas"]}
+ {
+  "slug": "regalos-para-amantes-de-perros-y-gatos",
+  "nav": "Regalos para amantes de perros y gatos",
+  "fecha": "2026-12-29",
+  "h1": "Qué regalarle a alguien que ama a su perro o a su gato",
+  "title": "Regalos para amantes de perros y gatos en Colombia",
+  "desc": "Ideas de regalo según la persona: quien acaba de adoptar, quien vive con varios, quien perdió a su mascota o quien ya lo tiene todo. Qué evitar y cómo acertar.",
+  "lead": "El mejor regalo para quien ama a su mascota casi nunca es para «los perros» o «los gatos» en general: es sobre el suyo, con su nombre, sus manchas y sus mañas. Estas ideas van según la persona.",
+  "secs": [
+   [
+    "A quien acaba de adoptar",
+    [
+     "Los primeros días se gasta en todo, así que lo práctico ayuda de verdad: un bono de veterinaria, el concentrado que ya come o una placa con nombre y teléfono.",
+     "Si quieres algo para guardar, busca que tenga la fecha de llegada. Ese día se vuelve cumpleaños."
+    ]
+   ],
+   [
+    "A quien habla de su perro como de un hijo",
+    [
+     "Regálale algo donde salgan los dos. Casi todos tienen mil fotos del perro y ninguna decente con él, porque siempre son los que toman la foto.",
+     "Una ilustración hecha con una foto de cada uno resuelve eso: no tienen que haber posado juntos."
+    ]
+   ],
+   [
+    "A quien vive con un gato",
+    [
+     "Primero la persona: una buena cobija, un libro, café. El gato se va a apropiar de cualquiera de los tres.",
+     "Para el gato, pregunta antes. Muchos ignoran el juguete y se quedan con la caja."
+    ]
+   ],
+   [
+    "A quien tiene varias mascotas",
+    [
+     "Que estén todas. Dejar por fuera a una se nota, y te lo van a decir.",
+     "Si nunca salen juntas en una foto, busca un regalo que las pueda reunir a partir de fotos separadas."
+    ]
+   ],
+   [
+    "A quien perdió a su mascota",
+    [
+     "No hay afán. Un mensaje que diga su nombre vale más que un paquete a los dos días.",
+     "Cuando sea el momento, funcionan las cosas tranquilas: una foto bien impresa, una carta, una planta o un cuadro de recuerdo. Si dudas, pregúntale a alguien cercano."
+    ]
+   ],
+   [
+    "A quien dice que no quiere nada",
+    [
+     "Esa persona sí quiere, solo que no quiere otro pocillo. Ve por algo con historia: el paseo que siempre hacen, el sillón que comparten o el viaje que se deben."
+    ]
+   ],
+   [
+    "Qué evitar",
+    [
+     "Adivinar la talla de ropa o de arnés. Mide antes o regala un bono.",
+     "Comida o premios sin preguntar: puede tener alergias o dieta.",
+     "Una mascota de sorpresa. Esa decisión le toca a quien la va a cuidar."
+    ]
+   ]
+  ],
+  "cta": "Hola CuadroFan, busco un regalo para alguien que ama a su mascota. Te cuento: ",
+  "ver": [
+   "/cuadros-personalizados-mascotas/",
+   "Ver diseños de mascotas"
+  ]
+ },
+ {
+  "slug": "como-tomarle-una-buena-foto-a-tu-mascota",
+  "nav": "Cómo tomarle una buena foto a tu mascota",
+  "fecha": "2026-12-29",
+  "h1": "Cómo tomarle una buena foto a tu perro o a tu gato con el celular",
+  "title": "Cómo tomarle una buena foto a tu perro o gato",
+  "desc": "Luz, altura y trucos para que tu mascota mire a la cámara. Qué hacer con perros negros, gatos y perros pequeños, y qué fotos sirven para un cuadro.",
+  "lead": "Ponte a la altura de sus ojos, cerca de una ventana y sin flash. Con eso ya tienes la mitad. La otra mitad es paciencia y algo que suene.",
+  "secs": [
+   [
+    "La luz",
+    [
+     "De día y con la ventana a un lado. La luz amarilla de la sala le cambia el color del pelo.",
+     "Afuera, mejor la sombra clara que el sol de mediodía, que deja la cara oscura y le hace cerrar los ojos.",
+     "El flash le pinta los ojos de verde y lo asusta. Apágalo."
+    ]
+   ],
+   [
+    "La altura",
+    [
+     "Agáchate o súbelo. Las fotos desde arriba le agrandan la cabeza y le esconden el cuerpo.",
+     "Limpia el lente antes. Parece obvio, pero lleva meses en tu bolsillo."
+    ]
+   ],
+   [
+    "Que te mire",
+    [
+     "Pide ayuda: una persona hace el ruido justo detrás del celular mientras otra dispara.",
+     "Guarda el sonido nuevo para el final. Después de la tercera vez ya no le interesa.",
+     "Usa la ráfaga: deja el botón oprimido y después escoges."
+    ]
+   ],
+   [
+    "Si es negro o muy oscuro",
+    [
+     "Busca luz de lado y un fondo claro. Toca su cara en la pantalla para que el celular aclare la foto.",
+     "Si no se le ven los ojos en la foto, tampoco se le van a ver en el dibujo."
+    ]
+   ],
+   [
+    "Si es un gato",
+    [
+     "Espera a que esté sentado mirando por la ventana. Ahí tienes luz y calma al mismo tiempo.",
+     "No lo persigas con el celular. Siéntate cerca y deja que se acerque."
+    ]
+   ],
+   [
+    "Qué fotos mandar para un cuadro",
+    [
+     "Una de la cara, de frente. Otra de cuerpo entero, para las manchas y la cola.",
+     "Si tiene algo muy suyo, una oreja caída, un ojo de cada color, una cicatriz, tómale foto a eso.",
+     "Mándalas por WhatsApp como documento, no como foto: así llegan sin perder calidad."
+    ]
+   ],
+   [
+    "Y si solo tienes fotos viejas",
+    [
+     "Sirven. Manda varias, aunque sean borrosas o fotos tomadas a papel. De cada una se rescata un detalle."
+    ]
+   ]
+  ],
+  "cta": "Hola CuadroFan, ya tengo las fotos de mi mascota. Se llama: ",
+  "ver": [
+   "/juntar-fotos-en-un-cuadro/",
+   "Juntar fotos separadas"
+  ]
+ },
+ {
+  "slug": "que-fotos-sirven-para-un-cuadro-de-pareja-o-familia",
+  "nav": "Qué fotos sirven para un cuadro de pareja o familia",
+  "fecha": "2026-12-29",
+  "cat": "parejas",
+  "h1": "Qué fotos sirven para un cuadro de pareja o de familia",
+  "title": "Qué fotos sirven para un cuadro de pareja o familia",
+  "desc": "No tienen que salir juntos ni tener una foto de estudio. Qué fotos funcionan, cuáles no, cómo enviarlas por WhatsApp y cómo pedirlas si es sorpresa.",
+  "lead": "Una foto clara de cada persona, de frente y con luz de día. No tienen que salir juntos, ni estar en la misma ciudad, ni haberse tomado la foto el mismo año.",
+  "secs": [
+   [
+    "Las que mejor funcionan",
+    [
+     "De frente, con la cara grande y a la altura de los ojos. Una selfie normal cumple con todo eso.",
+     "Con luz de ventana o de sombra afuera. Que se vean los ojos, el color del pelo y la forma de la sonrisa.",
+     "Dos por persona es ideal: una seria y una riéndose."
+    ]
+   ],
+   [
+    "Las que dan problemas",
+    [
+     "Fotos de grupo recortadas. Se ven bien en la pantalla, pero la cara tiene muy pocos detalles.",
+     "Con filtros de belleza. Cambian la nariz, los ojos y la piel, y el dibujo sale parecido a otra persona.",
+     "Con gafas de sol, gorra que tape la frente o contraluz."
+    ]
+   ],
+   [
+    "Cómo mandarlas sin que pierdan calidad",
+    [
+     "En WhatsApp, adjúntalas como documento. Si las mandas como foto, se comprimen.",
+     "No tomes pantallazos de Instagram si puedes pedir el original."
+    ]
+   ],
+   [
+    "Si es sorpresa",
+    [
+     "Revisa primero tu propio celular: casi siempre hay una buena que olvidaste.",
+     "Pídele ayuda a una hermana, a un amigo o a la suegra.",
+     "Una captura de un video sirve si la persona estaba quieta y había buena luz."
+    ]
+   ],
+   [
+    "Si alguien ya no está",
+    [
+     "Mándanos todo lo que tengas: fotos de papel, de documentos, del fondo de otra foto. Entre varias se arma un parecido mejor.",
+     "Cuéntanos algo de esa persona. Cómo se peinaba o qué se ponía ayuda tanto como la foto."
+    ]
+   ],
+   [
+    "Lo que conviene contarnos",
+    [
+     "Color de ojos si no se ve bien, lunares, frenillos, tatuajes o gafas de diario.",
+     "Quién es más alto. En un abrazo se nota.",
+     "Lo que no quieres que salga."
+    ]
+   ]
+  ],
+  "cta": "Hola CuadroFan, quiero mandar fotos para un cuadro. Somos: ",
+  "ver": [
+   "/cuadros-personalizados-parejas/",
+   "Ver diseños para parejas"
+  ]
+ }
 ]

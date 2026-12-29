@@ -91,7 +91,7 @@ def generar(B, paginas):
 
     # Fichas de producto (sin fútbol) + feed para Google Merchant Center
     fuera = set(D['fuera_del_feed'])
-    FM = json.loads((B.ROOT / 'data/fichas_mascotas.json').read_text(encoding='utf-8'))   # textos largos por diseño; el que no tenga, sale con la ficha corta
+    FM = {k: v for c in ('mascotas', 'parejas', 'familia') for k, v in json.loads((B.ROOT / f'data/fichas_{c}.json').read_text(encoding='utf-8')).items()}   # textos largos por diseño; el que no tenga, sale con la ficha corta
     GG = json.loads((B.ROOT / 'data/guias.json').read_text(encoding='utf-8'))
     for i in B.ITEMS:
         t = D['disenos'].get(i['id'])
@@ -119,7 +119,7 @@ def generar(B, paginas):
         fm = FM.get(i['id'])
         if fm:
             c += '<div class="dos">' + lista('Qué se puede cambiar', fm['cambia']) + (f'<section class="blk prose"><h2>La foto que necesitamos</h2><p>{x(fm["foto"])}</p>'
-                 f'<p><a href="/guias/como-tomarle-una-buena-foto-a-tu-mascota/">Cómo tomarle una buena foto a tu mascota</a></p></section></div>')
+                 + ('<p><a href="/guias/como-tomarle-una-buena-foto-a-tu-mascota/">Cómo tomarle una buena foto a tu mascota</a></p>' if i['categoria'] == 'mascotas' else '<p><a href="/guias/que-fotos-sirven-para-un-cuadro-de-pareja-o-familia/">Qué fotos sirven</a></p>') + '</section></div>')
             c += '<section class="blk prose"><h2>Preguntas sobre este diseño</h2>' + ''.join(f'<h3>{x(q)}</h3><p>{x(a)}</p>' for q, a in fm['preguntas']) + '</section>'
         c += '<section><h2>Parecidos a este</h2>' + B.galeria(rel) + '</section>' + B.PASOS
         B.escribir(path, B.layout(path, next(t2 for t2 in (fm['seo'] + ' | CuadroFan', fm['seo']) if len(t2) <= 65) if fm else titulo_corto(i['titulo']), f'{t[:112].rsplit(" ", 1)[0] if len(t) > 112 else t}… Hazlo con tus fotos. {B.PRECIO}.'.replace('.…', '.'),
@@ -136,9 +136,9 @@ def generar(B, paginas):
         c = (f'<section class="hero"><h1>{x(g["h1"])}</h1><p class="lead">{x(g["lead"])}</p></section><section class="blk prose">'
              + ''.join(f'<h2>{x(t)}</h2>' + ''.join(f'<p>{x(p)}</p>' for p in ps) for t, ps in g['secs'])
              + f'<p class="acts"><a class="btn btn-wa" href="{B.wa(g["cta"])}">Escríbenos por WhatsApp</a><a class="btn btn-g" href="{g["ver"][0]}">{x(g["ver"][1])}</a></p></section>')
-        c += '<section><h2>Diseños para mirar</h2>' + B.galeria([por[k] for k in ('B-CF-013', 'B-CF-060', 'B-CF-112', 'B-CF-068')]) + '</section>'
-        c += B.enlaces('Más guías', [(f"/guias/{o['slug']}/", o['nav']) for o in GG if o is not g]) + B.enlaces('Por raza', l_razas) + B.enlaces('También te puede servir', l_sit)
-        B.escribir(path, B.layout(path, g['title'], g['desc'], [('Inicio', '/'), ('Mascotas', mas), (g['nav'], None)], c,
+        c += '<section><h2>Diseños para mirar</h2>' + B.galeria([por[k] for k in (('H-picnic-monserrate', 'B-CF-070', 'B-CF-054', 'B-CF-052') if g.get('cat') else ('B-CF-013', 'B-CF-060', 'B-CF-112', 'B-CF-068'))]) + '</section>'
+        c += B.enlaces('Más guías', [(f"/guias/{o['slug']}/", o['nav']) for o in GG if o is not g]) + ('' if g.get('cat') else B.enlaces('Por raza', l_razas)) + B.enlaces('También te puede servir', l_sit)
+        B.escribir(path, B.layout(path, g['title'], g['desc'], [('Inicio', '/'), ('Parejas', '/cuadros-personalizados-parejas/') if g.get('cat') else ('Mascotas', mas), (g['nav'], None)], c,
                                   ld=[{'@type': 'Article', 'headline': g['h1'], 'description': g['desc'], 'inLanguage': 'es-CO', 'datePublished': g['fecha'], 'dateModified': g['fecha'], 'author': org, 'publisher': org}]), paginas)
     (B.WEB / 'productos.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>'
                                          f"<title>CuadroFan</title><link>{S['url']}/</link><description>Cuadros personalizados con tus fotos</description>\n" + '\n'.join(feed) + '\n</channel></rss>\n', encoding='utf-8')
