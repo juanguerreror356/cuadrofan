@@ -148,6 +148,19 @@ iq5 [softening, tender] Pero llego del trabajo… y nadie en esta casa se alegra
 iq6 [warm, friendly] Mándanos una foto de cada uno, y los dibujamos como son.
 iq7 [playful, smiling] Él, de dueño. Tú, de visita.
 iq8 [tender, slow, moved] Algún día esa cama te va a quedar grande. Por ahora… que ronque.''')),
+ papasel=('parce', _g('''pa0 [casual, sweet] Amor, ¿te pido papas?
+pa1 [deadpan] Estaba llena.
+pa2 [deadpan, like a police report] Informe final. Yo me comí cuatro. Ella… dieciséis.
+pa3 [deadpan, tired] También me probó la hamburguesa.
+pa4 [resigned, amused] Ahora pido doble… y me hago el bobo.
+pa5 [tender, smiling] Porque uno no comparte las papas con cualquiera.
+pa6 [warm, playful] Mándanos una foto de cada uno, y los dibujamos en plena escena del crimen.
+pa7 [deadpan] Con la evidencia en la mano.
+pa8 [tender, slow, moved] Ojalá me robes las papas… toda la vida.''')),
+ papasella=('julieta', _g('''pm0 [sweet, casual] No, amor. Estoy llena.
+pm1 [innocent, playful] Es que las tuyas saben más rico.
+pm2 [innocent] Es para ver.
+pm3 [caught, laughing] ¡Yo solo quería una!''')),
  # cierre fijo de marca (frase de recordación pedida por Sebastián el 30 dic); me0 es el remate emotivo de «Más fotos»
  cierre=('parce', _g('''me0 [tender, slow, moved] Él es un pedacito de tu vida. Pero tú… eres la vida entera de él.
 ci0 [warm, proud, smiling] Somos CuadroFan, y hacemos el cuadro de tus sueños.

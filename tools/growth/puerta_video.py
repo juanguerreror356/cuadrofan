@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent / 'os'))
-PRECIO = re.compile(r'\$\s?\d|\b(\d{2,3})[.\s]?(000|mil)\b|setenta y nueve|noventa y nueve|\bmil pesos\b', re.I); CIERRE = re.compile(r'whats\s?app|guasap', re.I)
+PRECIO = re.compile(r'\$\s?\d|\b(\d{2,3})[.\s]?(000|mil)\b|setenta y nueve|noventa y nueve|\bmil pesos\b', re.I); CIERRE = re.compile(r'whats\s?app|guasap', re.I); FRASE = re.compile(r'cuadro de tus sueños.*vidrio.*(hojas para colorear|stickers)', re.I | re.S)
 def corre(*a): return subprocess.run(a, capture_output=True, text=True, timeout=300)
 def tecnico(f):
     j = json.loads(corre('ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(f)).stdout); v = next(s for s in j['streams'] if s['codec_type'] == 'video'); a = [s for s in j['streams'] if s['codec_type'] == 'audio']; d = float(j['format']['duration']); n, m = map(int, v['r_frame_rate'].split('/'))
@@ -34,12 +34,13 @@ def fallas(r, v):
     if v['pico'] is not None and v['pico'] > -.5: A.append(f"pico {v['pico']} dBFS")
     if v['negros']: A.append(f"{v['negros']} pantallas negras")
     if v['congelado'] > 2.5: A.append(f"imagen quieta {v['congelado']} s")
-    if v['segundos'] > 35: A.append('dura más de 35 s')
+    if v['segundos'] > 47: A.append('dura más de 47 s (el cierre completo son 11,5)')
     t = r.get('texto', '') + ' ' + r.get('descripcion', '').replace('Sin precio', '')
     if re.search(r'\$\s?\d', r.get('texto', '')): B.append('precio en la descripción')
     if v.get('dicho') is not None:
         if PRECIO.search(v['dicho']): B.append('dice el precio')
         if not CIERRE.search(v['dicho']): A.append('la voz no menciona WhatsApp')
+        if not FRASE.search(v['dicho']): B.append('falta el cierre completo: «el cuadro de tus sueños», el marco con vidrio y los regalos')
         if v['voz_desde'] is None or v['voz_desde'] > 1.6: A.append(f"la voz arranca tarde ({v['voz_desde'] or 'más de 4'} s)")
     if 'pausa' in r.get('estado', '') or 'rechazado' in r.get('estado', ''): B.append(r['estado'])
     n = len(re.findall(r'#\w+', r.get('texto', '')))

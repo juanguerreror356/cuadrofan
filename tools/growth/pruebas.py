@@ -12,7 +12,7 @@ class T(unittest.TestCase):
     def test_precio_hablado(s):
         b = dict(ancho=1080, alto=1920, audio=1, lufs=-14, pico=-2, negros=0, congelado=0, segundos=20, voz_desde=.8)
         s.assertIn('dice el precio', P.fallas({}, {**b, 'dicho': 'Setenta y nueve mil. Escríbenos por WhatsApp'})[0]); s.assertIn('dice el precio', P.fallas({}, {**b, 'dicho': 'son 79.000 con envío, WhatsApp'})[0])
-        s.assertEqual(P.fallas({}, {**b, 'dicho': '¿Tres mil? ¿Cinco mil fotos? WhatsApp'}), ([], [])); s.assertTrue(P.fallas({}, {**b, 'voz_desde': 2.5, 'dicho': 'WhatsApp'})[1])
+        fin = ' Somos CuadroFan y hacemos el cuadro de tus sueños. Marco blanco con vidrio y dos hojas para colorear. WhatsApp'; s.assertEqual(P.fallas({}, {**b, 'dicho': '¿Tres mil? ¿Cinco mil fotos?' + fin}), ([], [])); s.assertIn('falta el cierre', P.fallas({}, {**b, 'dicho': 'Escríbenos por WhatsApp'})[0][0]); s.assertTrue(P.fallas({}, {**b, 'voz_desde': 2.5, 'dicho': 'WhatsApp'})[1])
     def test_en_pausa_no_pasa(s): s.assertTrue(P.fallas({'estado': 'en pausa: lleva precio'}, dict(ancho=1080, alto=1920, audio=1, lufs=-14, pico=-2, negros=0, congelado=0, segundos=20))[0])
     def test_clips_ml(s):
         import clips_ml as K; b = dict(ancho=1080, alto=1920, segundos=11, audio=1, congelado=0); s.assertEqual(K.fallas(b, 5, None), []); s.assertEqual(len(K.fallas({**b, 'ancho': 1920, 'alto': 1080, 'segundos': 70, 'audio': 0, 'congelado': 5}, 300, 'a.mp4')), 6)

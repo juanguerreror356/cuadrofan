@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><div id="e"></div><script src="/tools/motion/base.js"></script><script src="/tools/motion/cierre.js"></script><script>
 // «El inquilino de 3 kilos». pinta(t) dibuja el instante t. La voz marca los tiempos (V0).
-const V0={iq0:.35,iq1:2.6,iq2:5.15,iq3:8.2,iq4:11.35,iq5:15.3,iq6:19.75,iq7:23.05,iq8:26.05},TC={ci0:31.0,ci2:34.12},BL={col:'#fff'};let J,W=(k,i)=>V0[k]+J[k].w[i][1]-J[k].a;
+const V0={iq0:.35,iq1:2.6,iq2:5.15,iq3:8.2,iq4:11.35,iq5:15.3,iq6:19.75,iq7:23.05,iq8:26.05},TC={ci0:31.0,ci1:34.1,ci2:40.0},BL={col:'#fff'};let J,W=(k,i)=>V0[k]+J[k].w[i][1]-J[k].a;
 const CI=cierreMarca(TC);
 window.lista=(async()=>{await 0;J=await(await fetch('/g/voz.json')).json();await document.fonts.load('700 90px F');await document.fonts.load('600 90px F');
  const L=(y,tam,k,a,b,sale,o={},p={})=>linea(y,tam,J[k].w.slice(a,b).map((q,i)=>[p[a+i]?.[2]||q[0],W(k,a+i),p[a+i]?.[0],p[a+i]?.[1]]),sale,o);
