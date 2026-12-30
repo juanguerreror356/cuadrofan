@@ -139,6 +139,17 @@ mf7 [warm, proud] Los dibujamos juntos.
 mf8 [confident] Lo ves antes de imprimirlo, y te llega enmarcado.
 mf9 [tender, smiling] Y cuélgalo bajito. Para que él también se vea.
 mf10 [playful] Dale like si tu celular también es de él. Y escríbenos por WhatsApp.''')),
+ pueblo=('costeno', _g('''pu0 [deadpan, serious, slightly out of breath] En este pueblo, todos tienen su cuadro.
+pu1 [breathing rhythmically, jogging] Huss. Huss. Huss.
+pu2 [deadpan, serious] El gato que despierta a las cinco.
+pu3 [deadpan] El perro que se robó la cama.
+pu4 [deadpan] Hasta los que dijeron: cinco minuticos y salimos.
+pu5 [breathing rhythmically, jogging] Huss. Huss. Huss.
+pu6 [sad, deadpan] Todos… menos yo.
+pu7 [quiet, guilty] Yo solo me comí un cojín.''')),
+ pueblofin=('mariana', _g('''pf0 [amused, warm] Tranquilo. Eso también lo dibujamos.
+pf1 [friendly] Mándanos sus fotos, y cuéntanos qué hizo.''')),
+ pmo2=('parce', _g('''mo8 [casual, warm] Se cuelga… o se para en la mesa.''')),
  colas=('grave', _g('''co0 [deadpan] Culpable. Pero con esa cara… merece un cuadro.
 co1 [deadpan, solemn] Al jefe se le respeta. Y se le cuelga en la sala.
 co2 [tender, amused] La media no volvió. Pero mira el cuadro que quedó.

@@ -92,12 +92,14 @@ def cuadro_de(c, k, an, brillo=-1):
     if k not in CACHE: CACHE[k] = ARTE[k]() if k in ARTE else skia.Image.fromarray(np.array(Image.open(obra_limpia(k)).convert('RGBA')), colorType=RGBA)
     CACHE['arte'] = CACHE[k]; marco(c, an, brillo)
 PRECIO = '$79.000, envío incluido'      # solo sale en los videos de producto (precio=True)
+CON_PRECIO = False      # Sebastián, 30 dic 2026: sin precio en videos por ahora. Para volver a mostrarlo, True.
 def sello_marca(c, x, y, r, u=1):
     """logo original dentro de su círculo, sin tocarlo"""
     im = CACHE.setdefault('logo_disco', skia.Image.fromarray(np.array(Image.open(R / 'web_preview/assets/images-cuadrofan-logo-disc.webp').convert('RGBA')), colorType=RGBA))
     def f(): elipse(c, 0, 0, r + 9, r + 9, BLA, 7, TINTA); q = skia.Path(); q.addCircle(0, 0, r); c.save(); c.clipPath(q, True); c.drawImageRect(im, skia.Rect.MakeLTRB(-r, -r, r, r), SAM); c.restore()
     en(c, x, y, u, f)
 def oferta(c, t, y0=1290, precio=False):
+    precio = precio and CON_PRECIO
     """Cierre obligatorio: logo, «Escríbenos por WhatsApp» y «Link en la descripción». Sin notas ni aclaraciones (Sebastián, 23 dic)."""
     u = back(pr(t, 0, .25), 1.8)
     if u <= .01: return

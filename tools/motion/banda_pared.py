@@ -43,10 +43,10 @@ pon(M, 17.0, pad((57, 60, 64, 69), .7), .06); pon(M, 17.0, golpe(), .3); pon(M, 
 pon(FX, 1.8, golpe(), .5); pon(FX, 2.62, golpe(), .35); pon(FX, 2.95, barre(.75, 300, 6500, 'sube'), .5); pon(FX, 3.42, barre(.5, 5000, 250, 'baja'), .55); pon(FX, 4.55, golpe(), 1.15)
 [pon(FX, 5.5 + i * .13, barre(.35, 900, 3500, 'baja'), .3, (0, -.6, .6)[i]) for i in range(3)]; [pon(FX, 5.62 + i * .13, pop(79 + 3 * i), .25) for i in range(3)]
 pon(FX, 7.12, barre(1.02, 250, 9000, 'sube'), .65); pon(FX, 8.12, golpe(), .9); pon(FX, 8.14, campana(76), .16); pon(FX, 8.2, campana(83), .1, .4)
-pon(FX, 9.74, pop(76), .4); pon(FX, 9.86, pop(83), .45); pon(FX, 10.2, barre(.95, 700, 4200, 'baja'), .42); pon(FX, 10.78, golpe(), .5); pon(FX, 11.6, barre(.3, 800, 3000, 'baja'), .3); pon(FX, 11.72, golpe(), .7); pon(FX, 12.7, pop(81), .35)
+pon(FX, 9.74, pop(76), .4); pon(FX, 9.86, pop(83), .45); pon(FX, 10.2, barre(.95, 700, 4200, 'baja'), .42); pon(FX, 10.78, golpe(), .5); pon(FX, 11.6, barre(.3, 800, 3000, 'baja'), .3); pon(FX, 11.72, golpe(), .7); pon(FX, 12.7, pop(81), .25)
 [pon(FX, x, barre(.28, 900, 3200, 'baja'), .22, p) for x, p in ((13.95, 0), (14.12, -.6), (14.5, .6))]; pon(FX, 14.45, pop(79), .3); pon(FX, 14.8, pop(84), .3); pon(FX, 15.25, pop(88), .2)
-for t, k in ((.10, 'mo0'), (1.75, 'mo1'), (3.55, 'mo2'), (5.35, 'mo3'), (7.15, 'mo4'), (9.5, 'mo5'), (11.6, 'mo6'), (13.88, 'mo7')):
-    y = con_voz.frase('pmo', k); a = int(t * SR); V[a:a + len(y)] += y[:N - a]; print(k, t, round(t + len(y) / SR, 2))
+for t, k in ((.10, 'mo0'), (1.75, 'mo1'), (3.55, 'mo2'), (5.35, 'mo3'), (7.15, 'mo4'), (9.5, 'mo5'), (11.42, 'mo8'), (14.15, 'mo7')):
+    y = con_voz.frase('pmo2' if k == 'mo8' else 'pmo', k); a = int(t * SR); V[a:a + len(y)] += y[:N - a]; print(k, t, round(t + len(y) / SR, 2))
 for B_ in (M, FX): B_[:] = np.stack([fil(B_[:, c], 'high', 32) for c in (0, 1)], 1)
 q = np.convolve(np.abs(V), np.ones(5000) / 5000, 'same'); q = np.convolve(np.clip(q * 15, 0, 1), np.ones(3500) / 3500, 'same')
 M *= .30 / np.sqrt(np.mean(M ** 2)) * .42; mudo = np.ones(N); a, b = int(4.62 * SR), int(5.32 * SR); x = np.tanh((M * (1 - .52 * q)[:, None] + FX * .42 + V[:, None] * 1.15) * .95); x[-3000:] *= np.linspace(1, 0, 3000)[:, None]

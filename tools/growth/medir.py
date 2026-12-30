@@ -1,0 +1,22 @@
+"""Tablero de aprendizaje: junta mediciones reales, compara temas y dice qué probar después. Uso: python3 tools/growth/medir.py METRICAS.csv SALIDA.html
+Reglas de Growth OS: vacío no es cero, no se suman ventanas distintas y con pocas vistas no hay ganador."""
+import csv, html, json, statistics as st, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent / 'os')); from analyze_metrics import analyze
+MIN = 1000      # vistas por tema para dejar de llamarlo indicio
+def resume(filas):
+    r = analyze(filas); T = {}
+    for o in r['observations']: T.setdefault(o['format'], []).append(o)
+    S = []
+    for t, L in T.items():
+        v = sum(o['views'] or 0 for o in L); p = lambda k: round(sum(o[k] * o['views'] for o in L if o[k] is not None and o['views']) / max(1, sum(o['views'] for o in L if o[k] is not None and o['views'])), 1) if any(o[k] is not None and o['views'] for o in L) else None
+        S.append(dict(tema=t, reels=len(L), vistas=int(v), salto=p('skip_pct'), segundos=p('avg_watch_s'), compartidos=int(sum(o['shares'] or 0 for o in L)), guardados=int(sum(o['saves'] or 0 for o in L)), firme=v >= MIN))
+    return sorted(S, key=lambda s: (s['salto'] is None, s['salto'])), r
+def main(f, sal):
+    filas = list(csv.DictReader(open(f, encoding='utf-8-sig'))); S, r = resume(filas); e = html.escape; O = sorted(r['observations'], key=lambda o: (o['skip_pct'] is None, o['skip_pct'])); comp = sum(s['compartidos'] for s in S); m = st.median([o['views'] for o in O if o['views']])
+    num = lambda x, u='': '—' if x is None else f'{x:g}'.replace('.', ',') + u
+    bar = lambda o: f'<tr><td>{e(o["title"])}<small>{e(o["format"])}</small></td><td>{num(o["views"])}</td><td class=b><i style="width:{100 - (o["skip_pct"] or 100):.0f}%"></i><b>{num(None if o["skip_pct"] is None else round(100 - o["skip_pct"], 1), " %")}</b></td><td>{num(o["avg_watch_s"] and round(o["avg_watch_s"], 1), " s")}</td><td>{num(None if not o["views"] else round(o["views"] / m, 1), "×")}</td></tr>'
+    H = f'''<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Qué aprendimos de los reels</title><style>body{{font:17px/1.5 system-ui;margin:0;background:#f6f2ea;color:#1c1b19}}main{{max-width:860px;margin:auto;padding:32px 18px}}h1{{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}}h2{{margin:38px 0 10px}}.t{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}}.t div{{background:#fff;border-radius:14px;padding:16px}}.t b{{display:block;font-size:32px;letter-spacing:-.03em}}table{{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}}td,th{{padding:10px 12px;text-align:left;border-top:1px solid #eee6da;vertical-align:middle}}small{{display:block;color:#6d665c}}.b{{position:relative;min-width:120px}}.b i{{position:absolute;left:0;top:20%;height:60%;background:#ffc9ad;border-radius:0 6px 6px 0}}.b b{{position:relative}}.o{{overflow-x:auto}}li{{margin:8px 0}}</style><main><h1>La gente se queda con las mascotas, pero nadie comparte.</h1><p>{len(O)} reels de Instagram, {int(sum(o["views"] or 0 for o in O))} vistas en total. Es poca muestra: sirve para escoger la próxima prueba, no para cantar victoria.</p><div class=t>''' + ''.join(f'<div><small>{e(s["tema"])} · {s["reels"]} reels</small><b>{num(None if s["salto"] is None else round(100 - s["salto"], 1), " %")}</b>se queda al inicio<small>{s["vistas"]} vistas · {num(s["segundos"], " s")} de promedio · {"dato firme" if s["firme"] else "apenas un indicio"}</small></div>' for s in S) + f'<div><small>todos los reels</small><b>{comp}</b>compartidos</div></div><h2>Reel por reel</h2><div class=o><table><tr><th>Reel<th>Vistas<th>Se queda<th>Tiempo visto<th>Contra lo normal</tr>' + ''.join(map(bar, O)) + '</table></div><h2>La próxima prueba</h2><ol><li><b>Una historia, tres comienzos.</b> El mismo video de mascota con tres primeros 3 segundos distintos. Todo lo demás igual.</li><li><b>Medir a las 24 y a las 72 horas</b>, sin sumarlas.</li><li><b>Se queda el comienzo que más gente retenga</b> y se repite con otra mascota antes de creerle.</li><li><b>Meta concreta:</b> el primer video compartido. Hoy van ' + str(comp) + '.</li></ol></main></html>'
+    Path(sal).write_text(H, encoding='utf-8'); return S, r
+if __name__ == '__main__':
+    S, r = main(*sys.argv[1:3]); print(json.dumps(S, ensure_ascii=False, indent=1)); print('errores', r['errors'])
