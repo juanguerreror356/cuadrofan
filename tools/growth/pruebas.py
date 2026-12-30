@@ -14,6 +14,8 @@ class T(unittest.TestCase):
         s.assertIn('dice el precio', P.fallas({}, {**b, 'dicho': 'Setenta y nueve mil. Escríbenos por WhatsApp'})[0]); s.assertIn('dice el precio', P.fallas({}, {**b, 'dicho': 'son 79.000 con envío, WhatsApp'})[0])
         s.assertEqual(P.fallas({}, {**b, 'dicho': '¿Tres mil? ¿Cinco mil fotos? WhatsApp'}), ([], [])); s.assertTrue(P.fallas({}, {**b, 'voz_desde': 2.5, 'dicho': 'WhatsApp'})[1])
     def test_en_pausa_no_pasa(s): s.assertTrue(P.fallas({'estado': 'en pausa: lleva precio'}, dict(ancho=1080, alto=1920, audio=1, lufs=-14, pico=-2, negros=0, congelado=0, segundos=20))[0])
+    def test_clips_ml(s):
+        import clips_ml as K; b = dict(ancho=1080, alto=1920, segundos=11, audio=1, congelado=0); s.assertEqual(K.fallas(b, 5, None), []); s.assertEqual(len(K.fallas({**b, 'ancho': 1920, 'alto': 1080, 'segundos': 70, 'audio': 0, 'congelado': 5}, 300, 'a.mp4')), 6)
     def test_ml(s):
         for i, t in (('MCO1', 'Cuadro Mascota Estilo Pixar Con Ia'), ('MCO2', 'Cuadro De Mascota Personalizado')): (s.d / f'{i}.json').write_text(json.dumps(dict(id=i, title=t, attributes=[], pictures=[1] * 6, sold_quantity=0, category_id='X', available_quantity=5, status='active')))
         (s.d / 'v.json').write_text(json.dumps(dict(desde='a', hasta='b', fuente='prueba', visitas={'MCO1': 9}))); o = M.main(s.d, s.d / 'v.json', s.d / 'o.csv'); s.assertEqual(o[0][0], 'MCO1'); s.assertIn('Pixar', o[0][5]); s.assertIn('sin pedidos', o[0][5]); s.assertNotIn('ajeno', o[1][5]); s.assertEqual(o[1][2], '')
