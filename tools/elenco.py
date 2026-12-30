@@ -338,7 +338,7 @@ def mez_(a, b, u): return a + (b - a) * u
 
 def persona(c, e, quien, objeto=None, fase='todo'):
     """Origen: asiento. Alto ≈ 820. fase: 'cuerpo' | 'brazos' | 'todo' (permite poner la mesa entre los dos)."""
-    S = ESTILO[quien]; HL, HM, HO, HK = S['cab']; RL, RM, RO, RK = e.get('ropa', S['ropa']); e = dict(parp=(226, 164, 126), **e)
+    S = ESTILO[quien]; HL, HM, HO, HK = S['cab']; RL, RM, RO, RK = e.get('ropa', S['ropa']); e = {'parp': (226, 164, 126), **e}
     c.save(); c.rotate(e.get('inclina', 0)); r = e.get('respira', 0); hu = e.get('hombros', 0)
     if fase != 'brazos':
         hx, hy = e.get('cab', (0, 0)); tx, ty = e.get('gira', (0, 0)); fx, fy = tx * 34, ty * 24

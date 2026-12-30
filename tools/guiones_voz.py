@@ -184,6 +184,48 @@ cf3 [breathless, friendly] Escríbenos por WhatsApp.''')),
 cs1 [soft, warm] Somos CuadroFan, y hacemos el cuadro de tus sueños.
 cs2 [soft, gentle] Ilustración en alta calidad, y marco blanco con vidrio. Y de regalo, dos hojas para colorear y una hoja de stickers.
 cs3 [soft, smiling] Escríbenos por WhatsApp.''')),
+ traedos=('julieta', _g('''tb3 [warm, playful] Y dos hojas para colorear. Para los niños… o para ti, sin pena.''')),
+ # ---- FPC (30 dic): «Llamando lista», «La herencia» y «Mi abuelo no oye»
+ lista=('lina', _g('''li0 [strict teacher, calling the class] Silencio, que voy a llamar lista.
+li1 [strict, calling out] ¿Millonarios?
+li2 [strict, calling out] ¿Nacional?
+li3 [strict, calling out] ¿América?
+li4 [strict, calling out] ¿Junior?
+li5 [strict, calling out] ¿Santa Fe?
+li6 [strict, calling out] ¿Deportivo Cali?
+li7 [strict, calling out] ¿Tolima?
+li8 [annoyed, deadpan] ¿Y quién dejó entrar al gato?
+li9 [strict, calling out] ¿Bucaramanga?
+liz [warm, smiling] ¿Faltó tu equipo? Escríbelo aquí abajo. Mándanos tus fotos, y te ponemos en la tribuna.''')),
+ lmillos=('alejandro', _g('''lm [shouting proudly, excited] ¡Presente, profe! ¡Azul hasta los huesos!''')),
+ lnal=('paisa', _g('''ln [cheerful, proud] ¡Presente, pues! Y traje al perro y al gato.''')),
+ lame=('julieta', _g('''la [hoarse, no voice left, whispering loudly] Presente… perdón, profe, ayer dejé la voz en el estadio.''')),
+ ljun=('costeno', _g('''lj [cheerful, relaxed] ¡Eche, presente! ¿Y el recreo a qué hora es?''')),
+ lsfe=('ronco', _g('''ls [proud, calm] Presente. Yo, mi mujer, y los dos pelados.''')),
+ lcali=('parce', _g('''lc [offended, funny] ¡Presente! Y no me vaya a confundir con Nacional.''')),
+ lbuc=('mariana', _g('''lb [emotional, relieved, laughing] ¡Presente! ¡Toda la vida esperando que me llamaran!''')),
+ herencia=('julieta', _g('''he0 [serious, nostalgic] Mi papá no me dejó casa.
+he1 [serious] No me dejó carro.
+he2 [grave, dramatic] Me dejó algo mucho peor.
+he3 [proud, louder] Me dejó… a Santa Fe.
+he4 [laughing, quickly] Tranquilos, que está vivo. Está ahí, regañando al árbitro.
+he5 [warm, storytelling] Me enseñó a gritar gol antes que a decir mamá.
+he6 [warm, amused] Y a no irme jamás antes del minuto noventa.
+he7 [tender, softer] Pero ya le duelen las rodillas, y las gradas son muchas.
+he8 [tender, moved] Entonces, este año, lo llevé yo.
+he9 [soft, smiling] Los dos, en la misma tribuna. Como siempre.
+hez [deadpan, funny] Dice que no lloró. Que fue el humo.''')),
+ abuelo=('costeno', _g('''ab0 [funny, storytelling] Mi abuelo no oye nada.
+ab1 [calling out loudly] ¡Abuelo! ¿Quiere café?
+ab2 [deadpan] Nada.
+ab3 [calling out loudly] ¡Abuelo! ¡Se quemó el arroz!
+ab4 [deadpan] Nada.
+ab5 [mysterious, whispering] Pero a tres casas de aquí, en un radio viejito, alguien dice: gol del Junior.
+ab6 [shouting with joy, long] ¡Goooooool del Junior!
+ab7 [laughing] Sordo. ¡Sí, cómo no!
+ab8 [warm, tender] Por eso le mandé a hacer este cuadro. Él y yo, el día que me llevó a ver al Junior.
+ab9 [warm, amused] Lo colgó al lado del radio. Lo miró un rato largo, y me dijo:
+abz [imitating an old man, proud, funny] Mijo… ¿y quién es ese viejo tan buen mozo?''')),
  # cierre fijo de marca (frase de recordación pedida por Sebastián el 30 dic); me0 es el remate emotivo de «Más fotos»
  cierre=('parce', _g('''me0 [tender, slow, moved] Él es un pedacito de tu vida. Pero tú… eres la vida entera de él.
 ci0 [warm, proud, smiling] Somos CuadroFan, y hacemos el cuadro de tus sueños.

@@ -1,6 +1,6 @@
 """Cambia el final viejo de un video por el cierre completo de marca. La historia no se toca; el chiste de después del cierre viejo queda antes del nuevo.
 Uso: python3 tools/pega_cierre.py plan.json RAIZ_VIDEOS CARPETA_CIERRES [corta|une]
-plan.json: [[archivo, segundo aproximado del final viejo, segundo aproximado del chiste o null, cierre], …]      cierre: perro, gato, pareja, familia, futbol
+plan.json: [[archivo, segundo aproximado del final viejo, segundo aproximado del chiste o null, cierre], …]      cierre: el nombre de un mp4 de CARPETA_CIERRES (con su propio sonido si no hay cierre.wav)
 corta → busca el cuadro exacto de cada corte, lo guarda en plan.json y deja cortes.jpg para mirarlo.   une → arma los videos en CARPETA_CIERRES/listos"""
 import json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +26,6 @@ def une(P, R, C):
         f, c, g, z = R / p[0], p[1], p[2], p[3]; s = C / 'listos' / Path(p[0]).name; T = [(0, c)] + ([(g, dura(f))] if g else []); q = []
         for k, (a, b) in enumerate(T): q.append(f'[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS,fps=30,format=yuv420p[v{k}];[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d={.03 if k else .001},afade=t=out:st={b - a - .14:.4f}:d=0.14[a{k}]')
         n = len(T); q.append(f'[1:v]fps=30,format=yuv420p,setsar=1[v{n}];[2:a]aresample=44100,aformat=channel_layouts=stereo[a{n}]'); q.append(''.join(f'[v{k}]setsar=1[w{k}];' for k in range(n)) + ''.join(f'[w{k}][a{k}]' for k in range(n)) + f'[v{n}][a{n}]concat=n={n + 1}:v=1:a=1[v][a]')
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-i', str(f), '-i', str(C / f'{z}.mp4'), '-i', str(C / 'cierre.wav'), '-filter_complex', ';'.join(q), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(s)], capture_output=True, text=True); print(s.name, r.stderr[:200] or 'bien', round(dura(s), 1), flush=True)
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-i', str(f), '-i', str(C / f'{z}.mp4'), '-i', str(C / 'cierre.wav' if (C / 'cierre.wav').exists() else C / f'{z}.mp4'), '-filter_complex', ';'.join(q), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(s)], capture_output=True, text=True); print(s.name, r.stderr[:200] or 'bien', round(dura(s), 1), flush=True)
     with ThreadPoolExecutor(2) as h: list(h.map(uno, P))
 if __name__ == '__main__': a = sys.argv; {'corta': corta, 'une': une}[a[4]](json.load(open(a[1])), Path(a[2]), Path(a[3]))

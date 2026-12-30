@@ -87,7 +87,7 @@ def subs(c, t, PAL, T, FIN, arriba=(), sin=()):
                     else: c.drawString(w, x, tam * .36, f, rell(AMA if j == act else BLA))
                     x += f.measureText(w) + esp
             c.restore(); return
-def obra_limpia(k): q = R / f'videos/salida/sin_escudos/{k}.webp'; return q if q.exists() else R / f'web_preview/assets/images-cuadros-art-{k}.webp'      # fútbol: ver sin_escudos.py
+def obra_limpia(k): return R / f'web_preview/assets/images-cuadros-art-{k}.webp'      # el diseño tal como es, con escudos (Sebastián, 30 dic 2026)
 def cuadro_de(c, k, an, brillo=-1):
     if k not in CACHE: CACHE[k] = ARTE[k]() if k in ARTE else skia.Image.fromarray(np.array(Image.open(obra_limpia(k)).convert('RGBA')), colorType=RGBA)
     CACHE['arte'] = CACHE[k]; marco(c, an, brillo)

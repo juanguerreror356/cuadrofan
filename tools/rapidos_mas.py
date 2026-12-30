@@ -125,7 +125,7 @@ def trae(c, t):
                 cl = col
             c.restore()
             if 0 < u < 1: en(c, *fin, 1, lambda: (forma(c, curva([(0, 0), (30, -60), (-30, -60)]), rell(cl), 6, TINTA), caja(c, -32, -330, 32, -56, 10, degr((-32, 0), (32, 0), [cl, tuple(int(k * .75) for k in cl)]), 7, TINTA)), 28)
-        en(c, 540, y, .4 + .6 * e, f, 1.5); tarjeta(c, v, 3, 'Hoja para colorear'); chip(c, 'Para los niños', 1500, v - .6); chip(c, '…o para ti, sin pena', 1606, v - 1.3, col=AMA)
+        en(c, mez(540, 640, sm(v, .35, .8)), y - 30, .4 + .6 * e, lambda: (caja(c, -400, -400, 400, 400, 16, rell(BLA), 7, (120, 96, 90)), c.drawImageRect(hoja('picnic-monserrate-colorear'), skia.Rect.MakeXYWH(hoja('picnic-monserrate-colorear').width() * .22, hoja('picnic-monserrate-colorear').height() * .16, hoja('picnic-monserrate-colorear').width() * .5, hoja('picnic-monserrate-colorear').height() * .5), skia.Rect.MakeLTRB(-380, -380, 380, 380), SAM, skia.Paint())), 1.5 + 11 * sm(v, .35, .8)); en(c, mez(540, 480, sm(v, .35, .8)), y, .4 + .6 * e, f, 1.5 - 5 * sm(v, .35, .8)); tarjeta(c, v, 3, 'Dos hojas para colorear'); chip(c, 'Para los niños', 1500, v - .6); chip(c, '…o para ti, sin pena', 1606, v - 1.3, col=AMA)
     else: kit(c, t - 9.9, 'picnic-monserrate', ('B-CF-060', 'papa-hijo-cumple'), titulo='Todo cuenta la misma historia', precio=True)
 def fotos3(): return [(sola('el', dict(boca='sonrie', ladea=-3), [(150, 200, 236), (90, 140, 200)]), 'papá, en la oficina'), (sola('ella', dict(boca='media', ladea=5, ojo=.8), [(236, 206, 160), (206, 160, 120)]), 'mamá, una selfie'), (foto('kids'), 'los niños, en la playa')]
 def tres(c, t):

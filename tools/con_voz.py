@@ -34,7 +34,7 @@ V = dict(perro=lista('costeno', 'pe', 2), gato=lista('grave', 'ga', -2, 'sigilo'
  perro_A=suelto('edwin', [(0, 'pp0')] + _p(3.1), de='perro_A'), perro_B=suelto('edwin', [(0, 'mariana:pn0'), (2.0, 'mariana:pn1')] + _p(3.3), de='perro_B'))
 _j = lambda D: [(D, 'jn4'), (D + 2.3, None), (D + 2.75, 'grave:je1'), (D + 5.0, None), (D + 5.45, 'grave:je2'), (D + 7.7, None), (D + 9.0, 'grave:je3'), (D + 10.3, None), (D + 11.55, 'grave:je4'), (D + 12.9, 'jn5'), (D + 15.65, 'jn6'), (D + 18.6, 'jn7'), (D + 21.1, 'kit'), (D + 25.4, 'jn8'), (D + 26.55, 'grave:je5')]
 V.update(persona2=lista('lina', 'pd', 2), daselo=dict(q='julieta', seg=[(i, f'da{i}') for i in range(11)] + [(11.5, 'kit')], c0=11.5, dur=15.75, tr=0, mus=[(0, 99, 'alegre')], fx=[(i, 'pop') for i in range(1, 10)] + [(10, 'bien')]),
- trae=suelto('julieta', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'tb3'), (9.9, 'pide')], de='trae'), escena=suelto('julieta', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
+ trae=suelto('julieta', [(0, 'tb0'), (1.7, 'tb1'), (4.5, 'tb2'), (7.1, 'traedos:tb3'), (9.9, 'pide')], de='trae'), escena=suelto('julieta', [(0, 'ec0'), (1.9, 'ec1'), (4.0, 'ec2'), (6.1, 'ec3'), (8.2, 'ec4'), (10.4, 'kit')], de='escena'),
  jefe_A=suelto('lina', [(0, 'jn0'), (1.7, 'jn1')] + _j(3.0), de='jefe_A'), jefe_B=suelto('lina', [(0, 'jn2'), (1.5, 'jn3')] + _j(3.3), de='jefe_B'))      # falta la toma de Lina: r_lina.mp3 y sus CORTES
 V['regalo'] = suelto('navg', regalo_navidad.SEG, de='regalo'); V['ano'] = suelto('anon', ano_nuevo.SEG, de='ano'); V.update({h: suelto(q, seg, de=h) for h, (q, seg) in {**ganchos_fuertes.SEGS, **san_valentin.SEGS}.items()})
 def _pcm(f, filtro='anull', x=None):
