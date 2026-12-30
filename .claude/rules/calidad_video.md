@@ -17,3 +17,12 @@
 | CTA y zonas seguras | 10 | ¿CTA claro, legible y fuera de la interfaz de la app? |
 
 Si un criterio puntúa por debajo de la mitad, se corrige antes de entregar. No se aprueba lo que no se revisó.
+
+## Aprendido de otros proyectos (30 dic 2026; repositorios con licencia MIT o Apache-2.0, detalle en `growth-os/practicas_github.md` del repositorio privado)
+- **El resultado se ve en el primer segundo.** El cuadro abre el video y luego se cuenta cómo se llegó a él.
+- **Textos de abajo:** el borde inferior, mejor antes de y = 1500; 1650 es el límite, no la meta.
+- **Un objeto lleva a la escena siguiente.** Nada de pantalla vacía entre dos escenas.
+- **Un texto sale 0,2 s antes de que entre el que ocupa su lugar.**
+- **Música para celular:** `guarda(..., celular=True)` en `sintes.py` baja el retumbe y sube el cuerpo.
+- **Dos entradas de texto como mucho:** la de siempre y, en el momento serio, la que solo pasa de gris a tinta.
+- **No copiar:** partículas, neón, sacudidas en cada golpe, interfaces falsas ni porcentajes de «retención viral» sin fuente.

@@ -38,11 +38,12 @@ class Mezcla:
     def voz(s, toma, L):
         import con_voz
         for t, k in L: y = con_voz.frase(toma, k); a = int(t * SR); y = y[:s.n - a]; s.V[a:a + len(y)] += y; print(k, t, round(t + len(y) / SR, 2))
-    def guarda(s, out, vm=.30, vf=.42, sala=.16, eco=(0, 0)):
+    def guarda(s, out, vm=.30, vf=.42, sala=.16, eco=(0, 0), celular=False):      # celular: menos retumbe y más cuerpo, para parlantes pequeños
         ir = ruido(1.7) * np.exp(-np.arange(int(1.7 * SR)) / SR * 3.6); ir = fil(ir, 'low', 5200); ir /= np.sqrt(np.sum(ir ** 2))
         hum = lambda B: np.stack([B[:, c] + sala * 1.6 * fftconvolve(B[:, c], np.roll(ir, 331 * c))[:s.n] for c in (0, 1)], 1); M, F = hum(s.M), hum(s.F); V = s.V.copy()
         if eco[1]: a, b = int(eco[0] * SR), int(eco[1] * SR); q = np.zeros(s.n); q[a:b] = s.V[a:b]; V += .22 * fftconvolve(q, ir)[:s.n]
         for B in (M, F): B[:] = np.stack([fil(B[:, c], 'high', 30) for c in (0, 1)], 1)
+        if celular: M = np.stack([M[:, c] - .6 * fil(M[:, c], 'low', 140) + 1.2 * fil(M[:, c], 'band', [250, 1400]) for c in (0, 1)], 1)
         q = np.convolve(np.abs(s.V), np.ones(5000) / 5000, 'same'); q = np.convolve(np.clip(q * 15, 0, 1), np.ones(3500) / 3500, 'same'); M *= .42 / max(1e-6, np.sqrt(np.mean(M ** 2))) * vm
         x = np.tanh((M * (1 - .55 * q)[:, None] + F * vf * (1 - .25 * q)[:, None] + V[:, None] * 1.2) * .95); x[-4000:] *= np.linspace(1, 0, 4000)[:, None]; out = Path(out); br = out.with_suffix('.bruto.wav')
         with wave.open(str(br), 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x / abs(x).max() * 31000).astype('<i2').tobytes())
