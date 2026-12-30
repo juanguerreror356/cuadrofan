@@ -115,6 +115,12 @@ pz5 [suspenseful] Y una media… que jamás volvió a ver a su pareja.
 pz6 [warm, soft] Todo empezó con tres fotos del celular.
 pz7 [warm, proud] Tú mandas las fotos. Nosotros dibujamos la película.
 pz8 [playful, fast] Dale like si el tuyo también está loco. Y síguenos, que faltan muchos.''')),
+ mamafoto=('mariana', _g('''ma0 [warm, soft] Mamá tomó todas las fotos.
+ma1 [warm, smiling] Ya era hora de que saliera en una.
+ma2 [friendly] Mándanos una foto de cada uno, y los juntamos en un cuadro.''')),
+ vivo=('costeno', _g('''vi0 [excited] ¡Ajá! ¡Por fin!
+vi1 [complaining, funny] Llevo tres semanas gritando en esta pared, y nadie me trae la toalla.
+vi2 [whispering, conspiratorial] Y del gato te cuento después… porque me está mirando.''')),
  colas=('grave', _g('''co0 [deadpan] Culpable. Pero con esa cara… merece un cuadro.
 co1 [deadpan, solemn] Al jefe se le respeta. Y se le cuelga en la sala.
 co2 [tender, amused] La media no volvió. Pero mira el cuadro que quedó.

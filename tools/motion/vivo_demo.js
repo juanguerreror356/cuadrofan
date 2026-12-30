@@ -1,0 +1,9 @@
+// Demostración del cuadro vivo: afuera del celular el cuadro está quieto; adentro, despierta. Misma cámara para los dos.
+import {THREE, carga, sala} from '../../prototipos/vivo/vivo.js';
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), pr = (t, a, b) => cl((t - a) / (b - a)), sal = x => 1 - (1 - x) ** 4;
+export async function arma(base, env, V) {
+  const tx = await carga(base, 'husky'), S = ['c', 'k'].map(i => { const R = new THREE.WebGLRenderer({canvas: document.getElementById(i), antialias: true, alpha: true, preserveDrawingBuffer: true}); R.setPixelRatio(1); R.setSize(1080, 1920, false); const t = {}; for (const k in tx) { t[k] = tx[k].clone(); t[k].needsUpdate = true; } const s = sala(R, t); const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.filter = 'blur(20px)'; x.fillStyle = '#2a1c10'; x.fillRect(48, 48, 160, 160); const o = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 2.35), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(c), transparent: true, opacity: .6, depthWrite: false})); o.position.set(.06, -.08, -.3); s.E.add(o); return {R, ...s}; }), C = new THREE.PerspectiveCamera(32, .5625, .05, 40); let b = 0;
+  return t => { const z = 1.72 / .5625 / 2 / Math.tan(16 * Math.PI / 180) * (1 - .1 * sal(pr(t, 0, 12))), ax = .2 * Math.sin(t * .75) + .015 * Math.sin(t * 2.3), ay = .05 * Math.sin(t * .6 + 1); C.position.set(Math.sin(ax) * z, Math.sin(ay) * z + .02 * Math.sin(t * 1.9), Math.cos(ax) * z); C.lookAt(.02 * Math.sin(t * 1.4), -.03, 0); C.updateProjectionMatrix();
+    const h = env[Math.max(0, Math.round((t - V) * 60))] || 0; S[0].h.mueve(t, 0, 0); S[0].R.render(S[0].E, C); S[1].h.mueve(t, su(pr(t, V - 1.0, V)), t < V ? 0 : h); S[1].R.render(S[1].E, C); };
+}
+const su = x => x * x * (3 - 2 * x);

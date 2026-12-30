@@ -1,0 +1,26 @@
+import {THREE, Husky, carga, sala} from './vivo.js';
+const $ = i => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), T0 = performance.now(), ya = () => (performance.now() - T0) / 1000;
+const R = new THREE.WebGLRenderer({canvas: $('c'), antialias: true, alpha: true, powerPreference: 'high-performance'}); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.outputColorSpace = THREE.SRGBColorSpace;
+// los colores del dibujo ya vienen listos: se pinta sin convertir
+const crudo = h => h.g.traverse(o => { if (o.material?.isShaderMaterial) o.material.toneMapped = false; });
+const tx = carga('img/', 'husky'), VOZ = [[0, '¡Ajá! ¡Por fin!'], [1.95, 'Llevo tres semanas gritando en esta pared,'], [4.5, 'y nadie me trae la toalla.'], [6.65, 'Y del gato te cuento después…'], [8.65, 'porque me está mirando.'], [10.1, '']];
+let ctx, buf, an, dat, ini = -1, habla = 0, hb = 0;
+async function audio() { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume(); buf ||= await ctx.decodeAudioData(await (await fetch('voz.mp3')).arrayBuffer()); an ||= Object.assign(ctx.createAnalyser(), {fftSize: 1024}); dat ||= new Float32Array(1024); }
+function dice() { if (!buf || habla) return; const s = ctx.createBufferSource(); s.buffer = buf; s.connect(an); an.connect(ctx.destination); s.start(); ini = ctx.currentTime; habla = 1; $('otra').hidden = true; s.onended = () => { habla = 0; $('sub').textContent = ''; $('otra').hidden = false; }; }
+function boca() { let a = 0; if (habla) { an.getFloatTimeDomainData(dat); let e = 0; for (const v of dat) e += v * v; a = cl(Math.sqrt(e / 1024) * 6.5); const t = ctx.currentTime - ini; $('sub').textContent = VOZ.findLast(v => v[0] <= t)?.[1] || ''; } hb += (a - hb) * (a > hb ? .55 : .28); return hb; }
+const talla = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); return [w, h]; };
+async function sinCamara() { document.body.dataset.modo = 'sala'; await audio(); const s = sala(R, await tx), C = new THREE.PerspectiveCamera(32, 1, .05, 40); crudo(s.h); let ax = 0, ay = 0, bx = 0, by = 0, g0 = null;
+  addEventListener('pointermove', e => { ax = (e.clientX / innerWidth - .5) * 1.1; ay = (e.clientY / innerHeight - .5) * .6; });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; g0 ||= [e.gamma, e.beta]; ax = cl((e.gamma - g0[0]) / 32, -.8, .8); ay = cl((e.beta - g0[1]) / 45, -.4, .4); });
+  const go = () => { const [w, h] = talla(); C.aspect = w / h; const d = Math.max(1.75 / h * h, 1.45 / C.aspect) / 2 / Math.tan(16 * Math.PI / 180); bx += (ax - bx) * .08; by += (ay - by) * .08; C.position.set(Math.sin(bx) * d, Math.sin(by) * d, Math.cos(bx) * d); C.lookAt(0, 0, 0); C.updateProjectionMatrix(); const t = ya(); s.h.mueve(t, cl((t - t0) / 1.2), boca()); R.render(s.E, C); requestAnimationFrame(go); }, t0 = ya() + .4; go(); setTimeout(dice, 1100); }
+async function conCamara() {
+  document.body.dataset.modo = 'busca'; const v = $('v'); let st;
+  try { [st] = await Promise.all([navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: 'environment', width: {ideal: 1280}, height: {ideal: 720}}}), audio()]); } catch (e) { $('aviso').textContent = 'No pude abrir la cámara. Míralo aquí mismo:'; return sinCamara(); }
+  v.srcObject = st; await v.play(); await import('./ar/mindar-image.prod.js'); const {Controller} = window.MINDAR.IMAGE, E = new THREE.Scene(), C = new THREE.PerspectiveCamera(), h = new Husky(await tx), G = new THREE.Group(), post = new THREE.Matrix4(); crudo(h); G.matrixAutoUpdate = false; G.visible = false; h.g.scale.setScalar(.5 / .7207); G.add(h.g); E.add(G);
+  v.width = v.videoWidth; v.height = v.videoHeight; let visto = -9, desp = 0, prev = ya(); window.VIVO = {vistos: 0, G};
+  const K = new Controller({inputWidth: v.videoWidth, inputHeight: v.videoHeight, maxTrack: 1, filterMinCF: .0005, filterBeta: 80, warmupTolerance: 3, missTolerance: 12, onUpdate: d => { if (d.type !== 'updateMatrix' || !d.worldMatrix) return; G.matrix.fromArray(d.worldMatrix).multiply(post); G.matrixWorldNeedsUpdate = true; visto = ya(); window.VIVO.vistos++; if (document.body.dataset.modo === 'busca') { document.body.dataset.modo = 'vivo'; setTimeout(dice, 700); } }});
+  const {dimensions: [[mw, mh]]} = await K.addImageTargets('husky.mind'); post.compose(new THREE.Vector3(mw / 2, mw / 2 + (mh - mw) / 2, 0), new THREE.Quaternion(), new THREE.Vector3(mw, mw, mw)); K.dummyRun(v); K.processVideo(v);
+  const go = () => { const [w, a] = talla(), p = K.getProjectionMatrix(), rv = v.videoWidth / v.videoHeight, alto = rv > w / a ? a : w / rv; C.fov = 2 * Math.atan(1 / p[5] * a / alto) * 180 / Math.PI; C.near = p[14] / (p[10] - 1); C.far = p[14] / (p[10] + 1); C.aspect = w / a; C.updateProjectionMatrix();
+    const t = ya(), si = t - visto < .7; desp = cl(desp + (t - prev) * (si ? .85 : -3)); prev = t; G.visible = desp > 0; h.mueve(t, desp * desp * (3 - 2 * desp), boca()); R.render(E, C); requestAnimationFrame(go); }; go(); }
+const pideGiro = () => window.DeviceOrientationEvent?.requestPermission?.().catch(() => {});
+$('cam').onclick = conCamara; $('aqui').onclick = () => { pideGiro(); sinCamara(); }; $('otra').onclick = dice;
