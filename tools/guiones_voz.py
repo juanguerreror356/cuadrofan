@@ -139,6 +139,15 @@ mf7 [warm, proud] Los dibujamos juntos.
 mf8 [confident] Lo ves antes de imprimirlo, y te llega enmarcado.
 mf9 [tender, smiling] Y cuélgalo bajito. Para que él también se vea.
 mf10 [playful] Dale like si tu celular también es de él. Y escríbenos por WhatsApp.''')),
+ inquilino=('ronco', _g('''iq0 [deadpan] Mi perro pesa tres kilos.
+iq1 [deadpan, tired] En la cama… pesa ochenta.
+iq2 [resigned, tired] Yo duermo en la orillita. Con un pie afuera.
+iq3 [amused, indignant] Y si me volteo… el que se ofende es él.
+iq4 [deadpan] No paga arriendo. No tiende la cama. Y ronca.
+iq5 [softening, tender] Pero llego del trabajo… y nadie en esta casa se alegra tanto.
+iq6 [warm, friendly] Mándanos una foto de cada uno, y los dibujamos como son.
+iq7 [playful, smiling] Él, de dueño. Tú, de visita.
+iq8 [tender, slow, moved] Algún día esa cama te va a quedar grande. Por ahora… que ronque.''')),
  # cierre fijo de marca (frase de recordación pedida por Sebastián el 30 dic); me0 es el remate emotivo de «Más fotos»
  cierre=('parce', _g('''me0 [tender, slow, moved] Él es un pedacito de tu vida. Pero tú… eres la vida entera de él.
 ci0 [warm, proud, smiling] Somos CuadroFan, y hacemos el cuadro de tus sueños.

@@ -1,7 +1,9 @@
 // Cierre fijo de CuadroFan: la frase de recordación, lo que trae el kit y WhatsApp. Se carga después de la página y usa sus funciones.
-// const C = cierreMarca({ci0: s, ci1: s, ci2: s});  dentro de lista: await C.lista();  dentro de pinta: C.pinta(t).
+// const C = cierreMarca({ci0: s, ci1: s, ci2: s});  (sin ci1 sale la versión corta: la frase y, al final, el kit completo)
+//  dentro de lista: await C.lista();  dentro de pinta: C.pinta(t).
 // En la carpeta /g/ van cierre.json (tiempos de la voz), k_hoja1, k_hoja2, k_st_perro, k_st_ella, k_st_dos (kit_de.py) y giro/ (el marco girando).
 function cierreMarca(T, D = G + 'k_') {
+  const corto = T.ci1 === undefined; if (corto) T = {...T, ci1: T.ci2 - .12};
   const Z = 1000, caja = (h, w, a, c = '') => { const d = mk(h, c); d.style.width = w + 'px'; d.style.height = a + 'px'; return d; };
   const logo = caja(`<div style="width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 36px 70px -18px #2a1c1077;background:#fff"><img src="${A}images-cuadrofan-logo-disc.webp" style="width:100%;height:100%;display:block"></div>`, 460, 460);
   const papel = 'background:#fff;border-radius:8px;box-shadow:0 26px 50px -16px #2a1c1070,0 4px 10px #2a1c1022;overflow:hidden;width:100%;height:100%';
@@ -18,13 +20,16 @@ function cierreMarca(T, D = G + 'k_') {
     async lista() {
       const J = await (await fetch(G + 'cierre.json')).json(), w = (k, i) => T[k] + J[k].w[i][1] - J[k].a, L = (y, tam, k, a, b, sale, o = {}, p = {}) => { const d = linea(y, tam, J[k].w.slice(a, b).map((v, i) => [p[a + i]?.[2] || v[0], w(k, a + i), p[a + i]?.[0], p[a + i]?.[1]]), sale, o); return d; };
       q = {mar: w('ci1', 4), reg: w('ci1', 10), hoj: w('ci1', 11), sti: w('ci1', 17), wa: T.ci2, sue: w('ci0', 8)};
-      const g = 'g', f = w('ci1', 0) - .24;
+      if (corto) q = {...q, mar: T.ci1, reg: T.ci1 - .6, hoj: T.ci1 + .22, sti: T.ci1 + .5};
+      const g = 'g', f = corto ? T.ci1 - .1 : w('ci1', 0) - .24;
       L(905, 96, 'ci0', 0, 2, f); L(1035, 88, 'ci0', 2, 4, f); L(1130, 180, 'ci0', 4, 6, f, {}, {4: ['s', 110], 5: [g, 180]}); L(1310, 180, 'ci0', 6, 9, f, {}, {6: ['s', 100], 7: ['s', 100], 8: [g, 176]});
+      if (corto) linea(1120, 58, ['Trae', 'dos', 'hojas', 'para', 'colorear', 'y', 'stickers'].map((v, i) => [v, T.ci2 + .5 + i * .06]), 999); else {
       L(1235, 104, 'ci1', 0, 2, w('ci1', 4) - .22); L(1345, 160, 'ci1', 2, 4, w('ci1', 4) - .22, {}, {2: ['s', 112], 3: [g, 160, 'calidad.']});
       L(1235, 104, 'ci1', 4, 6, w('ci1', 8) - .22, {}, {4: ['s', 104, 'Marco']}); L(1345, 160, 'ci1', 6, 8, w('ci1', 8) - .22, {}, {6: ['s', 112], 7: [g, 160, 'vidrio.']});
       L(1150, 88, 'ci1', 8, 11, w('ci1', 15) - .16, {}, {8: ['s', 88, 'Y']}); L(1240, 160, 'ci1', 11, 13, w('ci1', 15) - .16, {cls: g}); L(1410, 92, 'ci1', 13, 15, w('ci1', 15) - .16);
-      L(1190, 104, 'ci1', 15, 18, T.ci2 - .12); L(1300, 170, 'ci1', 18, 20, T.ci2 - .12, {}, {18: ['s', 110], 19: [g, 170]});
-      linea(1098, 84, [['El', T.ci2 + .02], ['cuadro', T.ci2 + .06], ['de', T.ci2 + .1], ['tus', T.ci2 + .14], ['sueños', T.ci2 + .18, 'g', 104]], 999); linea(1440, 66, [['Link', T.ci2 + .75], ['en', T.ci2 + .8], ['la', T.ci2 + .85], ['descripción', T.ci2 + .9]], 999);
+      L(1190, 104, 'ci1', 15, 18, T.ci2 - .12); L(1300, 170, 'ci1', 18, 20, T.ci2 - .12, {}, {18: ['s', 110], 19: [g, 170]}); }
+      if (!corto) linea(1098, 84, [['El', T.ci2 + .02], ['cuadro', T.ci2 + .06], ['de', T.ci2 + .1], ['tus', T.ci2 + .14], ['sueños', T.ci2 + .18, 'g', 104]], 999);
+      linea(1440, 66, [['Link', T.ci2 + .75], ['en', T.ci2 + .8], ['la', T.ci2 + .85], ['descripción', T.ci2 + .9]], 999);
     },
     pinta(t) {
       const a = pr(t, T.ci0 - .05, T.ci0 + .45), b = io(pr(t, T.ci1 - .3, T.ci1 + .2)), v = t > T.ci0 - .05, e = back(sal(a), 1.5);
