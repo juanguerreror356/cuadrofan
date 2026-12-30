@@ -5,7 +5,7 @@ Configúralas en WhatsApp Business → Herramientas para la empresa → Respuest
 ¡Hola! 💜 Gracias por escribirle a CuadroFan, *historias que sí puedes enmarcar.* Cuéntame: ¿para quién es el cuadro y qué historia quieres contar? Si viste un diseño en la web, mándame su código (ej. B-CF-034).
 
 **(/incluye) Qué incluye y precio**
-Tu CuadroFan trae *un cuadro y dos regalos*: el cuadro de 20 × 25 cm con marco blanco y vidrio, una hoja para colorear y stickers del mismo diseño. Vale *$79.000*, con el envío incluido a todo Colombia. ¿A qué ciudad lo enviamos?
+Tu CuadroFan trae *un cuadro y dos regalos*: el cuadro de 20 × 25 cm con marco blanco y vidrio, dos hojas para colorear y stickers del mismo diseño. Vale *$79.000*, con el envío incluido a todo Colombia. ¿A qué ciudad lo enviamos?
 
 **(/fotos) Pedir fotos**
 ¡Perfecto! Envíame por aquí:
@@ -36,7 +36,7 @@ El total es *$79.000*, con el envío incluido. Puedes pagar por: Nequi, Daviplat
 Las de arriba siguen iguales. Estas salen de prácticas ya usadas por otros (repositorios con licencia MIT): contestar primero lo que preguntaron, hacer una sola pregunta y dejar de insistir después del tercer mensaje.
 
 **(/hola2) Saludo cuando preguntan el precio**
-¡Hola! Soy Juan, de CuadroFan 💜 Vale *$79.000* con envío a todo Colombia: cuadro de 20 × 25 cm con marco y vidrio, stickers y hoja para colorear. Ves el dibujo antes de pagar. ¿A quién dibujamos?
+¡Hola! Soy Juan, de CuadroFan 💜 Vale *$79.000* con envío a todo Colombia: cuadro de 20 × 25 cm con marco y vidrio, stickers y dos hojas para colorear. Ves el dibujo antes de pagar. ¿A quién dibujamos?
 
 **(/dia1) Si dejó de contestar, al día siguiente**
 Con una foto clara de ____ arrancamos. ¿La tienes a mano?

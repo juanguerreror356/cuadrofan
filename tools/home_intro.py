@@ -45,20 +45,20 @@ def intro(wa):
           <article class="cf-cap is-on" data-cap="0">
             <h1 id="hero-title">Historias que sí puedes enmarcar.</h1>
             <p class="cf-lead">Tu mascota, tu pareja, tu familia o tu equipo en una sola ilustración, aunque en las fotos salgan por separado.</p>
-            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm con marco, hoja para colorear y stickers. Envío incluido. Lo ves antes de imprimir.</p>
+            <p class="cf-meta"><b>$79.000</b> Cuadro de 20 × 25 cm con marco, dos hojas para colorear y stickers. Envío incluido. Lo ves antes de imprimir.</p>
             <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="#disenos">Ver diseños</a></div>
             <p class="cf-down"><span aria-hidden="true">↓</span> Desliza para conocer el cuadro</p>
           </article>
           <article class="cf-cap" data-cap="1">
             <h2>Pequeño, para tenerlo cerca.</h2>
-            <dl class="cf-specs"><div><dt>Formato</dt><dd>20 × 25 cm, vertical</dd></div><div><dt>Marco</dt><dd>Blanco, con vidrio</dd></div><div><dt>Incluye</dt><dd>Hoja para colorear y stickers</dd></div></dl>
+            <dl class="cf-specs"><div><dt>Formato</dt><dd>20 × 25 cm, vertical</dd></div><div><dt>Marco</dt><dd>Blanco, con vidrio</dd></div><div><dt>Incluye</dt><dd>Dos hojas para colorear y stickers</dd></div></dl>
           </article>
           <article class="cf-cap" data-cap="2">
             <h2 class="cf-hist-name" aria-live="polite">{HIST[0][1]}</h2>
             <p class="cf-lead cf-hist-frase">{HIST[0][2]}</p>
             <div class="cf-hist-tabs" role="group" aria-label="Categorías">{tabs}</div>
             <details class="cf-recibes"><summary><span>Ver qué incluye</span><i aria-hidden="true">+</i></summary>
-              <ul><li>Cuadro 20 × 25 cm, marco blanco con vidrio</li><li>Hoja para colorear con la misma escena</li><li>Stickers de tu historia</li></ul></details>
+              <ul><li>Cuadro 20 × 25 cm, marco blanco con vidrio</li><li>Dos hojas para colorear con la misma escena</li><li>Stickers de tu historia</li></ul></details>
             <button type="button" class="cf-b cf-b-y cf-hist-cta" data-cf-filtro="{HIST[0][0]}">Quiero uno de {HIST[0][1].lower()}</button>
           </article>
           <article class="cf-cap" data-cap="3">
@@ -67,7 +67,7 @@ def intro(wa):
           </article>
           <article class="cf-cap" data-cap="4">
             <h2>Ahora, la tuya</h2>
-            <p class="cf-lead">El cuadro, la hoja para colorear y los stickers por <b>$79.000</b>. El envío está incluido.</p>
+            <p class="cf-lead">El cuadro, las dos hojas para colorear y los stickers por <b>$79.000</b>. El envío está incluido.</p>
             <div class="cf-acts"><button type="button" class="cf-b cf-b-y" data-open-studio>Personalizar mi cuadro</button><a class="cf-b cf-b-o" href="https://wa.me/{wa}?text={msg}" data-evento="whatsapp_click" target="_blank" rel="noopener">WhatsApp</a></div>
           </article>
         </div>

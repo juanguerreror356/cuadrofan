@@ -161,6 +161,29 @@ pa8 [tender, slow, moved] Ojalá me robes las papas… toda la vida.''')),
 pm1 [innocent, playful] Es que las tuyas saben más rico.
 pm2 [innocent] Es para ver.
 pm3 [caught, laughing] ¡Yo solo quería una!''')),
+ # cierres con personalidad: todos dicen la frase, la calidad, el marco con vidrio, los regalos y WhatsApp
+ cicaja=('mariana', _g('''cj0 [excited, warm] Somos CuadroFan, y hacemos el cuadro de tus sueños.
+cj1 [curious, then delighted] Abre la caja… ¡ilustración en alta calidad! Marco blanco, con vidrio.
+cj2 [playful] Y espera, que hay más: dos hojas para colorear, y una hoja de stickers.
+cj3 [friendly] Escríbenos por WhatsApp.''')),
+ cicine=('alejandro', _g('''cp0 [epic movie trailer, deep] Una ilustración en alta calidad.
+cp1 [epic movie trailer, deep] Un vidrio que la protege.
+cp2 [epic movie trailer, building] Un marco blanco que la espera.
+cp3 [epic, triumphant] Somos CuadroFan. Y hacemos… el cuadro de tus sueños.
+cp4 [whispering, funny] Y de regalo, dos hojas para colorear y una hoja de stickers.
+cp5 [friendly] Escríbenos por WhatsApp.''')),
+ cigato=('grave', _g('''cg0 [bored, superior] Somos CuadroFan, y hacemos el cuadro de tus sueños.
+cg1 [deadpan] En los míos, salgo yo solo.
+cg2 [bored, listing] Ilustración en alta calidad. Marco blanco, con vidrio. Dos hojas para colorear, y una hoja de stickers.
+cg3 [cold, commanding] Escríbeles por WhatsApp. Ya.''')),
+ cigol=('paisa', _g('''cf0 [sports commentator, fast, excited] ¡Atención, que entra CuadroFan, con el cuadro de tus sueños!
+cf1 [sports commentator, fast] ¡Ilustración en alta calidad! ¡Marco blanco con vidrio!
+cf2 [sports commentator, shouting] ¡Y de regalo, dos hojas para colorear y una hoja de stickers! ¡Qué golazo!
+cf3 [breathless, friendly] Escríbenos por WhatsApp.''')),
+ cisueno=('lina', _g('''cs0 [whispering, dreamy] Cierra los ojos.
+cs1 [soft, warm] Somos CuadroFan, y hacemos el cuadro de tus sueños.
+cs2 [soft, gentle] Ilustración en alta calidad, y marco blanco con vidrio. Y de regalo, dos hojas para colorear y una hoja de stickers.
+cs3 [soft, smiling] Escríbenos por WhatsApp.''')),
  # cierre fijo de marca (frase de recordación pedida por Sebastián el 30 dic); me0 es el remate emotivo de «Más fotos»
  cierre=('parce', _g('''me0 [tender, slow, moved] Él es un pedacito de tu vida. Pero tú… eres la vida entera de él.
 ci0 [warm, proud, smiling] Somos CuadroFan, y hacemos el cuadro de tus sueños.

@@ -32,7 +32,7 @@ body{{background:#fff}}.h{{display:grid;min-height:100svh}}.h figure{{margin:0;p
 </head>
 <body><div class="h">
 <figure><img src="/assets/escenas/dormitorio-H-globo-golden.webp" alt="Cuadro ilustrado de un joven y su perro en globo, sobre una mesa de noche" width="1000" height="1000" fetchpriority="high"><a class="brand" href="/" aria-label="CuadroFan, ir a la portada"><img src="/assets/logo-128.webp" alt="" width="46" height="46"></a></figure>
-<main><h1>Mándanos tus fotos y hacemos tu cuadro</h1><p>Desde <strong>{b.PRECIO}</strong> con envío incluido. Trae stickers y hoja para colorear.</p>
+<main><h1>Mándanos tus fotos y hacemos tu cuadro</h1><p>Desde <strong>{b.PRECIO}</strong> con envío incluido. Trae stickers y dos hojas para colorear.</p>
 <div class="dos"><a class="btn btn-wa" data-origen="hola_juan" href="{b.wa('Hola Juan, quiero un cuadro con mis fotos.')}">Habla con Juan</a><a class="btn btn-wa" data-origen="hola_sofi" href="{b.wa('Hola Sofi, quiero un cuadro con mis fotos.')}">Habla con Sofi</a></div>
 <ul class="ir">{''.join(f'<li><a href="{h}"><b>{t}</b><span>{d}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>' for h, t, d in filas)}</ul>
 <div class="rd"><a href="{ig}" rel="me">Instagram</a><a href="{tt}" rel="me">TikTok</a></div></main>

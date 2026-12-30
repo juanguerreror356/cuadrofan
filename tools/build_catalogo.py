@@ -153,7 +153,7 @@ def main():
             it['slug'] += '-' + it['id'].split('-', 1)[1].lower()
         slugs.add(it['slug'])
         it['precio_cop'] = PRECIO
-        it['incluye'] = 'Cuadro 20 × 25 cm con marco blanco y vidrio + hoja para colorear + stickers'
+        it['incluye'] = 'Cuadro 20 × 25 cm con marco blanco y vidrio + dos hojas para colorear + stickers'
         it['disponible_publicar'] = it['marco_blanco']
     out = {'schema': 1, 'generado_por': 'tools/build_catalogo.py', 'precio_cop': PRECIO,
            'envio': 'Envío a todo Colombia incluido en el precio.',

@@ -15,13 +15,13 @@ Q = {
              ('¿Puedo pedirlo de sorpresa?', 'Sí. Todo se coordina contigo por WhatsApp. Avísanos que es sorpresa y a qué dirección va.')],
  'familia': [('¿Cuántas personas caben en el cuadro?', 'Depende de la escena. Cuéntanos quiénes van, también las mascotas, y te decimos con cuántos se ve bien antes de que pagues.'),
              ('¿Pueden juntar familiares que viven lejos?', 'Sí. Con una foto clara de cada persona armamos una escena donde aparecen todos.', ('/juntar-fotos-en-un-cuadro/', 'Cómo juntamos fotos separadas')),
-             ('¿Qué hace especial este regalo para los niños?', 'La misma escena llega también en hoja para colorear y en stickers, así que el regalo se comparte.'),
+             ('¿Qué hace especial este regalo para los niños?', 'La misma escena llega también en dos hojas para colorear y en stickers, así que el regalo se comparte.'),
              ('¿Y si no me gusta cómo quedó?', 'Ves la propuesta antes de imprimir y puedes pedir hasta 2 ajustes sin costo. Pagas cuando la apruebas.')],
 }
 
 
 def bloque(cat, precio, guia=True):
-    comun = ('¿Cuánto cuesta y qué incluye?', f'Cuesta {precio} e incluye el cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers. El envío a todo Colombia está incluido.', ('/guias/cuanto-cuesta-un-cuadro-personalizado/', 'Cuánto cuesta un cuadro personalizado en Colombia'))
+    comun = ('¿Cuánto cuesta y qué incluye?', f'Cuesta {precio} e incluye el cuadro de 20 × 25 cm con marco blanco y vidrio, las dos hojas para colorear y los stickers. El envío a todo Colombia está incluido.', ('/guias/cuanto-cuesta-un-cuadro-personalizado/', 'Cuánto cuesta un cuadro personalizado en Colombia'))
     return '<section class="blk prose"><h2>Preguntas antes de pedir</h2>' + ''.join(
         f'<h3>{x(q[0])}</h3><p>{x(q[1])}' + (f' <a href="{q[2][0]}">{x(q[2][1])}</a>.' if len(q) > 2 and (guia or '/cuanto-cuesta' not in q[2][0]) else '') + '</p>' for q in [comun, *Q[cat]]) + '</section>'
 
@@ -31,10 +31,10 @@ def guia_precio(B, paginas):
     h1, desc = 'Cuánto cuesta un cuadro personalizado en Colombia', f'Precios publicados según el tipo de cuadro: foto impresa, ilustración o pintura al óleo. Qué incluye cada uno, qué preguntar y cuánto cuesta en CuadroFan: {B.PRECIO}.'
     filas = [('Foto impresa con marco', 'Desde $21.900 (14 × 20 cm) hasta cerca de $104.000 (45 × 45 cm)', 'Quieres la foto tal como la tomaste.'),
              ('Cuadro con tu imagen en papel fino, tamaño 20 × 30 cm', 'Alrededor de $92.000', 'Ya tienes una imagen lista y de buena resolución.'),
-             ('Ilustración con tus fotos, marco, hoja para colorear y stickers (CuadroFan, 20 × 25 cm)', B.PRECIO, 'Quieres una escena que nunca pudiste fotografiar.'),
+             ('Ilustración con tus fotos, marco, dos hojas para colorear y stickers (CuadroFan, 20 × 25 cm)', B.PRECIO, 'Quieres una escena que nunca pudiste fotografiar.'),
              ('Foto sobre lienzo con marco, 20 × 30 cm', 'Alrededor de $133.000', 'Prefieres textura de tela y sin vidrio.'),
              ('Pintura a mano sobre lienzo', 'Desde $470.400', 'Buscas una obra única y puedes esperar de días a semanas.')]
-    c = (f'<section class="hero"><h1>{h1}</h1><p class="lead">Entre $22.000 y $470.000 o más, según si es una foto impresa, una ilustración o una pintura. En CuadroFan, la ilustración con marco, hoja para colorear y stickers cuesta {B.PRECIO}, con envío incluido.</p></section>'
+    c = (f'<section class="hero"><h1>{h1}</h1><p class="lead">Entre $22.000 y $470.000 o más, según si es una foto impresa, una ilustración o una pintura. En CuadroFan, la ilustración con marco, dos hojas para colorear y stickers cuesta {B.PRECIO}, con envío incluido.</p></section>'
          f'<section class="blk prose"><h2>Precios por tipo de cuadro</h2><div class="tabla"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Precio publicado</th><th scope="col">Te conviene si</th></tr></thead><tbody>'
          + ''.join(f'<tr><th scope="row">{x(a)}</th><td>{x(b)}</td><td>{x(d)}</td></tr>' for a, b, d in filas)
          + f'</tbody></table></div><p>Son precios que tiendas en Colombia muestran en sus páginas, consultados en {FECHA}. Cambian, y no todos incluyen envío: confirma antes de pagar.</p>'

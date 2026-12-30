@@ -149,9 +149,9 @@ def main():
     h = una(h, '<strong>Elige o arrastra tus fotos</strong>', '<strong>Prueba una foto en el marco (opcional)</strong>')
     h = una(h, 'Opcional. También puedes compartirlas directamente en el chat.', 'Aquí solo la ves tú. Al final la adjuntas en WhatsApp.')
     h = re.sub(r'39 historias para hacer tuyas', f'{len(cat)} historias para hacer tuyas', h)
-    h = una(h, '<div class="faq-items">', '<div class="faq-items"><details><summary>¿Dónde comprar un cuadro personalizado en Colombia?</summary><p>En CuadroFan ilustramos tus fotos y enviamos desde Bogotá a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, la hoja para colorear y los stickers cuestan $79.000 COP, con envío incluido. Se pide por WhatsApp.</p></details>')
+    h = una(h, '<div class="faq-items">', '<div class="faq-items"><details><summary>¿Dónde comprar un cuadro personalizado en Colombia?</summary><p>En CuadroFan ilustramos tus fotos y enviamos desde Bogotá a todo el país. El cuadro de 20 × 25 cm con marco blanco y vidrio, las dos hojas para colorear y los stickers cuestan $79.000 COP, con envío incluido. Se pide por WhatsApp.</p></details>')
     titulo = 'Cuadros personalizados con tus fotos en Colombia | CuadroFan'
-    desc = ('Cuadros personalizados 20 × 25 cm con marco blanco, hoja para colorear y stickers: mascotas, parejas, familia y fútbol. '
+    desc = ('Cuadros personalizados 20 × 25 cm con marco blanco, dos hojas para colorear y stickers: mascotas, parejas, familia y fútbol. '
             'Desde $79.000 COP. Pide por WhatsApp.')
     h = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', h, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', h)
@@ -163,7 +163,7 @@ def main():
          'slogan': S['eslogan'], 'sameAs': S['redes'], 'areaServed': 'CO',
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+' + S['whatsapp'], 'availableLanguage': 'es'}},
         {'@type': 'Product', '@id': S['url'] + '/#producto', 'name': 'Cuadro personalizado con tus fotos, 20 × 25 cm',
-         'description': 'Ilustración hecha desde tus fotos en un cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers de la misma escena. Apruebas el diseño antes de imprimir.',
+         'description': 'Ilustración hecha desde tus fotos en un cuadro de 20 × 25 cm con marco blanco y vidrio, dos hojas para colorear y stickers de la misma escena. Apruebas el diseño antes de imprimir.',
          'image': [S['url'] + '/assets/banco/marcos/H-globo-golden.webp', S['url'] + '/assets/banco/marcos/H-pareja-brindis.webp'],
          'brand': {'@type': 'Brand', 'name': 'CuadroFan'}, 'category': 'Cuadros personalizados', 'size': '20 × 25 cm', 'color': 'Blanco',
          'offers': {'@type': 'Offer', 'url': S['url'] + '/', 'price': CAT['precio_cop'], 'priceCurrency': 'COP', 'availability': 'https://schema.org/InStock', 'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': 0, 'currency': 'COP'}, 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'CO'}},

@@ -96,7 +96,7 @@ def generar(B, paginas, links_ocasiones):
         cuerpo += f'<section class="blk prose"><h2>Escenas para un hincha {x(t["apodo"])}</h2><ul>' + ''.join(f'<li>{x(s)}.</li>' for s in ideas) + f'</ul><p>También hacemos la versión solo con los colores ({x(color.lower())}), sin escudo. Pídela así por WhatsApp.</p></section>'
         cuerpo += B.enlaces('Escoge por historia', l_col) + B.enlaces('Otros equipos', [p for p in l_eq if p[1] != k][:10] + [(BASE + 'todos-los-equipos/', 'Todos los equipos')])
         B.escribir(path, B.layout(path, f'Cuadros de {k} personalizados | CuadroFan',
-                                  f'Regalo para hincha {t["apodo"]}: ilustración personalizada con tus fotos. Cuadro 20 × 25 + hoja para colorear + stickers. {B.PRECIO}. No oficial.',
+                                  f'Regalo para hincha {t["apodo"]}: ilustración personalizada con tus fotos. Cuadro 20 × 25 + dos hojas para colorear + stickers. {B.PRECIO}. No oficial.',
                                   [('Inicio', '/'), ('Fútbol', BASE), (k, None)], cuerpo, ld=[lista_ld(B, items, f'Diseños para hinchas de {k}')]), paginas)
 
     # ---- colecciones
@@ -132,7 +132,7 @@ def generar(B, paginas, links_ocasiones):
                   f'<div><h1>{x(i["titulo"])}</h1><p class="ref">{x(eq or "Fútbol")}. Referencia {i["id"]}</p><p class="lead">{x(t)}</p>'
                   f'<p class="price"><strong>{B.PRECIO}</strong><span>Envío incluido a todo Colombia.</span></p>'
                   f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk"><h2>Qué recibes</h2>'
-                  '<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Eliges camiseta, época y lugar, o la versión solo con colores.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y stickers.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
+                  '<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Eliges camiseta, época y lugar, o la versión solo con colores.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio, dos hojas para colorear y stickers.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
                   f'<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>{aviso}</section>')
         cuerpo += B.MARCO
         fm = FF.get(i['id'])

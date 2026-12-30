@@ -9,7 +9,7 @@ import json
 from html import escape as x
 from xml.sax.saxutils import escape as xe
 
-INCLUYE = 'Incluye cuadro de 20 × 25 cm con marco blanco y vidrio, hoja para colorear y hoja de stickers del mismo diseño.'
+INCLUYE = 'Incluye cuadro de 20 × 25 cm con marco blanco y vidrio, dos hojas para colorear y hoja de stickers del mismo diseño.'
 
 
 ENVIO_LD = {'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': 0, 'currency': 'COP'}, 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'CO'}}
@@ -61,7 +61,7 @@ def generar(B, paginas):
         c += B.enlaces('Te puede ayudar', [('/guias/como-tomarle-una-buena-foto-a-tu-mascota/', 'Cómo tomarle una buena foto a tu mascota'), ('/guias/regalos-para-amantes-de-perros-y-gatos/', 'Regalos para amantes de perros y gatos')])
         c += B.enlaces('Otras razas', [p for p in l_razas if p[0] != path]) + B.enlaces('También te puede servir', l_sit)
         B.escribir(path, B.layout(path, next(t for t in (f"Cuadro personalizado de {n} con tus fotos | CuadroFan", f"Cuadro personalizado de {n} | CuadroFan") if len(t) <= 65),
-                                  f"Tu {n} ilustrado desde tus fotos, solo o contigo. Cuadro 20 × 25 con marco blanco + hoja para colorear + stickers. {B.PRECIO}, envío incluido.",
+                                  f"Tu {n} ilustrado desde tus fotos, solo o contigo. Cuadro 20 × 25 con marco blanco + dos hojas para colorear + stickers. {B.PRECIO}, envío incluido.",
                                   [('Inicio', '/'), ('Mascotas', mas), (n[0].upper() + n[1:], None)], c, ld=[lista_ld(B, its, f"Cuadros personalizados de {r['plural']}")]), paginas)
 
     for s in D['situaciones']:
@@ -115,7 +115,7 @@ def generar(B, paginas):
              f'<div><h1>{x(i["titulo"])}</h1><p class="ref">{x(cat["nav"])}. Referencia {i["id"]}</p><p class="lead">{x(t)}</p>'
              f'<p class="price"><strong>{B.PRECIO}</strong><span>Envío incluido a todo Colombia.</span></p>'
              f'<div class="acts"><a class="btn btn-wa" href="{B.wa(msg)}">Pedir este diseño</a><a class="btn btn-g" href="/?diseno={i["id"]}#crear">Personalizar paso a paso</a></div></div></section>{B.CONFIANZA}<section class="blk{" con-foto" if cuarto else ""}">{cuarto}<div><h2>Qué recibes</h2>'
-             f'<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Hoja para colorear y stickers del mismo diseño.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
+             f'<ul class="inc"><li>Cambiamos a los protagonistas por los tuyos, desde tus fotos.</li><li>Cuadro de 20 × 25 cm con marco blanco y vidrio.</li><li>Dos hojas para colorear y stickers del mismo diseño.</li><li>Lo apruebas antes de imprimir, con hasta 2 ajustes.</li></ul>'
              + (f'<p class="count">Va bien para: {x(", ".join(ideal).lower())}.</p>' if ideal else '')
              + '<p class="count">Imagen de ejemplo hecha con IA sobre una simulación del cuadro. No es foto de un pedido.</p>' + (f'<p class="aviso">{B.AVISO_MARCAS}</p>' if i['id'] in B.MARCAS else '') + '</div></section>')
         c += f'<section class="blk prose"><h2>Cómo lo volvemos tuyo</h2><p>{x(D["detalle"][i["id"]])}</p><p>Mira también <a href="/como-funciona/">cómo funciona</a> y las <a href="/envios-y-condiciones/">condiciones de envío</a>.</p></section>'
