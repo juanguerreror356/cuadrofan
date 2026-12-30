@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent / 'os'))
-PRECIO = re.compile(r'\$\s?\d|\b(\d{2,3})[.\s]?(000|mil)\b|setenta y nueve|noventa y nueve|\bmil pesos\b', re.I); CIERRE = re.compile(r'whats\s?app|guasap', re.I); FRASE = re.compile(r'cuadro de tus sueños.*vidrio.*(hojas para colorear|stickers)', re.I | re.S)
+PRECIO = re.compile(r'\$\s?\d|\b(\d{2,3})[.\s]?(000|mil)\b|setenta y nueve|noventa y nueve|\bmil pesos\b', re.I); CIERRE = re.compile(r'whats\s?app|guasap', re.I); FRASE = re.compile(r'(?=.*cuadro de tus sueños)(?=.*alta calidad)(?=.*marco blanco)(?=.*vidrio)(?=.*dos hojas para colorear)(?=.*stickers)', re.I | re.S)
 def corre(*a): return subprocess.run(a, capture_output=True, text=True, timeout=300)
 def tecnico(f):
     j = json.loads(corre('ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(f)).stdout); v = next(s for s in j['streams'] if s['codec_type'] == 'video'); a = [s for s in j['streams'] if s['codec_type'] == 'audio']; d = float(j['format']['duration']); n, m = map(int, v['r_frame_rate'].split('/'))
