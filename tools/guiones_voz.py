@@ -115,6 +115,11 @@ pz5 [suspenseful] Y una media… que jamás volvió a ver a su pareja.
 pz6 [warm, soft] Todo empezó con tres fotos del celular.
 pz7 [warm, proud] Tú mandas las fotos. Nosotros dibujamos la película.
 pz8 [playful, fast] Dale like si el tuyo también está loco. Y síguenos, que faltan muchos.''')),
+ colas=('grave', _g('''co0 [deadpan] Culpable. Pero con esa cara… merece un cuadro.
+co1 [deadpan, solemn] Al jefe se le respeta. Y se le cuelga en la sala.
+co2 [tender, amused] La media no volvió. Pero mira el cuadro que quedó.
+co3 [warm] Mándanos las fotos de tu mascota, y dibujamos su historia.
+co4 [playful] Dale like. Y síguenos.''')),
  gparce2=('parce', _g('''sp0 [casual] Le mandé una foto de ella a CuadroFan,
 sp1 [proud] y me hicieron su cuadro ilustrado.''')),
  gmari2=('mariana', _g('''ap0 [cheerful] Le mandé dos fotos nuestras a CuadroFan, ¡y mira el cuadro que nos hicieron!

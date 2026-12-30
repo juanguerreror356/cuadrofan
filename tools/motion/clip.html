@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(/videos/salida/pelis/anton-latin-400-normal.woff2)}@font-face{font-family:F;src:url(/tools/fuentes/FamiljenGrotesk.ttf);font-weight:400 700}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0b0a}
+.x{position:absolute;left:0;top:0;width:1080px;text-align:center;visibility:hidden}.w{display:inline-block;margin:0 .12em}
+#fo{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(46px) brightness(.42) saturate(1.15)}
+#v{position:absolute;left:0;top:468px;width:1080px;height:1440px;overflow:hidden;box-shadow:0 0 90px #000a}#v img{position:absolute;top:0;left:0;height:1440px;width:2560px}
+#pared,#c{position:absolute;left:0;top:0;width:1080px;height:1920px}#pared{background:radial-gradient(900px 900px at 42% 36%,#fbf5ea,#e6dccd 55%,#b9ac99)}
+.pol{border:14px solid #fffdf8;border-bottom-width:42px;box-shadow:0 22px 40px -10px #0008;width:300px!important}
+</style><img id="fo"><div id="v"><img></div><div id="pared"></div><div id="o1"></div><canvas id="c" width="1080" height="1920"></canvas><div id="o"></div><script>
+const Q={
+ perro:{n:'perro',a:'RUEDA DE PRENSA',b:'por una empanada',col:'#ffd23f',arte:'beagle',fin:.5,fotos:['beagle_0','beagle_1'],co:3.95,
+  cam:[[0,.5],[15,.5]],voz:[['p',2.0,3.55,'¿Usted se comió la empanada?'],['a',7.12,8.1,'¿Cuál empanada?'],['a',12.18,13.25,'No más preguntas.']],cola:[['Culpable.',.0],['Pero con esa',1.13],['cara…',1.77],['merece un',2.65],['cuadro.',3.2]]},
+ gato:{n:'gato',a:'REUNIÓN CON EL JEFE',b:'él manda en la casa',col:'#ff8a3d',arte:'gato',fin:.62,fotos:['gato_0','gato_1'],co:3.25,
+  cam:[[0,.58],[1.09,.58],[1.1,.47],[4.92,.47],[4.93,.65],[7.42,.65],[7.43,.47],[9.3,.48],[10.2,.57],[13.8,.56],[13.83,.63],[15,.63]],voz:[['a',1.62,3.75,'Te llamé porque no estás rindiendo.'],['p',5.25,6.75,'Pero si yo le doy la comida.'],['a',7.2,8.85,'Siete minutos tarde.']],cola:[['Al jefe',.0],['se le respeta.',.56],['Y se le cuelga',1.81],['en la sala.',2.44]]},
+ media:{n:'media',a:'TERAPIA DE GRUPO',b:'para medias perdidas',col:'#6fd3ff',arte:'salchi',fin:.52,fotos:['salchi_0','salchi_1','salchi_2'],co:3.25,
+  cam:[[0,.36],[1.5,.4],[3.6,.43],[4.3,.46],[5.9,.46],[6.6,.63],[8.58,.64],[8.6,.37],[10.6,.4],[12.08,.42],[12.1,.5],[15,.52]],voz:[['a',.55,3.7,'Hola, soy Rayas, y perdí a mi pareja.'],['p',5.15,6.2,'Hola, Rayas.'],['p',6.85,8.05,'¿Fue la lavadora?'],['a',9.35,9.95,'No.'],['a',10.65,11.45,'Fue el perro.']],cola:[['La media',.15],['no volvió.',.63],['Pero mira el cuadro',1.56],['que quedó.',2.7]]}}[window.CUAL];
+const T=window.T=14.8,O=document.getElementById('o'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,b)=>cl((t-a)/(b-a)),sal=x=>1-(1-x)**4,ent=x=>x**3,su=x=>x*x*(3-2*x),mez=(a,b,u)=>a+(b-a)*u,back=(x,k=1.7)=>1+(k+1)*(x-1)**3+k*(x-1)**2;
+const mk=(h,c='x',P=O)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;P.append(d);return d},pon=(d,{x=0,y=0,s=1,r=0,o=1,b=0})=>{const v=o>.004;d.style.visibility=v?'visible':'hidden';if(!v)return;d.style.opacity=o;d.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;d.style.filter=b>.3?`blur(${b}px)`:'none'};
+const V=T+.55,M=V+Q.co+.1,L=M+3.15,Z=L+1.75;window.DUR=Z+2.6;            // voz del remate, mándanos, like, cierre
+window.ALTO=t=>-.05*pr(t,T,T+.85);
+const tA=mk(`<span style="font:400 ${Q.a.length>16?126:142}px A;color:#fff;letter-spacing:.005em;white-space:nowrap">${Q.a}</span>`),tB=mk(`<span style="font:700 60px F;letter-spacing:-.02em;color:${Q.col}">${Q.b}</span>`);
+const caps=[],cap=(y,pal,fin,css,tam)=>{const d=mk(pal.map(p=>`<span class="w">${p[0]}</span>`).join(' '));d.style.cssText+=`;font:700 ${tam}px/1.08 F;letter-spacing:-.025em;padding:0 60px;${css}`;caps.push({d,y,pal,fin,k:[...d.children]})};
+for(const [q,a,b,s] of Q.voz){const w=s.split(' '),n=w.reduce((x,p)=>x+p.length+1.5,0);let k=0;cap(1470,w.map(p=>{const r=[p,a+(b-a)*k/n];k+=p.length+1.5;return r}),b+.55,`color:${q==='a'?Q.col:'#fff'};-webkit-text-stroke:14px #120d0a;paint-order:stroke fill;text-shadow:0 8px 22px #000a`,80)}
+cap(236,Q.cola.map(p=>[p[0],V+p[1]]),M-.02,'color:#1c1b19',{perro:68,gato:74,media:63}[Q.n]);
+cap(236,[['Mándanos',M+.05],['las fotos',M+.45],['de tu mascota,',M+.85]],M+1.62,'color:#1c1b19',92);cap(236,[['y dibujamos',M+1.7],['su historia.',M+2.25]],L-.02,'color:#1c1b19',92);
+cap(236,[['Dale like.',L+.03]],L+.74,'color:#1c1b19',150);cap(236,[['Y síguenos.',L+.76]],Z+.05,'color:#1c1b19',150);
+const pol=Q.fotos.map((f,i)=>{const d=mk(`<img src="/g/${f}.webp" style="display:block;width:100%">`,'x pol');return{d,i}});
+const cor=mk(`<svg width="330" height="330" viewBox="0 0 100 100" style="filter:drop-shadow(0 20px 26px #7a0d2088)"><path d="M50 88C12 60 6 40 14 25c8-14 27-14 36 3 9-17 28-17 36-3 8 15 2 35-36 63z" fill="#f0264f"/><path d="M24 30c3-8 11-9 16-5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/></svg>`),seg=mk('<div style="display:inline-block;color:#fff;border-radius:90px;font:700 88px F;letter-spacing:-.03em;padding:30px 84px 38px;box-shadow:0 26px 50px -14px #0009">Seguir</div>'),dd=seg.firstChild;
+const velo=mk('');Object.assign(velo.style,{height:'1920px',background:'linear-gradient(180deg,#f5efe6f5 0,#f5efe6e6 55%,#f5efe6f8 100%)'});
+const logo=mk('<div style="margin:0 auto;width:470px;height:470px;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -20px #2a1c1088;background:#fff"><img src="/web_preview/assets/images-cuadrofan-logo-disc.webp" style="width:100%;height:100%"></div>'),tra=mk('<span style="font:700 68px F;letter-spacing:-.035em;color:#1c1b19">Trae stickers y hoja para colorear</span>'),wa=mk('<div style="display:inline-block;width:860px;height:178px;border-radius:100px;background:linear-gradient(180deg,#2fe37a,#19b558);color:#fff;font:700 72px/168px F;letter-spacing:-.03em;box-shadow:0 26px 50px -16px #0c7a3a99,inset 0 2px 0 #ffffff66">Escríbenos por WhatsApp</div>'),lk=mk('<span style="font:700 72px F;letter-spacing:-.03em;color:#1c1b19">Link en la descripción</span>'),fl=mk('<svg width="70" height="70" viewBox="0 0 60 60"><path d="M30 6v44M10 32l20 20 20-20" fill="none" stroke="#f4431c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const im=document.querySelector('#v img'),fo=document.getElementById('fo'),pared=document.getElementById('pared');let ult=-1;
+const kf=(t,K)=>{for(let i=1;i<K.length;i++)if(t<=K[i][0]){const a=K[i-1],b=K[i];return mez(a[1],b[1],su(cl((t-a[0])/(b[0]-a[0]))))}return K.at(-1)[1]};
+window.pinta=async t=>{
+  const i=Math.min(Math.round(T*30),Math.floor(t*30+1e-3))+2;if(i!==ult&&t<T+1){const u=`/g/${Q.n}/${String(i).padStart(3,'0')}.jpg`;im.src=u;fo.src=u;await Promise.all([im.decode(),fo.decode()]);ult=i}
+  const c=kf(t,Q.cam),z=1+.045*(t/T);im.style.transformOrigin='0 50%';im.style.transform=`translateX(${540-c*2560*z}px) scale(${z})`;
+  pared.style.opacity=pr(t,T,T+.5);document.getElementById('v').style.visibility=t<T+.04?'visible':'hidden';if(window.rem)rem(t);
+  {const f=pr(t,T-.1,T+.12);pon(tA,{y:198-60*f,o:1-f});pon(tB,{y:Q.a.length>16?368:384,s:1,o:1-f});tB.style.zIndex=2}
+  for(const k of caps){const f=pr(t,k.fin-.12,k.fin),v=t>=k.pal[0][1]-.05&&f<1;k.d.style.visibility=v?'visible':'hidden';if(!v)continue;k.d.style.transform=`translateY(${k.y-24*f}px)`;k.d.style.opacity=1-f;k.k.forEach((w,j)=>{const u=pr(t,k.pal[j][1]-.05,k.pal[j][1]+.17),e=sal(u);w.style.opacity=cl(u*3);w.style.transform=`translateY(${30*(1-e)}px) scale(${mez(1.2,1,e)})`})}
+  for(const {d,i} of pol){const n=pol.length,u=sal(pr(t,M+.35+i*.16,M+.85+i*.16)),q=ent(pr(t,M+1.75+i*.07,M+2.15+i*.07)),X=[[60,1180,-9],[720,1210,8],[390,1290,-2]][i];pon(d,{x:mez(mez(X[0]+(i===1?500:-500),X[0],u),390,q),y:mez(mez(1700,X[1],u),760,q)+8*Math.sin(t*2+i*2),r:X[2]*(1+q),s:1-.85*q,o:cl(u*4)*(1-pr(q,.8,1))})}
+  {const u=pr(t,L+.02,L+.4),q=pr(t,L+.7,L+.85),l=Math.max(0,1-Math.abs((t-L-.5)/.13));pon(cor,{y:780,s:back(u,2.6)*(1+.15*l)*(1-ent(q))+.001,o:u>0&&q<1?1:0,r:-10*(1-u)})}
+  {const u=pr(t,L+.76,L+1.1),q=pr(t,Z-.02,Z+.15),ck=t>L+1.3,pu=Math.exp(-(((t-L-1.3)/.08)**2));dd.textContent=ck?'Siguiendo ✓':'Seguir';dd.style.background=ck?'#22b45a':'#1c1b19';pon(seg,{y:860+200*(1-back(sal(u),1.3)),s:1-.1*pu,o:cl(u*4)*(1-q)})}
+  {pon(velo,{o:pr(t,Z,Z+.3)});const cae=(d,a,y,dy=160)=>{const u=pr(t,Z+a,Z+a+.45);pon(d,{y:y+dy*(1-back(sal(u),1.3)),o:cl(u*4),b:14*(1-sal(u))})};cae(logo,.03,330,-240);cae(tra,.22,930);cae(wa,.36,1110+4*Math.sin(t*5));cae(lk,.5,1345);pon(fl,{y:1450+14*Math.abs(Math.sin(t*4)),o:pr(t,Z+.7,Z+.85)})}
+};
+</script><script type="module">
+await Promise.all(['90px A','700 90px F'].map(f=>document.fonts.load(f)));
+window.lista=import('/videos/salida/pelis/remate.bundle.js').then(m=>m.arma({cuadro:`/g/${Q.n}/${Math.round(T*30)+2}.jpg`,cx:Q.fin,dibujo:`/videos/salida/pelis/${Q.arte}.webp`,T})).then(f=>{window.rem=f});window.listo=Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode().catch(()=>console.log('falta',i.src))));
+</script>
