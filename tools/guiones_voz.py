@@ -121,6 +121,13 @@ ma2 [friendly] Mándanos una foto de cada uno, y los juntamos en un cuadro.'''))
  vivo=('costeno', _g('''vi0 [excited] ¡Ajá! ¡Por fin!
 vi1 [complaining, funny] Llevo tres semanas gritando en esta pared, y nadie me trae la toalla.
 vi2 [whispering, conspiratorial] Y del gato te cuento después… porque me está mirando.''')),
+ lupito=('mariana', _g('''lu0 [soft, tender, slow] Él es Lupito.
+lu1 [warm, slow] En mi celular hay más fotos de él que mías. Dormido. Corriendo. Con mi media en la boca.
+lu2 [thoughtful, slow] Y un día pensé: todas esas fotos están donde nadie las ve. Ni siquiera él.
+lu3 [warm, calm] Entonces escogí tres, y las mandé por WhatsApp. Me mostraron el dibujo antes de imprimirlo… y era él.
+lu4 [soft, smiling] Lo colgué en la sala. Pero bajito, al lado de su cama. Donde él se pudiera ver.
+lu5 [very soft, moved] No sé si sabe que es él… pero ahora duerme ahí.
+lu6 [warm, calm] Si quieres uno del tuyo, mándanos sus fotos. Nosotros lo dibujamos.''')),
  colas=('grave', _g('''co0 [deadpan] Culpable. Pero con esa cara… merece un cuadro.
 co1 [deadpan, solemn] Al jefe se le respeta. Y se le cuelga en la sala.
 co2 [tender, amused] La media no volvió. Pero mira el cuadro que quedó.
