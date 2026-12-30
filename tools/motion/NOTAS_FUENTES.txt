@@ -1,0 +1,1 @@
+Fuentes de los tráileres: npm @fontsource/cinzel y @fontsource/anton (licencia OFL). Van en videos/salida/pelis/, que no se sube.

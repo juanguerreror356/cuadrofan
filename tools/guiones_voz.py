@@ -106,6 +106,15 @@ mo4 [warm, proud] Las juntamos en una sola ilustración.
 mo5 [confident] La apruebas, y te llega enmarcada.
 mo6 [casual] Setenta y nueve mil, con envío incluido.
 mo7 [friendly] Escríbenos por WhatsApp. El link está en la descripción.''')),
+ pelis=('grave', _g('''pz0 [flat, quiet] Esta es la cara que pone tu perro.
+pz1 [whispering, mysterious] Y esta… es la película que tiene en la cabeza.
+pz2 [epic movie trailer voice, dramatic] Un inspector. Una empanada. Cero testigos.
+pz3 [dramatic, tragic] Un artista… incomprendido.
+pz4 [ominous, deep] El jefe. Que nunca trabajó.
+pz5 [suspenseful] Y una media… que jamás volvió a ver a su pareja.
+pz6 [warm, soft] Todo empezó con tres fotos del celular.
+pz7 [warm, proud] Tú mandas las fotos. Nosotros dibujamos la película.
+pz8 [playful, fast] Dale like si el tuyo también está loco. Y síguenos, que faltan muchos.''')),
  gparce2=('parce', _g('''sp0 [casual] Le mandé una foto de ella a CuadroFan,
 sp1 [proud] y me hicieron su cuadro ilustrado.''')),
  gmari2=('mariana', _g('''ap0 [cheerful] Le mandé dos fotos nuestras a CuadroFan, ¡y mira el cuadro que nos hicieron!
