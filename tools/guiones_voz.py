@@ -128,6 +128,17 @@ lu3 [warm, calm] Entonces escogí tres, y las mandé por WhatsApp. Me mostraron 
 lu4 [soft, smiling] Lo colgué en la sala. Pero bajito, al lado de su cama. Donde él se pudiera ver.
 lu5 [very soft, moved] No sé si sabe que es él… pero ahora duerme ahí.
 lu6 [warm, calm] Si quieres uno del tuyo, mándanos sus fotos. Nosotros lo dibujamos.''')),
+ masfotos=('parce', _g('''mf0 [casual, amused] Tienes más fotos de tu perro que tuyas.
+mf1 [playful] Dormido.
+mf2 [playful, excited] Corriendo.
+mf3 [deadpan] Mordiendo lo que no era.
+mf4 [tender] Y esperándote en la ventana.
+mf5 [thoughtful, softer] Pero todas viven en tu celular. Donde nadie las ve. Ni siquiera él.
+mf6 [warm] Mándanos una de él, y una tuya.
+mf7 [warm, proud] Los dibujamos juntos.
+mf8 [confident] Lo ves antes de imprimirlo, y te llega enmarcado.
+mf9 [tender, smiling] Y cuélgalo bajito. Para que él también se vea.
+mf10 [playful] Dale like si tu celular también es de él. Y escríbenos por WhatsApp.''')),
  colas=('grave', _g('''co0 [deadpan] Culpable. Pero con esa cara… merece un cuadro.
 co1 [deadpan, solemn] Al jefe se le respeta. Y se le cuelga en la sala.
 co2 [tender, amused] La media no volvió. Pero mira el cuadro que quedó.
