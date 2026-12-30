@@ -98,6 +98,14 @@ dk4 [warm] Así que le mandé a CuadroFan una foto de ella, y una mía.
 dk5 [warm, proud] Y nos hicieron un cuadro ilustrado, en el mismo sofá.''')),
  dsm=('mariana', _g('''dm0 [shocked, excited] ¡No! ¡El asesino era el abuelo!
 dm1 [tender, moved] Ahí sí vamos en el mismo segundo.''')),
+ pmo=('parce', _g('''mo0 [casual] ¿Cuántas fotos tienes en el celular?
+mo1 [playful] ¿Tres mil? ¿Cinco mil?
+mo2 [deadpan] ¿Y en la pared?
+mo3 [warm] Mándanos tres. Así estén sueltas.
+mo4 [warm, proud] Las juntamos en una sola ilustración.
+mo5 [confident] La apruebas, y te llega enmarcada.
+mo6 [casual] Setenta y nueve mil, con envío incluido.
+mo7 [friendly] Escríbenos por WhatsApp. El link está en la descripción.''')),
  gparce2=('parce', _g('''sp0 [casual] Le mandé una foto de ella a CuadroFan,
 sp1 [proud] y me hicieron su cuadro ilustrado.''')),
  gmari2=('mariana', _g('''ap0 [cheerful] Le mandé dos fotos nuestras a CuadroFan, ¡y mira el cuadro que nos hicieron!
