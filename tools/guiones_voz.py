@@ -139,6 +139,11 @@ mf7 [warm, proud] Los dibujamos juntos.
 mf8 [confident] Lo ves antes de imprimirlo, y te llega enmarcado.
 mf9 [tender, smiling] Y cuélgalo bajito. Para que él también se vea.
 mf10 [playful] Dale like si tu celular también es de él. Y escríbenos por WhatsApp.''')),
+ # cierre fijo de marca (frase de recordación pedida por Sebastián el 30 dic); me0 es el remate emotivo de «Más fotos»
+ cierre=('parce', _g('''me0 [tender, slow, moved] Él es un pedacito de tu vida. Pero tú… eres la vida entera de él.
+ci0 [warm, proud, smiling] Somos CuadroFan, y hacemos el cuadro de tus sueños.
+ci1 [upbeat, casual] Ilustración en alta calidad, marco blanco con vidrio, y de regalo, dos hojas para colorear y una hoja de stickers.
+ci2 [friendly, inviting] Escríbenos por WhatsApp.''')),
  pueblo=('costeno', _g('''pu0 [deadpan, serious, slightly out of breath] En este pueblo, todos tienen su cuadro.
 pu1 [breathing rhythmically, jogging] Huss. Huss. Huss.
 pu2 [deadpan, serious] El gato que despierta a las cinco.

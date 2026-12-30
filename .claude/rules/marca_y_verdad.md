@@ -1,11 +1,12 @@
 # Reglas de marca y veracidad (aplican a todo video, guion y pieza)
 
 - Eslogan exacto: **Historias que sí puedes enmarcar.** Logo original (`web_preview/assets/images-cuadrofan-logo-disc.webp`), sin redibujarlo, deformarlo ni recolorearlo.
-- Producto: cuadro de aprox. 20 × 25 cm, marco blanco con vidrio, ilustración personalizada, hoja para colorear y hoja de stickers. Precio: $79.000 COP con envío incluido a todo Colombia (Sebastián, 29 dic 2026).
+- Producto: cuadro de aprox. 20 × 25 cm, marco blanco con vidrio, ilustración personalizada, dos hojas para colorear (Sebastián, 28 y 30 dic 2026) y una hoja de stickers. Precio: $79.000 COP con envío incluido a todo Colombia (Sebastián, 29 dic 2026).
 - **Prohibido inventar**: compradores, testimonios, reacciones "reales", cifras de ventas, reseñas, urgencias falsas, descuentos inexistentes o tiempos de entrega.
 - **Videos sin precio por ahora** (Sebastián, 30 dic 2026): ni en pantalla, ni en la voz, ni en la descripción. En la web y en Mercado Libre el precio sigue igual.
 - **Videos sin rótulos ni aclaraciones, ninguna** (Sebastián, 23 dic 2026, decisión del dueño): no va "Historia de ficción", "Demostración", "Prototipo", "Ilustraciones de ejemplo", "ejemplo de otro diseño", "Producto no oficial" ni nada parecido. Espantan. En el cierre solo van "Trae stickers y hoja para colorear", el logo, "Escríbenos por WhatsApp" y "Link en la descripción". A cambio: ningún video dice ni insinúa que algo sea oficial, un pedido entregado o una foto real si no lo es, y el fútbol sale sin escudos ni marcas.
 - **Cierre obligatorio de todo video** (no negociable, Sebastián, 23 dic 2026): logo de CuadroFan, "Escríbenos por WhatsApp" y debajo "Link en la descripción".
+- **Frase de recordación en el cierre** (Sebastián, 30 dic 2026): «Somos CuadroFan, y hacemos el cuadro de tus sueños», y lo que trae: ilustración en alta calidad, marco blanco con vidrio y, de regalo, **dos hojas para colorear y una hoja de stickers**. Está hecho en `tools/motion/cierre.js` (voz: toma `cierre`). La web todavía dice una hoja para colorear: corregirla con su sí.
 - **Voces:** colombianas y según el personaje (edad, región, carácter). Nada de acento de España ni de locutor neutro.
 - Las hojas del cierre deben ser de uno de los cuadros que se ven ahí mismo; así no hace falta aclarar nada.
 - Fútbol: nunca "oficial" ni "licenciado"; sin escudos ni logos de clubes ni jugadores reales; solo colores de camiseta. Sin anuncios pagados que nombren clubes.
