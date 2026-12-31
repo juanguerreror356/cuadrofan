@@ -43,4 +43,19 @@ def bufanda(c, e):
     for x in (-62, -20, 24, 64): c.drawLine(x, -290 + abs(x) * -.12 + 18, x + 6, -240 + abs(x) * -.2 + 8, trazo(13, AM_))
     forma(c, curva([(20, -250), (70, -256), (84, -120), (34, -112)]), rell(VT), 6, (50, 4, 16)); [c.drawLine(32 + i * 3, -210 + i * 34, 78 + i * 3, -214 + i * 34, trazo(13, AM_)) for i in range(3)]
 for p, m in (('a', dict(ojo=.5, rendija=.15)), ('c', dict(ojo=0)), ('h', dict(ojo=.6, rendija=.2, boca=1, ladea=-4)), ('b', dict(ojo=1, rendija=.5, ladea=6))): saca(f'gatotol_{p}', lambda c: (c.scale(1.35, 1.35), michi(c, m), bufanda(c, m)))
-elenco.NJ = NJ0; print(len(list(O.glob('*.webp'))))
+elenco.NJ = NJ0
+# segundo elenco: las siete historias que faltaban
+POSES.update(w=dict(boca='rie', feliz=0, ladea=3, ceja=8, mano_i=(-330, -330, -60, 'abierta'), mano_d=(330, -330, 60, 'abierta')), z=dict(boca='sonrie', ojo=0, feliz=1, ladea=9, mano_i=(30, -250, 60), mano_d=(-30, -190, -60)), y=dict(boca='sonrie', ojo=0, feliz=1, ladea=-9, mano_i=(-60, -300, 40), mano_d=(200, -420, 50, 'abierta')), t=dict(boca='tiembla', ojo=.9, ceja=8, ceja_inc=-14, **Q))
+VTO = cam((168, 40, 64), (122, 20, 40), (80, 8, 26), (36, 2, 12)); JEAN = cam((110, 150, 196), (70, 108, 158), (42, 70, 112), (18, 32, 60)); MOST = cam((250, 206, 120), (228, 168, 70), (178, 118, 40), (84, 50, 14)); ROSA = cam((250, 170, 180), (228, 118, 138), (176, 74, 100), (84, 24, 44))
+E_['c_ella'] = dict(pelo='largo', cab=CAF, ropa=ROSA, mujer=1, cejas=(50, 30, 26)); E_['c_el'] = dict(pelo='corto', cab=CAS, ropa=JEAN, cejas=(80, 48, 32)); E_['h_tio'] = dict(pelo='calva', cab=NEG, ropa=AM, corta=1, bigote=1, cejas=(50, 36, 34)); E_['c_sueg'] = dict(E_['suegra']) if 'suegra' in E_ else dict(E_['profe'])
+U2 = dict(tol=('h_barba', TRIG, dict(ropa=VTO, cuello=AM_)), esposa=('c_ella', PIEL, {}), amen=('h_barba', TRIG, dict(ropa=RO, cuello=BL_, pintura=(RJ, BL_))), calin=('h_ella', TRIG, dict(ropa=VE, cuello=BL_)), novio=('c_el', PIEL, {}), abubuc=('h_abu', TRIG, dict(ropa=AM, cuello=VD)), papabuc=('h_papa', TRIG, dict(ropa=AM, cuello=VD)), millosa=('h_ella', PIEL, dict(ropa=AZ, cuello=BL_)), sueg=('c_sueg', PIEL, {}), papan=('h_papa', PIEL, dict(ropa=BLN, cuello=VD, franja=VD)), nino=('h_el', PIEL, dict(ropa=BLN, cuello=VD, franja=VD)), papac=('h_papa', TRIG, dict(ropa=AM, cuello=(20, 50, 130))), tio=('h_tio', MORENA, dict(ropa=AM, cuello=(20, 50, 130))))
+HACE2 = dict(tol='abkhzr', esposa='ahrwotl', amen='ablrkt', calin='abrho', novio='ahrto', abubuc='acbl', papabuc='abrl', millosa='abro', sueg='aohr', papan='ahkr', nino='abckho', papac='abrelzy', tio='abrelyz')
+for n, (q, piel, m) in U2.items():
+    for p in HACE2[n]: elenco.PM = piel; e = {**POSES[p], **m, 'parp': piel[1]}; saca(f'{n}_{p}', lambda c: persona(c, e, q))
+elenco.PM = PIEL; NE0 = elenco.NE; elenco.NE = ((252, 214, 140), (232, 176, 92), (190, 126, 56), (92, 54, 18))
+def panuelo(col):
+    def f(c): forma(c, curva([(-66, -286), (0, -262), (66, -286), (40, -230), (0, -176), (-40, -230)]), rell(col), 6, (20, 30, 40))
+    return f
+for n, col in (('goldnal', VD), ('goldmil', (30, 72, 208))):
+    for p, m in (('a', dict(ladea=-4, oreja=2)), ('b', dict(ladea=6, boca=.9, oreja=12)), ('c', dict(ojo=0, ladea=-14, oreja=-6))): saca(f'{n}_{p}', lambda c: (c.scale(1.45, 1.45), teckel(c, m), panuelo(col)(c)))
+elenco.NE = NE0; print(len(list(O.glob('*.webp'))))

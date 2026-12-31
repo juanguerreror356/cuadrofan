@@ -198,6 +198,59 @@ es9 [softer, intimate] Pero hay una estrella que no sale en ningún escudo.
 es10 [tender, moved] La persona que te hizo hincha.
 es11 [tender, nostalgic] El que te cargó en hombros para que vieras el partido.
 esz [warm, soft, smiling] Esa estrella, sí la puedes colgar en tu casa.''')),
+ fptolima=('mariana', _g('''at0 [offended, deadpan] A mí nunca me ha abrazado así.
+at1 [storytelling] Dos mil tres. El Tolima, campeón en penales. Abrazó al gato.
+at2 [storytelling, amused] Dos mil dieciocho. Otra vez en penales. Abrazó al gato.
+at3 [hopeful, then disappointed] Dos mil veintiuno. Campeón, en El Campín. Yo abrí los brazos… y abrazó al gato.
+at4 [deadpan, counting] Tres estrellas. Tres abrazos. Cero para mí.
+at5 [resigned, warm] Les mandé a hacer este cuadro, a ver si alguien me daba las gracias.
+atz [deadpan, funny] Y sí. Me las dio el gato.''')),
+ fpamerica=('julieta', _g('''am0 [warm, storytelling] Me enamoré de un hincha del América… en el peor momento.
+am1 [grave] Diciembre de dos mil once. Se fueron a la B.
+am2 [gossipy, whispering] Mis amigas me decían: déjalo, que ese solo sabe sufrir.
+am3 [admiring] Cinco años en la B. Doscientos cincuenta y ocho domingos. Y no faltó a uno.
+am4 [soft, realizing] Ahí lo entendí todo.
+am5 [tender, moved] El que no suelta a su equipo en la B… no te suelta a ti en un mal día.
+am6 [joyful, emotional] Dos mil dieciséis. ¡Volvieron! Y lloré más yo que él.
+amz [amused, loving] Todavía no sé qué es un fuera de lugar. Pero sé quién es él.''')),
+ fpcali=('parce', _g('''ca0 [offended, storytelling] Tres veces en la vida me han dicho que soy de Nacional.
+ca1 [calm, holding back] La primera, respiré hondo.
+ca2 [proud, lecturing] La segunda, saqué el álbum. Deportivo Cali: el primero de Colombia en jugar una final de Libertadores. Mil novecientos setenta y ocho.
+ca3 [proud, intense] La tercera, manejé hasta Palmaseca. Para mostrarle el estadio. El primer club del país con casa propia.
+ca4 [amused] Esa tercera persona… era ella. En la primera cita.
+ca5 [laughing] Le hice contar las diez estrellas. Una por una. Y aun así, se casó conmigo.
+caz [proud, deadpan] Verde Cali, por favor. No verde cualquiera.''')),
+ fpbuca=('lina', _g('''bu0 [offended, disbelief] Mi novio me pidió tiempo.
+bu1 [laughing, ironic] ¿A mí? ¿Que soy del Bucaramanga?
+bu2 [nostalgic, tender] Mi abuelo esperó. Mi papá esperó. Yo nací… esperando.
+bu3 [epic, slow] Setenta y cinco años.
+bu4 [excited, building up] Quince de junio de dos mil veinticuatro. Penales. Seis a cinco. ¡Y por fin!
+bu5 [moved, almost crying] Esa noche llamé a mi abuelo. Y solo se oía llorar.
+bu6 [confident, amused] ¿Tiempo? Mi amor, tiempo es lo que yo tengo.
+buz [warm, smiling] Paciencia no me falta. Me faltaba este cuadro.''')),
+ fpmillos=('alejandro', _g('''mi0 [solemn, announcing] Reglas para ver a Millonarios en esta casa.
+mi1 [strict] Uno: cada quien en su puesto. El perro, en la mitad.
+mi2 [strict, funny] Dos: si hicieron gol cuando estabas en el baño… te quedas en el baño.
+mi3 [whispering, tense] Tres: en los penales, nadie respira. Así ganamos la dieciséis.
+mi4 [proud, boasting] Cuatro: al Real Madrid siempre se le gana. Cuatro a dos, y en su casa. Mil novecientos cincuenta y dos.
+mi5 [warning] Cinco: el que diga «ya ganamos» antes del noventa… lava la loza.
+miz [deadpan, funny] Mi suegra lo dijo. Lleva tres años lavando loza.''')),
+ fpnacional=('paisa', _g('''na0 [warm, storytelling] Mi hijo llevaba un mes contando los días para ver a Nacional.
+na1 [amused] Se puso la camiseta desde el martes. Y al perro, la pañoleta.
+na2 [deadpan] Pitaron. Y al minuto dos… dormidos los dos.
+na3 [dreamy, epic] Y soñó con el ochenta y nueve. Los penales. El primer equipo de Colombia en ganar la Libertadores.
+na4 [dreamy, epic] Y soñó con el dos mil dieciséis. Dos Libertadores. Como ningún otro de aquí.
+na5 [tender, imitating a sleepy child] Se despertó y me dijo: papi, ¿ganamos?
+na6 [whispering, confessing] Habían quedado cero a cero.
+naz [tender, smiling] Yo le dije: sí, mijo. Dos veces.''')),
+ fpcolombia=('ronco', _g('''co0 [gossipy, storytelling] Mi papá y mi tío no se hablan. Por una olla.
+co1 [solemn] En toda la vida, se han abrazado tres veces.
+co2 [excited] Mil novecientos noventa. Gol a Alemania, en el minuto noventa y dos.
+co3 [excited, amused] Mil novecientos noventa y tres. Cinco a cero en Buenos Aires. Ese día casi devuelven la olla.
+co4 [moved] Dos mil catorce. Cuartos de final. Lloraron juntos.
+co5 [warm, tender] Porque cuando juega Colombia, en esta familia nadie pelea.
+co6 [tender] Entonces los puse abrazados en un cuadro. Para que no se les olvide.
+coz [deadpan, funny] Ahora pelean por el cuadro.''')),
  # ---- FPC (30 dic): «Llamando lista», «La herencia» y «Mi abuelo no oye»
  lista=('lina', _g('''li0 [strict teacher, calling the class] Silencio, que voy a llamar lista.
 li1 [strict, calling out] ¿Millonarios?
