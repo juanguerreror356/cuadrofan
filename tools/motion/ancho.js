@@ -1,0 +1,6 @@
+// Avisa los letreros que se salen de la pantalla. Uso: node ancho.js REPO GIRO pieza.html   (GIRO es la carpeta que filma.js sirve como /g/)
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), [R, G, P] = process.argv.slice(2);
+const T = {'.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.ttf': 'font/ttf', '.json': 'application/json'};
+const s = http.createServer((q, r) => { const p = q.url.split('?')[0], f = p === '/' ? P : p.startsWith('/g/') ? G + p.slice(2) : R + p; if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', T[path.extname(f)] || 'x/y'); r.end(fs.readFileSync(f)); }).listen(0, async () => {
+  const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERROR', e.message)); await p.goto('http://localhost:' + s.address().port); await p.waitForTimeout(5000);
+  const mal = await p.evaluate(() => lineas.filter(l => l.d.scrollWidth > 1080).map(l => l.d.style.fontSize + ' ' + l.d.textContent)); console.log(path.basename(P), mal.length ? 'SE SALEN: ' + mal.join(' | ') : 'letreros bien'); await b.close(); s.close(); process.exit(mal.length ? 1 : 0); });
