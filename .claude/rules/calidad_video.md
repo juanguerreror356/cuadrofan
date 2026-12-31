@@ -26,3 +26,5 @@ Si un criterio puntúa por debajo de la mitad, se corrige antes de entregar. No 
 - **Música para celular:** `guarda(..., celular=True)` en `sintes.py` baja el retumbe y sube el cuerpo.
 - **Dos entradas de texto como mucho:** la de siempre y, en el momento serio, la que solo pasa de gris a tinta.
 - **No copiar:** partículas, neón, sacudidas en cada golpe, interfaces falsas ni porcentajes de «retención viral» sin fuente.
+- **Cuando la imagen tiembla**, usar `mueve()` de `tools/motion/fpc.js`: se acerca justo lo que se corre y no deja ver una raya clara en el borde.
+- **Récords y cifras de equipos:** solo con dos medios que coincidan, y revisar que sigan vigentes el día de publicar.

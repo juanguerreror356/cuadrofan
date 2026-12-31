@@ -21,5 +21,5 @@ window.pinta=async t=>{if(!pinta.ok){await giro.lis;pinta.ok=1}textos(t);const b
  if(n===6){const re=wd('he8',3)-.05,fi=t0('hez')-.08;jR.gira(t*12);fo.forEach((o,k)=>{const u=pr(t,j+k*.16,j+.4+k*.16),v=io(pr(t,re-.35,re+.02));cen(o,{x:mez(k?770:310,540,v),y:mez(960+(1-back(sal(u),1.3))*900,960,v),r:(k?7:-7)*(1-v)+v*90*(k?1:-1),s:mez(1.1,.2,v),o:cl(u*5)*(1-pr(t,re-.04,re))},396,440)});const w=t-re;pon(luzJ,{x:0,y:0,o:w>0&&w<.35?1-w/.35:0});
   const u=pr(t,re,re+.6),m=pr(t,re,re+1.5),e=pr(t,fi,fi+.35);mJ.pinta(mez(-200,0,sal(m))+9*Math.sin((t-re)*1.3));cen(mJ,{x:mez(540,320,e*0),y:mez(900,850,e),s:mez(.4,1.32,back(sal(u),1.2)),o:t>re?1:0},1000,1000);llueve(jP,t,t>re?1:0);const v=pr(t,re+.35,re+.75);
   if(t<fi){pJ.va('b',{x:250,y:mez(2700,2010,back(sal(v),1.5))-34*bota(t,0,8),al:620,o:v>0?1:0});hJ2.va('b',{x:830,y:mez(2700,2010,back(sal(v),1.5))-34*bota(t,1.2,8),al:600,o:v>0?1:0})}else{pJ.va(t%1.6>1.35?'a':'l',{x:mez(250,430,e),y:1960,al:mez(620,820,e),r:2*Math.sin(t*3)});hJ2.va('a',{x:mez(830,850,e),y:1980,al:620})}hu.forEach((g,k)=>pon(g.d,{x:g.x+40*Math.sin(t+g.f),y:1690+130*Math.sin(g.f*3)-50*(t-fi),s:.7+.5*(t-fi),o:.85*pr(t,fi+.5,fi+1.1)}));G=tiem(t,[[re,30]])}
- E.style.transformOrigin='50% 50%';E.style.transform=`translate(${G[0]}px,${G[1]}px) scale(${z})`};const su2=x=>x*x*(3-2*x);
+ mueve(G,z)};const su2=x=>x*x*(3-2*x);
 </script>
