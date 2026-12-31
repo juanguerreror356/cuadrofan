@@ -251,6 +251,15 @@ co4 [moved] Dos mil catorce. Cuartos de final. Lloraron juntos.
 co5 [warm, tender] Porque cuando juega Colombia, en esta familia nadie pelea.
 co6 [tender] Entonces los puse abrazados en un cuadro. Para que no se les olvide.
 coz [deadpan, funny] Ahora pelean por el cuadro.''')),
+ # ---- Emocional en 3D (31 dic): 3 almuerzos al año, de los 62 a los 82 años = 60
+ almuerzos=('lina', _g('''al0 [soft, intimate] A mi mamá y a mí nos quedan sesenta almuerzos.
+al1 [calm, explaining] Vivo en otra ciudad. La veo tres veces al año. Y ella ya tiene sesenta y dos.
+al2 [slow, realizing] Hice la cuenta. Con suerte… son sesenta.
+al3 [tender, amused] Sesenta veces de oírle: ¿ya comiste? Y de que me sirva otra vez, así yo diga que no.
+al4 [moved, almost crying] El domingo gastamos uno. Quedaron cincuenta y nueve.
+al5 [warm] Le llevé este cuadro. Las dos, en su cocina. Para los días que no estoy.
+al6 [playful, whispering] Y perdí el bus. A propósito.
+alz [warm, smiling] Sesenta.''')),
  # ---- Récords por equipo en 3D (31 dic)
  rcsanta=('grave', _g('''sf0 [epic, whispering] Alguien tenía que ser el primero.
 sf1 [proud] Mil novecientos cuarenta y ocho. Santa Fe, el primer campeón de Colombia.

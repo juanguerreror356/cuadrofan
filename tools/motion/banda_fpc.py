@@ -1,4 +1,4 @@
-"""Bandas de las historias del FPC. Uso: python3 tools/motion/banda_fpc.py lista|herencia|abuelo|estrellas|tolima|america|cali|buca|millos|nacional|colombia|rcsanta|rcamerica|rcjunior|rcmedellin tiempos.json salida.wav"""
+"""Bandas de las historias del FPC. Uso: python3 tools/motion/banda_fpc.py lista|herencia|abuelo|estrellas|tolima|america|cali|buca|millos|nacional|colombia|rcsanta|rcamerica|rcjunior|rcmedellin|almuerzos tiempos.json salida.wav"""
 import json, sys
 from sintes import *
 N, tj, out = sys.argv[1:4]; J = json.load(open(tj)); D = J['fin']; X = Mezcla(D); m, f = X.m, X.f; V = {q['k']: q for q in J['f']}; t0 = lambda k: V[k]['t']; t1 = lambda k: V[k]['t'] + V[k]['d']; wd = lambda k, i: V[k]['w'][i][1]
@@ -136,5 +136,15 @@ if N == 'rcmedellin':
     [m(d + i * .3, pluma((60, 64, 67, 72, 71, 67, 64, 62)[i % 8] + (i // 8) * 2, .3), .3) for i in range(int((e - d) / .3))]; [m(d + i * .6, bombo(), .4) for i in range(int((e - d) / .6))]; [m(d + .3 + i * .6, tabla(), .26) for i in range(int((e - d - .3) / .6))]; m(d, pad((48, 55, 60), e - d), .07); f(wd('me3', 9), campana(84, 1.2), .14); f(wd('me3', 9) + .15, campana(88, 1.2), .14); f(wd('me3', 11), pop(84), .4); f(wd('me3', 14), grito(1.3), .25)
     f(e, golpe(2), .6); [f(e + i * .62, fil(ruido(.7), 'low', 900) * np.exp(-T(.7) * 6), .7, np.sin(i * 2)) for i in range(7)]; f(e, grito(j - e), .3); m(e, pad((41, 48, 53, 57), j - e), .12); [m(e + .1 + i * .52, piano((69, 72, 77, 72, 67, 72, 76, 72)[i % 8], 2.4), .34) for i in range(int((j - e) / .52))]
     [m(j + i * .42, pluma((57, 60, 64, 60)[i % 4], .35), .28) for i in range(int((re - j) / .42))]; reve(re, D); murga(re + .3, D, 45, .5)
+if N == 'almuerzos':
+    a, b, c, d, e, g, z = [t0(f'al{i}') - .08 for i in (1, 2, 3, 4, 5, 6)] + [t0('alz') - .05]
+    def nana(x, y, ns, v=.32, p=.5): [m(x + i * p, piano(ns[i % len(ns)], 2.6), v, (-.15, .15)[i % 2]) for i in range(int((y - x) / p))]
+    m(0, pad((45, 52, 57), a + .3), .1); nana(.05, a, (57, 60, 64, 69)); f(wd('al0', 8) - .06, campana(81, 1.8), .14); f(.05, fil(ruido(a), 'high', 5200), .02)
+    f(a, fil(ruido(b - a), 'low', 170), .5); [m(a + i * .4, pluma((60, 64, 67, 64)[i % 4], .35), .24) for i in range(int((b - a) / .4))]; [f(wd('al1', i) - .06, pop(72 + j * 4), .4, (-.4, 0, .4)[j]) for j, i in enumerate((6, 7, 9))]; f(wd('al1', 14) - .06, golpe(), .3); m(a, pad((48, 55, 60), b - a), .07)
+    w = wd('al2', 5) - .05; m(b, pad((41, 48, 53, 57), c - b), .12); [f(b + .1 + i * .027, campana(84 + (i * 7) % 24, .35), .045, np.sin(i)) for i in range(60)]; f(w, golpe(2), .45); [m(w, campana(n, 2.4), .1) for n in (69, 72, 76)]; nana(b, c, (65, 69, 72, 69), .26)
+    m(c, pad((45, 52, 57, 60), d - c), .07); [m(c + i * .42, pluma((57, 64, 69, 72, 71, 69, 64, 60)[i % 8], .35), .26) for i in range(int((d - c) / .42))]; f(wd('al3', 4), pop(78), .35); [f(wd('al3', i) + .35, campana(96, .25), .12, .3) for i in (10, 13)]; [f(wd('al3', i) + .4, golpe(), .16) for i in (10, 13)]
+    h = wd('al4', 5) - .08; m(d, pad((38, 45, 53), e - d), .13); nana(d, e, (62, 65, 69, 65, 60, 64, 69, 64), .34, .56); f(wd('al4', 2), barre(1.2, 2600, 300, 'baja'), .16); f(h, golpe(1.4), .4); m(h, campana(64, 2.6), .14)
+    r = wd('al5', 2) - .08; f(r - .5, barre(.5, 300, 7000, 'sube'), .28); f(r, golpe(1.6), .4); [m(r, campana(n, 2.6), .11) for n in (69, 72, 76, 81)]; m(e, coro((53, 57, 60, 65), g - e), .09); m(e, pad((41, 48, 53), g - e), .1); nana(e, g, (65, 69, 72, 77, 76, 72, 69, 67), .3, .46)
+    f(g, fil(ruido(1.8), 'low', 260) * np.exp(-T(1.8) * 1.2), .8); f(g + .4, pop(60), .3); q = wd('al6', 4) - .06; [m(q + i * .36, pluma((60, 64, 67, 72)[i % 4], .35), .28) for i in range(int((z - q) / .36))]; f(z, golpe(2), .55); [m(z, campana(n, 3), .12) for n in (72, 76, 79, 84)]; m(z - .2, coro((60, 64, 67, 72), D - z + .2), .12); nana(z, D, (72, 76, 79), .3, .3); f(z, grito(D - z), .04)
 for q in J['f']: X.voz(q['toma'], [(q['t'], q['k'])])
 X.guarda(out, vm=.17, celular=True)

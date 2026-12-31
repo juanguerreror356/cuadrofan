@@ -56,6 +56,8 @@ for n, (q, piel, m) in U2.items():
 GRC = cam((176, 160, 156), (128, 112, 112), (84, 72, 76), (40, 32, 36)); E_['h_mama'] = dict(E_['c_ella'], cab=GRC, arrugas=1, ropa=cam((150, 214, 226), (92, 168, 190), (52, 116, 142), (16, 56, 76))); E_['h_gaf'] = dict(E_['h_ella'], gafas=1); E_['h_abuela'] = dict(E_['c_sueg'], corta=1); MARINO = (24, 40, 110)
 U3 = dict(pamer=('h_papa', TRIG, dict(ropa=RO, cuello=BL_)), mamer=('h_mama', PIEL, {}), abuaj=('h_abuela', NEGRA, dict(ropa=BLN, cuello=MARINO, franja=RJ)), sfn=('h_el', PIEL, dict(ropa=RO, cuello=BL_)), dimn=('h_el', TRIG, dict(ropa=RO, cuello=MARINO)), dimj=('h_barba', TRIG, dict(ropa=RO, cuello=MARINO)), dimp=('h_papa', TRIG, dict(ropa=RO, cuello=MARINO)), dimm=('h_gaf', PIEL, dict(ropa=RO, cuello=MARINO)), dimh=('h_ella', PIEL, dict(ropa=RO, cuello=MARINO)))
 HACE3 = dict(pamer='abhkcz', mamer='aherbo', abuaj='aheb', sfn='abko', dimn='abo', dimj='abr', dimp='ablr', dimm='abhkr', dimh='abo')
+CREMA = cam((250, 238, 214), (228, 206, 170), (176, 150, 116), (84, 64, 48)); VINO = cam((196, 78, 88), (152, 44, 58), (104, 24, 40), (48, 8, 20))
+E_['c_hija'] = dict(E_['c_ella'], cab=NEG, ropa=CREMA, cejas=(36, 22, 22)); E_['c_mama'] = dict(E_['h_mama'], pelo='mono', cab=CAF, ropa=VINO, cejas=(60, 36, 30)); U3.update(hijam=('c_hija', PIEL, {}), mamac=('c_mama', PIEL, {})); HACE3.update(hijam='ahbloryk', mamac='ahbklyo')
 for n, (q, piel, m) in U3.items():
     for p in HACE3[n]: elenco.PM = piel; e = {**POSES[p], **m, 'parp': piel[1]}; saca(f'{n}_{p}', lambda c: persona(c, e, q))
 elenco.PM = PIEL; NE0 = elenco.NE; elenco.NE = ((252, 214, 140), (232, 176, 92), (190, 126, 56), (92, 54, 18))
