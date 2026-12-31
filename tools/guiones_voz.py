@@ -251,6 +251,35 @@ co4 [moved] Dos mil catorce. Cuartos de final. Lloraron juntos.
 co5 [warm, tender] Porque cuando juega Colombia, en esta familia nadie pelea.
 co6 [tender] Entonces los puse abrazados en un cuadro. Para que no se les olvide.
 coz [deadpan, funny] Ahora pelean por el cuadro.''')),
+ # ---- Récords por equipo en 3D (31 dic)
+ rcsanta=('grave', _g('''sf0 [epic, whispering] Alguien tenía que ser el primero.
+sf1 [proud] Mil novecientos cuarenta y ocho. Santa Fe, el primer campeón de Colombia.
+sf2 [proud, building up] Dos mil quince. Santa Fe, el primer colombiano en ganar la Sudamericana.
+sf3 [excited] Dos mil veintiséis. Perdió dos a cero la ida… y ganó la final en penales. La once.
+sf4 [tender, slow] Pero hay otro primero.
+sf5 [tender, nostalgic] El que te llevó de la mano. El que te compró la camiseta tres tallas más grande… para que te durara.
+sfz [warm, smiling] Y ahora… te toca a ti ser el primero de alguien.''')),
+ rcamerica=('lina', _g('''am0 [building excitement, counting] Ochenta y dos. Ochenta y tres. Ochenta y cuatro. Ochenta y cinco. ¡Ochenta y seis!
+am1 [proud] Cinco títulos seguidos. En Colombia, solo lo ha hecho el América.
+am2 [gossipy] Y mi papá, los cinco años… con la misma camiseta.
+am3 [deadpan] Sin lavarla. Por cábala.
+am4 [amused] Él dice que los cinco títulos son gracias a él.
+am5 [funny, firm] Mi mamá dice que el récord es de ella. Cinco años… durmiendo al lado.
+amz [warm, deadpan] Los mandé a hacer en un cuadro, como de novios. Con la camiseta… limpia.''')),
+ rcjunior=('costeno', _g('''ju0 [laughing, storytelling] Mi abuelo juró que si Junior quedaba campeón… se tatuaba un tiburón.
+ju1 [excited] Dos mil veinticinco. ¡Junior campeón! Y se lo tatuó.
+ju2 [deadpan] Entonces juró que si repetía… se tatuaba otro.
+ju3 [excited, epic] Ocho de junio de dos mil veintiséis. En Medellín. ¡Junior bicampeón! La doce.
+ju4 [amused] Ese señor ya no es un abuelo. Es un acuario.
+ju5 [funny, firm] Mi abuela le dijo: la próxima estrella… va en la pared.
+juz [warm, funny] Y mira. Este no le dolió.''')),
+ rcmedellin=('mariana', _g('''me0 [storytelling, proud] Mil novecientos cincuenta y siete. El Medellín, campeón.
+me1 [slow, deadpan] La siguiente… fue en dos mil dos.
+me2 [epic, slow] Cuarenta y cinco años.
+me3 [amused, tender] En ese tiempo mi papá aprendió a caminar, se casó, me tuvo a mí… y nunca cambió de equipo.
+me4 [moved, almost crying] Esa noche yo tenía siete años. Y fue la primera vez que lo vi llorar.
+me5 [proud, amused] Por eso, cuando me dicen terca… les muestro este cuadro.
+mez [warm, funny] Es de familia.''')),
  # ---- FPC (30 dic): «Llamando lista», «La herencia» y «Mi abuelo no oye»
  lista=('lina', _g('''li0 [strict teacher, calling the class] Silencio, que voy a llamar lista.
 li1 [strict, calling out] ¿Millonarios?
