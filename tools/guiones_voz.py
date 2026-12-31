@@ -185,6 +185,19 @@ cs1 [soft, warm] Somos CuadroFan, y hacemos el cuadro de tus sueños.
 cs2 [soft, gentle] Ilustración en alta calidad, y marco blanco con vidrio. Y de regalo, dos hojas para colorear y una hoja de stickers.
 cs3 [soft, smiling] Escríbenos por WhatsApp.''')),
  traedos=('julieta', _g('''tb3 [warm, playful] Y dos hojas para colorear. Para los niños… o para ti, sin pena.''')),
+ estrellas=('ronco', _g('''es0 [epic, proud, storytelling] Nacional tiene dieciocho estrellas.
+es1 [proud] Millonarios, dieciséis.
+es2 [proud, impressed] América, quince. Y cinco de esas, seguidas.
+es3 [cheerful, proud] Junior, doce.
+es4 [impressed] Santa Fe, once. Y la última, remontando.
+es5 [proud] Deportivo Cali, diez.
+es6 [proud] Medellín, seis.
+es7 [proud] Tolima, tres.
+es8 [tender, admiring] Bucaramanga, una. Y la esperó setenta y cinco años.
+es9 [softer, intimate] Pero hay una estrella que no sale en ningún escudo.
+es10 [tender, moved] La persona que te hizo hincha.
+es11 [tender, nostalgic] El que te cargó en hombros para que vieras el partido.
+esz [warm, soft, smiling] Esa estrella, sí la puedes colgar en tu casa.''')),
  # ---- FPC (30 dic): «Llamando lista», «La herencia» y «Mi abuelo no oye»
  lista=('lina', _g('''li0 [strict teacher, calling the class] Silencio, que voy a llamar lista.
 li1 [strict, calling out] ¿Millonarios?

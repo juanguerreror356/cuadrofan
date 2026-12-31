@@ -40,6 +40,6 @@ def arma(S):
         elif pj:
             for i, p in enumerate(pj.split()):
                 for k in 'abc': q = S / f'rep/pj/p_{p}_{k}.webp'; q = q if q.exists() else S / f'rep/pj/p_{p}_a.webp'; os.symlink(q if q.exists() else S / f'rep/pj/p_{p}.webp', d / f'h{i}_{k}.webp')
-            json.dump(dict(n=len(pj.split()), esc=.42 if p == 'pared' else 1), open(d / 'host.json', 'w'))
+            json.dump(dict(n=len(pj.split()), esc=.42 if p == 'pared' else 1, sube=95 if p == 'pared' else 0), open(d / 'host.json', 'w'))
     json.dump(plan, open(S / 'rep/plan.json', 'w'), ensure_ascii=False, indent=0); print(len(plan), 'videos,', len({p[1] for p in plan}), 'cierres')
 if __name__ == '__main__': arma(sys.argv[2])

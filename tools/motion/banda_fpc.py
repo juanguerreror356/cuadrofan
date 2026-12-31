@@ -1,4 +1,4 @@
-"""Bandas de las historias del FPC. Uso: python3 tools/motion/banda_fpc.py lista|herencia|abuelo tiempos.json salida.wav"""
+"""Bandas de las historias del FPC. Uso: python3 tools/motion/banda_fpc.py lista|herencia|abuelo|estrellas tiempos.json salida.wav"""
 import json, sys
 from sintes import *
 N, tj, out = sys.argv[1:4]; J = json.load(open(tj)); D = J['fin']; X = Mezcla(D); m, f = X.m, X.f; V = {q['k']: q for q in J['f']}; t0 = lambda k: V[k]['t']; t1 = lambda k: V[k]['t'] + V[k]['d']; wd = lambda k, i: V[k]['w'][i][1]
@@ -45,5 +45,16 @@ if N == 'abuelo':
     f(c, golpe(2), 1); f(c + .25, golpe(), .7); f(c, grito(d - c), .7); vallenato(c, d, 1.25, .34); [f(c + i * .06, pop(74 + (i * 7) % 20), .16, np.sin(i)) for i in range(18)]
     f(d, raya(.3), .45); f(wd('ab7', 1) - .1, golpe(), .3); f(d + .9, fil(ruido(1.0), 'low', 420) * np.sin(np.pi * T(1.0)) ** 2, .35)
     re = wd('ab8', 6) - .05; [m(e + i * .42, pluma((64, 67, 72, 67)[i % 4], .5), .24) for i in range(int((re - e) / .42))]; f(re - .5, barre(.5, 300, 8000, 'sube'), .45); f(re, golpe(2), .8); [m(re, campana(n, 2.4), .12) for n in (72, 76, 79, 84)]; f(re, grito(2), .2); vallenato(re, h, .6); f(h + .45, golpe(), .4); f(h + .05, barre(.35, 600, 3000, 'nada'), .3); vallenato(h, D, .5); f(wd('abz', 8) + .15, campana(96, 1.0), .14, .3)
+if N == 'estrellas':
+    H = [t0(f'es{i}') for i in range(10)]; R = (38, 38, 41, 43, 45, 43, 41, 38, 36); AC = ((50, 57, 62, 65), (50, 57, 62, 65), (53, 60, 65, 69), (55, 58, 62, 67), (57, 60, 64, 69), (55, 58, 62, 67), (53, 60, 65, 69), (50, 57, 62, 65), (48, 55, 60, 64)); fin = H[9] - .15
+    def tom(k=62): t = T(.5); return np.sin(2 * np.pi * (k * t + 40 / 18 * (1 - np.exp(-18 * t)))) * np.exp(-7 * t) + .25 * fil(ruido(.5)[:len(t)], 'band', [300, 1800]) * np.exp(-t * 30)
+    for i in range(9):
+        a, b = H[i], H[i + 1] if i < 8 else fin; f(max(0, a - .42), barre(.42, 200, 7000, 'sube'), .42 if i else .2); f(a - .02, golpe(1.8), .8); m(a, braam(R[i] - 12, min(2.4, b - a + .5)), .42); m(a, coro(AC[i], b - a + .3), .1); m(a, pad(AC[i], b - a + .3), .1)
+        t, k = a + .5, 0
+        while t < b - .1: m(t, tom((62, 74, 62, 88)[k % 4]), (.5, .3, .42, .36)[k % 4], (-.3, .3)[k % 2]); m(t, arco(AC[i][k % 4] + 12, .14), .16, .2); t += .25; k += 1
+        n = (18, 16, 15, 12, 11, 10, 6, 3, 1)[i]; [f(a + .12 + j * .045, campana(79 + (j * 5) % 17, .5), .055, np.sin(j * 2)) for j in range(n)]; f(a + .1, grito(min(1.3, b - a)), .16)
+    q = wd('es2', 2); [f(q + j * .13, campana(84 + j * 3, .9), .1, -.4 + j * .2) for j in range(5)]; f(wd('es4', 6), golpe(), .6); f(wd('es4', 6), grito(.9), .3); q = wd('es8', 2); [f(q + j * .07, clic(), .3) for j in range(int((t1('es8') - q - .4) / .07))]; f(t1('es8') - .35, golpe(2), .6); [m(t1('es8') - .35, campana(n, 2.2), .1) for n in (72, 76, 79)]
+    f(fin - .4, barre(.9, 3000, 200, 'baja'), .3); re = t0('es10'); m(fin, pad((45, 52, 57, 60), D - fin), .11); P_ = (69, 72, 76, 72, 67, 72, 76, 72, 65, 69, 72, 69, 67, 71, 74, 71); [m(fin + .1 + j * .42, piano(n, 2.4), .3) for j, n in enumerate(P_ * 3) if fin + .1 + j * .42 < D - .6]; [m(fin + .1 + j * 1.68, piano(n, 3.4), .34) for j, n in enumerate((45, 43, 41, 43, 45, 41, 48)) if fin + .1 + j * 1.68 < D - 1]
+    f(re - .5, barre(.5, 300, 8000, 'sube'), .3); f(re, golpe(2), .5); [m(re, campana(n, 2.6), .1) for n in (69, 76, 81, 84)]; m(re, coro((57, 60, 64, 69), D - re), .08); [m(re + j * 1.68, bombo(), .4) for j in range(4) if re + j * 1.68 < D - .5]; f(re + .75, campana(93, 1.6), .12)
 for q in J['f']: X.voz(q['toma'], [(q['t'], q['k'])])
 X.guarda(out, vm=.17, celular=True)

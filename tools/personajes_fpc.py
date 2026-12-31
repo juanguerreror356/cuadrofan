@@ -28,7 +28,7 @@ def saca(n, f):
 Q = dict(mano_i=(-96, -44), mano_d=(96, -44)); B = dict(mano_i=(-300, -640, -20, 'puno'), mano_d=(300, -640, 20, 'puno')); LEV = dict(mano_i=(-96, -44), mano_d=(250, -680, 6, 'abierta'))
 POSES = dict(a=dict(boca='sonrie', ladea=-3, **Q), h=dict(boca='rie', habla=.8, ladea=3, **LEV), k=dict(boca='sonrie', ladea=3, **LEV), b=dict(boca='rie', feliz=1, ladea=5, **B), g=dict(boca='grita', habla=1, ladea=-4, ojo=1.05, ceja=8, **B), c=dict(boca='recta', ojo=0, ladea=14, **Q), r=dict(boca='recta', ojo=.5, ceja=-6, ceja_inc=10, ladea=-3, **Q), o=dict(boca='o', ojo=1.08, ceja=14, ladea=0, **Q), e=dict(boca='grita', habla=.7, ceja=-10, ceja_inc=24, ladea=-6, mano_i=(-96, -44), mano_d=(330, -520, 60, 'puno')), l=dict(boca='tiembla', ojo=.8, llanto=1, lagrima=.55, ceja=6, ceja_inc=-16, ladea=5, **Q),
  v=dict(boca='grita', habla=.9, ladea=6, ojo=.9, mano_i=(-150, -470, 30, 'abierta'), mano_d=(150, -470, -30, 'abierta')))
-HACE = dict(millos='ahkb', nal='ahkb', ame='ahkbr', jun='ahkb', sfe='ahkb', cali='ahkbr', buc='ahkbl', hija='akhbr', nieto='ahkbvor', abu='acgbolr', profe='ahr')
+HACE = dict(millos='ahkbc', nal='ahkbc', ame='ahkbr', jun='ahkb', sfe='ahkb', cali='ahkbr', buc='ahkbl', hija='akhbr', nieto='ahkbvor', abu='acgbolr', profe='ahr')
 for n, (q, piel, m) in U.items():
     for p in HACE[n]:
         elenco.PM = piel; e = {**POSES[p], **{k: v for k, v in m.items() if k != 'vuel'}}
